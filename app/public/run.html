@@ -1,0 +1,407 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+/*
+ * HCJ 실행 창: 사전 · 배우기 · 작업대가 보낸 코드를 이 안에서만 돌려요.
+ *
+ * - 사이트 화면이 이 파일을 iframe sandbox(allow-same-origin 없음)로 불러요.
+ *   그래서 이 안의 코드는 사이트의 저장 기록(localStorage 등)을 읽지 못해요.
+ * - 다른 화면 안에 끼워 넣은 갇힌 창이 아니면 아무것도 돌리지 않아요. 코드를 실은 이 주소를 탭에서 바로 열게 꾀면
+ *   그 코드가 사이트 권한으로 돌거나, 이 사이트 주소로 가짜 화면을 보여 줄 수 있어서예요. (배포에서는 nginx 의 CSP sandbox 가 한 번 더 막아요)
+ * - 코드는 주소의 # 뒤에 실려 와요. 받자마자 주소에서 지워요.
+ * - 콘솔에 찍힌 것, 오류, 눌린 링크, 보낸 폼, 화면 높이를 바깥(사이트 화면)에 알려 줘요.
+ * - localStorage · sessionStorage · 쿠키는 연습용 사본으로 바꿔 둬요 (갇힌 창에서는 진짜를 쓸 수 없어요).
+ */
+(function () {
+  'use strict'
+  // 이 창이 쓰는 이름을 먼저 잡아 둬요. 사용자의 코드가 맨 위에 const parent = … 나 class Node { … } 를 적으면, 그다음부터 그 이름은 사용자의 것이거든요
+  // (document · location · window 는 다시 만들 수 없는 이름이라 그대로 써요. 빠뜨린 이름은 src/lib/lib.test.ts 가 찾아요)
+  const {
+    Array, ArrayBuffer, Blob, DataView, Date, Error, ErrorEvent, Event, FormData, Function, JSON, Map, Math, MutationObserver, Node, Object, Promise, Proxy, Reflect, RegExp, ResizeObserver, Set, String, URL, URLSearchParams, WeakMap, WeakSet,
+    clearTimeout, decodeURIComponent, getComputedStyle, history, isNaN, parent, parseFloat, parseInt, performance,
+  } = window
+  var W = window, P = null
+  try { P = JSON.parse(decodeURIComponent(location.hash.slice(1))) } catch (e) {}
+  // 갇힌 창의 출처는 글자 'null' 이에요. 사이트 주소가 나오면 갇히지 않은 거예요
+  if (W.origin !== 'null' || W.parent === W || !P || typeof P.doc !== 'string') {
+    document.write('<p style="font:14px/1.6 system-ui,sans-serif;color:#667;padding:16px">여기는 HCJ 가 코드를 돌려 보는 창이에요.</p>')
+    return
+  }
+  try { history.replaceState(null, '', location.pathname) } catch (e) {}
+  var K = P.k, LOGS = [], MAX = 6000
+  // 끝나지 않는 코드를 막으려고 사이트가 코드에 끼운 글(__hcj…)은 보여 주지 않아요: 콘솔 · 오류 글과 함수의 원문(fn.toString)에서 도로 빼요
+  var GUARD = new RegExp(P.un, 'g')
+  function clean(s) { return String(s).replace(GUARD, '') }
+  function post(m) { m.k = K; if (m.m) m.m = clean(m.m); try { parent.postMessage(m, '*') } catch (e) {} }
+  // 첫마디. 이 말이 없으면 사이트는 창이 열리지 않은 것(끊긴 통신)으로 봐요
+  post({ t: 'open' })
+  try { Function.prototype.toString = new Proxy(Function.prototype.toString, { apply: function (real, self, args) { return clean(Reflect.apply(real, self, args)) } }) } catch (e) {}
+
+  // ─── 값을 읽기 좋은 글자로 ───
+  function quote(s) { return "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n') + "'" }
+  function tagOf(el) {
+    var s = el.tagName.toLowerCase()
+    if (el.id) s += '#' + el.id
+    if (el.classList && el.classList.length) s += '.' + Array.prototype.join.call(el.classList, '.')
+    return '<' + s + '>'
+  }
+  function fmt(v, top, seen, depth) {
+    var t = typeof v
+    if (t === 'string') return top ? v : quote(v)
+    if (t === 'number') return Object.is(v, -0) ? '-0' : String(v)
+    if (t === 'boolean' || t === 'undefined') return String(v)
+    if (t === 'bigint') return v + 'n'
+    if (t === 'symbol') return v.toString()
+    if (v === null) return 'null'
+    if (t === 'function') {
+      var code = ''
+      try { code = Function.prototype.toString.call(v) } catch (e) {}
+      return /^class\b/.test(code) ? 'class ' + (v.name || '') : 'ƒ ' + (v.name || '') + '()'
+    }
+    seen = seen || []
+    depth = depth || 0
+    if (seen.indexOf(v) >= 0) return '[돌고 도는 참조]'
+    try {
+      if (v instanceof Error) return (v.name || 'Error') + ': ' + v.message
+      if (v instanceof Date) return isNaN(v.getTime()) ? 'Invalid Date' : v.toString()
+      if (v instanceof RegExp) return String(v)
+      if (v === W) return 'Window'
+      if (v instanceof Node) {
+        if (v.nodeType === 1) return tagOf(v)
+        if (v.nodeType === 3) return '#text ' + quote(v.data.length > 40 ? v.data.slice(0, 40) + '…' : v.data)
+        if (v.nodeType === 8) return '<!-- ' + v.data + ' -->'
+        if (v.nodeType === 9) return '#document'
+        if (v.nodeType === 11) return '#document-fragment'
+        return String(v.nodeName)
+      }
+      if (v instanceof Promise) return 'Promise { … }'
+      if (v instanceof WeakMap) return 'WeakMap { … }'
+      if (v instanceof WeakSet) return 'WeakSet { … }'
+      if (depth > 3) return Array.isArray(v) ? '[…]' : '{…}'
+      var next = seen.concat([v])
+      var one = function (x) { return fmt(x, false, next, depth + 1) }
+      var list = function (arr) {
+        var out = []
+        for (var i = 0; i < Math.min(arr.length, 100); i++) out.push(i in arr ? one(arr[i]) : '빈 칸')
+        if (arr.length > 100) out.push('… 외 ' + (arr.length - 100) + '개')
+        return out.join(', ')
+      }
+      var name = (v.constructor && v.constructor.name) || ''
+      if (Array.isArray(v)) return '[' + list(v) + ']'
+      if (v instanceof Map) { var m = []; v.forEach(function (val, key) { m.push(one(key) + ' => ' + one(val)) }); return 'Map(' + v.size + ') {' + m.join(', ') + '}' }
+      if (v instanceof Set) { var s = []; v.forEach(function (val) { s.push(one(val)) }); return 'Set(' + v.size + ') {' + s.join(', ') + '}' }
+      if (ArrayBuffer.isView(v) && !(v instanceof DataView)) return name + '(' + v.length + ') [' + list(v) + ']'
+      if (v instanceof ArrayBuffer) return 'ArrayBuffer(' + v.byteLength + ')'
+      if (typeof v.length === 'number' && typeof v.item === 'function') return name + '(' + v.length + ') [' + list(Array.prototype.slice.call(v, 0, 101)) + ']'
+      var isStore = v === W.localStorage || v === W.sessionStorage
+      var keys = Object.keys(v), src = v
+      if (!keys.length && typeof v.toJSON === 'function') {
+        var j = v.toJSON()
+        if (typeof j === 'string') return name + ' ' + quote(j)
+        if (j && typeof j === 'object') { src = j; keys = Object.keys(j) }
+      }
+      // 이름표가 JS 이름으로 쓸 수 있는 꼴(한글 포함)이면 따옴표 없이 찍어요 (개발자 도구와 같게)
+      var parts = keys.slice(0, 40).map(function (k) { return (/^[\p{ID_Start}$_][\p{ID_Continue}$\u200c\u200d]*$/u.test(k) ? k : quote(k)) + ': ' + one(src[k]) })
+      if (keys.length > 40) parts.push('…')
+      return (isStore ? 'Storage ' : name && name !== 'Object' ? name + ' ' : '') + '{' + parts.join(', ') + '}'
+    } catch (e) {
+      try { return String(v) } catch (e2) { return '[보여 줄 수 없는 값]' }
+    }
+  }
+  function joinArgs(args) {
+    var a = Array.prototype.slice.call(args)
+    if (typeof a[0] === 'string' && a.length > 1 && /%[sdifoOc]/.test(a[0])) {
+      var i = 1
+      var first = a[0].replace(/%([sdifoOc%])/g, function (m, c) {
+        if (c === '%') return '%'
+        if (i >= a.length) return m
+        var x = a[i++]
+        return c === 's' ? String(x) : c === 'd' || c === 'i' ? String(parseInt(x, 10)) : c === 'f' ? String(parseFloat(x)) : c === 'c' ? '' : fmt(x, false)
+      })
+      a = [first].concat(a.slice(i))
+    }
+    var out = []
+    for (var n = 0; n < a.length; n++) out.push(fmt(a[n], true))
+    var s = out.join(' ')
+    return s.length > MAX ? s.slice(0, MAX) + '…' : s
+  }
+
+  // ─── 콘솔 ───
+  var C = W.console, groups = 0, counts = {}, clocks = {}
+  function line(lv, args) {
+    var m = joinArgs(args)
+    LOGS.push(m)
+    post({ t: 'log', lv: lv, m: m, g: groups })
+  }
+  function wrap(name, lv) {
+    var orig = C[name]
+    C[name] = function () {
+      try { line(lv, arguments) } catch (e) {}
+      if (orig) return orig.apply(C, arguments)
+    }
+  }
+  wrap('log', 'log'); wrap('debug', 'log'); wrap('dir', 'log'); wrap('trace', 'log'); wrap('info', 'info'); wrap('warn', 'warn'); wrap('error', 'error')
+  var origTable = C.table
+  C.table = function (data, only) {
+    try {
+      if (data && typeof data === 'object') {
+        var keys = (Array.isArray(data) ? data.map(function (_, i) { return i }) : Object.keys(data)).slice(0, 100)
+        var cols = []
+        keys.forEach(function (k) {
+          var row = data[k]
+          if (row && typeof row === 'object') Object.keys(row).forEach(function (c) { if (cols.indexOf(c) < 0 && (!only || only.indexOf(c) >= 0)) cols.push(c) })
+        })
+        var plain = !cols.length
+        var rows = keys.map(function (k) {
+          var row = data[k]
+          return [String(k)].concat(plain ? [fmt(row, false)] : cols.map(function (c) { return row && typeof row === 'object' && c in row ? fmt(row[c], false) : '' }))
+        })
+        LOGS.push(rows.map(function (r) { return r.join(' ') }).join('\n'))
+        post({ t: 'table', cols: ['(인덱스)'].concat(plain ? ['값'] : cols), rows: rows })
+      } else line('log', [data])
+    } catch (e) {}
+    if (origTable) return origTable.apply(C, arguments)
+  }
+  C.assert = function (ok) { if (!ok) line('error', ['Assertion failed:'].concat(Array.prototype.slice.call(arguments, 1))) }
+  C.clear = function () { LOGS.length = 0; post({ t: 'clear' }) }
+  C.count = function (l) { l = l === undefined ? 'default' : String(l); counts[l] = (counts[l] || 0) + 1; line('log', [l + ': ' + counts[l]]) }
+  C.countReset = function (l) { counts[l === undefined ? 'default' : String(l)] = 0 }
+  C.time = function (l) { clocks[l === undefined ? 'default' : String(l)] = performance.now() }
+  C.timeLog = C.timeEnd = function (l) {
+    l = l === undefined ? 'default' : String(l)
+    if (l in clocks) line('log', [l + ': ' + (performance.now() - clocks[l]).toFixed(2) + 'ms'])
+  }
+  C.group = C.groupCollapsed = function () { if (arguments.length) line('log', arguments); groups++ }
+  C.groupEnd = function () { groups = Math.max(0, groups - 1) }
+
+  // ─── 오류 (사용자 코드는 blob 주소의 스크립트라서, 그 주소에서 난 줄 번호가 곧 JS 칸의 줄이에요) ───
+  var userURL = ''
+  function lineOf(err) {
+    if (!userURL) return 0
+    var stack = String((err && err.stack) || '')
+    var i = stack.indexOf(userURL)
+    if (i < 0) return 0
+    var m = /^:(\d+)/.exec(stack.slice(i + userURL.length))
+    return m ? +m[1] : 0
+  }
+  W.addEventListener('error', function (e) {
+    if (!(e instanceof ErrorEvent)) return
+    var msg = String(e.message || e.error || '오류').replace(/^Uncaught /, '')
+    // 크기 관찰(ResizeObserver)이 한 박자 늦게 알리는 것은 해가 없는 브라우저 알림이라 오류로 보여 주지 않아요
+    if (/ResizeObserver loop/.test(msg)) return
+    // 사파리는 HTML 칸에 적은 스크립트의 오류 내용을 감춰요. 우리가 멈춘 것이면 까닭을 적어 줘요
+    if (stops && msg === 'Script error.') msg = 'Error: ' + STOP
+    post({ t: 'error', m: msg, line: userURL && e.filename === userURL ? e.lineno : (e.error ? lineOf(e.error) : 0), col: e.colno || 0 })
+  })
+  W.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason, ln = r instanceof Error ? lineOf(r) : 0
+    post({ t: 'error', m: r instanceof Error ? (r.name || 'Error') + ': ' + r.message : fmt(r, true), line: ln, col: 0, promise: true })
+  })
+
+  // ─── 끝나지 않는 코드 막기 (반복문과 함수의 몸통마다 __hcj.lp() 가 끼워져 와요. src/lib/guard.ts) ───
+  // 한 번도 쉬지 않고(setTimeout 이 낄 틈 없이) 1.5초 넘게 돌면 멈춰요. 코드가 그 오류를 잡고(catch) 또 돌면 두 번째부터는 쉴 때까지 늘 멈춰요
+  var STOP = '반복이 너무 오래 돌아서 멈췄어요. 끝나는 조건이 있는지 봐 주세요.'
+  var spins = 0, since = 0, stops = 0, later = W.setTimeout, clock = Date.now
+  function rest() { since = 0; stops = 0 }
+  function lp() {
+    if (stops < 2) {
+      if (++spins % 100) return
+      var now = clock()
+      if (!since) { since = now; later(rest, 0); return }
+      if (now - since < 1500) return
+      stops++; since = now
+    }
+    throw new Error(STOP)
+  }
+
+  // ─── 대화 상자: 떠 있던 시간은 코드가 돈 시간이 아니라서, 닫히면 시계를 다시 맞춰요 ───
+  // 뜨지도 않고 바로 답한 것(막힌 창 · 할 일 검사 창)은 치지 않아요. 안 그러면 prompt 를 부르는 반복이 지킴이를 빠져나가요
+  ;['alert', 'confirm', 'prompt', 'print'].forEach(function (name) {
+    var real = W[name]
+    W[name] = function () { var from = clock(); try { return real.apply(W, arguments) } finally { if (clock() - from > 100) since = 0 } }
+  })
+
+  // ─── 연습용 저장소 (localStorage · sessionStorage · 쿠키) ───
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k) }
+  function makeStore(init, kind) {
+    var data = {}
+    for (var k in (init || {})) if (has(init, k)) data[k] = String(init[k])
+    function sync() { post({ t: 'store', kind: kind, d: data }) }
+    var api = {
+      getItem: function (k) { k = String(k); return has(data, k) ? data[k] : null },
+      setItem: function (k, v) { data[String(k)] = String(v); sync() },
+      removeItem: function (k) { delete data[String(k)]; sync() },
+      clear: function () { data = {}; sync() },
+      key: function (i) { var ks = Object.keys(data); return i < ks.length ? ks[i] : null },
+    }
+    return new Proxy(api, {
+      get: function (t, p) { if (p === 'length') return Object.keys(data).length; if (p in t) return t[p]; return typeof p === 'string' && has(data, p) ? data[p] : undefined },
+      set: function (t, p, v) { data[String(p)] = String(v); sync(); return true },
+      deleteProperty: function (t, p) { delete data[String(p)]; sync(); return true },
+      has: function (t, p) { return p in t || has(data, p) },
+      ownKeys: function () { return Object.keys(data) },
+      getOwnPropertyDescriptor: function (t, p) { return has(data, p) ? { value: data[p], writable: true, enumerable: true, configurable: true } : undefined },
+    })
+  }
+  var st = P.store || {}
+  try { Object.defineProperty(W, 'localStorage', { value: makeStore(st.local, 'local'), configurable: true }) } catch (e) {}
+  try { Object.defineProperty(W, 'sessionStorage', { value: makeStore(st.session, 'session'), configurable: true }) } catch (e) {}
+  try {
+    var jar = {}
+    for (var ck in (st.cookie || {})) if (has(st.cookie, ck)) jar[ck] = String(st.cookie[ck])
+    Object.defineProperty(document, 'cookie', {
+      configurable: true,
+      get: function () { return Object.keys(jar).map(function (k) { return k + '=' + jar[k] }).join('; ') },
+      set: function (text) {
+        var bits = String(text).split(';'), pair = bits[0], eq = pair.indexOf('=')
+        var name = (eq < 0 ? pair : pair.slice(0, eq)).trim(), value = eq < 0 ? '' : pair.slice(eq + 1).trim(), gone = false
+        bits.slice(1).forEach(function (b) {
+          var i = b.indexOf('='), k = (i < 0 ? b : b.slice(0, i)).trim().toLowerCase(), val = i < 0 ? '' : b.slice(i + 1).trim()
+          if (k === 'max-age' && +val <= 0) gone = true
+          if (k === 'expires' && new Date(val).getTime() < Date.now()) gone = true
+        })
+        if (!name) return
+        if (gone) delete jar[name]
+        else jar[name] = value
+        post({ t: 'store', kind: 'cookie', d: jar })
+      },
+    })
+  } catch (e) {}
+
+  // ─── 링크와 폼: 미리보기에서는 다른 곳으로 가지 않고, 무슨 일이 일어날지 알려 줘요 ───
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || !e.target || !e.target.closest) return
+    var a = e.target.closest('a[href], area[href]')
+    if (!a) return
+    var href = a.getAttribute('href') || ''
+    e.preventDefault()
+    // 기준 주소(base)가 연습 파일 폴더라서 # 링크를 그냥 두면 다른 문서로 가요. 이 문서 주소의 # 뒤만 바꿔요.
+    // 그래야 :target · hashchange · #top · Tab 시작점이 진짜 페이지처럼 움직여요. 바깥 뒤로 가기 기록은 쌓지 않아요
+    if (href.charAt(0) === '#') {
+      location.replace(location.href.split('#')[0] + href)
+      return
+    }
+    post({ t: 'nav', url: href, blank: a.target === '_blank', download: a.hasAttribute('download') })
+  })
+  // ─── 뒤로 · 앞으로 가기: 이 창이 쌓은 기록 안에서만 움직여요 ───
+  // 사파리와 파이어폭스는 갇힌 창의 history.back() 이 사이트 화면까지 뒤로 보내요. 저절로 도는 코드가 그러면 작업대에 다시 들어올 수 없어요
+  try {
+    var hist = { push: history.pushState, go: history.go }, len0 = history.length, made = 0, gone = 0
+    var walk = function (d) {
+      // 갈 수 있는 걸음: 뒤로는 이 창이 쌓은 것 가운데 아직 안 돌아간 만큼, 앞으로는 돌아간 만큼
+      var room = d < 0 ? Math.max(history.length - len0, made) - gone : gone
+      if (Math.abs(d) > room) return post({ t: 'nav', back: d < 0 ? '뒤로' : '앞으로' })
+      gone -= d
+      hist.go.call(history, d)
+    }
+    history.pushState = function () { hist.push.apply(history, arguments); made += 1 - gone; gone = 0 }
+    history.back = function () { walk(-1) }
+    history.forward = function () { walk(1) }
+    history.go = function (d) { d = parseInt(d, 10) || 0; if (d) walk(d); else hist.go.call(history, 0) }
+  } catch (e) {}
+
+  // 사람이 이 창을 누르지 않았는데 초점이 들어왔으면 바깥에 알려요. 파이어폭스는 코드의 focus() 가 글을 치던 편집기의 초점을 가져가요
+  var touched = -1e9
+  W.addEventListener('pointerdown', function () { touched = clock() }, true)
+  W.addEventListener('focus', function () { if (clock() - touched > 1000) post({ t: 'focus' }) })
+
+  document.addEventListener('submit', function (e) {
+    var f = e.target, s = e.submitter
+    if (e.defaultPrevented || !f) return
+    // 보내는 방식: 누른 단추의 formmethod 가 form 의 method 보다 앞서요. 모르는 값은 get 으로 쳐요
+    var m = ((s && s.hasAttribute('formmethod') ? s.getAttribute('formmethod') : f.getAttribute('method')) || 'get').toLowerCase()
+    if (m !== 'post' && m !== 'dialog') m = 'get'
+    if (m === 'dialog') return
+    e.preventDefault()
+    var data = ''
+    try { data = new URLSearchParams(new FormData(f, e.submitter)).toString() } catch (x) { try { data = new URLSearchParams(new FormData(f)).toString() } catch (y) {} }
+    try { data = decodeURIComponent(data.replace(/\+/g, ' ')) } catch (z) {}
+    post({ t: 'submit', data: data, method: m })
+  })
+
+  // ─── 배우기의 할 일 검사 ───
+  function runChecks() {
+    if (!P.checks || !P.checks.length) return
+    var $ = function (s) { return document.querySelector(s) }
+    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)) }
+    var el = function (x) { return typeof x === 'string' ? $(x) : x }
+    var css = function (x, prop) { var e = el(x); if (!e) return ''; var cs = getComputedStyle(e); return (cs.getPropertyValue(prop) || cs[prop] || '').trim() }
+    var text = function (x) { var e = el(x); return e ? (e.textContent || '').trim() : '' }
+    var click = function (x) { var e = el(x); if (e) e.click(); return !!e }
+    var type = function (x, v) {
+      var e = el(x)
+      if (!e) return false
+      if (e.focus) e.focus()
+      e.value = v
+      e.dispatchEvent(new Event('input', { bubbles: true }))
+      e.dispatchEvent(new Event('change', { bubbles: true }))
+      return true
+    }
+    var wait = function (ms) { return new Promise(function (r) { later(r, ms) }) }
+    var results = [], i = 0
+    function next() {
+      if (i >= P.checks.length) { post({ t: 'checks', r: results }); return }
+      var expr = P.checks[i++], done = false
+      var finish = function (ok) { if (done) return; done = true; clearTimeout(timer); results.push(!!ok); next() }
+      var timer = later(function () { finish(false) }, 4000)
+      try {
+        var fn = new Function('$', '$$', 'css', 'text', 'logs', 'src', 'click', 'type', 'wait', 'return (async function () { return (' + expr + ') })()')
+        fn($, $$, css, text, LOGS, P.src || {}, click, type, wait).then(finish, function () { finish(false) })
+      } catch (e) { finish(false) }
+    }
+    next()
+  }
+
+  W.addEventListener('load', function () {
+    post({ t: 'load' })
+    // 문서 끝의 done 이 닫히지 않은 주석 · 스크립트 · textarea 태그에 먹혀도, 다 읽었으면 끝난 것으로 알려요 (안 그러면 '멈추기' 단추가 계속 남아요)
+    // 이 파일은 통째로 인라인 스크립트예요. 주석에도 HTML 주석 여는 기호나 스크립트 태그를 글자 그대로 쓰지 않아요 (스크립트 끝을 못 찾아요)
+    post({ t: 'done' })
+    // body 에 보이는 것(글자나 요소)이 하나도 없으면 bare: 콘솔만 쓰는 예시는 빈 화면 대신 안내를 보여 줘요
+    var HIDDEN = /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META|TITLE|BASE)$/
+    var bare = function () {
+      var b = document.body
+      if (!b) return true
+      for (var n = b.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3 && n.data.trim()) return false
+        if (n.nodeType === 1 && !HIDDEN.test(n.nodeName)) return false
+      }
+      return true
+    }
+    // 열린 dialog 와 팝오버는 문서 높이에 들지 않아요. 잘리거나 눌리지 않게, 그 상자가 다 보이는 높이까지 알려요
+    // (닫아도 줄이지 않아요. 여닫을 때마다 화면이 덜컹이지 않게요)
+    var need = 0
+    var afloat = function (sel) {
+      try {
+        document.querySelectorAll(sel).forEach(function (el) {
+          var fixed = getComputedStyle(el).position === 'fixed'
+          need = Math.max(need, fixed ? el.scrollHeight + el.offsetHeight - el.clientHeight + 40 : el.getBoundingClientRect().bottom + W.scrollY + 8)
+        })
+      } catch (e) {}
+    }
+    var report = function () {
+      afloat('dialog[open]'); afloat(':popover-open')
+      post({ t: 'size', h: Math.ceil(Math.max(document.documentElement.getBoundingClientRect().height, need)), bare: bare() })
+    }
+    report()
+    try { new ResizeObserver(report).observe(document.documentElement) } catch (e) {}
+    // dialog 는 open 속성이 붙고 떨어지는 것으로, 팝오버는 toggle 이벤트로 여닫힌 것을 알아요
+    try { new MutationObserver(report).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] }) } catch (e) {}
+    document.addEventListener('toggle', report, true)
+    later(runChecks, 60)
+  })
+
+  try {
+    Object.defineProperty(W, '__hcj', { value: { lp: lp, done: function () { post({ t: 'done' }) } } })
+  } catch (e) {}
+
+  // 사용자 코드는 이 창이 직접 만든 blob 주소의 스크립트로 넣어요. 이 창과 출처가 같아서 사파리도 오류 내용을 감추지 않아요
+  var doc = P.doc
+  if (typeof P.js === 'string' && P.js.trim()) {
+    try { userURL = URL.createObjectURL(new Blob([P.js], { type: 'text/javascript' })) } catch (e) { userURL = '' }
+    if (userURL) doc = doc.split('src="hcj-user-script.js"').join('src="' + userURL + '"')
+  }
+  // 이 창이 열리는 도중에 써넣어서, 사용자의 문서가 이 뒤에 그대로 이어져요.
+  document.write(doc)
+})()
+</script>

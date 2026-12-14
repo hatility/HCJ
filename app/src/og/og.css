@@ -1,0 +1,33 @@
+/* 링크 미리보기 그림 (og.tsx). 작게 줄여 보는 그림이라 글자와 그림을 크게 둬요 */
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #fff; }
+.og { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+.og .logo { position: absolute; right: 40px; top: 36px; }
+.ball { animation: none !important; }
+/* 그림: 첫 화면의 카드와 같은 그림을 그린 다음, og.tsx 의 fit 이 빈자리에 맞춰 키워요 */
+.og-paper { position: absolute; inset: 0 0 208px; display: grid; place-items: center; overflow: hidden; background: var(--leaf, #e9ecf1); }
+.og-paper .daily { position: absolute; left: 0; top: 0; width: 430px; height: 176px; margin: 0; padding: 0; }
+.og-paper .daily .card-pic { width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; overflow: visible; background: none; }
+.og-paper .daily[data-l='css'] { width: 640px; height: 246px; }
+/* zoom 이 걸린 채로는 옮긴 거리도 같이 커져서 자리가 어긋나요 */
+.og-paper .trio .stage { zoom: 1; }
+.og-band { position: absolute; inset: auto 0 0; height: 208px; box-sizing: border-box; display: flex; align-items: center; gap: 48px; padding: 0 56px 8px; background: var(--wall, #15181d); color: var(--on, #fff); }
+.og-band > div { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.og-band b { overflow: hidden; font-size: 76px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; white-space: nowrap; }
+.og-band code { overflow: hidden; font-size: 42px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.og-band p { font-size: 36px; font-weight: 700; }
+.og-band .letter { flex: none; height: 132px; }
+/* 진짜 화면을 담은 창 */
+.og-paper iframe { align-self: end; width: 720px; height: 270px; transform: scale(1.3); transform-origin: bottom; border: 0; border-radius: 16px 16px 0 0; background: #fff; box-shadow: 0 0 0 1px rgb(16 24 40 / 0.08), 0 16px 48px rgb(16 24 40 / 0.16); }
+.og-paper iframe[data-wide] { width: 1040px; height: 388px; transform: scale(0.9); }
+.og-wall { display: grid; grid-template-columns: repeat(3, 1fr); height: 466px; }
+.og-wall > div { display: grid; place-items: center; background: var(--wall); }
+.og-wall .letter { height: 262px; }
+.og-title { display: flex; align-items: center; justify-content: center; gap: 28px; height: 164px; padding-bottom: 10px; box-sizing: border-box; background: #fff; color: #15181d; font-size: 60px; letter-spacing: -0.035em; }
+.og-title b { font-weight: 800; }
+.og-title .logo { position: static; }
+.og-lang { display: grid; grid-template-columns: 420px 1fr; align-items: center; gap: 56px; padding: 0 72px; box-sizing: border-box; background: var(--wall); color: var(--on); }
+.og-lang .letter { justify-self: center; height: 380px; }
+.og-lang b { font-size: 92px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.og-lang p { margin-top: 4px; font-size: 40px; font-weight: 700; }
+.og-lang ul { display: grid; grid-template-columns: repeat(4, 112px); gap: 14px; margin-top: 36px; }
+.og-lang li { display: grid; place-items: center; height: 112px; border-radius: 20px; background: var(--leaf); }

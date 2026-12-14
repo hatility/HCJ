@@ -1,0 +1,10 @@
+# HCJ v0.1.0: docker compose up -d --build → http://localhost:8085
+# 포트를 바꾸려면 PORT=9000 docker compose up -d --build
+name: hcj
+services:
+  web:
+    build: ./app
+    image: hcj:0.1.0
+    ports:
+      - "${PORT:-8085}:80"
+    restart: unless-stopped

@@ -1,0 +1,7 @@
+[
+  { "city": "서울", "weather": "맑음", "temp": 3 },
+  { "city": "부산", "weather": "흐림", "temp": 9 },
+  { "city": "제주", "weather": "비", "temp": 12 },
+  { "city": "강릉", "weather": "눈", "temp": -2 },
+  { "city": "전주", "weather": "맑음", "temp": 5 }
+]

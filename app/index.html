@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <!-- 화면마다 다른 이름표(제목 · 설명 · 링크 미리보기)는 빌드할 때 채워요 (vite.config.ts 의 pages) -->
+    <!-- meta --><title>HCJ · 눈으로 배우는 HTML · CSS · JS 사전</title><!-- /meta -->
+    <!-- 밝게 · 어둡게를 첫 그림 전에 정해요 (깜빡임 막기) -->
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <!-- 늦게 열릴 때만 보여요 (app.css 의 .boot) -->
+    <div id="root"><p class="boot">HCJ 사전을 여는 중이에요.</p></div>
+    <noscript><p style="padding: 0 24px">이 사전은 JavaScript 로 움직여요. 브라우저에서 JavaScript 를 켜고 새로 고쳐 주세요.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
