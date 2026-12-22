@@ -1,0 +1,22 @@
+{
+"": "116nphq",
+"object-literal": {"as":"trip","of":{"city":"'제주'","days":"3"},"do":"trip.city","to":"'제주'"},
+"property-access": {"as":"weather","of":{"city":"'부산'","temp":"21","rain-rate":"30"},"do":"weather.city","to":"'부산'"},
+"property-shorthand": {"as":"city","of":"'강릉'","do":"{ city: city, temp: temp }","to":{"city":"'강릉'","temp":"18"}},
+"method": {"as":"trip","of":{"city":"'제주'","days":"3","show":"ƒ","addDay":"ƒ","arrow":"ƒ"},"do":"trip.show()","to":"'제주 3일'"},
+"object-keys": {"as":"weather","of":{"city":"'서울'","temp":"18","sky":"'맑음'"},"do":"Object.keys(weather)","to":["'city'","'temp'","'sky'"]},
+"object-values": {"as":"budget","of":{"stay":"80000","food":"30000","bus":"10000"},"do":"Object.values(budget)","to":["80000","30000","10000"]},
+"object-entries": {"as":"temps","of":{"서울":"18","부산":"21","제주":"23"},"do":"Object.entries(temps)","to":["['서울', 18]","['부산', 21]","['제주', 23]"]},
+"object-from-entries": {"as":"pairs","of":["['city', '전주']","['temp', 16]"],"do":"Object.fromEntries(pairs)","to":{"city":"'전주'","temp":"16"}},
+"object-assign": {"as":"trip","of":{"city":"'강릉'","days":"2"},"do":"Object.assign(trip, { days: 3, sky: '맑음' })","to":{"city":"'강릉'","days":"3","sky":"'맑음'"},"self":1},
+"object-has-own": {"as":"trip","of":{"city":"'제주'","memo":"undefined"},"do":"Object.hasOwn(trip, 'city')","to":"true"},
+"object-group-by": {"as":"temps","of":["18","-3","21","5"],"do":"Object.groupBy(temps, (t) => t > 9 ? '낮' : '밤')","to":{"낮":"[18, 21]","밤":"[-3, 5]"}},
+"getter-setter": {"as":"weather","of":{"celsius":"20","fahrenheit":"68"},"do":"weather.fahrenheit","to":"68"},
+"structured-clone": {"as":"trip","of":{"city":"'제주'","items":"['우산']"},"do":"structuredClone(trip)","to":{"city":"'제주'","items":"['우산']"}},
+"json-stringify": {"as":"trip","of":{"city":"'제주'","days":"3"},"do":"JSON.stringify(trip)","to":"'{\"city\":\"제주\",\"days\":3}'"},
+"json-parse": {"as":"text","of":"'{\"city\":\"제주\",\"days\":3}'","do":"JSON.parse(text)","to":{"city":"'제주'","days":"3"}},
+"map": {"as":"temps","of":{"'서울'":"18","'부산'":"21"},"do":"temps.get('부산')","to":"21"},
+"set": {"as":"temps","of":["18","21","18","-3","21"],"do":"[...new Set(temps)]","to":["18","21","-3"]},
+"iterator": {"as":"countdown","of":{"from":"3"},"do":"[...countdown]","to":["3","2","1"]},
+"set-operations": {"as":"mine","of":["'서울'","'부산'","'제주'"],"do":"mine.union(yours)","to":["'서울'","'부산'","'제주'","'강릉'"],"set":1}
+}

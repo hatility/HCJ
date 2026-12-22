@@ -1,0 +1,23 @@
+{
+"": "1dk7nkt",
+"string-length": {"as":"city","of":"'제주'","do":"city.length","to":"2"},
+"string-index": {"as":"city","of":"'부산'","do":"city[0]","to":"'부'"},
+"string-slice": {"as":"text","of":"'제주도 여행'","do":"text.slice(0, 3)","to":"'제주도'"},
+"string-substring": {"as":"text","of":"'서울에서 부산까지'","do":"text.substring(0, 2)","to":"'서울'"},
+"string-index-of": {"as":"route","of":"'서울, 부산, 제주, 부산'","do":"route.indexOf('부산')","to":"4"},
+"string-includes": {"as":"forecast","of":"'내일은 비가 와요.'","do":"forecast.includes('비')","to":"true"},
+"string-starts-with": {"as":"file","of":"'제주-여행.JPG'","do":"file.startsWith('제주')","to":"true"},
+"string-to-upper-case": {"as":"city","of":"'Seoul'","do":"city.toUpperCase()","to":"'SEOUL'"},
+"string-trim": {"as":"input","of":"'  제주 여행  '","do":"input.trim()","to":"'제주 여행'"},
+"string-pad-start": {"do":"String(9).padStart(2, '0')","to":"'09'"},
+"string-repeat": {"as":"rain","of":"'비'","do":"rain.repeat(3)","to":"'비비비'"},
+"string-replace": {"as":"forecast","of":"'서울 비, 부산 비, 제주 비'","do":"forecast.replace('비', '맑음')","to":"'서울 맑음, 부산 비, 제주 비'"},
+"string-replace-all": {"as":"route","of":"'서울-부산-제주'","do":"route.replaceAll('-', ' > ')","to":"'서울 > 부산 > 제주'"},
+"string-split": {"as":"cities","of":"'서울,부산,제주,강릉'","do":"cities.split(',')","to":["'서울'","'부산'","'제주'","'강릉'"]},
+"string-match": {"as":"memo","of":"'서울 18도, 부산 21도, 제주 23도'","do":"memo.match(/(\\d+)도/)","to":["'18도'","'18'"]},
+"string-match-all": {"as":"memo","of":"'서울 18도, 부산 21도'","do":"[...memo.matchAll(/(\\d+)도/g)]","to":["['18도', '18']","['21도', '21']"]},
+"string-locale-compare": {"do":"'가람'.localeCompare('나래', 'ko')","to":"-1"},
+"string-code-point": {"as":"ch","of":"'가'","do":"ch.codePointAt(0)","to":"44032"},
+"string-convert": {"rows":[["String(true)","'true'"],["String(null)","'null'"],["String(['우산', '지도'])","'우산,지도'"]]},
+"string-iterate": {"as":"word","of":"'비🌈'","do":"[...word]","to":["'비'","'🌈'"]}
+}

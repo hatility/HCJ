@@ -1,4 +1,4 @@
-// HTML 배우기: 처음 배우는 사람을 위한 열 단계. 단계를 따라가며 ‘나의 여행 기록’ 페이지를 조금씩 완성해요.
+// HTML 배우기: 처음 배우는 사람을 위한 열다섯 단계. 단계를 따라가며 ‘나의 여행 기록’ 페이지를 조금씩 완성해요.
 import type { Lesson } from '../../types'
 
 export default [
@@ -356,5 +356,184 @@ footer {
 </body>
 </html>` },
     see: ['html:doctype', 'html:html', 'html:head', 'html:title', 'html:meta', 'html:body'],
+  },
+  {
+    id: 'html-11', title: '입력 칸의 종류',
+    goal: 'type 으로 칸의 종류를 정하고 required 로 꼭 적게 할 수 있어요.',
+    body: [
+      '`<input>` 은 `type` 에 따라 다른 칸이 돼요. 안 적으면 한 줄 글자 칸이에요. `type="date"` 는 달력에서 날짜를 고르는 칸이에요.',
+      '종류를 맞게 적으면 브라우저가 일을 덜어 줘요. `type="email"` 인 칸은 보내기 전에 이메일 꼴인지 검사해요. 휴대폰에서는 종류에 맞는 자판이 떠요.',
+      '`required` 는 **꼭 적어야 하는 칸**이라는 표시예요. 값 없이 이름만 적는 속성이라서, 적혀 있기만 하면 켜져요.',
+      '실행 화면에서 도시 칸을 비운 채 단추를 누르면 브라우저가 그 칸을 가리키며 알려 줘요. 폼은 보내지지 않아요.',
+    ],
+    start: { html: `<form>
+  <p>
+    <label>도시 <input name="city"></label>
+  </p>
+  <p>
+    <label>떠나는 날 <input name="day"></label>
+  </p>
+  <p>
+    <label>이메일 <input name="mail"></label>
+  </p>
+  <button type="submit">기록하기</button>
+</form>` },
+    edit: ['html'],
+    steps: [
+      { text: '떠나는 날 칸에 type="date" 를 적어 날짜 칸으로 바꿔요.', check: "$$('input').some((input) => input.type === 'date')", hint: '<input type="date" name="day"> 처럼 여는 태그 안에 적어요.' },
+      { text: '이메일 칸에 type="email" 을 적어요.', check: "$$('input').some((input) => input.type === 'email')", hint: '<input type="email" name="mail"> 처럼 적어요.' },
+      { text: '도시 칸에 required 를 붙여 꼭 적게 해요.', check: "$$('input').some((input) => input.type === 'text' && input.required)", hint: '<input name="city" required> 처럼 값 없이 이름만 적어요.' },
+    ],
+    answer: { html: `<form>
+  <p>
+    <label>도시 <input name="city" required></label>
+  </p>
+  <p>
+    <label>떠나는 날 <input type="date" name="day"></label>
+  </p>
+  <p>
+    <label>이메일 <input type="email" name="mail"></label>
+  </p>
+  <button type="submit">기록하기</button>
+</form>` },
+    see: ['html:attr-type', 'html:input-date', 'html:input-email', 'html:attr-required', 'html:idea-boolean-attr', 'html:idea-form-validation'],
+  },
+  {
+    id: 'html-12', title: '고르는 칸',
+    goal: 'radio, checkbox, select 로 고르는 칸을 만들 수 있어요.',
+    body: [
+      '여럿 가운데 **하나만** 고를 때는 `type="radio"` 를 써요. `name` 이 같은 것끼리 한 묶음이 돼요. 하나를 고르면 같은 묶음의 다른 것은 풀려요.',
+      '`type="checkbox"` 는 눌러서 켜고 끄는 네모 칸이에요. 여러 개를 함께 고를 수 있어요.',
+      '두 칸 모두 보내지는 값은 `value` 에 적어요. 화면에 보이는 글자는 `<label>` 에, 보내지는 값은 `value` 에 적는 거예요.',
+      '고를 것이 많으면 `<select>` 를 써요. 고를 것 하나하나를 `<option>` 으로 적으면, 눌렀을 때 목록이 펼쳐져요.',
+    ],
+    start: { html: `<form>
+  <p>
+    <label><input type="radio" name="sky" value="sunny"> 맑음</label>
+    <label><input type="radio" name="weather" value="rain"> 비</label>
+  </p>
+  <p>
+    <label><input type="checkbox" name="pack" value="umbrella"> 우산</label>
+  </p>
+  <p>
+    <label>
+      도시
+      <select name="city">
+        <option>서울</option>
+      </select>
+    </label>
+  </p>
+</form>` },
+    edit: ['html'],
+    steps: [
+      { text: '두 radio 의 name 을 같게 고쳐서 하나만 골라지게 해요.', check: "$$('input[type=\"radio\"]').length >= 2 && $$('input[type=\"radio\"]').every((radio) => radio.name !== '' && radio.name === $('input[type=\"radio\"]').name)", hint: '둘째 radio 의 name 도 sky 로 바꿔요.' },
+      { text: '챙길 것에 checkbox 를 하나 더 넣어요.', check: "$$('input[type=\"checkbox\"]').length >= 2", hint: '우산 줄을 그대로 한 줄 더 쓰고 value 와 글자만 바꿔요.' },
+      { text: 'select 에 option 을 둘 더 넣어요.', check: "$$('select option').filter((option) => option.textContent.trim()).length >= 3", hint: '<option>부산</option> 처럼 한 줄에 하나씩 적어요.' },
+    ],
+    answer: { html: `<form>
+  <p>
+    <label><input type="radio" name="sky" value="sunny"> 맑음</label>
+    <label><input type="radio" name="sky" value="rain"> 비</label>
+  </p>
+  <p>
+    <label><input type="checkbox" name="pack" value="umbrella"> 우산</label>
+    <label><input type="checkbox" name="pack" value="charger"> 충전기</label>
+  </p>
+  <p>
+    <label>
+      도시
+      <select name="city">
+        <option>서울</option>
+        <option>부산</option>
+        <option>제주</option>
+      </select>
+    </label>
+  </p>
+</form>` },
+    see: ['html:input-radio', 'html:input-checkbox', 'html:select', 'html:option', 'html:attr-value', 'html:fieldset'],
+  },
+  {
+    id: 'html-13', title: '접고 펴는 글',
+    goal: 'details 와 summary 로 눌러서 펴고 접는 글을 만들 수 있어요.',
+    body: [
+      '`<details>` 는 눌러서 펴고 접는 상자예요. JS 없이 태그만으로 돼요. 긴 안내나 자주 묻는 것을 접어 둘 때 써요.',
+      '`<summary>` 는 접혀 있을 때도 늘 보이는 제목이에요. details 안의 맨 처음에 하나만 적어요. 나머지 내용은 summary 를 눌러야 보여요.',
+      '처음부터 펼쳐 두려면 details 에 `open` 을 적어요. 값 없이 이름만 적는 속성이에요.',
+      'summary 를 빼먹으면 브라우저가 정한 글이 제목 자리에 대신 들어가요. 무엇이 들었는지 알 수 있게 직접 적어요.',
+    ],
+    start: { html: `<h2>제주 여행 준비</h2>
+<div>
+  <p>챙길 것</p>
+  <p>우산과 충전기를 챙겨요.</p>
+</div>
+<div>
+  <p>가는 길</p>
+  <p>서울에서 비행기로 한 시간쯤 걸려요.</p>
+</div>` },
+    edit: ['html'],
+    steps: [
+      { text: '첫 div 를 details 로, 그 안의 ‘챙길 것’ 문단을 summary 로 바꿔요.', check: "text('details > summary') !== ''", hint: '<div> 와 </div> 를 details 로, <p>챙길 것</p> 을 <summary>챙길 것</summary> 으로 바꿔요.' },
+      { text: '둘째 div 도 같은 꼴로 바꿔요.', check: "$$('details > summary').filter((summary) => summary.textContent.trim()).length >= 2", hint: '‘가는 길’ 이 summary 가 돼요.' },
+      { text: '첫 details 에 open 을 적어 처음부터 펼쳐 둬요.', check: "$('details') !== null && $('details').open", hint: '<details open> 처럼 여는 태그 안에 적어요.' },
+    ],
+    answer: { html: `<h2>제주 여행 준비</h2>
+<details open>
+  <summary>챙길 것</summary>
+  <p>우산과 충전기를 챙겨요.</p>
+</details>
+<details>
+  <summary>가는 길</summary>
+  <p>서울에서 비행기로 한 시간쯤 걸려요.</p>
+</details>` },
+    see: ['html:details', 'html:summary', 'html:attr-open', 'html:attr-details-name', 'html:dialog'],
+  },
+  {
+    id: 'html-14', title: '그림에 설명 붙이기',
+    goal: 'figure 와 figcaption 으로 그림과 설명 글을 한 덩어리로 묶을 수 있어요.',
+    body: [
+      '그림 아래에 설명 글을 붙일 때는 `<figure>` 로 그림과 글을 한 덩어리로 묶어요. 설명은 그 안에 `<figcaption>` 으로 적어요.',
+      '`<p>` 로 적어도 생김새는 비슷해요. 하지만 figure 로 묶어야 이 글이 이 그림의 설명이라는 것이 전해져요.',
+      '`figcaption` 은 모두에게 보이는 설명이에요. `alt` 는 그림을 볼 수 없을 때 그림을 대신하는 글이에요. 쓰임이 달라서 figcaption 이 있어도 alt 는 따로 적어요.',
+      '`width` 와 `height` 에는 그림의 가로와 세로 크기를 단위 없이 숫자로 적어요. 브라우저가 자리를 미리 잡아 둬서, 그림이 뜰 때 아래 글이 밀리지 않아요.',
+    ],
+    start: { html: `<h2>제주 여행 첫째 날</h2>
+<img src="mountain.svg" alt="해가 뜬 산">
+<p>숙소 창밖으로 본 아침 산이에요.</p>` },
+    edit: ['html'],
+    steps: [
+      { text: '그림을 figure 로 감싸요.', check: "$('figure img') !== null", hint: 'img 위에 <figure> 를, 아래에 </figure> 를 적어요.' },
+      { text: '설명 문단을 figure 안으로 옮기고 figcaption 으로 바꿔요.', check: "text('figure > figcaption') !== ''", hint: '<figcaption>숙소 창밖으로 본 아침 산이에요.</figcaption> 을 img 아래, </figure> 위에 둬요.' },
+      { text: 'img 에 width="160" 과 height="100" 을 적어요.', check: "$$('img').some((img) => Number(img.getAttribute('width')) > 0 && Number(img.getAttribute('height')) > 0)", hint: 'alt 뒤에 한 칸 띄우고 width="160" height="100" 을 적어요. px 는 붙이지 않아요.' },
+    ],
+    answer: { html: `<h2>제주 여행 첫째 날</h2>
+<figure>
+  <img src="mountain.svg" alt="해가 뜬 산" width="160" height="100">
+  <figcaption>숙소 창밖으로 본 아침 산이에요.</figcaption>
+</figure>` },
+    see: ['html:figure', 'html:figcaption', 'html:attr-alt', 'html:attr-width-height', 'html:idea-alt-text'],
+  },
+  {
+    id: 'html-15', title: '영상과 소리',
+    goal: 'video 와 audio 로 영상과 소리를 넣을 수 있어요.',
+    body: [
+      '`<video>` 는 영상을, `<audio>` 는 소리를 틀어요. `<img>` 처럼 `src` 에 파일 주소를 적어요. img 와 달리 닫는 태그가 있어요.',
+      '`controls` 를 적어야 재생 단추와 소리 조절 막대가 보여요. 안 적으면 영상은 멈춘 채로만 보이고, 소리는 화면에 아무것도 보이지 않아요.',
+      '`poster` 에는 영상을 틀기 전에 보여 줄 그림의 주소를 적어요. 재생을 시작하면 그림은 사라져요.',
+      '여기에는 연습 파일 `jeju.mp4` 와 `beep.wav` 가 있어요. 영상에는 소리가 없고, beep.wav 는 짧은 알림 소리예요.',
+    ],
+    start: { html: `<h2>제주의 아침</h2>
+<video src="jeju.mp4" width="240"></video>
+<h2>도착을 알리는 소리</h2>` },
+    edit: ['html'],
+    steps: [
+      { text: 'video 에 controls 를 적어 재생 단추가 보이게 해요.', check: "$$('video').some((video) => video.controls)", hint: '<video src="jeju.mp4" width="240" controls> 처럼 값 없이 이름만 적어요.' },
+      { text: 'video 에 poster="mountain.svg" 를 적어 틀기 전에 보일 그림을 정해요.', check: "$$('video').some((video) => (video.getAttribute('poster') || '').trim() !== '')", hint: 'controls 뒤에 한 칸 띄우고 poster="mountain.svg" 를 적어요.' },
+      { text: '맨 아래에 audio 를 넣고 src 에 beep.wav 를, 그리고 controls 를 적어요.', check: "$$('audio').some((audio) => audio.controls && (audio.getAttribute('src') || audio.querySelector('source[src]')))", hint: '<audio src="beep.wav" controls></audio> 처럼 닫는 태그까지 적어요.' },
+    ],
+    answer: { html: `<h2>제주의 아침</h2>
+<video src="jeju.mp4" width="240" controls poster="mountain.svg"></video>
+<h2>도착을 알리는 소리</h2>
+<audio src="beep.wav" controls></audio>` },
+    see: ['html:video', 'html:audio', 'html:attr-controls', 'html:attr-poster', 'html:source', 'html:idea-media-formats'],
   },
 ] satisfies Lesson[]

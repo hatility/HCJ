@@ -89,18 +89,18 @@ export default [
       vals: [['border-box', '테두리까지 합쳐 160픽셀'], ['content-box', '내용만 160픽셀, 여백과 테두리는 더해요 (초깃값)']],
     },
     syntax: 'content-box | border-box', init: 'content-box', inh: false, applies: '너비와 높이를 정할 수 있는 모든 요소', anim: false,
-    see: ['width', 'padding', 'border', 'idea-box-model', 'sel-universal'],
+    see: ['width', 'padding', 'border', 'idea-box-model', 'sel-universal', 'vs-box-sizing'],
     kw: '박스 사이징 보더박스 크기 계산 여백 포함',
   },
   {
     id: 'padding', name: 'padding', ko: '안쪽 여백', cat: 'box', lv: 1, kind: 'prop',
     easy: '테두리와 내용 사이를 띄워요. 상자 안쪽에 숨 쉴 틈을 줘요.',
-    pro: '네 쪽을 한 번에 정하는 단축 속성이에요. 값이 하나면 네 쪽 모두, 둘이면 위아래와 좌우, 셋이면 위와 좌우와 아래, 넷이면 위부터 시계 방향이에요. 배경은 여백까지 칠해지고 음수는 쓸 수 없어요. 퍼센트는 늘 부모의 너비가 기준이에요.',
+    pro: '네 쪽을 한 번에 정하는 단축 속성이에요. 값이 하나면 네 쪽 모두, 둘이면 위아래와 좌우, 셋이면 위와 좌우와 아래, 넷이면 위부터 시계 방향이에요. 배경은 이 여백을 지나 테두리 밑까지 칠해지고, 음수는 쓸 수 없어요. 퍼센트는 늘 부모의 너비가 기준이에요.',
     tips: ['box-sizing 이 content-box 면 여백만큼 상자가 커져요.', '글자처럼 놓인 요소(인라인)의 위아래 여백은 줄 높이를 밀어내지 않아요.'],
     demo: { on: 'pad', vals: [['20px', '네 쪽 모두 20픽셀'], ['4px', '네 쪽 모두 조금만'], ['8px 32px', '위아래 8, 좌우 32'], ['0 0 24px', '아래쪽만 24'], ['0', '여백 없음']] },
     syntax: '<length-percentage>{1,4}', init: '0', inh: false, applies: '표의 줄, 열과 그 묶음을 뺀 모든 요소', anim: true,
     parts: ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'],
-    see: ['margin', 'box-sizing', 'padding-inline', 'idea-box-model', 'gap', 'padding-sides'],
+    see: ['margin', 'box-sizing', 'padding-inline', 'idea-box-model', 'gap', 'padding-sides', 'vs-margin-padding'],
     kw: '패딩 안 여백 띄우기 간격',
   },
   {
@@ -111,7 +111,7 @@ export default [
     demo: { on: 'mar', vals: [['24px', '네 쪽 모두 24픽셀'], ['8px 32px', '위아래 8, 좌우 32'], ['0 0 0 40px', '왼쪽만 40'], ['-8px', '음수라 울타리 밖으로 나가요'], ['0', '여백 없음 (초깃값)']] },
     syntax: '[ <length-percentage> | auto ]{1,4}', init: '0', inh: false, applies: '표 안쪽 요소(줄, 칸 등)를 뺀 모든 요소', anim: true,
     parts: ['margin-top', 'margin-right', 'margin-bottom', 'margin-left'],
-    see: ['padding', 'idea-margin-collapse', 'gap', 'margin-inline', 'idea-box-model', 'max-width', 'margin-sides'],
+    see: ['padding', 'idea-margin-collapse', 'gap', 'margin-inline', 'idea-box-model', 'vs-margin-padding', 'margin-sides', 'margin-auto'],
     kw: '마진 바깥 여백 간격 띄우기 auto 위여백 아래여백 마진오토 가운데두기',
   },
   {
@@ -132,8 +132,8 @@ export default [
     demo: { on: 'scroll', vals: [['hidden', '넘친 것을 잘라 숨기기'], ['auto', '넘칠 때만 스크롤'], ['scroll', '늘 스크롤 막대 (막대가 늘 보이는 기기에서)'], ['visible', '넘친 채로 보이기 (초깃값)']] },
     syntax: '[ visible | hidden | clip | scroll | auto ]{1,2}', init: 'visible', inh: false, applies: '블록 컨테이너, 플렉스 컨테이너, 그리드 컨테이너', anim: false,
     parts: ['overflow-x', 'overflow-y'],
-    see: ['max-height', 'text-overflow', 'idea-bfc', 'scrollbar-gutter', 'position', 'overflow-clip-margin', 'overflow-anchor'],
-    kw: '넘침 스크롤 숨기기 자르기 스크롤바 오버플로 넘치는 글 넘치는것숨기기',
+    see: ['overflow-hidden', 'overflow-auto', 'max-height', 'text-overflow', 'idea-bfc', 'scrollbar-gutter', 'overflow-clip-margin', 'overflow-anchor'],
+    kw: '넘침 스크롤 숨기기 자르기 스크롤바 오버플로 오버플로우 넘치는 글 넘치는것숨기기',
   },
   {
     id: 'inline-size', name: 'inline-size · block-size', ko: '글 방향의 크기', cat: 'box', lv: 3, kind: 'prop',
@@ -147,7 +147,7 @@ export default [
       vals: [['110px', '가로 글은 너비, 세로 글은 높이가 110픽셀'], ['60px', '글 방향으로 60픽셀'], ['auto', '내용만큼 (초깃값)']],
     },
     syntax: "<'width'>", init: 'auto', inh: false, applies: 'width, height 와 같아요', anim: true,
-    see: ['width', 'height', 'writing-mode', 'idea-logical', 'margin-inline', 'at-container'],
+    see: ['width', 'height', 'writing-mode', 'idea-logical', 'margin-inline', 'at-container', 'max-inline-size'],
     kw: '논리 속성 인라인 사이즈 블록 사이즈 세로쓰기 너비 높이',
   },
   {
@@ -176,7 +176,7 @@ export default [
   {
     id: 'border', name: 'border', ko: '테두리', cat: 'border', lv: 1, kind: 'prop',
     easy: '상자 둘레에 선을 그려요. 굵기, 모양, 색을 한 줄에 적어요.',
-    pro: 'border-width, border-style, border-color 를 한 번에 정하는 단축 속성이고, 세 값은 아무 차례로 적어도 돼요. 적지 않은 값은 초깃값으로 돌아가서 굵기는 medium(3px), 색은 글자색(currentcolor)이 돼요. 네 쪽에 같은 값을 주며, 한쪽만 그리려면 border-top 처럼 적어요. border-image 도 초깃값으로 되돌려요.',
+    pro: 'border-width, border-style, border-color 를 한 번에 정하는 단축 속성이고, 세 값은 아무 차례로 적어도 돼요. 적지 않은 값은 초깃값으로 돌아가서 굵기는 medium 이라 3px 이고, 색은 글자색(currentcolor)이 돼요. 네 쪽에 같은 값을 주며, 한쪽만 그리려면 border-top 처럼 적어요. border-image 도 초깃값으로 되돌려요.',
     tips: ['모양(border-style)을 빠뜨리면 굵기와 색을 적어도 선이 보이지 않아요.', '테두리 굵기만큼 상자가 커지니 크기를 맞추려면 box-sizing: border-box 를 써요.', '표의 칸 테두리가 두 겹으로 보이면 table 에 border-collapse: collapse 를 줘요.'],
     demo: { on: 'box', vals: [['4px solid #3451c6', '굵기, 모양, 색을 한 번에'], ['2px dashed #b3400a', '주황 끊긴 선'], ['6px double #4f7a5a', '초록 두 겹 선'], ['solid', '모양만 적으면 3픽셀 글자색 선'], ['none', '테두리 없음 (초깃값)']] },
     syntax: '<line-width> || <line-style> || <color>', init: 'medium none currentcolor', inh: false, anim: true,
@@ -203,7 +203,7 @@ export default [
     demo: { on: 'box', base: 'border-width: 6px; border-color: #3451c6', vals: [['dashed', '끊긴 선'], ['dotted', '점선'], ['double', '두 겹 선'], ['groove', '파인 홈'], ['solid', '이어진 선'], ['none', '없음 (초깃값)']] },
     syntax: '<line-style>{1,4}', init: 'none', inh: false, anim: false,
     parts: ['border-top-style', 'border-right-style', 'border-bottom-style', 'border-left-style'],
-    see: ['border', 'border-width', 'border-color', 'outline', 'border-collapse'],
+    see: ['border', 'border-width', 'border-color', 'outline', 'border-collapse', 'border-dashed', 'border-double', 'border-groove'],
     kw: '테두리 모양 점선 실선 파선 이중선 보더 스타일',
   },
   {
@@ -225,8 +225,8 @@ export default [
     demo: { on: 'box', vals: [['16px', '모서리를 16픽셀만큼 둥글게'], ['4px', '살짝만 둥글게'], ['999px', '알약 모양'], ['24px 4px', '왼쪽 위와 오른쪽 아래만 크게'], ['0', '둥글리지 않음']] },
     syntax: '<length-percentage>{1,4} [ / <length-percentage>{1,4} ]?', init: '0', inh: false, anim: true,
     parts: ['border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'],
-    see: ['border', 'overflow', 'clip-path', 'unit-percent', 'border-radius-corners'],
-    kw: '둥글게 모서리둥글게 라운드 둥근 모서리 원 동그라미 알약 radius',
+    see: ['border', 'overflow', 'clip-path', 'unit-percent', 'border-radius-corners', 'make-btn-pill', 'make-magnifier'],
+    kw: '둥글게 동그랗게 사진동그랗게 모서리둥글게 라운드 둥근 모서리 원 동그라미 알약 radius',
   },
   {
     id: 'border-image', name: 'border-image', ko: '그림 테두리', cat: 'border', lv: 3, kind: 'prop',
@@ -237,7 +237,7 @@ export default [
     syntax: "<'border-image-source'> || <'border-image-slice'> [ / <'border-image-width'> | / <'border-image-width'>? / <'border-image-outset'> ]? || <'border-image-repeat'>",
     init: 'none 100% / 1 / 0 stretch', inh: false, applies: 'border-collapse: collapse 인 표의 안쪽 요소를 뺀 모든 요소',
     parts: ['border-image-source', 'border-image-slice', 'border-image-width', 'border-image-outset', 'border-image-repeat'],
-    see: ['border', 'border-style', 'fn-linear-gradient', 'fn-repeating-gradient', 'border-radius', 'background-image', 'border-image-parts'],
+    see: ['border', 'border-style', 'fn-linear-gradient', 'fn-repeating-gradient', 'border-radius', 'background-image', 'border-image-parts', 'make-gradient-border'],
     kw: '테두리 그림 이미지 테두리 그라디언트 테두리 무늬 보더 이미지 9분할',
   },
   {
@@ -252,7 +252,7 @@ export default [
     },
     syntax: "<'outline-width'> || <'outline-style'> || <'outline-color'>", init: '세부 속성마다 다름', inh: false, anim: true,
     parts: ['outline-width', 'outline-style', 'outline-color'],
-    see: ['outline-offset', 'border', 'focus-visible', 'focus', 'box-shadow', 'outline-parts', 'idea-focus-ring'],
+    see: ['outline-offset', 'border', 'focus-visible', 'focus', 'box-shadow', 'outline-parts', 'idea-focus-ring', 'vs-border-outline'],
     kw: '아웃라인 외곽선 초점 포커스 테두리 바깥선 접근성',
   },
   {
@@ -272,7 +272,7 @@ export default [
     tips: ['진한 그림자 하나보다 옅은 그림자 두세 개를 겹치면 더 자연스러워요.', 'overflow: hidden 인 부모 안에서는 자식의 그림자가 잘려요.', '흐림 없이 퍼짐만 주면 자리를 차지하지 않는 테두리처럼 쓸 수 있어요.'],
     demo: { on: 'card', vals: [['0 8px 20px rgb(0 0 0 / 0.18)', '아래로 부드러운 그림자'], ['4px 4px 0 #3451c6', '흐림 없이 또렷하게'], ['inset 0 0 0 3px #3451c6', '안쪽에 테두리처럼'], ['0 1px 2px rgb(0 0 0 / 0.2), 0 12px 24px -8px rgb(52 81 198 / 0.5)', '그림자 둘 겹치기'], ['none', '없음 (초깃값)']] },
     syntax: 'none | <shadow>#', init: 'none', inh: false, anim: true,
-    see: ['text-shadow', 'filter', 'fn-filter', 'border-radius', 'outline', 'fn-drop-shadow'],
-    kw: '그림자 드롭 섀도 쉐도우 입체 띄우기 안쪽 그림자',
+    see: ['text-shadow', 'filter', 'fn-filter', 'border-radius', 'outline', 'fn-drop-shadow', 'vs-box-drop-shadow'],
+    kw: '그림자 드롭 섀도 섀도우 쉐도우 입체 띄우기 안쪽 그림자',
   },
 ] satisfies CssEntry[]

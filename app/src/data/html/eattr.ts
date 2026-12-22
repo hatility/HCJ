@@ -29,8 +29,8 @@ export default [
 <a href="https://example.com" target="_blank">새 탭에서 열기</a>`,
     attrs: [['_self', '지금 보던 곳에 열어요 (초깃값)'], ['_blank', '새 탭에 열어요'], ['_parent', 'iframe 안에서 바로 위 문서에 열어요'], ['_top', 'iframe 안에서 맨 위 문서에 열어요'], ['이름', '그 이름을 가진 창이나 iframe 에 열어요', 'preview']],
     mdn: 'Web/HTML/Element/a#target',
-    see: ['a', 'attr-href', 'attr-rel', 'iframe', 'form', 'base', 'idea-link-safety'],
-    kw: '새탭 새탭으로열기 새 탭 새 창 타깃 타겟 blank 열기',
+    see: ['a', 'attr-href', 'attr-rel', 'iframe', 'form', 'base', 'idea-link-safety', 'rel-noopener'],
+    kw: '새탭 새탭으로열기 새 탭 새 창 새창 새창으로열기 타깃 타겟 blank 열기',
   },
   {
     id: 'attr-rel', name: 'rel', ko: '링크와의 관계', cat: 'eattr', lv: 2, kind: 'attr',
@@ -48,7 +48,7 @@ a[rel~="external"]::after {
   color: #b3400a;
 }`,
     attrs: [['noopener', '새 탭이 window.opener 로 원래 페이지를 건드리지 못하게 해요'], ['noreferrer', '어느 페이지에서 왔는지 알리지 않아요'], ['nofollow', '이 링크를 보증하지 않는다고 검색 엔진에 알려요'], ['external', '다른 사이트로 가는 링크라고 표시해요'], ['stylesheet', 'link 에서 CSS 파일을 불러와요'], ['icon', 'link 에서 탭에 보이는 작은 그림을 정해요'], ['preload', 'link 에서 곧 쓸 파일을 미리 받아 둬요'], ['canonical', 'link 에서 이 페이지의 대표 주소를 알려요']],
-    see: ['a', 'link', 'attr-href', 'attr-target', 'css:sel-attr-value', 'idea-link-safety'],
+    see: ['a', 'link', 'attr-href', 'attr-target', 'rel-nofollow', 'idea-link-safety', 'rel-noopener', 'rel-noreferrer'],
     kw: '관계 릴 noopener noreferrer nofollow 스타일시트 파비콘 검색엔진',
     mdn: 'Web/HTML/Attributes/rel',
   },
@@ -91,7 +91,7 @@ a[rel~="external"]::after {
 <img src="missing.png" alt="비 오는 날의 제주 바다" width="160" height="100">`,
     attrs: [['그림을 풀어 쓴 글', '그림이 전하는 뜻을 한 문장으로 적어요', '해가 뜬 산'], ['""', '꾸밈용 그림이라는 뜻이에요. 화면 낭독기가 건너뛰어요']],
     mdn: 'Web/HTML/Element/img#alt',
-    see: ['img', 'attr-src', 'figcaption', 'idea-a11y', 'attr-aria', 'attr-title', 'idea-alt-text'],
+    see: ['img', 'attr-src', 'figcaption', 'idea-a11y', 'attr-aria', 'attr-title', 'idea-alt-text', 'css:pick-no-alt'],
     kw: '대체 텍스트 알트 접근성 스크린리더 화면 낭독기 엑박',
   },
   {
@@ -153,7 +153,7 @@ a[rel~="external"]::after {
   {
     id: 'attr-controls', name: 'controls', ko: '재생 단추 보이기', cat: 'eattr', lv: 2, kind: 'attr',
     easy: 'video 와 audio 태그에 재생 단추와 소리 조절 막대를 보여 줘요. audio 는 controls 가 없으면 화면에 아예 보이지 않아요.',
-    pro: '불리언 속성이에요. 조작 막대의 생김새는 브라우저마다 달라요. controls 가 없는 audio 는 display: none 으로 그려지고 video 는 영상만 보여요. 직접 만든 단추를 쓰려면 controls 를 빼고 JS 의 play() 와 pause() 를 불러요.',
+    pro: '불리언 속성이에요. 조작 막대의 생김새는 브라우저마다 달라요. controls 가 없는 audio 는 display: none 으로 그려지고 video 는 영상만 보여요. 직접 만든 단추를 쓰려면 controls 를 빼고 JS 의 play() 와 pause() 를 불러요. controlslist="nodownload" 로 내려받기 단추를 숨기는 것은 크롬 계열에서만 되고, 영상을 지켜 주지도 못해요.',
     tips: ['controls 없이 autoplay 만 쓰면 사용자가 멈출 방법이 없어요.', '단추 모양을 바꾸려면 controls 를 빼고 button 과 JS 로 직접 만들어요.'],
     code: `<p>controls 가 있어요.</p>
 <audio src="beep.wav" controls></audio>
@@ -166,7 +166,7 @@ a[rel~="external"]::after {
     attrs: [['controls', '값 없이 이름만 적어요. 있으면 켜지고 지우면 꺼져요']],
     mdn: 'Web/HTML/Element/video#controls',
     see: ['audio', 'video', 'attr-autoplay', 'attr-poster', 'track'],
-    kw: '컨트롤 재생 막대 플레이어 소리 조절 볼륨',
+    kw: '컨트롤 재생 막대 플레이어 소리 조절 볼륨 비디오 다운로드 막기 내려받기 단추 숨기기 controlslist nodownload disablepictureinpicture disableremoteplayback',
   },
   {
     id: 'attr-autoplay', name: 'autoplay · muted · loop', ko: '저절로 재생', cat: 'eattr', lv: 2, kind: 'attr',
@@ -183,7 +183,7 @@ a[rel~="external"]::after {
 <audio src="${BEEP}" autoplay controls></audio>`,
     attrs: [['autoplay', '열리자마자 재생해요'], ['muted', '소리를 끈 채로 시작해요'], ['loop', '끝나면 처음부터 다시 틀어요'], ['playsinline', '아이폰에서 영상을 전체 화면이 아닌 제자리에서 틀어요']],
     mdn: 'Web/HTML/Element/video#autoplay',
-    see: ['video', 'audio', 'attr-controls', 'attr-poster', 'css:mq-prefers-reduced-motion', 'attr-loop-muted'],
+    see: ['video', 'audio', 'attr-controls', 'attr-poster', 'css:mq-prefers-reduced-motion', 'attr-loop-muted', 'attr-preload'],
     kw: '자동 재생 오토플레이 음소거 반복 재생 무한 반복 배경 영상 playsinline 소리 끄기',
   },
   {
@@ -215,7 +215,7 @@ a[rel~="external"]::after {
 </ul>`,
     attrs: [['defer', '문서를 다 읽은 뒤 적힌 차례대로 실행해요'], ['async', '받는 대로 바로 실행해요. 차례가 정해지지 않아요'], ['둘 다 없음', '만나는 순간 받고 실행해요. 그동안 문서 읽기가 멈춰요']],
     mdn: 'Web/HTML/Element/script#defer',
-    see: ['script', 'head', 'js:module-script', 'js:event-load', 'js:dom-tree', 'attr-async', 'js:current-script'],
+    see: ['script', 'head', 'js:module-script', 'js:event-load', 'js:dom-tree', 'attr-async', 'js:current-script', 'vs-defer-async'],
     kw: '디퍼 어싱크 비동기 스크립트 지연 실행 스크립트 로딩 렌더링 차단 DOMContentLoaded',
   },
   {
@@ -274,7 +274,7 @@ a[rel~="external"]::after {
 </form>`,
     attrs: [['글자', '입력 칸에 처음 들어 있을 글', '제주'], ['보낼 값', '골랐을 때 보낼 값. checkbox 와 radio 는 안 적으면 on', 'yes'], ['숫자', 'li 의 번호, progress 와 meter 의 지금 수치', '3']],
     mdn: 'Web/HTML/Element/input#value',
-    see: ['attr-name', 'attr-placeholder', 'input', 'option', 'attr-checked', 'js:input-value'],
+    see: ['attr-name', 'attr-placeholder', 'input', 'option', 'attr-checked', 'js:input-value', 'input-hidden'],
     kw: '밸류 기본값 초기값 입력값 전송값 defaultValue',
   },
   {
@@ -295,7 +295,7 @@ a[rel~="external"]::after {
   <textarea id="memo" placeholder="여행에서 하고 싶은 일을 적어요"></textarea>
 </p>`,
     attrs: [['도움말 글', '칸이 비어 있을 때 흐리게 보여요', '예: 제주']],
-    see: ['label', 'input-text', 'textarea', 'attr-value', 'css:placeholder', 'css:placeholder-shown'],
+    see: ['label', 'input-text', 'textarea', 'attr-value', 'css:placeholder', 'css:placeholder-shown', 'vs-placeholder-label'],
     kw: '플레이스홀더 힌트 안내 문구 흐린 글씨 예시 글 입력 도움말 회색 글씨',
     mdn: 'Web/HTML/Attributes/placeholder',
   },
@@ -354,7 +354,7 @@ a[rel~="external"]::after {
 </form>
 <p>보내 보면 readonly 칸은 가고, disabled 칸은 빠져요.</p>`,
     attrs: [['readonly', '값 없이 이름만 적어요. 있으면 고칠 수 없어요']],
-    see: ['attr-disabled', 'input-text', 'textarea', 'attr-required', 'css:read-only'],
+    see: ['attr-disabled', 'input-text', 'textarea', 'attr-required', 'css:read-only', 'vs-readonly-disabled'],
     kw: '읽기 전용 수정 불가 수정 금지 고칠 수 없게 보기만 리드온리',
     mdn: 'Web/HTML/Attributes/readonly',
   },
@@ -433,7 +433,7 @@ a[rel~="external"]::after {
   {
     id: 'attr-pattern', name: 'pattern', ko: '맞아야 하는 꼴', cat: 'eattr', lv: 2, kind: 'attr',
     easy: 'input 태그에 정규식으로 꼴을 적어서, 값이 그 꼴과 맞지 않으면 폼을 보내지 못하게 해요. 정규식은 글자의 생김새를 적는 식이에요.',
-    pro: '값 전체가 꼴과 맞아야 통과해요. 브라우저가 앞뒤에 ^(?: 와 )$ 를 붙인 것처럼 검사하기 때문이에요. 정규식은 v 플래그로 읽어요. 그래서 [ ] 안에 - ( ) { } / | 같은 기호를 글자 그대로 쓰려면 앞에 \\ 를 붙여요. 빈 값은 검사하지 않으니 꼭 받으려면 required 를 함께 적어요. text, search, url, tel, email, password 칸에 써요. title 에 꼴을 설명해 두면 안내 풍선에 함께 뜨기도 해요.',
+    pro: '값 전체가 꼴과 맞아야 통과해요. 브라우저가 ^(?:꼴)$ 처럼 앞뒤를 감싸서 검사하기 때문이에요. 정규식은 v 플래그로 읽어요. 그래서 [ ] 안에 - ( ) { } / | 같은 기호를 글자 그대로 쓰려면 앞에 \\ 를 붙여요. 빈 값은 검사하지 않으니 꼭 받으려면 required 를 함께 적어요. text, search, url, tel, email, password 칸에 써요. title 에 꼴을 설명해 두면 안내 풍선에 함께 뜨기도 해요.',
     tips: ['정규식이 잘못되면 오류 없이 검사를 건너뛰어요. 콘솔에 경고가 뜨는지 봐요.', '^ 와 $ 를 붙이지 않아도 값 전체를 검사해요.', '브라우저의 검사는 쉽게 건너뛸 수 있어요. 서버에서 같은 꼴로 다시 검사해요.'],
     code: `<form action="#">
   <p>
@@ -533,7 +533,7 @@ a[rel~="external"]::after {
   <button type="submit">가입하기</button>
 </form>`,
     attrs: [['on · off', '자동 완성을 켜거나 꺼요'], ['name · email · tel', '이름, 이메일, 전화번호'], ['street-address · postal-code', '주소와 우편번호'], ['current-password', '로그인할 때 쓰는 지금의 비밀번호'], ['new-password', '가입하거나 바꿀 때 새로 만드는 비밀번호'], ['one-time-code', '문자로 받은 인증 번호']],
-    see: ['input-password', 'input-email', 'form', 'attr-name', 'attr-inputmode'],
+    see: ['input-password', 'input-email', 'form', 'attr-name', 'attr-inputmode', 'css:autofill', 'auto-off'],
     kw: '자동완성 끄기 자동 채우기 비밀번호저장 오토컴플리트 인증번호 OTP 자동 입력',
     mdn: 'Web/HTML/Attributes/autocomplete',
   },

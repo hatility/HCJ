@@ -19,7 +19,7 @@ export default [
     pro: '속성은 여는 태그에만 적고 띄어쓰기로 여러 개를 이어요. 값은 큰따옴표로 감싸는 것이 보통이고 작은따옴표도 돼요. disabled, required, checked 처럼 값 없이 이름만 적는 속성은 있으면 켜지고 없으면 꺼져요. 그래서 disabled="false" 라고 적어도 켜져요. 같은 속성을 두 번 적으면 처음 것만 써요. 속성 이름은 대소문자를 가리지 않아요.',
     tips: ['값 없는 속성을 끄려면 속성을 아예 지워요. ="false" 는 소용없어요.', '값에 띄어쓰기가 있으면 꼭 따옴표로 감싸요. 안 그러면 첫 낱말까지만 값이 돼요.', '같은 속성을 두 번 적지 않아요. 뒤의 것은 버려져요.'],
     code: `<a href="#weather" title="오늘의 날씨로 가요">오늘의 날씨</a>
-<img src="weather.svg" alt="해와 구름" width="120" height="90">
+<img id="weather" src="weather.svg" alt="해와 구름" width="120" height="90">
 <p><input type="text" placeholder="도시 이름" required></p>
 <button type="button" disabled>예약 마감</button>`,
     see: ['idea-tag', 'attr-class', 'attr-id', 'attr-disabled', 'js:get-attribute', 'css:sel-attr', 'idea-boolean-attr'],
@@ -47,7 +47,7 @@ export default [
     code: `<div>div 는 줄 전체를 차지해요.</div>
 <p>p 도 새 줄에서 시작해요.</p>
 <span>span 과</span> <strong>strong 은</strong>
-<a href="#">a 처럼</a> 나란히 놓여요.`,
+<a href="/weather">a 처럼</a> 나란히 놓여요.`,
     css: `div, p { background: #dbe1ff; }
 span, strong, a { background: #ffd65a; }`,
     see: ['div', 'span', 'p', 'css:display', 'css:idea-block-inline', 'css:idea-flow'],
@@ -143,7 +143,7 @@ span, strong, a { background: #ffd65a; }`,
 <p>여행 경비 120,000&nbsp;원</p>
 <p>&copy; 2026 나의 여행 기록</p>
 <p>&#169; 와 &#xA9; 도 같은 글자예요.</p>`,
-    see: ['pre', 'code', 'idea-tag', 'js:inner-html', 'js:text-content', 'css:content'],
+    see: ['pre', 'code', 'idea-tag', 'js:inner-html', 'js:text-content', 'css:content', 'char-ellipsis'],
     kw: '엔티티 entity 특수 기호 이스케이프 escape 꺾쇠 nbsp 띄어쓰기 저작권 기호 공백넣기',
     mdn: 'Glossary/Character_reference',
   },
@@ -161,7 +161,7 @@ span, strong, a { background: #ffd65a; }`,
   text-align: center;
   color: #3451c6;
 }`,
-    see: ['idea-semantic', 's', 'abbr', 'css:text-align', 'css:font-size', 'css:animation'],
-    kw: '센터 폰트 마퀴 흐르는 글자 deprecated obsolete 폐기 비표준 tt strike acronym frame 옛날 html',
+    see: ['idea-semantic', 's', 'abbr', 'css:text-align', 'css:font-size', 'css:animation', 'old-font', 'old-marquee'],
+    kw: 'deprecated obsolete 폐기 비표준 마퀴 흐르는 글자 tt strike acronym frame 옛날 html 폰트 센터',
   },
 ] satisfies HtmlEntry[]

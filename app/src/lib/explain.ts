@@ -67,8 +67,9 @@ export const readable = (message: string) => message.replace(/\\u([\dA-F]{4})/g,
 
 /** 오류 글에 맞는 도움말. 모르는 오류면 undefined. code 는 돌린 코드예요 (사파리의 await 오류를 가려낼 때 봐요) */
 export function explain(message: string, code = ''): string | undefined {
+  const text = message.slice(0, 6000) // 오류 글은 사람이 얼마든지 길게 지어 던질 수 있어요
   for (const [re, say] of RULES) {
-    const m = message.match(re)
+    const m = text.match(re)
     if (m) return say(m, code)
   }
 }

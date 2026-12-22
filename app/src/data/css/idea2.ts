@@ -32,13 +32,13 @@ export default [
 </div>
 <p>.sky 의 place-items 를 start 나 end 로 바꿔 보세요.</p>`,
     see: ['text-align', 'margin-inline', 'place-items', 'align-items', 'justify-content', 'inset'],
-    kw: '가운데정렬 수직정렬 세로가운데정렬 중앙 정렬 가운데 정렬 센터 center 수직 가운데 세로 가운데 수평 가운데 정중앙 div 가운데로 위아래가운데',
+    kw: '가운데정렬 센터 수직정렬 세로가운데정렬 중앙 정렬 가운데 정렬 center 수직 가운데 세로 가운데 수평 가운데 정중앙 div 가운데로 위아래가운데',
     mdn: 'Web/CSS/Layout_cookbook/Center_an_element',
   },
   {
     id: 'idea-hide', name: '숨기기', ko: '요소를 숨기는 여러 방법', cat: 'idea', lv: 2, kind: 'idea',
-    easy: '감추는 방법마다 남는 것이 달라요. display: none 은 자리까지 없애고, visibility: hidden 은 자리를 남기고, opacity: 0 은 투명하게만 해요. 눈에는 안 보이고 화면 읽기 프로그램만 읽게 하려면 sr-only 꼴을 써요.',
-    pro: 'display: none 과 hidden 속성은 상자를 만들지 않아서 자리도 없고, 초점도 가지 않고, 화면 읽기 프로그램도 읽지 않아요. visibility: hidden 은 자리만 남기고 나머지는 같으며, 자식에 visibility: visible 을 주면 그 자식은 보여요. opacity: 0 은 눈에만 안 보일 뿐 눌리고 읽혀요. sr-only 는 1px 상자에서 넘친 부분을 잘라 눈에서만 감추고, aria-hidden="true" 는 거꾸로 화면 읽기 프로그램에서만 감춰요.',
+    easy: '감추는 방법마다 남는 것이 달라요. display: none 은 자리까지 없애고, visibility: hidden 은 자리를 남기고, opacity: 0 은 투명하게만 해요. 눈에는 안 보이고 화면 낭독기만 읽게 하려면 sr-only 꼴을 써요.',
+    pro: 'display: none 과 hidden 속성은 상자를 만들지 않아서 자리도 없고, 초점도 가지 않고, 화면 낭독기도 읽지 않아요. visibility: hidden 은 자리만 남기고 나머지는 같으며, 자식에 visibility: visible 을 주면 그 자식은 보여요. opacity: 0 은 눈에만 안 보일 뿐 눌리고 읽혀요. sr-only 는 1px 상자에서 넘친 부분을 잘라 눈에서만 감추고, aria-hidden="true" 는 거꾸로 화면 낭독기에서만 감춰요.',
     tips: ['opacity: 0 으로 감춘 단추는 보이지 않아도 눌리고 Tab 으로 초점도 가요.', '꾸민 체크 상자를 만들 때 진짜 input 을 display: none 으로 숨기면 키보드로 고를 수 없어요. sr-only 로 숨겨요.', 'hidden 속성을 단 요소도 CSS 에서 display: flex 를 받으면 다시 보여요. [hidden]:not([hidden="until-found"]) { display: none !important; } 로 막아 둬요.'],
     code: `.row {
   display: flex;
@@ -75,14 +75,14 @@ export default [
   <span aria-hidden="true">☂</span>
   <span class="sr-only">비 소식 알림 켜기</span>
 </button>
-<p>단추에는 그림만 보이지만 화면 읽기 프로그램은 숨긴 글을 읽어요.</p>`,
+<p>단추에는 그림만 보이지만 화면 낭독기는 숨긴 글을 읽어요.</p>`,
     see: ['display', 'visibility', 'opacity', 'content-visibility', 'html:attr-hidden', 'html:attr-aria'],
     kw: '숨김 감추기 안 보이게 투명 화면 읽기 스크린 리더 sr-only visually-hidden 접근성 aria-hidden 자리 남기기',
   },
   {
     id: 'idea-truncate', name: '말줄임', ko: '넘치는 글을 … 로 줄이기', cat: 'idea', lv: 2, kind: 'idea',
     easy: '글이 칸보다 길 때 끝을 … 로 줄여 보여 줘요. 한 줄은 white-space: nowrap, overflow: hidden, text-overflow: ellipsis 셋을 함께 주고, 여러 줄은 -webkit-line-clamp 로 줄 수를 정해요.',
-    pro: 'text-overflow 는 넘친 글을 어떻게 보일지만 정해요. 글이 줄바꿈 없이 상자보다 길고(nowrap), 넘친 부분이 잘려야(overflow: hidden) … 가 나와요. 여러 줄은 display: -webkit-box, -webkit-box-orient: vertical, -webkit-line-clamp 를 함께 쓰는 꼴이 모든 주요 브라우저에서 돼요. 잘린 것은 보이는 모습뿐이라 화면 읽기 프로그램과 복사에는 글 전체가 들어가요.',
+    pro: 'text-overflow 는 넘친 글을 어떻게 보일지만 정해요. 글이 줄바꿈 없이 상자보다 길고(nowrap), 넘친 부분이 잘려야(overflow: hidden) … 가 나와요. 여러 줄은 display: -webkit-box, -webkit-box-orient: vertical, -webkit-line-clamp 를 함께 쓰는 꼴이 모든 주요 브라우저에서 돼요. 잘린 것은 보이는 모습뿐이라 화면 낭독기와 복사에는 글 전체가 들어가요.',
     tips: ['여러 줄 말줄임 상자에 아래쪽 padding 을 주면 다음 줄 윗부분이 비쳐 보여요. 여백은 바깥 상자에 줘요.', '표 칸에서 말줄임이 안 되면 표에 table-layout: fixed 와 너비를 줘요. 칸이 글 길이만큼 늘어나지 않아요.', 'JS 로 글자 수를 세어 자르면 글꼴과 화면 너비에 따라 어긋나요. 자르는 일은 CSS 에 맡겨요.'],
     code: `.one {
   width: 200px;
@@ -238,14 +238,14 @@ body {
   </label>
 </fieldset>
 <div class="card">제주 맑음, 낮 최고 18도</div>`,
-    see: ['color-scheme', 'fn-light-dark', 'mq-prefers-color-scheme', 'idea-custom-property', 'has', 'js:local-storage', 'idea-color-tokens'],
+    see: ['color-scheme', 'fn-light-dark', 'mq-prefers-color-scheme', 'idea-custom-property', 'has', 'js:local-storage', 'idea-color-tokens', 'js:make-theme-toggle'],
     kw: '다크모드 다크 테마 어두운 테마 야간 모드 밤 모드 dark mode 라이트 모드 테마 전환 테마 바꾸기 prefers-color-scheme 어둡게',
   },
   {
     id: 'idea-color-space', name: '색 공간', ko: '색을 재는 기준과 범위', cat: 'idea', lv: 3, kind: 'idea',
     easy: '색을 숫자로 적을 때 쓰는 기준이에요. #3451c6 같은 16진수와 rgb( ) 는 sRGB 라는 좁은 공간을 쓰고, oklch( ) 나 color(display-p3 …) 로는 요즘 화면이 그리는 더 넓은 색을 적을 수 있어요.',
-    pro: '색 공간은 담을 수 있는 색의 범위(색역)와 숫자를 읽는 규칙을 함께 정해요. 16진수, rgb( ), hsl( ), hwb( ) 는 모두 sRGB 이고, display-p3 와 rec2020 은 더 넓어요. lab, lch, oklab, oklch 는 사람 눈이 느끼는 밝기와 색 차이에 맞춘 공간이라, 숫자를 고르게 바꾸면 보이는 색도 대체로 고르게 바뀌어요. 그러데이션과 color-mix( ) 는 in oklab 처럼 섞을 공간을 고를 수 있고, 공간마다 가운데 색이 달라요.',
-    tips: ['hsl( ) 의 L 은 눈이 느끼는 밝기와 달라서, 같은 50% 라도 노랑은 밝고 파랑은 어둡게 보여요. 고른 밝기가 필요하면 oklch( ) 를 써요.', 'in oklch 로 섞으면 색상 각도를 따라 돌아서 가운데에 두 색에 없던 색이 나와요. longer hue 를 붙이면 반대쪽으로 돌아요.', 'in 을 모르는 옛 브라우저는 그 선언을 통째로 버려요. 앞 줄에 in 없는 그러데이션을 먼저 적어 두어요.'],
+    pro: '색 공간은 담을 수 있는 색의 범위(색역)와 숫자를 읽는 규칙을 함께 정해요. 16진수, rgb( ), hsl( ), hwb( ) 는 모두 sRGB 이고, display-p3 와 rec2020 은 더 넓어요. lab, lch, oklab, oklch 는 사람 눈이 느끼는 밝기와 색 차이에 맞춘 공간이라, 숫자를 고르게 바꾸면 보이는 색도 대체로 고르게 바뀌어요. 그라디언트와 color-mix( ) 는 in oklab 처럼 섞을 공간을 고를 수 있고, 공간마다 가운데 색이 달라요.',
+    tips: ['hsl( ) 의 L 은 눈이 느끼는 밝기와 달라서, 같은 50% 라도 노랑은 밝고 파랑은 어둡게 보여요. 고른 밝기가 필요하면 oklch( ) 를 써요.', 'in oklch 로 섞으면 색상 각도를 따라 돌아서 가운데에 두 색에 없던 색이 나와요. longer hue 를 붙이면 반대쪽으로 돌아요.', 'in 을 모르는 옛 브라우저는 그 선언을 통째로 버려요. 앞 줄에 in 없는 그라디언트를 먼저 적어 두어요.'],
     code: `.bar {
   margin: 0 0 6px;
   padding: 8px;
@@ -393,7 +393,7 @@ body {
 </section>
 <p>제목에서 오른쪽 단추를 눌러 ‘검사’를 골라 보세요.</p>
 <p>.title 의 color 에는 줄이 그어져 있고, 20pxx 에는 노란 세모가 붙어요.</p>`,
-    see: ['idea-cascade', 'idea-specificity', 'idea-box-model', 'idea-inheritance', 'js:console-log', 'js:debugger'],
+    see: ['idea-cascade', 'idea-specificity', 'idea-box-model', 'idea-inheritance', 'js:console-log', 'js:debugger', 'js:idea-devtools'],
     kw: '개발자도구 데브툴 devtools 검사 요소 검사 F12 인스펙터 크롬 디버깅 inspect 스타일 확인 CSS 안 먹을 때 적용 안 됨',
     mdn: 'Learn/CSS/Building_blocks/Debugging_CSS',
   },

@@ -1,0 +1,8 @@
+{
+"": "1n1hp01",
+"arrow-function": {"do":"[18, 21, 25].map((temp) => temp + '도')","to":["'18도'","'21도'","'25도'"]},
+"recursion": {"do":"total([1, [2, 3], [4, [5]]])","to":"15"},
+"bind": {"do":"trip.invite.bind(trip)"},
+"call-apply": {"as":"temps","of":["18","25","-3"],"do":"Math.max.apply(null, temps)","to":"25"},
+"higher-order": {"do":"[30000, 50000].map(discount(0.1))","to":["27000","45000"]}
+}

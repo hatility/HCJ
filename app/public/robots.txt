@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /mine
+Disallow: /check
+
+Sitemap: __ORIGIN__/sitemap.xml

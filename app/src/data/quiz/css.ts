@@ -1,4 +1,4 @@
-// CSS 수준 알아보기: 단계마다 여덟 문제, 묶음(FAMILIES) 여덟 갈래에서 하나씩
+// CSS 수준 알아보기: 단계마다 열두 문제 (앞의 여덟은 묶음(FAMILIES) 여덟 갈래에서 하나씩, 뒤의 넷은 더 낸 문제)
 import type { Quiz } from '../../types'
 
 export default [
@@ -59,11 +59,39 @@ export default [
     why: 'p 는 꾸밀 요소를 고르는 선택자, color 는 무엇을 바꿀지 정하는 속성, red 는 그 값이에요.',
     see: ['idea-rule', 'sel-type', 'color'],
   },
+  {
+    id: 'css-1-09', lv: 1, topic: 'box',
+    q: '상자의 모서리를 둥글게 깎는 속성은 무엇일까요?',
+    pick: ['border-radius', 'border-round', 'border-style', 'outline-offset'],
+    why: 'border-radius 는 모서리를 둥글게 깎아요. border-style 은 선의 모양을 정하고, border-round 는 CSS 에 없는 속성이에요.',
+    see: ['border-radius', 'border-style', 'border'],
+  },
+  {
+    id: 'css-1-10', lv: 1, topic: 'type',
+    q: '문단의 글자를 가로 가운데로 맞추는 선언은 무엇일까요?',
+    pick: ['text-align: center', 'font-align: center', 'vertical-align: middle', 'text-indent: center'],
+    why: 'text-align 은 줄 안의 글자를 가로로 맞춰요. vertical-align 은 세로 자리를 맞추고, font-align 은 CSS 에 없는 속성이에요.',
+    see: ['text-align', 'vertical-align', 'text-indent'],
+  },
+  {
+    id: 'css-1-11', lv: 1, topic: 'rule',
+    q: 'CSS 파일에 설명을 적어 두려고 해요. 브라우저가 읽지 않고 넘어가는 주석은 어떻게 쓸까요?',
+    pick: ['/* 제목의 색 */', '// 제목의 색', '<!-- 제목의 색 -->', '# 제목의 색'],
+    why: 'CSS 의 주석은 /* 로 열고 */ 로 닫아요. // 는 JS 에서, <!-- --> 는 HTML 에서 쓰는 주석이에요.',
+    see: ['idea-comment', 'idea-rule', 'html:comment'],
+  },
+  {
+    id: 'css-1-12', lv: 1, topic: 'select',
+    q: '.btn:hover { … } 규칙은 언제 쓰일까요?',
+    pick: ['마우스가 단추 위에 올라가 있는 동안', '단추를 누르고 있는 동안', '단추를 한 번 누른 뒤부터 계속', '페이지가 처음 열릴 때 한 번'],
+    why: ':hover 는 마우스를 올려 둔 동안만 맞아요. 마우스가 벗어나면 평소 모습으로 돌아가고, 누르고 있는 동안은 :active 가 맡아요.',
+    see: ['hover', 'active', 'focus'],
+  },
 
   // ─── 2 기초: 박스 모델, 선택자, 단위, 플렉스 ───
   {
     id: 'css-2-01', lv: 2, topic: 'box',
-    q: '이 상자가 화면에서 차지하는 너비는 테두리까지 몇 픽셀일까요? box-sizing 은 기본값이에요.',
+    q: '이 상자가 화면에서 차지하는 너비는 테두리까지 몇 픽셀일까요? box-sizing 은 초깃값 그대로예요.',
     code: `.box {
   width: 200px;
   padding: 20px;
@@ -90,7 +118,7 @@ export default [
   },
   {
     id: 'css-2-04', lv: 2, topic: 'layout',
-    q: 'display: flex 인 상자에서 아이템들을 세로 가운데에 맞추려고 해요. flex-direction 은 기본값이에요. 무엇을 적을까요?',
+    q: 'display: flex 인 상자에서 아이템들을 세로 가운데에 맞추려고 해요. flex-direction 은 초깃값 그대로예요. 무엇을 적을까요?',
     pick: ['align-items: center', 'justify-content: center', 'vertical-align: middle', 'text-align: center'],
     why: '가로로 늘어선 플렉스에서 세로 맞춤은 align-items 가 맡아요. justify-content 는 가로를 맞추고, vertical-align 은 플렉스 아이템에 통하지 않아요.',
     see: ['align-items', 'justify-content', 'vertical-align', 'flex-direction'],
@@ -130,11 +158,48 @@ p {
     why: '선택자가 같아서 명시도도 같으면 뒤에 적은 규칙이 이겨요. 색이 섞이지는 않아요.',
     see: ['idea-cascade', 'idea-specificity', 'idea-rule'],
   },
+  {
+    id: 'css-2-09', lv: 2, topic: 'color',
+    q: '.box 의 배경에서 파란색은 어디에 있을까요?',
+    code: `.box {
+  background-image: linear-gradient(to right, white, blue);
+}`,
+    pick: ['오른쪽 끝', '왼쪽 끝', '위쪽 끝', '한가운데'],
+    why: 'to right 는 오른쪽으로 가면서 색이 바뀐다는 뜻이에요. 먼저 적은 white 가 왼쪽 끝에, 나중에 적은 blue 가 오른쪽 끝에 와요.',
+    see: ['fn-linear-gradient', 'background-image', 'background'],
+  },
+  {
+    id: 'css-2-10', lv: 2, topic: 'layout',
+    q: '요소를 보이지 않게 하되, 차지하던 자리는 그대로 비워 두려고 해요. 무엇을 적을까요?',
+    pick: ['visibility: hidden', 'display: none', 'position: absolute', 'float: none'],
+    why: 'visibility: hidden 은 보이지만 않고 자리는 그대로 남아요. display: none 은 요소가 없는 것처럼 자리까지 사라져요.',
+    see: ['visibility', 'display', 'idea-hide', 'opacity'],
+  },
+  {
+    id: 'css-2-11', lv: 2, topic: 'motion',
+    q: '상자 셋이 가로로 나란히 있어요. 가운데 상자에 마우스를 올리면 옆의 두 상자는 어떻게 될까요?',
+    code: `.box:hover {
+  transform: scale(1.2);
+}`,
+    pick: ['제자리에 그대로 있어요', '커진 만큼 옆으로 밀려나요', '같이 1.2배로 커져요', '다음 줄로 내려가요'],
+    why: 'transform 은 그려지는 모습만 바꾸고 차지하는 자리는 그대로 둬요. 그래서 옆 상자를 밀지 않고, 커진 만큼 겹쳐 보여요.',
+    see: ['transform', 'scale', 'hover', 'idea-flow'],
+  },
+  {
+    id: 'css-2-12', lv: 2, topic: 'value',
+    q: '.child 는 너비가 300px 인 .parent 안에 있어요. .parent 에 padding 은 없어요. .child 의 너비는 몇 픽셀일까요?',
+    code: `.child {
+  width: calc(100% - 40px);
+}`,
+    pick: ['260px', '300px', '40px', '340px'],
+    why: 'calc() 는 단위가 다른 값을 섞어 셈해요. 100% 는 부모의 너비 300px 이라 40 을 빼면 260px 이에요. 빼기 기호의 양옆은 꼭 띄어 써요.',
+    see: ['fn-calc', 'unit-percent', 'width'],
+  },
 
   // ─── 3 중급: 명시도, 그리드, 위치 잡기, 반응형, 변수, 전환 ───
   {
     id: 'css-3-01', lv: 3, topic: 'box',
-    q: '.child 는 .parent 안에 있어요. .child 의 너비는 몇 픽셀일까요? box-sizing 은 기본값이에요.',
+    q: '.child 는 .parent 안에 있어요. .child 의 너비는 몇 픽셀일까요? box-sizing 은 초깃값 그대로예요.',
     code: `.parent {
   position: relative;
   width: 300px;
@@ -253,6 +318,53 @@ p.lead {
     why: '1000px 이면 두 @media 조건이 모두 맞아요. 선택자가 같아 명시도가 같으니 뒤에 적은 33% 가 이겨요.',
     see: ['at-media', 'mq-width', 'idea-cascade', 'idea-responsive'],
   },
+  {
+    id: 'css-3-09', lv: 3, topic: 'box',
+    q: '이 상자에서 글이 들어가는 내용 칸의 너비는 몇 픽셀일까요?',
+    code: `.box {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+}`,
+    pick: ['150px', '200px', '250px', '160px'],
+    why: 'border-box 에서는 width 가 테두리까지 잰 너비예요. 200 에서 양쪽 padding 40 과 테두리 10 을 빼면 내용 칸은 150px 이에요.',
+    see: ['box-sizing', 'idea-box-model', 'width', 'padding'],
+  },
+  {
+    id: 'css-3-10', lv: 3, topic: 'type',
+    q: '좁은 카드에서 한글 문장이 낱말 한가운데에서 줄이 바뀌어요. 띄어쓰기 자리에서만 줄이 바뀌게 하려면 무엇을 적을까요?',
+    pick: ['word-break: keep-all', 'word-break: break-all', 'white-space: nowrap', 'overflow-wrap: anywhere'],
+    why: 'keep-all 은 한글, 한자, 일본 글자 사이에서 줄을 바꾸지 않아서 띄어쓰기 자리에서만 줄이 바뀌어요. break-all 은 거꾸로 어느 글자 사이에서나 줄을 바꿔요.',
+    see: ['word-break', 'overflow-wrap', 'white-space'],
+  },
+  {
+    id: 'css-3-11', lv: 3, topic: 'select',
+    q: '선택자 p:nth-child(2) 는 어느 요소를 고를까요?',
+    code: `<div>
+  <h2>오늘의 날씨</h2>
+  <p>서울 맑음</p>
+  <p>부산 흐림</p>
+</div>`,
+    codeLang: 'html',
+    pick: ['서울 맑음이 적힌 p', '부산 흐림이 적힌 p', '두 p 모두', '아무것도 고르지 않아요'],
+    why: ':nth-child(2) 는 형제 가운데 둘째인 요소가 p 일 때 골라요. 둘째 자식은 서울 문단이에요. p 끼리만 세려면 :nth-of-type(2) 를 써요.',
+    see: ['nth-child', 'nth-of-type', 'first-child'],
+  },
+  {
+    id: 'css-3-12', lv: 3, topic: 'rule',
+    q: '<p id="intro"> 의 글자색은 무엇일까요?',
+    code: `p {
+  color: red !important;
+}
+
+#intro {
+  color: blue;
+}`,
+    pick: ['빨강', '파랑', '보라', '검정'],
+    why: '!important 가 붙은 선언은 명시도를 견주기 전에 먼저 따져요. 그래서 id 선택자의 파랑보다 p 의 빨강이 이겨요.',
+    see: ['idea-important', 'idea-specificity', 'idea-cascade'],
+  },
 
   // ─── 4 고급: 동작 원리 ───
   {
@@ -367,5 +479,69 @@ p {
     pick: ['초록', '빨강', '파랑', '검정'],
     why: '계층(@layer)에 넣지 않은 규칙은 어느 계층의 규칙보다도 앞서요. 명시도는 같은 계층 안에서만 견주므로 명시도가 낮은 p 의 초록이 이겨요.',
     see: ['at-layer', 'idea-cascade', 'idea-specificity'],
+  },
+  {
+    id: 'css-4-09', lv: 4, topic: 'color',
+    q: '.box 의 테두리는 끊어진 선이에요. 선과 선 사이의 빈 곳에는 무엇이 보일까요?',
+    code: `.box {
+  border: 10px dashed black;
+  background-color: #ffd65a;
+}`,
+    pick: ['.box 의 배경색 (노랑)', '.box 뒤에 있는 페이지의 바탕', '테두리 색 (검정)', '흰색'],
+    why: '배경은 기본으로 테두리 아래까지 칠해져요. background-clip 의 초깃값이 border-box 라서 그래요. 테두리 안쪽까지만 칠하려면 padding-box 로 바꿔요.',
+    see: ['background-clip', 'border-style', 'background-color', 'idea-box-model'],
+  },
+  {
+    id: 'css-4-10', lv: 4, topic: 'layout',
+    q: '긴 제목에 말줄임표(…)가 나오지 않고 .main 이 .row 밖으로 넘쳐요. .main 에 무엇을 적어야 할까요?',
+    code: `.row {
+  display: flex;
+  width: 300px;
+}
+
+.main {
+  flex: 1;
+}
+
+.main h2 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}`,
+    pick: ['min-width: 0', 'flex-shrink: 1', 'flex-grow: 0', 'display: block'],
+    why: '플렉스 아이템의 min-width 초깃값 auto 는 아이템이 내용의 가장 좁은 너비보다 줄어들지 못하게 해요. min-width: 0 을 주면 줄어들 수 있어서 말줄임표가 나와요.',
+    see: ['min-width', 'flex', 'flex-shrink', 'text-overflow'],
+  },
+  {
+    id: 'css-4-11', lv: 4, topic: 'motion',
+    q: '움직임이 끝난 1초 뒤에 .box 는 어떻게 보일까요?',
+    code: `.box {
+  opacity: 0;
+  animation: show 1s;
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}`,
+    pick: ['다시 보이지 않아요 (opacity: 0)', '또렷하게 남아 있어요 (opacity: 1)', '반쯤 비쳐 보여요 (opacity: 0.5)', '움직임이 처음부터 다시 돌아요'],
+    why: 'animation-fill-mode 의 초깃값 none 은 움직임이 끝나면 원래 값으로 되돌려요. 끝 모습을 그대로 두려면 forwards 를 더해요.',
+    see: ['animation-fill-mode', 'animation', 'at-keyframes', 'opacity'],
+  },
+  {
+    id: 'css-4-12', lv: 4, topic: 'value',
+    q: '.child 는 .parent 안에 있는 블록 요소예요. .child 의 위쪽 padding 은 몇 픽셀일까요?',
+    code: `.parent {
+  width: 400px;
+  height: 100px;
+}
+
+.child {
+  padding-top: 50%;
+}`,
+    pick: ['200px', '50px', '100px', '0px'],
+    why: 'padding 과 margin 의 퍼센트는 위아래 쪽이어도 부모의 너비를 기준으로 해요. 400 의 절반이라 200px 이에요.',
+    see: ['unit-percent', 'padding', 'idea-containing-block'],
   },
 ] satisfies Quiz[]

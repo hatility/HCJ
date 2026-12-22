@@ -52,6 +52,41 @@ export const FACTS: [text: string, ref: string, check?: string][] = [
   ['위아래 `padding` 을 % 로 적으면 높이가 아니라 부모의 너비로 정해져요.', 'css:padding'],
   ['`setTimeout(fn, 0)` 도 바로 돌지 않아요. 하던 코드가 다 끝난 다음이에요.', 'js:set-timeout'],
   ['`display: none` 으로 숨긴 것은 화면 낭독기도 읽지 않아요.', 'css:idea-hide'],
+
+  ['`readonly` 칸의 값은 같이 보내지고, `disabled` 칸의 값은 빠져요.', 'html:vs-readonly-disabled'],
+  ['`p:nth-child(2)` 는 둘째 문단이 아니에요. 형제 가운데 둘째이면서 문단인 것이에요.', 'css:vs-nth-child-of-type'],
+  ['`0 || "없음"` 은 `"없음"` 이고 `0 ?? "없음"` 은 `0` 이에요.', 'js:vs-nullish-or', '(0 || "없음") === "없음" && (0 ?? "없음") === 0'],
+  ['HTTP 의 `418` 은 ‘나는 찻주전자’라는 뜻이에요. 1998년 만우절 장난에서 나왔어요.', 'js:idea-http-status'],
+
+  ['`&nbsp;` 는 그 자리에서 줄이 나뉘지 않게 붙들어 주는 빈칸이에요.', 'html:char-nbsp'],
+  ['`position: sticky` 는 `top` 같은 자리를 함께 적어야 붙어요.', 'css:position-sticky'],
+  ['`parseInt("12px")` 은 `12` 인데 `Number("12px")` 은 `NaN` 이에요.', 'js:vs-parse-int-number', 'parseInt("12px") === 12 && Number.isNaN(Number("12px"))'],
+  ['`rebeccapurple` 은 CSS 를 알려 온 에릭 마이어의 딸 리베카를 기리며 붙인 색 이름이에요.', 'css:colors-purple'],
+
+  ['구글은 2009년에 `<meta name="keywords">` 를 순위에 쓰지 않는다고 밝혔어요.', 'html:meta-keywords'],
+  ['`:is()` 와 `:where()` 는 고르는 것이 똑같아요. `:where()` 는 점수가 늘 0점이에요.', 'css:vs-is-where'],
+  ['`[NaN].indexOf(NaN)` 은 못 찾아서 `-1`, `[NaN].includes(NaN)` 은 `true` 예요.', 'js:vs-index-of-includes', '[NaN].indexOf(NaN) === -1 && [NaN].includes(NaN)'],
+  ['원판 64개짜리 하노이 탑을 1초에 하나씩 옮기면 5,800억 년이 넘게 걸려요.', 'js:make-hanoi', '(2 ** 64 - 1) / (365.25 * 86400) > 5.8e11'],
+
+  ['`aria-hidden="true"` 로 가려도 Tab 키로는 들어가요. 그래서 단추나 링크는 넣지 않아요.', 'html:aria-hidden'],
+  ['휴대폰의 `100vh` 는 주소 줄이 숨었을 때의 높이예요. 지금 보이는 높이는 `100dvh` 예요.', 'css:vs-vh-dvh'],
+  ['`Math.round(2.5)` 는 `3` 인데 `Math.round(-2.5)` 는 `-2` 예요.', 'js:vs-rounding', 'Math.round(2.5) === 3 && Math.round(-2.5) === -2'],
+  ['백만 개도 차례대로 세워 두면 이진 탐색으로 많아야 20번 만에 찾아요.', 'js:make-binary-search', 'Math.floor(Math.log2(1e6)) + 1 === 20'],
+
+  ['폼에 `method` 를 안 적으면 GET 이라서, 적은 값이 주소에 그대로 보여요.', 'html:vs-get-post'],
+  ['`line-height` 는 단위 없이 적어요. 그래야 자식이 자기 글자 크기로 다시 셈해요.', 'css:vs-unitless-line-height'],
+  ['`NaN` 은 ‘숫자가 아님’이라는 뜻인데 `typeof NaN` 은 `"number"` 예요.', 'js:vs-is-nan', 'typeof NaN === "number"'],
+  ['`sort(() => Math.random() - 0.5)` 로는 고르게 섞이지 않아요. 피셔-예이츠로 섞어요.', 'js:make-shuffle'],
+
+  ['`target="_blank"` 링크는 이제 `rel="noopener"` 를 안 적어도 적은 것처럼 움직여요.', 'html:rel-noopener'],
+  ['`user-select: none` 은 글을 지켜 주지 못해요. 소스를 열면 그대로 보여요.', 'css:user-select-none'],
+  ['`sort()` 는 원래 배열까지 바꿔요. 그대로 두고 싶으면 `toSorted()` 예요.', 'js:vs-sort-to-sorted', '(() => { const a = [2, 1], b = a.toSorted(); a.push(0); return b.join() === "1,2" && a.sort() === a })()'],
+  ['`Promise.resolve().then(fn)` 은 먼저 적은 `setTimeout(fn, 0)` 보다도 먼저 돌아요.', 'js:vs-micro-macro'],
+
+  ['`placeholder` 는 적기 시작하면 사라져요. 무슨 칸인지는 `<label>` 로 알려 줘요.', 'html:vs-placeholder-label'],
+  ['`translate` 로 옮긴 상자는 보이는 곳만 달라져요. 원래 자리는 그대로 비어 있어요.', 'css:vs-translate-top'],
+  ['오류 글 `Cannot read properties of undefined` 는 점 앞의 값이 비었다는 뜻이에요.', 'js:msg-read-undefined'],
+  ['가족 그림 글자 👨‍👩‍👧 는 사람 셋을 보이지 않는 글자로 이은 것이에요.', 'html:char-zero-width', '[..."👨‍👩‍👧"].length === 5'],
 ]
 
 /** 오늘이 며칠째인지로 고른 자리 (0 부터 n-1). 이 기기의 자정에 바뀌어요 */

@@ -6,7 +6,7 @@ export default [
     id: 'regex-literal', name: '/정규식/', ko: '정규식 만들기', cat: 'regex', lv: 2, kind: 'syntax',
     easy: '글자의 모양을 적어 두고, 그 모양에 맞는 글자를 찾는 식이에요. /패턴/ 처럼 빗금 두 개 사이에 적고, 이것을 정규식이라고 해요.',
     pro: "리터럴 /패턴/플래그 는 패턴이 코드에 고정돼서, 패턴이 틀리면 코드를 읽을 때 바로 문법 오류가 나요. new RegExp('패턴', '플래그') 는 실행하면서 문자열로 만들어서 변수 값을 넣을 수 있고, 틀린 패턴은 그때 SyntaxError 를 던져요. . * + ? ^ $ { } ( ) [ ] | \\ / 는 특수 문자라서 글자 그대로 찾으려면 앞에 \\ 를 붙여요. source 는 패턴, flags 는 플래그 글자예요.",
-    tips: ["문자열로 만들 때는 new RegExp('\\\\d+') 처럼 역슬래시를 두 번 적어요. 한 번만 적으면 d+ 가 돼요.", '사용자가 적은 글로 정규식을 만들 때는 RegExp.escape() 로 특수 문자를 막아요. 2025년부터 주요 브라우저가 모두 지원해요.', '도구 탭의 정규식 시험에서 칠해 볼 수 있어요.'],
+    tips: ["문자열로 만들 때는 new RegExp('\\\\d+') 처럼 역슬래시를 두 번 적어요. 한 번만 적으면 역슬래시가 사라져서 d 를 찾아요.", '사용자가 적은 글로 정규식을 만들 때는 RegExp.escape() 로 특수 문자를 막아요. 2025년부터 주요 브라우저가 모두 지원해요.', '도구 탭의 정규식 시험에서 칠해 볼 수 있어요.'],
     sig: '/pattern/flags · new RegExp(pattern, flags)', params: [['pattern', '찾을 글자의 모양'], ['flags', "찾는 방식. 'g', 'i' 같은 글자. 안 줘도 돼요"]], ret: '새 정규식 객체',
     code: `const phone = /\\d{3}-\\d{4}-\\d{4}/;
 console.log(phone.test('010-1234-5678'));
@@ -22,7 +22,7 @@ console.log('기온 18도, 습도 60%'.match(nums));
 
 console.log(/1+1/.test('1+1'), /1\\+1/.test('1+1'));`,
     tok: ['RegExp'],
-    see: ['regex-test', 'regex-flags', 'regex-classes', 'string-match', 'string-replace', 'string-escape'],
+    see: ['regex-test', 'regex-flags', 'regex-classes', 'string-match', 'string-replace', 'string-escape', 'msg-invalid-regex'],
     kw: '정규표현식 정규 표현식 regex regexp 레직스 레젝스 패턴 리터럴 빗금 슬래시 정규식 만들기',
     mdn: 'Web/JavaScript/Guide/Regular_expressions',
   },

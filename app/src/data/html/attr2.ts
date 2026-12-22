@@ -5,7 +5,7 @@ export default [
   {
     id: 'attr-autocapitalize', name: 'autocapitalize', ko: '자동 대문자 바꾸기', cat: 'attr', lv: 3, kind: 'attr',
     easy: '입력 칸에 영어를 적을 때 휴대폰 화면 자판이 대문자를 저절로 켤지 정해요. 문장 첫 글자, 낱말 첫 글자, 모든 글자 가운데 고를 수 있어요.',
-    pro: '값은 none(off), sentences(on), words, characters 예요. 휴대폰의 화면 자판과 음성 입력이 이 값을 따르고, PC 의 자판으로 적을 때는 달라지는 것이 없어요. type 이 url, email, password 인 칸에는 듣지 않아요. 안 적으면 브라우저가 정하는데, form 에 적으면 값을 안 적은 칸들이 그 값을 따라요. 적는 순간의 자판만 돕고, 이미 들어간 값을 바꾸지는 않아요.',
+    pro: '값은 none, sentences, words, characters 예요. off 는 none, on 은 sentences 와 같아요. 휴대폰의 화면 자판과 음성 입력이 이 값을 따르고, PC 의 자판으로 적을 때는 달라지는 것이 없어요. type 이 url, email, password 인 칸에는 듣지 않아요. 안 적으면 브라우저가 정하는데, form 에 적으면 값을 안 적은 칸들이 그 값을 따라요. 적는 순간의 자판만 돕고, 이미 들어간 값을 바꾸지는 않아요.',
     tips: ['한글에는 대문자가 없어요. 영어처럼 대소문자가 있는 글을 적을 때만 뜻이 있어요.', '아이디처럼 대소문자가 뜻을 가르는 칸은 none 으로 꺼요. spellcheck="false" 도 함께 적으면 좋아요.', '꼭 대문자로 받아야 한다면 보낸 값을 서버에서 바꿔요. 이 속성은 자판만 도와줘요.'],
     code: `<label>
   영어 이름

@@ -127,8 +127,8 @@ export default [
   </nav>
 </header>
 <main>
-  <h1>제주 여행</h1>
-  <section aria-label="오늘의 날씨">비, 15도</section>
+  <h1 id="trips">제주 여행</h1>
+  <section id="weather" aria-label="오늘의 날씨">비, 15도</section>
 </main>
 <aside>알아 두기: 우산을 챙겨요.</aside>
 <footer>© 2026 나의 여행 기록</footer>`,
@@ -223,7 +223,7 @@ input:user-invalid { outline: 2px solid #b3400a; }`,
   <h1>제주 여행</h1>
   <p>다음 여행은 <a href="/trips/gangneung">강릉 여행 기록</a>에서 이어져요.</p>
 </body>`,
-    see: ['title', 'meta-description', 'meta-og', 'attr-microdata', 'idea-semantic', 'attr-rel'],
+    see: ['title', 'meta-description', 'meta-og', 'attr-microdata', 'idea-semantic', 'attr-rel', 'link-canonical', 'meta-robots'],
     kw: 'SEO 검색 노출 검색 순위 크롤러 크롤링 색인 인덱싱 canonical 캐노니컬 noindex robots robots.txt 사이트맵 sitemap',
     mdn: 'Glossary/SEO',
   },

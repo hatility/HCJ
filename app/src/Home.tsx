@@ -23,7 +23,7 @@ export function Home() {
       <nav className="cover-go" aria-label="바로 가기"><a href="/html/learn">처음 배우기</a><a href="/html/level">수준 알아보기</a><a href="/play">작업대</a></nav>
       <section className="daily">
         <h2>오늘의 낱말<small onClick={rainbow}>{now.getMonth() + 1}월 {now.getDate()}일</small></h2>
-        <ul>{LANGS.map((l) => { const e = byId(l, DAILY[l][today(DAILY[l].length)])!; return <li key={l}><Card lang={l} e={e} big><p><Prose text={sentence(e.easy)} /></p></Card></li> })}</ul>
+        <ul>{LANGS.map((l) => { const e = byId(l, DAILY[l][today(DAILY[l].length)])!; return <li key={l}><Card lang={l} e={e} big><p><Prose text={sentence(e.easy ?? '')} /></p></Card></li> })}</ul>
         <p className="dyk"><b>알고 있었나요</b><span><Rich text={fact} /> <a className="link" href={entryHref(more.lang, more.entry.id)}>{more.entry.ko}</a></span></p>
       </section>
     </div>

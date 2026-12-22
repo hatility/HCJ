@@ -108,8 +108,8 @@ cities.push(['부산', '제주']);
 console.log(cities);
 cities.push(...['강릉', '전주']);
 console.log(cities);`,
-    see: ['array-pop', 'array-unshift', 'array-concat', 'array-length', 'op-spread'],
-    kw: '추가 더하기 넣기 끝에 붙이기 append add 푸시 배열추가 요소추가',
+    see: ['array-pop', 'array-unshift', 'array-concat', 'array-length', 'op-spread', 'vs-push-concat'],
+    kw: '추가 더하기 넣기 끝에 붙이기 append add 푸시 배열추가 요소추가 배열에추가 배열에넣기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/push',
   },
   {
@@ -128,7 +128,7 @@ packList.pop();
 packList.pop();
 console.log(packList);
 console.log(packList.pop());`,
-    see: ['array-push', 'array-shift', 'array-at', 'array-splice', 'array-slice'],
+    see: ['array-push', 'array-shift', 'array-at', 'array-splice', 'array-slice', 'make-stack'],
     kw: '빼기 마지막 꺼내기 제거 삭제 스택 stack 팝',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/pop',
   },
@@ -151,7 +151,7 @@ while (queue.length) {
   console.log(queue.shift() + ' 님 차례예요');
 }
 console.log(queue);`,
-    see: ['array-unshift', 'array-pop', 'array-push', 'array-splice', 'while'],
+    see: ['array-unshift', 'array-pop', 'array-push', 'array-splice', 'while', 'make-queue'],
     kw: '첫 번째 빼기 맨 앞 제거 큐 queue 대기열 시프트',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/shift',
   },
@@ -298,7 +298,7 @@ console.log(temps);
 const cities = ['제주', '서울', '강릉', '부산'];
 cities.sort((a, b) => a.localeCompare(b, 'ko'));
 console.log(cities);`,
-    see: ['array-to-sorted', 'array-reverse', 'string-locale-compare', 'array-copy'],
+    see: ['array-to-sorted', 'array-reverse', 'string-locale-compare', 'array-copy', 'make-merge-sort'],
     kw: '정렬 숫자정렬 순서 오름차순 내림차순 소트 순서대로 배열정렬',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/sort',
   },
@@ -404,7 +404,7 @@ console.log([18, NaN].includes(NaN));
 if (cities.indexOf('서울') !== -1) {
   console.log('서울이 있어요');
 }`,
-    see: ['array-includes', 'array-find-index', 'array-find', 'string-index-of', 'op-equality'],
+    see: ['array-includes', 'array-find-index', 'array-find', 'string-index-of', 'op-equality', 'make-linear-search'],
     kw: '찾기 위치 자리 몇 번째 검색 인덱스오브 lastIndexOf 몇번째인지',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/indexOf',
   },
@@ -451,7 +451,7 @@ console.log(snowy?.city ?? '눈 오는 곳이 없어요');
 sunny.temp = 20;
 console.log(forecast[1]);`,
     see: ['array-find-index', 'array-find-last', 'array-filter', 'array-some', 'array-includes', 'op-optional-chaining'],
-    kw: '찾기 검색 첫 번째 하나 조건 객체 찾기 파인드',
+    kw: '배열찾기 배열에서찾기 찾기 검색 첫 번째 하나 조건 객체 찾기 파인드',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/find',
   },
   {
@@ -584,7 +584,7 @@ try {
 } catch (e) {
   console.log(e.name);
 }`,
-    see: ['array-map', 'array-filter', 'array-for-each', 'object-group-by', 'callback', 'higher-order', 'math-sum-precise'],
+    see: ['array-map', 'array-filter', 'array-for-each', 'object-group-by', 'callback', 'higher-order', 'math-sum-precise', 'array-reduce-right'],
     kw: '합계 총합 누적 더하기 모으기 집계 sum 리듀스 reduceRight 배열합 모두더하기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/reduce',
   },
@@ -717,7 +717,7 @@ console.log(days);
 
 const temps = [18, 21];
 console.log(Array.from(temps, (t) => t + 1), temps);`,
-    see: ['array-is-array', 'op-spread', 'set', 'node-list', 'array-fill', 'array-map', 'array-like'],
+    see: ['array-is-array', 'op-spread', 'set', 'node-list', 'array-fill', 'array-map', 'array-like', 'array-of'],
     kw: '배열로 변환 유사 배열 array-like 범위 만들기 range 숫자 목록 어레이 프롬',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/from',
   },

@@ -4,12 +4,14 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
 import { BookMarked, Moon, Search, Sun, SunMoon, Wrench } from 'lucide-react'
 import type { Lang } from './types'
-import { byId } from './data'
+import { byId, hasBody, load, loadAll } from './data'
+import { needOf, useReady } from './lib/need'
+import { warmEditor } from './ui/CodeLazy'
 import { LANG_NAME } from './data/plan'
 import { flick, logoTaps } from './eggs'
 import { isLang, lost, restore, tabTitle, useRoute, type Route } from './lib/route'
 import { applyTheme, savePrefsFile, resetPrefs, setPrefs, usePrefs, type Theme } from './lib/store'
-import { MOD, Snackbar, cx } from './ui/bits'
+import { Failed, Loading, MOD, Snackbar, cx, useView } from './ui/bits'
 import { tidy } from './lib/prose'
 import { Palette } from './ui/Palette'
 import { SiteFooter } from './ui/Footer'
@@ -36,6 +38,18 @@ function Site({ r }: { r: Route }) {
   const theme = usePrefs((p) => p.theme)
   const [find, setFind] = useState(false)
   const lang: Lang | null = isLang(r.page) ? r.page : null
+  const item = lang && r.sub === 'w' ? byId(lang, r.arg) : undefined
+  const data = useReady(needOf(r)), view = useView()
+  // 목록 · 첫 화면은 이름부터 바로 그리고 그림은 오는 대로 채워요. 항목의 글과 점검만 본문을 기다려요
+  const shown = item ? hasBody(item) : r.page !== 'check' || data.ready
+  // 글이 더 와도 높이가 그대로인가: 그림 목록은 카드 크기가 정해져 있어요. 표와 첫 화면은 글이 다 와야 정해져요
+  const settled = data.ready || (item ? shown : !!lang && view === 'grid')
+  // 화면이 그려진 뒤 한가할 때 나머지 본문도 받아 둬요(보고 있는 언어부터). 편집기도 같이요. 그래야 다른 항목으로 넘어갈 때 기다리지 않고, 찾기가 자세한 설명 속의 말까지 찾아요
+  useEffect(() => {
+    if (!data.ready) return
+    const t = setTimeout(() => { warmEditor(); (lang ? load(lang) : Promise.resolve()).finally(loadAll).catch(() => { /* 화면이 쓸 때 다시 받아요 */ }) }, 1500)
+    return () => clearTimeout(t)
+  }, [data.ready, lang])
   // 위 줄의 실제 높이를 --top 에 적어요. 위에 붙는 찾기 칸 · 목록 머리가 위 줄과 꼭 맞닿게 (어림값을 쓰면 틈으로 글이 비쳐요)
   const top = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -63,21 +77,25 @@ function Site({ r }: { r: Route }) {
   useEffect(() => { document.title = tabTitle(r) }, [r])
   // 다른 화면으로 옮기면 초점도 새 글로 옮겨요. 안 그러면 누른 것과 함께 초점이 사라지거나(휴대폰 목록 · 찾기 창), 목록에서 본문까지 Tab 을 수백 번 눌러야 해요
   // 목차로 돌아왔으면 아까 누른 카드로 옮겨요. 목차 맨 앞으로 보내면 Tab 한 번에 맨 위로 튀어요
-  const was = useRef(r)
+  const was = useRef(r), held = useRef<Element | null>(null)
   useEffect(() => {
-    const from = was.current
+    // 본문을 받는 중이면 옮길 글이 아직 없어요. 다 온 뒤에 옮겨요. 그사이 사람이 다른 곳(찾기 창 · 찾는 칸 …)으로 갔으면 그대로 둬요
+    if (!shown) { held.current = document.activeElement; return }
+    const from = was.current, now = document.activeElement, left = held.current && now !== held.current && now !== document.body
     was.current = r
-    if (r === from) return
+    held.current = null
+    if (r === from || left) return
     const card = r.y !== undefined && from.sub === 'w' && [...document.querySelectorAll<HTMLElement>('#doc a')].find((a) => a.getAttribute('href') === from.path)
     ;(card || document.querySelector<HTMLElement>('#doc > article') || document.getElementById('doc') || document.getElementById('main'))?.focus({ preventScroll: true })
-  }, [r.page, r.sub, r.arg]) // eslint-disable-line react-hooks/exhaustive-deps
-  // 화면이 바뀌면 맨 위로
+  }, [r.page, r.sub, r.arg, shown]) // eslint-disable-line react-hooks/exhaustive-deps
+  // 화면이 바뀌면 맨 위로. { } 로 감싸요: 요즘 크롬의 scrollTo 는 프로미스를 돌려줘서, 그대로 돌려주면 리액트가 뒷정리 함수로 알고 불러요
   const family = r.q.get('f')
-  useEffect(() => { if (r.sub !== 'w') window.scrollTo(0, 0) }, [r.page, r.sub, r.arg, family])
+  useEffect(() => { window.scrollTo(0, 0) }, [r.page, r.sub, r.arg, family])
   // 찾기 창을 연 채 뒤로 가면 창도 닫아요
   useEffect(() => setFind(false), [r.path])
   // 뒤로 · 앞으로 가기로 왔으면 보던 자리로 (위의 '맨 위로' 뒤에 돌아야 해서 여기 있어요)
-  useEffect(() => { if (r.y !== undefined) restore(r.y) }, [r])
+  // 높이가 아직 정해지지 않았으면 정해진 뒤에 되돌려요. 그사이 사람이 굴렸으면 그대로 둬요
+  useEffect(() => { if (settled && r.y !== undefined && !window.scrollY) restore(r.y) }, [r, settled])
 
   const tab = (to: Lang) => (
     <a key={to} className="lang" data-to={to} href={`/${to}`} aria-current={lang === to ? 'page' : undefined}>
@@ -109,8 +127,11 @@ function Site({ r }: { r: Route }) {
         {lang && <SubNav lang={lang} r={r} />}
       </header>
       <main id="main" className="page" tabIndex={-1}>
+        {data.failed && shown && !lang && <Failed part retry={data.retry} />}
         <Boundary at={`${r.page}/${r.sub}/${r.arg}`}>
           {lost(r) ? <Lost r={r} onFind={() => setFind(true)} />
+            : data.failed && !shown ? <Failed page={!lang} retry={data.retry} />
+            : r.page === 'check' && !shown ? <Loading />
             : lang ? <LangPage lang={lang} r={r} />
             : r.page === 'play' ? <Play r={r} />
             : r.page === 'mine' ? <Mine />

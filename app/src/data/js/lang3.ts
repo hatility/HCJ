@@ -158,7 +158,7 @@ const today = JSON.parse('{"city":"부산","temp":21}');
 const key = 'temp';
 console.log(today.city, today[key]);`,
     tok: ['eval', 'Function'],
-    see: ['json-parse', 'property-access', 'set-timeout', 'scope', 'strict-mode', 'op-comma'],
+    see: ['json-parse', 'property-access', 'set-timeout', 'scope', 'strict-mode', 'op-comma', 'make-calculator'],
     kw: '이벨 이밸 eval new Function 문자열 실행 코드 실행 동적 코드 unsafe-eval CSP 보안 XSS 코드 주입 간접 eval Function 생성자',
     mdn: 'Web/JavaScript/Reference/Global_Objects/eval',
   },
@@ -354,7 +354,7 @@ console.log(jeju('맑음')(18));
 console.log(jeju('비', 21));
 console.log(label('강릉', '눈', -3));`,
     tok: ['curry'],
-    see: ['closure', 'higher-order', 'compose', 'bind', 'function-name-length', 'arrow-function'],
+    see: ['closure', 'higher-order', 'compose', 'bind', 'function-name-length', 'arrow-function', 'idea-partial-application'],
     kw: '커링 currying 커리 curry 부분 적용 partial application 함수 쪼개기 인수 하나씩 함수형 프로그래밍 설정 미리 넣기',
   },
   {
@@ -526,7 +526,7 @@ note.add('우산');
 note.add('지도');
 console.log(note instanceof Note, Object.keys(note));`,
     tok: [],
-    see: ['extends', 'class-expression', 'super', 'object-assign', 'prototype', 'class'],
+    see: ['extends', 'class-expression', 'super', 'object-assign', 'prototype', 'class', 'idea-composition'],
     kw: '믹스인 mixin 믹스 인 다중 상속 기능 섞기 여러 부모 클래스 합성 trait 트레이트 Object.assign prototype 상속 대신',
     mdn: 'Web/JavaScript/Reference/Classes/extends#mix-ins',
   },

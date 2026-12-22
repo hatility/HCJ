@@ -41,7 +41,7 @@ export default [
 </form>`,
     attrs: [['get', '값을 주소 뒤에 ?이름=값 으로 붙여요 (초깃값)'], ['post', '값을 요청 본문에 실어 보내요'], ['dialog', 'dialog 안의 폼에서 보내지 않고 상자를 닫아요']],
     mdn: 'Web/HTML/Element/form#method',
-    see: ['form', 'attr-action', 'attr-enctype', 'attr-formaction', 'dialog', 'js:fetch-options'],
+    see: ['form', 'attr-action', 'attr-enctype', 'attr-formaction', 'dialog', 'js:fetch-options', 'vs-get-post'],
     kw: '메소드 메서드 겟 포스트 GET POST 전송 방식 요청 방식 쿼리 스트링 http',
   },
   {
@@ -213,7 +213,7 @@ export default [
   {
     id: 'attr-label', name: 'label', ko: '보여 줄 이름', cat: 'eattr', lv: 3, kind: 'attr',
     easy: 'option, optgroup, track 태그에서 목록이나 메뉴에 보여 줄 이름을 정해요. 이름표를 붙이는 label 태그와는 다른 속성이에요.',
-    pro: 'option 에 적으면 목록에 내용 대신 label 을 보여 줘요. value 가 없을 때 보내는 값은 label 이 아니라 option 의 글이에요. optgroup 에서는 묶음의 제목이라 꼭 적어야 해요. track 에서는 자막을 고르는 메뉴에 보일 이름이에요. 이름표를 붙이는 label 태그나, 화면 읽기 프로그램에 이름을 알리는 aria-label 과는 다른 것이에요.',
+    pro: 'option 에 적으면 목록에 내용 대신 label 을 보여 줘요. value 가 없을 때 보내는 값은 label 이 아니라 option 의 글이에요. optgroup 에서는 묶음의 제목이에요. 명세로는 첫 자식으로 legend 를 두면 그 글이 제목이 되어 label 을 빼도 돼요. 하지만 파이어폭스는 펼친 목록의 제목을 아직 label 에서만 가져와요. 그러니 legend 를 써도 label 을 함께 적어 둬요. track 에서는 자막을 고르는 메뉴에 보일 이름이에요. 이름표를 붙이는 label 태그나, 화면 낭독기에 이름을 알리는 aria-label 과는 다른 것이에요.',
     tips: ['입력 칸의 이름은 label 속성이 아니라 label 태그로 붙여요.', 'option 의 글을 비우고 label 만 적으면 value 가 없을 때 빈 값이 가요. 이때는 value 를 꼭 적어요.', '자막 track 이 여럿이면 label 을 적어 둬요. 메뉴에서 어느 자막인지 알아보기 쉬워져요.'],
     code: `<label for="city">도시</label>
 <select id="city" name="city">
@@ -321,7 +321,7 @@ export default [
   {
     id: 'attr-popovertarget', name: 'popovertarget · popovertargetaction', ko: '팝오버 여닫는 단추', cat: 'eattr', lv: 3, kind: 'attr',
     easy: 'button 태그에 팝오버의 id 를 적으면 JS 없이도 단추로 팝오버를 열고 닫아요. popovertargetaction 으로 열기만, 닫기만 하게 정할 수도 있어요.',
-    pro: 'button, 그리고 type 이 button, submit, reset, image 인 input 에 적어요. 이어질 요소에는 popover 속성이 있어야 해요. popovertargetaction 의 초깃값은 toggle 이고, show 는 열기만, hide 는 닫기만 해요. 단추가 disabled 이거나 폼 안의 보내기 단추면 팝오버를 다루지 않아요. 이렇게 이으면 팝오버가 열렸는지를 브라우저가 화면 읽기 프로그램에 알려 주기도 해요. JS 에서는 button.popoverTargetElement 로 이어진 요소를 읽고 바꿔요.',
+    pro: 'button, 그리고 type 이 button, submit, reset, image 인 input 에 적어요. 이어질 요소에는 popover 속성이 있어야 해요. popovertargetaction 의 초깃값은 toggle 이고, show 는 열기만, hide 는 닫기만 해요. 단추가 disabled 이거나 폼 안의 보내기 단추면 팝오버를 다루지 않아요. 이렇게 이으면 팝오버가 열렸는지를 브라우저가 화면 낭독기에 알려 주기도 해요. JS 에서는 button.popoverTargetElement 로 이어진 요소를 읽고 바꿔요.',
     tips: ['폼 안의 단추에는 type="button" 을 꼭 적어요. 빼면 보내기 단추가 되어 팝오버가 열리지 않아요.', '이어질 요소에 popover 속성이 없으면 눌러도 아무 일이 없어요.', '여닫기를 번갈아 하려면 popovertargetaction 을 빼요. 초깃값이 toggle 이에요.'],
     code: `<button type="button" popovertarget="weather">날씨 보기</button>
 <button type="button" popovertarget="weather" popovertargetaction="show">

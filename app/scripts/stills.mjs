@@ -14,8 +14,8 @@ const TO = args.find((a) => a.startsWith('--to='))?.slice(5)
 const OUT = fileURLToPath(new URL(`../../사진/${TO ?? version}/`, import.meta.url))
 const SHOTS = [
   ['home', ''], ['html', 'html'], ['html-button', 'html/w/button'], ['html-map', 'html?f=frame'],
-  ['css', 'css'], ['css-radius', 'css/w/border-radius'], ['css-sel', 'css/w/nth-child'], ['css-pro', 'css', 'pro'],
-  ['js', 'js'], ['js-map', 'js/w/array-map'], ['js-event', 'js/w/add-event-listener'],
+  ['css', 'css'], ['css-radius', 'css/w/border-radius'], ['css-sel', 'css/w/nth-child'], ['css-pro', 'css', 'pro'], ['make', 'css?f=make'], ['vs', 'css/w/vs-flex-grid'],
+  ['js', 'js'], ['js-map', 'js/w/array-map'], ['js-event', 'js/w/add-event-listener'], ['msg', 'js/w/msg-cors'],
   ['learn', 'html/learn'], ['learn-1', 'html/learn/1'], ['learn-css', 'css/learn/7'], ['learn-js', 'js/learn/10'], ['level', 'js/level'], ['level-q', 'js/level', 'quiz'],
   ['tools-outline', 'html/tools/outline'], ['tools-color', 'css/tools/color'], ['tools-regex', 'js/tools/regex'],
   ['play', 'play'], ['find', '', 'find'], ['part', 'css?f=layout'], ['mine', 'mine'], ['about', 'about'],
@@ -24,7 +24,9 @@ const SIZES = args.includes('--pc') ? [[1440, 900]] : args.includes('--m') ? [[3
 
 mkdirSync(OUT, { recursive: true })
 // --webkit 이면 사파리 엔진(WebKit)으로 돌려요. 아니면 컴퓨터에 깔린 크롬을 써요 (Playwright 판과 상관없이 늘 돌아요)
-const browser = process.argv.includes('--webkit') ? await webkit.launch() : await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch())
+// 크롬은 실행 창(갇힌 iframe)을 따로 떼어 그리는데, 두 배 화면을 흉내 내면 그 창이 반쪽만 그려져요. 사진을 찍을 때만 떼지 않게 해요
+const opt = { args: ['--disable-features=IsolateSandboxedIframes'] }
+const browser = process.argv.includes('--webkit') ? await webkit.launch() : await chromium.launch({ channel: 'chrome', ...opt }).catch(() => chromium.launch(opt))
 const errors = []
 for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: DARK ? 'dark' : 'light' })
@@ -32,7 +34,7 @@ for (const [w, h] of SIZES) {
     const page = await ctx.newPage()
     page.on('pageerror', (e) => errors.push(`${name}-${w}: ${e.message}`))
     page.on('console', (m) => { if (m.type() === 'error' && !/favicon|ERR_|Failed to load resource/.test(m.text())) errors.push(`${name}-${w} (console): ${m.text()}`) })
-    await page.addInitScript(([level, theme]) => { try { if (!localStorage.getItem('hcj')) localStorage.setItem('hcj', JSON.stringify({ level, theme })) } catch { /* 갇힌 실행 창 안에서는 건너뛰어요 */ } }, [act === 'pro' ? 'pro' : 'easy', DARK ? 'dark' : 'light'])
+    await page.addInitScript(([level, theme]) => { try { localStorage.setItem('hcj', JSON.stringify({ ...JSON.parse(localStorage.getItem('hcj') ?? '{}'), level, theme })) } catch { /* 갇힌 실행 창 안에서는 건너뛰어요 */ } }, [act === 'pro' ? 'pro' : 'easy', DARK ? 'dark' : 'light'])
     await page.goto(BASE + path)
     await page.waitForTimeout(900)
     if (act === 'quiz') { await page.getByRole('button', { name: /시작/ }).click().catch(() => {}); await page.waitForTimeout(300); await page.locator('.pick').first().click().catch(() => {}) }

@@ -18,6 +18,6 @@ Copyright (c) 2026 이명균 (Lee Myunggyun) · hatility (하틸리티) · [MIT 
 | playwright-core | 화면 사진 · 자가 점검 (개발할 때만) | Apache-2.0 |
 | nginx (Docker 이미지) | 배포 | BSD-2-Clause |
 
-사전의 설명은 MDN Web Docs 와 웹 표준 문서를 참고해 쉬운 말로 새로 쓴 글이에요. MDN 의 글을 옮겨 오지 않았고, 항목마다 MDN 문서로 가는 링크를 달았어요.
+사전의 설명은 MDN Web Docs 와 웹 표준 문서를 참고해 쉬운 말로 새로 쓴 글이에요. MDN 의 글을 옮겨 오지 않았고, MDN 에 맞는 문서가 있으면 그 문서로 가는 링크를 달았어요.
 예시 속 도시 · 날씨 · 기온은 연습을 위해 지어낸 값이에요.
 HCJ 는 가입이나 로그인이 없어요. 기록은 쓰는 사람의 브라우저에만 남아요.

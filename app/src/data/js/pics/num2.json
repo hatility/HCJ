@@ -1,0 +1,19 @@
+{
+"": "1qbb0yr",
+"to-precision": {"as":"temp","of":"18.456","do":"temp.toPrecision(3)","to":"'18.5'"},
+"to-string-radix": {"do":"(255).toString(16)","to":"'ff'"},
+"number-is-finite": {"do":"Number.isFinite(18)","to":"true"},
+"number-epsilon": {"do":"Number.EPSILON","to":"2.220446049250313e-16"},
+"floating-point": {"do":"0.1 + 0.2","to":"0.30000000000000004"},
+"math-ceil": {"do":"Math.ceil(3.1)","to":"4"},
+"math-min": {"as":"lows","of":["-3","2","-1","5"],"do":"Math.min(...lows)","to":"-3"},
+"math-sqrt": {"do":"Math.sqrt(9)","to":"3"},
+"math-sign": {"do":"Math.sign(18)","to":"1"},
+"math-hypot": {"do":"Math.hypot(3, 4)","to":"5"},
+"math-log": {"do":"Math.log10(1000)","to":"3"},
+"math-trig": {"do":"Math.sin(toRad(30))","to":"0.49999999999999994"},
+"date-day-of-week": {"as":"trip","of":"2026-12-20","do":"trip.getDay()","to":"0"},
+"date-parse": {"do":"Date.parse('2026-12-20T00:30:00Z')","to":"1797726600000"},
+"date-utc": {"do":"Date.UTC(2026, 11, 20)","to":"1797724800000"},
+"date-timezone": {"as":"local","of":"2026-12-20 09:30","do":"local.getTimezoneOffset()","to":"-540"}
+}

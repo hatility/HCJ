@@ -1,4 +1,4 @@
-// 배우기: JS 를 처음 배우는 사람을 위한 열 단계 (콘솔에 찍기부터 누르면 바뀌게까지)
+// 배우기: JS 를 처음 배우는 사람을 위한 열다섯 단계 (콘솔에 찍기부터 class 켜고 끄기까지)
 import type { Lesson } from '../../types'
 
 export default [
@@ -358,5 +358,243 @@ reset.addEventListener('click', () => {
 });`,
     },
     see: ['js:add-event-listener', 'js:event-click', 'js:event-object', 'html:button'],
+  },
+  {
+    id: 'js-11',
+    title: '객체',
+    goal: '객체에 이름과 값을 짝지어 담고, 꺼내고 바꿀 수 있어요.',
+    body: [
+      "한 가지에 딸린 값 여러 개는 **객체**로 묶어요. `{ city: '제주', temp: 18 }` 처럼 중괄호 안에 이름과 값을 콜론으로 짝지어 적어요. 짝끼리는 쉼표로 나누고, 이 이름을 **속성**이라고 해요.",
+      '값은 `trip.city` 처럼 점 뒤에 속성 이름을 써서 꺼내요. 없는 이름을 꺼내면 오류가 아니라 `undefined` 가 나와요.',
+      '`trip.temp = 21;` 처럼 값을 넣으면 그 속성이 바뀌어요. 아직 없는 이름에 값을 넣으면 새 속성이 생겨요.',
+      '배열은 값을 차례대로 줄 세울 때, 객체는 값마다 이름이 필요할 때 써요. const 로 만든 객체도 배열처럼 안의 값은 바꿀 수 있어요.',
+    ],
+    start: {
+      js: `const trip = { city: '제주', temp: 18 };
+console.log(trip.city);`,
+    },
+    edit: ['js'],
+    steps: [
+      { text: 'trip.city 와 trip.temp 를 이어서 ‘제주 18도’ 처럼 찍어 보세요.', check: '/[.]temp/.test(src.js) && logs.some((l) => /[0-9] *도/.test(l))', hint: "console.log(trip.city + ' ' + trip.temp + '도'); 처럼 써요." },
+      { text: 'trip.temp 에 다른 기온을 넣고, trip 을 통째로 찍어 보세요.', check: "/trip[.]temp *=[^=]/.test(src.js) && logs.some((l) => l.startsWith('{') && /temp['\"]?: *-?[0-9]/.test(l) && !/temp['\"]?: *18[,}]/.test(l))", hint: 'trip.temp = 21; 다음 줄에 console.log(trip); 를 써요.' },
+      { text: 'trip.weather 에 날씨를 넣어 새 속성을 만들고, trip 을 다시 찍어 보세요.', check: "/[.]weather *=[^=]/.test(src.js) && logs.some((l) => l.startsWith('{') && l.includes('weather'))", hint: "trip.weather = '맑음'; 다음 줄에 console.log(trip); 를 써요." },
+    ],
+    answer: {
+      js: `const trip = { city: '제주', temp: 18 };
+console.log(trip.city);
+console.log(trip.city + ' ' + trip.temp + '도');
+
+trip.temp = 21;
+console.log(trip);
+
+trip.weather = '맑음';
+console.log(trip);`,
+    },
+    see: ['js:object-literal', 'js:property-access', 'js:object-reference', 'js:undefined'],
+  },
+  {
+    id: 'js-12',
+    title: '모두 더하기',
+    goal: 'reduce 로 배열의 값을 모두 더하고, filter 와 이어 쓸 수 있어요.',
+    body: [
+      'map 과 filter 는 새 배열을 만들어요. `reduce` 는 배열의 값을 차례로 모아 **값 하나**로 만들어요. 모두 더한 합계를 구할 때 많이 써요.',
+      '`costs.reduce((sum, cost) => sum + cost, 0)` 의 함수는 값을 둘 받아요. sum 은 지금까지 모은 값이고 cost 는 이번 차례의 값이에요. 함수가 돌려준 값이 다음 차례의 sum 이 돼요.',
+      '맨 끝의 `0` 은 sum 의 처음 값이에요. 0 에서 시작해 하나씩 더해 가고, 끝까지 돌면 마지막 sum 을 돌려줘요. 합계를 `costs.length` 로 나누면 평균이에요. 나누기 기호는 `/` 예요.',
+      '메서드는 이어 쓸 수 있어요. `costs.filter(…).reduce(…)` 는 먼저 고르고, 고른 값만 더해요. 객체가 든 배열은 `sum + trip.cost` 처럼 더할 속성을 꺼내서 더해요.',
+    ],
+    start: {
+      js: `const costs = [30000, 12000, 9000];
+const trips = [
+  { city: '부산', cost: 50000 },
+  { city: '제주', cost: 120000 },
+];
+
+const total = costs.reduce((sum, cost) => sum + cost, 0);
+console.log('합계:', total);`,
+    },
+    edit: ['js'],
+    steps: [
+      { text: 'total 을 costs.length 로 나눠 평균 경비를 찍어 보세요.', check: "/[.]length/.test(src.js) && logs.some((l) => l === '17000' || l.endsWith(' 17000'))", hint: "console.log('평균:', total / costs.length); 처럼 써요." },
+      { text: 'filter 로 10000 원이 넘는 값만 고른 뒤, 이어서 reduce 로 더해 찍어 보세요.', check: "/[.]filter *[(]/.test(src.js) && logs.some((l) => l === '42000' || l.endsWith(' 42000'))", hint: 'costs.filter((cost) => cost > 10000) 뒤에 .reduce(…) 를 이어 써요.' },
+      { text: 'trips 에 든 객체의 cost 를 reduce 로 모두 더해 찍어 보세요.', check: "logs.some((l) => l === '170000' || l.endsWith(' 170000'))", hint: 'trips.reduce((sum, trip) => sum + trip.cost, 0) 처럼 써요.' },
+    ],
+    answer: {
+      js: `const costs = [30000, 12000, 9000];
+const trips = [
+  { city: '부산', cost: 50000 },
+  { city: '제주', cost: 120000 },
+];
+
+const total = costs.reduce((sum, cost) => sum + cost, 0);
+console.log('합계:', total);
+console.log('평균:', total / costs.length);
+
+const big = costs
+  .filter((cost) => cost > 10000)
+  .reduce((sum, cost) => sum + cost, 0);
+console.log(big);
+
+const tripTotal = trips.reduce((sum, trip) => sum + trip.cost, 0);
+console.log(tripTotal);`,
+    },
+    see: ['js:array-reduce', 'js:array-filter', 'js:array-length', 'js:property-access'],
+  },
+  {
+    id: 'js-13',
+    title: '적은 값 읽기',
+    goal: '입력 칸에 적은 값을 읽어 화면에 보여 줄 수 있어요.',
+    body: [
+      "입력 칸에 적힌 글자는 `city.value` 로 읽어요. textContent 가 아니라 **value** 예요. 적은 것이 없으면 빈 문자열 `''` 이에요.",
+      "글자를 적을 때마다 `input` 이벤트가 일어나요. `city.addEventListener('input', 함수)` 로 걸어 두면 한 글자 적을 때마다 함수가 불려요.",
+      '값을 읽는 줄은 리스너 함수 **안에** 써요. 밖에서 읽으면 처음에 비어 있던 값만 읽어요.',
+      "value 는 숫자를 적어도 늘 **문자열**이에요. 그래서 `'2' + 1` 은 3 이 아니라 21 이 돼요. 계산하려면 `Number(friends.value)` 로 먼저 숫자로 바꿔요.",
+    ],
+    start: {
+      html: `<label for="city">가고 싶은 도시</label>
+<input id="city">
+<p id="out">도시를 적어 보세요.</p>
+
+<label for="friends">함께 갈 사람 수</label>
+<input id="friends" type="number">
+<p id="people">모두 1명</p>`,
+      js: `const city = document.querySelector('#city');
+const out = document.querySelector('#out');
+
+city.addEventListener('input', () => {
+  console.log(city.value);
+});`,
+    },
+    edit: ['js'],
+    steps: [
+      { text: '도시를 적을 때마다 out 에 ‘제주 여행’ 처럼 적은 값을 보여 주세요.', check: "(type('#city', '강릉'), await wait(50), text('#out').includes('강릉'))", hint: "리스너 안에 out.textContent = city.value + ' 여행'; 을 써요." },
+      { text: '#friends 칸과 #people 문단을 찾고, 수를 적을 때마다 people 의 글자가 바뀌게 해 보세요.', check: "(type('#friends', '5'), await wait(50), text('#people') !== '모두 1명' && /[0-9]/.test(text('#people')))", hint: "friends.addEventListener('input', () => { … }); 안에서 people.textContent 를 바꿔요." },
+      { text: '적은 수를 Number 로 바꾼 뒤 나까지 1 을 더해 ‘모두 3명’ 처럼 보여 주세요.', check: "(type('#friends', '2'), await wait(50), /(^|[^0-9])3([^0-9]|$)/.test(text('#people')))", hint: 'const count = Number(friends.value) + 1; 처럼 써요. Number 가 없으면 21 이 돼요.' },
+    ],
+    answer: {
+      js: `const city = document.querySelector('#city');
+const out = document.querySelector('#out');
+
+city.addEventListener('input', () => {
+  console.log(city.value);
+  out.textContent = city.value + ' 여행';
+});
+
+const friends = document.querySelector('#friends');
+const people = document.querySelector('#people');
+
+friends.addEventListener('input', () => {
+  const count = Number(friends.value) + 1;
+  people.textContent = '모두 ' + count + '명';
+});`,
+    },
+    see: ['js:input-value', 'js:event-input', 'js:number-convert', 'html:input', 'html:label'],
+  },
+  {
+    id: 'js-14',
+    title: '새 요소 만들어 붙이기',
+    goal: 'createElement 와 append 로 화면에 새 요소를 더할 수 있어요.',
+    body: [
+      "지금까지는 HTML 에 있던 요소를 바꿨어요. JS 로 **새 요소**를 만들 수도 있어요. `document.createElement('li')` 는 빈 li 요소를 하나 만들어요.",
+      '만들기만 한 요소는 아직 화면에 없어요. `item.textContent` 로 글자를 넣고, `list.append(item)` 으로 list 안의 맨 끝에 붙여야 보여요.',
+      '여러 개를 붙일 때는 배열과 `for...of` 를 함께 써요. 한 번 돌 때마다 새 요소를 하나 만들어 붙여요.',
+      '단추의 리스너 안에서 요소를 만들면 누를 때마다 하나씩 늘어요. 리스너 밖에서 한 번만 만들면 같은 요소를 다시 붙이는 것이라 늘지 않아요.',
+    ],
+    start: {
+      html: `<h1>준비물</h1>
+<ul id="list">
+  <li>우산</li>
+</ul>
+<button id="add">물병 담기</button>`,
+      js: `const list = document.querySelector('#list');
+const more = ['지도', '모자'];
+
+const item = document.createElement('li');
+item.textContent = '충전기';`,
+    },
+    edit: ['js'],
+    steps: [
+      { text: 'list.append(item) 으로 만들어 둔 li 를 목록에 붙여 보세요.', check: "$$('#list li').length >= 2", hint: '맨 아래에 list.append(item); 을 써요.' },
+      { text: 'for...of 로 more 의 값마다 li 를 새로 만들어 목록에 붙여 보세요.', check: "['지도', '모자'].every((t) => $$('#list li').some((li) => text(li) === t))", hint: '반복 안에서 createElement, textContent, append 를 차례로 써요.' },
+      { text: '#add 단추를 누를 때마다 ‘물병’ li 를 새로 만들어 붙여 보세요.', check: "((n) => (click('#add'), click('#add'), $$('#list li').length >= n + 2))($$('#list li').length)", hint: 'createElement 를 리스너 함수 안에 써야 누를 때마다 늘어요.' },
+    ],
+    answer: {
+      js: `const list = document.querySelector('#list');
+const more = ['지도', '모자'];
+
+const item = document.createElement('li');
+item.textContent = '충전기';
+list.append(item);
+
+for (const name of more) {
+  const li = document.createElement('li');
+  li.textContent = name;
+  list.append(li);
+}
+
+const add = document.querySelector('#add');
+
+add.addEventListener('click', () => {
+  const li = document.createElement('li');
+  li.textContent = '물병';
+  list.append(li);
+});`,
+    },
+    see: ['js:create-element', 'js:append', 'js:text-content', 'js:for-of', 'html:li'],
+  },
+  {
+    id: 'js-15',
+    title: 'class 켜고 끄기',
+    goal: 'classList 로 class 를 붙이고 떼어 모양을 바꿀 수 있어요.',
+    body: [
+      '모양은 CSS 가 정하고, JS 는 **class 를 붙였다 뗐다** 하며 모양을 바꿔요. 이 단계의 CSS 에는 card 에 night 가 붙으면 어두워지는 규칙이 미리 적혀 있어요.',
+      "`card.classList.add('night')` 는 class 를 붙이고, `card.classList.remove('night')` 는 떼요. 선택자가 아니라 이름이라서 앞에 점을 찍지 않아요.",
+      "`card.classList.toggle('night')` 는 없으면 붙이고 있으면 떼요. 단추 하나로 켜고 끌 때 써요.",
+      "`card.classList.contains('night')` 는 지금 붙어 있는지를 참, 거짓으로 알려 줘요. if 의 조건에 넣으면 붙어 있을 때와 아닐 때 다른 일을 할 수 있어요.",
+    ],
+    start: {
+      html: `<div id="card">
+  <h1>제주 여행</h1>
+  <p>오늘의 날씨: 맑음</p>
+</div>
+<button id="btn">밤으로</button>`,
+      css: `#card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #dbe1ff;
+}
+
+#card.night {
+  color: #ffffff;
+  background: #1f2a5c;
+}`,
+      js: `const card = document.querySelector('#card');
+const btn = document.querySelector('#btn');
+
+btn.addEventListener('click', () => {
+  console.log('눌렀어요');
+});`,
+    },
+    edit: ['js'],
+    steps: [
+      { text: '단추를 누르면 card 에 night class 가 붙게 해 보세요.', check: "(click('#btn'), $('#card').classList.contains('night'))", hint: "리스너 안에 card.classList.add('night'); 를 써요." },
+      { text: 'add 를 toggle 로 바꿔서, 누를 때마다 붙었다 떼어졌다 하게 해 보세요.', check: "[0, 1].every(() => { const was = $('#card').classList.contains('night'); click('#btn'); return was !== $('#card').classList.contains('night'); })", hint: "card.classList.toggle('night'); 로 고쳐요." },
+      { text: 'night 가 붙어 있으면 단추의 글자를 ‘낮으로’, 아니면 ‘밤으로’ 로 바꿔 보세요.', check: "((was) => (click('#btn'), was !== text('#btn') && text('#btn').includes($('#card').classList.contains('night') ? '낮' : '밤')))(text('#btn'))", hint: "toggle 아래에 if (card.classList.contains('night')) { … } else { … } 를 써요." },
+    ],
+    answer: {
+      js: `const card = document.querySelector('#card');
+const btn = document.querySelector('#btn');
+
+btn.addEventListener('click', () => {
+  console.log('눌렀어요');
+  card.classList.toggle('night');
+
+  if (card.classList.contains('night')) {
+    btn.textContent = '낮으로';
+  } else {
+    btn.textContent = '밤으로';
+  }
+});`,
+    },
+    see: ['js:class-list', 'js:event-click', 'js:if', 'css:sel-class', 'html:attr-class'],
   },
 ] satisfies Lesson[]

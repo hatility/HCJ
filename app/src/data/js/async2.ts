@@ -27,7 +27,7 @@ function getTemp(city) {
 }
 getTemp('부산').then((temp) => console.log('부산', temp));
 getTemp('제주').then((temp) => console.log('제주', temp));`,
-    see: ['promise', 'promise-then', 'promise-with-resolvers', 'async-function', 'microtask'],
+    see: ['promise', 'promise-then', 'promise-with-resolvers', 'async-function', 'microtask', 'promise-try'],
     kw: '프로미스 만들기 이행된 프로미스 거부된 프로미스 resolve reject thenable 감싸기 즉시 프로미스',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Promise/resolve',
   },
@@ -182,14 +182,14 @@ record('서울');
 record('부산');
 record('제주');
 console.log('동기 코드 끝');`,
-    see: ['microtask', 'event-loop', 'promise-then', 'set-timeout', 'global-error'],
+    see: ['microtask', 'event-loop', 'promise-then', 'set-timeout', 'global-error', 'vs-micro-macro'],
     kw: '마이크로태스크 큐 작업 예약 모아서 처리 한 번에 처리 배치 batch 다음 차례 큐마이크로태스크',
     mdn: 'Web/API/Window/queueMicrotask',
   },
   {
     id: 'fetch-error', name: 'fetch 오류 다루기', ko: '요청 실패 알아채기', cat: 'async', lv: 2, kind: 'idea', tok: ['ok'],
     easy: 'fetch 는 서버가 404 나 500 같은 오류 응답을 보내도 실패로 치지 않아요. response.ok 를 보고 직접 오류를 던져야 catch 로 잡을 수 있어요.',
-    pro: '응답이 오기만 하면 상태가 404 여도 이행하니, response.ok(상태가 200~299)나 status 를 보고 나눠요. fetch 가 거부되는 것은 네트워크가 끊기거나, CORS 로 막히거나, 주소가 잘못돼 요청을 못 했을 때이고 이때는 TypeError 예요. 본문이 JSON 이 아니면 json() 이 SyntaxError 로 거부돼요. 취소하면 AbortError, AbortSignal.timeout() 의 시간이 지나면 TimeoutError 예요. err.name 으로 나눠 알맞은 말을 보여 줘요.',
+    pro: '응답이 오기만 하면 상태가 404 여도 이행하니, response.ok(상태가 200~299)나 status 를 보고 나눠요. fetch 가 거부되는 것은 네트워크가 끊기거나, CORS 로 막히거나, 주소가 잘못돼 요청을 못 했을 때이고 이때는 TypeError 예요. 본문이 JSON 이 아니면 json() 이 SyntaxError 로 거부돼요. 취소하면 AbortError, AbortSignal.timeout() 의 시간이 지나면 TimeoutError 예요. 사파리는 이때도 AbortError 라서, 시간 때문인지는 signal.reason.name 으로 봐요.',
     tips: [
       '오류 응답의 본문에도 까닭이 적혀 있곤 해요. 던지기 전에 text() 로 읽어 두면 원인을 찾기 쉬워요.',
       '응답이 너무 늦을 때를 위해 signal: AbortSignal.timeout(5000) 처럼 시간 제한도 함께 걸어요.',
@@ -214,14 +214,14 @@ async function main() {
   await show(fetch('data:text/html,<h1>점검 중</h1>'));
 }
 main();`,
-    see: ['fetch', 'response-json', 'async-error', 'abort-signal-timeout', 'try-catch', 'error-types'],
+    see: ['fetch', 'response-json', 'async-error', 'abort-signal-timeout', 'try-catch', 'error-types', 'msg-failed-fetch', 'msg-cors'],
     kw: 'fetch 에러 처리 response.ok status 상태 코드 404 500 네트워크 오류 Failed to fetch 요청 실패 HTTP 오류',
     mdn: 'Web/API/Response/ok',
   },
   {
     id: 'abort-signal-timeout', name: 'AbortSignal.timeout()', ko: '시간 제한 걸기', cat: 'async', lv: 3, kind: 'method', since: 2024, tok: ['AbortSignal', 'timeout'],
     easy: '정한 시간이 지나면 저절로 취소되는 신호(signal)를 만들어요. fetch 에 넘기면 응답이 너무 늦을 때 요청을 끊어요.',
-    pro: 'AbortSignal.timeout(ms) 은 ms 가 지나면 TimeoutError 를 까닭으로 취소되는 signal 을 돌려줘요. 사용자가 abort() 로 취소한 것은 AbortError 라서 err.name 으로 둘을 가를 수 있어요. AbortSignal.any([a, b]) 는 넣은 signal 가운데 하나라도 취소되면 함께 취소되는 signal 을 만들어요. 취소 단추와 시간 제한을 한 요청에 같이 걸 때 써요. 한 번 취소된 signal 은 되돌릴 수 없어서 요청마다 새로 만들어요.',
+    pro: 'AbortSignal.timeout(ms) 은 ms 가 지나면 TimeoutError 를 까닭으로 취소되는 signal 을 돌려줘요. 사용자가 abort() 로 취소하면 까닭이 AbortError 라서 signal.reason.name 으로 둘을 갈라요. 사파리의 fetch 는 어느 쪽이든 AbortError 를 던져서 err.name 만으로는 못 갈라요. AbortSignal.any([a, b]) 는 넣은 signal 가운데 하나라도 취소되면 함께 취소되는 signal 을 만들어요. 취소 단추와 시간 제한을 한 요청에 같이 걸 때 써요. 한 번 취소된 signal 은 되돌릴 수 없어서 요청마다 새로 만들어요.',
     tips: [
       '시간 제한만 걸 때는 AbortController 를 만들 필요가 없어요. signal: AbortSignal.timeout(5000) 이면 돼요.',
       '취소된 까닭은 signal.reason 에 남아요. reason.name 이 TimeoutError 인지 보고 알맞은 말을 보여 줘요.',
@@ -490,7 +490,7 @@ document.querySelector('#crash').addEventListener('click', () => {
 document.querySelector('#reject').addEventListener('click', () => {
   Promise.reject(new Error('날씨를 받지 못했어요'));
 });`,
-    see: ['event-error', 'try-catch', 'promise-then', 'error-stack', 'async-error', 'add-event-listener', 'report-error'],
+    see: ['event-error', 'try-catch', 'promise-then', 'error-stack', 'async-error', 'msg-script-error', 'report-error', 'msg-uncaught-promise'],
     kw: '전역 오류 처리 global error handler window.onerror 잡히지 않은 오류 Uncaught 오류 기록 로깅 Script error rejectionhandled',
     mdn: 'Web/API/Window/unhandledrejection_event',
   },

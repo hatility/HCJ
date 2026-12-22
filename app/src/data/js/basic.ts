@@ -62,7 +62,7 @@ console.log(score);
 
 let name;
 console.log(name);`,
-    see: ['const', 'var', 'scope', 'hoisting', 'op-assign'],
+    see: ['const', 'var', 'scope', 'hoisting', 'op-assign', 'msg-already-declared'],
     kw: '변수 선언 만들기 variable 렛',
     mdn: 'Web/JavaScript/Reference/Statements/let',
   },
@@ -188,7 +188,7 @@ trip.days = undefined;
 console.log(trip.days, 'days' in trip);
 console.log(undefined == null, undefined === null);`,
     tok: ['undefined'],
-    see: ['null', 'let', 'typeof', 'op-nullish', 'op-in', 'return'],
+    see: ['null', 'let', 'typeof', 'op-nullish', 'op-in', 'return', 'op-void'],
     kw: '언디파인드 정의되지 않음 값 없음 빈 값 void',
     mdn: 'Web/JavaScript/Reference/Global_Objects/undefined',
   },
@@ -209,7 +209,7 @@ console.log(items.includes('우산'));
 
 console.log(Boolean('false'), Boolean(''));
 console.log(typeof true);`,
-    tok: ['true', 'false'],
+    tok: ['true', 'false', 'Boolean'],
     see: ['truthy-falsy', 'op-compare', 'op-logical', 'if', 'op-ternary', 'types'],
     kw: '불리언 불린 논리값 bool 맞다 틀리다 참 거짓',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Boolean',
@@ -230,12 +230,12 @@ console.log('첫 줄\\n둘째 줄');
 console.log(city.length, city[0]);
 console.log('3' + 1);`,
     see: ['template-literal', 'string-length', 'string-index', 'string-escape', 'op-string-concat', 'types'],
-    kw: '스트링 string 따옴표 큰따옴표 작은따옴표 텍스트 이스케이프 역슬래시',
+    kw: '스트링 string 따옴표 큰따옴표 작은따옴표 텍스트 이스케이프 역슬래시 " \'',
     mdn: 'Web/JavaScript/Reference/Lexical_grammar#string_literals',
   },
   {
     id: 'template-literal', name: '`템플릿 ${}`', ko: '값을 끼워 넣는 글자', cat: 'basic', lv: 1, kind: 'syntax',
-    easy: '백틱(`)으로 감싼 문자열이에요. 안에 ${ } 를 쓰면 변수나 계산 결과를 그 자리에 끼워 넣을 수 있고, 줄도 그대로 바꿀 수 있어요.',
+    easy: '백틱(`)으로 감싼 문자열이에요. 템플릿 리터럴이라고 해요. 안에 ${ } 를 쓰면 변수나 계산 결과를 그 자리에 끼워 넣을 수 있고, 줄도 그대로 바꿀 수 있어요.',
     pro: '${ } 안에는 어떤 식이든 쓸 수 있고, 결과는 문자열로 바뀌어 들어가요. 적은 줄바꿈과 들여쓰기도 그대로 남아요. 함수 이름을 앞에 붙인 태그드 템플릿(tag`…`)은 글자 조각과 값을 따로 받아 직접 엮어요. 백틱이나 ${ 를 글자로 쓰려면 앞에 역슬래시를 붙여요.',
     tips: ['여러 줄로 쓰면 들여쓴 빈칸까지 문자열에 들어가요.', '객체를 넣으면 [object Object] 가 나와요. JSON.stringify() 로 바꿔서 넣어요.', '사용자가 적은 글을 끼워 innerHTML 에 넣으면 위험해요. 글자만 넣을 때는 textContent 를 써요.'],
     sig: '`글자 ${식} 글자`',
@@ -384,7 +384,7 @@ const temp = 18;
 const Temp = -3;
 const $total = 5, _secret = 7;
 console.log(temp, Temp, $total, _secret);`,
-    see: ['let', 'const', 'function', 'class', 'boolean', 'comment'],
+    see: ['let', 'const', 'function', 'class', 'boolean', 'comment', 'reserved-words'],
     kw: '네이밍 변수명 함수명 카멜케이스 camelCase 파스칼 PascalCase 상수대문자 예약어 식별자',
     mdn: 'Glossary/Identifier',
   },
@@ -404,8 +404,8 @@ console.log(0.1 + 0.2);
 console.log(10 / 0, 0 / 0);
 console.log(-7 % 3);`,
     tok: ['+', '-', '*', '/', '%', '**'],
-    see: ['op-assign', 'op-increment', 'op-precedence', 'number-type', 'math-round', 'op-string-concat', 'op-unary'],
-    kw: '더하기 빼기 곱하기 나누기 나머지 거듭제곱 제곱 사칙연산 산술 연산자 모듈로',
+    see: ['op-assign', 'op-increment', 'op-precedence', 'number-type', 'math-round', 'op-string-concat', 'op-unary', 'make-fizzbuzz'],
+    kw: '더하기 빼기 곱하기 나누기 나머지 거듭제곱 제곱 사칙연산 산술 연산자 모듈로 * /',
     mdn: 'Web/JavaScript/Guide/Expressions_and_operators#arithmetic_operators',
   },
   {
@@ -429,7 +429,7 @@ let msg = '오늘의';
 msg += ' 날씨';
 console.log(msg);`,
     tok: ['+'],
-    see: ['op-arithmetic', 'template-literal', 'type-conversion', 'string-literal', 'array-join', 'to-primitive'],
+    see: ['op-arithmetic', 'template-literal', 'type-conversion', 'string-literal', 'array-join', 'to-primitive', 'string-concat'],
     kw: '문자열연결 합치기 이어 붙이기 concat 붙이기 문자열 더하기',
     mdn: 'Web/JavaScript/Reference/Operators/Addition',
   },
@@ -454,7 +454,7 @@ let msg = '짐 싸기';
 msg += ' 완료';
 console.log(msg);`,
     tok: ['=', '+=', '-=', '*=', '/=', '%=', '**='],
-    see: ['let', 'const', 'op-arithmetic', 'op-increment', 'op-logical-assign', 'op-equality'],
+    see: ['let', 'const', 'op-arithmetic', 'op-increment', 'op-logical-assign', 'op-equality', 'msg-invalid-left'],
     kw: '대입 할당 넣기 복합 대입 등호 assignment 값 바꾸기',
     mdn: 'Web/JavaScript/Reference/Operators/Assignment',
   },
@@ -479,7 +479,7 @@ let b = 5;
 console.log(++b);
 console.log(b);`,
     tok: ['++', '--'],
-    see: ['op-assign', 'op-arithmetic', 'for', 'while', 'const'],
+    see: ['op-assign', 'op-arithmetic', 'for', 'while', 'const', 'vs-prefix-postfix'],
     kw: '증가 감소 증감 연산자 1 더하기 카운트 플러스플러스 increment decrement',
     mdn: 'Web/JavaScript/Reference/Operators/Increment',
   },
@@ -523,7 +523,7 @@ console.log(a === b, a === a);
 console.log(NaN === NaN, Number.isNaN(NaN));`,
     tok: ['===', '!==', '==', '!='],
     see: ['op-compare', 'type-conversion', 'null', 'object-reference', 'number-is-nan', 'if'],
-    kw: '같다 다르다 비교 동등 일치 엄격 비교 이퀄 등호 세 개 equal',
+    kw: '같다 다르다 비교 동등 일치 엄격 비교 이퀄 등호 세 개 equal ==',
     mdn: 'Web/JavaScript/Reference/Operators/Strict_equality',
   },
   {
@@ -613,7 +613,7 @@ const advice = rain >= 60 ? '우산' : rain >= 30 ? '접이식 우산' : '없음
 console.log(advice);`,
     tok: ['?', ':'],
     see: ['if', 'truthy-falsy', 'op-logical', 'template-literal', 'switch'],
-    kw: '삼항 연산자 조건 연산자 물음표 콜론 한 줄 if ternary',
+    kw: '삼항 연산자 조건 연산자 물음표 콜론 ?: 한 줄 if ternary',
     mdn: 'Web/JavaScript/Reference/Operators/Conditional_operator',
   },
   {
@@ -710,7 +710,7 @@ function show({ city, temp = 0 }) {
 }
 show(today);
 show({ city: '전주' });`,
-    see: ['destructuring-array', 'object-literal', 'property-shorthand', 'op-rest', 'default-parameters', 'parameters'],
+    see: ['destructuring-array', 'object-literal', 'property-shorthand', 'op-rest', 'default-parameters', 'parameters', 'make-pick'],
     kw: '구조 분해 할당 디스트럭처링 비구조화 destructuring 객체 풀기 속성 꺼내기 이름 바꾸기 별칭',
     mdn: 'Web/JavaScript/Reference/Operators/Destructuring#object_destructuring',
   },
@@ -733,7 +733,7 @@ const items = ['우산', '지도'];
 console.log(0 in items, 5 in items);
 console.log('우산' in items, items.includes('우산'));`,
     tok: ['in'],
-    see: ['object-has-own', 'op-delete', 'for-in', 'array-includes', 'prototype', 'undefined'],
+    see: ['object-has-own', 'op-delete', 'for-in', 'array-includes', 'prototype', 'undefined', 'msg-in-operator'],
     kw: '속성 확인 키 확인 존재 여부 hasOwnProperty 있는지',
     mdn: 'Web/JavaScript/Reference/Operators/in',
   },

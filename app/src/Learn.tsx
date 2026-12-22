@@ -29,7 +29,7 @@ function LessonList({ lang }: { lang: Lang }) {
       <div className="learn-hero">
         <div>
           <h2>{LANG_NAME[lang]} 처음 배우기</h2>
-          <p>한 단계에 5분쯤 걸려요. 설명을 읽고 편집기에서 직접 고치면 할 일마다 체크가 켜져요.</p>
+          <p>한 단계에 5분쯤 걸려요. 설명을 읽고 편집기에서 직접 고치면 할&nbsp;일마다 체크가&nbsp;켜져요.</p>
           <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={lessons.length} aria-valuenow={doneN} aria-label="끝낸 단계"><i style={{ width: `${(doneN / lessons.length) * 100}%` }} /></div>
           <p className="muted">{doneN === lessons.length ? `${lessons.length}단계를 모두 끝냈어요.` : `${lessons.length}단계 가운데 ${doneN}단계를 끝냈어요.`}</p>
         </div>
@@ -50,7 +50,7 @@ function LessonList({ lang }: { lang: Lang }) {
           )
         })}
       </ol>
-      <p className="note">다 끝냈다면 <a className="link" href={`/${lang}/level`}>수준 알아보기</a>로 어디까지 왔는지 확인해 보세요.</p>
+      <p className="note">다 끝냈다면 <a className="link" href={`/${lang}/level`}>수준 알아보기</a>로 어디까지 왔는지 확인해&nbsp;보세요.</p>
     </div>
   )
 }
@@ -110,7 +110,7 @@ function LessonView({ lang, lesson, i, total }: { lang: Lang; lesson: Lesson; i:
           return (
             <li key={k} className={cx('step', ok === true && 'ok', ok === false && 'no')}>
               <span className="step-mark" aria-hidden>{ok ? <Check size={14} /> : k + 1}</span>
-              <span><Rich text={s.text} />{ok === false && hint && s.hint && <small className="step-hint"><Lightbulb size={13} aria-hidden /> <Prose text={s.hint} /></small>}</span>
+              <span><Rich text={s.text} />{!ok && hint && s.hint && <small className="step-hint"><Lightbulb size={13} aria-hidden /><span><Prose text={s.hint} /></span></small>}</span>
               <span className="sr">{ok ? '맞았어요' : ok === false ? '아직이에요' : ''}</span>
             </li>
           )

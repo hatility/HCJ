@@ -160,7 +160,7 @@ for (const [city, temp] of Object.entries(temps)) {
 const warm = Object.entries(temps).filter(([, temp]) => temp >= 20);
 console.log(warm);
 console.log(new Map(pairs).get('제주'));`,
-    see: ['object-from-entries', 'object-keys', 'object-values', 'for-of', 'destructuring-array', 'map'],
+    see: ['object-from-entries', 'object-keys', 'object-values', 'for-of', 'destructuring-array', 'map', 'msg-null-to-object'],
     kw: '키 값 짝 쌍 엔트리 entries 객체 순회 객체 반복 배열로 바꾸기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Object/entries',
   },
@@ -232,7 +232,7 @@ function strictWrite() {
   config.unit = '화씨';
 }
 try { strictWrite(); } catch (e) { console.log(e.name); }`,
-    see: ['const', 'object-define-property', 'object-reference', 'strict-mode', 'op-delete', 'object-assign', 'object-is-frozen'],
+    see: ['const', 'object-define-property', 'object-reference', 'strict-mode', 'op-delete', 'object-assign', 'object-is-frozen', 'msg-read-only'],
     kw: '동결 얼리기 불변 immutable 읽기 전용 수정 금지 상수 객체 freeze isFrozen seal',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Object/freeze',
   },
@@ -303,7 +303,7 @@ const bySky = Object.groupBy(trips, (trip) => trip.sky);
 console.log(bySky['맑음'].map((trip) => trip.city));
 console.log(bySky['눈'] ?? []);
 console.log(Object.getPrototypeOf(bySky));`,
-    see: ['array-reduce', 'array-filter', 'map', 'object-has-own', 'object-entries'],
+    see: ['array-reduce', 'array-filter', 'map', 'object-has-own', 'object-entries', 'make-group', 'make-key-by'],
     kw: '그룹 묶기 분류 나누기 groupBy 그룹화 그룹별 Map.groupBy 모으기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Object/groupBy',
   },
@@ -328,7 +328,7 @@ console.log(weather.celsius);
 console.log(weather);
 console.log(JSON.stringify(weather));`,
     tok: ['get', 'set'],
-    see: ['class-getter', 'object-define-property', 'method', 'this', 'json-stringify', 'private-fields'],
+    see: ['class-getter', 'object-define-property', 'method', 'this', 'json-stringify', 'private-fields', 'msg-getter-only'],
     kw: '게터 세터 getter setter 접근자 계산된 속성 읽기 전용 accessor',
     mdn: 'Web/JavaScript/Reference/Functions/get',
   },
@@ -382,7 +382,7 @@ try {
   console.log(e.name);
 }`,
     tok: ['structuredClone'],
-    see: ['object-reference', 'op-spread', 'object-assign', 'json-stringify', 'json-parse', 'array-copy'],
+    see: ['object-reference', 'op-spread', 'object-assign', 'json-stringify', 'json-parse', 'array-copy', 'msg-not-cloneable'],
     kw: '깊은 복사 deep copy 깊은복사 복제 clone 객체 복사 사본',
     mdn: 'Web/API/Window/structuredClone',
   },
@@ -406,7 +406,7 @@ console.log(JSON.stringify(trip, ['city', 'days']));
 console.log(JSON.stringify({ city: '서울', temp: 18 }, null, 2));
 console.log(JSON.stringify(new Map([['서울', 18]])));`,
     tok: ['stringify'],
-    see: ['json-parse', 'local-storage', 'fetch-options', 'structured-clone', 'object-define-property', 'date-to-iso-string', 'to-json', 'json-raw-json'],
+    see: ['json-parse', 'local-storage', 'fetch-options', 'structured-clone', 'msg-bigint-json', 'date-to-iso-string', 'to-json', 'json-raw-json'],
     kw: 'JSON 제이슨 문자열 변환 직렬화 serialize 저장 보내기 들여쓰기 예쁘게 출력 stringify',
     mdn: 'Web/JavaScript/Reference/Global_Objects/JSON/stringify',
   },
@@ -491,7 +491,7 @@ const trip = { city: '강릉' };
 const memos = new Map([[trip, '바다 보기']]);
 console.log(memos.get(trip), memos.get({ city: '강릉' }));`,
     tok: ['Map'],
-    see: ['set', 'weak-map', 'object-literal', 'object-entries', 'object-from-entries', 'for-of', 'map-vs-object', 'map-get-or-insert'],
+    see: ['map-set', 'map-iterate', 'map-vs-object', 'map-get-or-insert', 'set', 'weak-map', 'object-from-entries', 'object-entries'],
     kw: '맵 딕셔너리 해시맵 hashmap 사전 키 값저장 짝 연관 배열 set get has size',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Map',
   },
@@ -517,7 +517,7 @@ for (const city of visited) {
   console.log(city);
 }`,
     tok: ['Set'],
-    see: ['set-operations', 'map', 'array-includes', 'array-from', 'weak-map', 'op-spread'],
+    see: ['set-operations', 'map', 'array-includes', 'array-from', 'weak-map', 'op-spread', 'set-add'],
     kw: '셋 집합 중복 제거 겹친 값 빼기 유일 unique 중복 없이 add has size',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Set',
   },
@@ -544,7 +544,7 @@ console.log(packed.has(umbrella), packed.has({ name: '우산' }));
 
 try { visits.set('부산', 1); } catch (e) { console.log(e.name); }`,
     tok: ['WeakMap', 'WeakSet'],
-    see: ['weak-set', 'map', 'set', 'object-reference', 'symbol', 'private-fields', 'map-get-or-insert'],
+    see: ['weak-set', 'map', 'set', 'object-reference', 'symbol', 'private-fields', 'map-get-or-insert', 'idea-garbage-collection'],
     kw: '위크맵 위크셋 약한 참조 weak reference 가비지 컬렉션 GC 메모리 누수 객체 키 캐시',
     mdn: 'Web/JavaScript/Reference/Global_Objects/WeakMap',
   },
@@ -592,8 +592,8 @@ console.log(mine.symmetricDifference(yours));
 console.log(new Set(['부산']).isSubsetOf(mine));
 console.log(mine.isDisjointFrom(new Set(['전주'])));
 console.log(mine);`,
-    tok: ['union', 'intersection', 'difference', 'symmetricDifference', 'isSubsetOf', 'isSupersetOf', 'isDisjointFrom'],
-    see: ['set', 'map', 'array-filter', 'array-includes'],
+    tok: [],
+    see: ['set', 'map', 'array-filter', 'array-includes', 'set-union', 'set-intersection', 'set-difference', 'set-symmetric-difference'],
     kw: '집합 연산 합집합 교집합 차집합 대칭차집합 부분집합 union intersection difference 겹치는 것 공통',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Set/union',
   },

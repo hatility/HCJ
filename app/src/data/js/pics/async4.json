@@ -1,0 +1,4 @@
+{
+"": "e7zxrt",
+"promise-finally": {"do":"getTemp(city).then(…).catch(…).finally(…)"}
+}

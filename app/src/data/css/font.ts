@@ -33,8 +33,8 @@ export default [
     tips: ['맨 끝에는 sans-serif 나 serif 같은 일반 이름을 꼭 적어요. 앞의 글꼴이 하나도 없을 때 쓰여요.', "일반 이름에 따옴표를 붙이면 그런 이름의 글꼴을 찾아요. 'serif' 가 아니라 serif 로 적어요.", '보는 사람의 기기에 없는 글꼴은 나오지 않아요. 꼭 보여야 하면 @font-face 로 글꼴 파일을 불러와요.'],
     demo: { html: MIX, css: MIX_CSS, vals: [['serif', '삐침이 있는 글꼴 (명조 계열)'], ['monospace', '글자 너비가 모두 같은 글꼴'], ['cursive', '손으로 쓴 듯한 글꼴'], ["'없는 글꼴', Georgia, serif", '없는 글꼴은 건너뛰고 다음 것으로'], ['sans-serif', '삐침이 없는 글꼴 (고딕 계열)'], ['system-ui', '기기의 화면 글꼴']] },
     syntax: '[ <family-name> | <generic-family> ]#', init: '브라우저마다 다름', inh: true, anim: false,
-    see: ['font', 'font-size', 'font-weight', 'font-style', 'at-font-face', 'line-height'],
-    kw: '폰트 서체 글씨체 고딕 명조 폰트 패밀리 웹폰트',
+    see: ['font', 'font-size', 'font-weight', 'font-style', 'at-font-face', 'line-height', 'font-system-ui', 'font-cursive'],
+    kw: '폰트 서체 글씨체 고딕 명조 폰트 패밀리 웹폰트 구글 폰트',
   },
   {
     id: 'font-size', name: 'font-size', ko: '글자 크기', cat: 'font', lv: 1, kind: 'prop',
@@ -43,7 +43,7 @@ export default [
     tips: ['본문 크기는 rem 으로 적어요. 사용자가 브라우저에서 키워 둔 기본 글자 크기를 따라가요.', 'em 은 겹칠수록 곱해져요. 목록 안의 목록처럼 겹치는 곳에서는 rem 이 편해요.', '아이폰 사파리는 입력 칸의 글자가 16픽셀보다 작으면 누를 때 화면을 확대해요.'],
     demo: { on: 'text', html: '<p class="box">내일은 비가 와요.</p>', vals: [['28px', '28픽셀로 못 박기'], ['1.25rem', '바탕 글자 크기의 1.25배'], ['0.8em', '부모 글자 크기의 0.8배'], ['x-large', '크기 이름으로. medium 의 1.5배'], ['medium', '브라우저의 기본 크기 (초깃값)']] },
     syntax: '<absolute-size> | <relative-size> | <length-percentage [0,∞]> | math', init: 'medium', inh: true, anim: true,
-    see: ['unit-rem', 'unit-em', 'unit-px', 'line-height', 'fn-clamp', 'font'],
+    see: ['unit-rem', 'unit-em', 'unit-px', 'line-height', 'fn-clamp', 'font', 'text-size-adjust'],
     kw: '폰트 사이즈 글씨 크기 크게 작게 글자 키우기',
   },
   {
@@ -59,7 +59,7 @@ export default [
   {
     id: 'font-style', name: 'font-style', ko: '글자 기울이기', cat: 'font', lv: 2, kind: 'prop',
     easy: '글자를 비스듬히 기울여요. italic 을 주면 기울고 normal 을 주면 똑바로 서요.',
-    pro: 'italic 은 글꼴에 따로 들어 있는 기울인 꼴을 쓰고, oblique 는 똑바로 선 꼴을 비스듬히 눕힌 꼴을 써요. 글꼴에 둘 중 하나만 있으면 있는 것으로 대신하고, 둘 다 없으면 브라우저가 글자를 눕혀서 흉내 내요. oblique 뒤에는 oblique 20deg 처럼 각도를 적을 수 있어요. 각도는 -90deg 에서 90deg 까지이고, 적지 않으면 14deg 예요.',
+    pro: 'italic 은 글꼴에 따로 들어 있는 기울인 꼴을 쓰고, oblique 는 똑바로 선 꼴을 비스듬히 눕힌 꼴을 써요. 글꼴에 둘 중 하나만 있으면 있는 것으로 대신하고, 둘 다 없으면 브라우저가 글자를 눕혀서 흉내 내요. oblique 뒤에는 oblique 20deg 처럼 각도를 적을 수 있어요. 각도는 -90deg 에서 90deg 까지이고, 적지 않으면 14deg 예요. 다만 흉내 낼 때 적은 각도대로 눕히는 것은 파이어폭스뿐이에요. 크롬과 사파리는 기울기 축(slnt)이 든 가변 글꼴에서만 각도를 따라요. 그 밖의 글꼴은 14도쯤으로만 눕히거나 아예 눕히지 않아요.',
     tips: ['한글 글꼴은 기울인 꼴이 따로 없는 것이 많아요. 브라우저가 억지로 눕힌 모양이라 긴 글에는 잘 쓰지 않아요.', 'em, i, cite, address 태그는 처음부터 기울어져 있어요. 똑바로 세우려면 normal 을 줘요.', '강조의 뜻이 있으면 em 태그를 쓰고, 모양만 기울일 때 이 속성을 써요.'],
     demo: { html: MIX, css: MIX_CSS, vals: [['italic', '기울인 글자'], ['normal', '똑바로 선 글자 (초깃값)']] },
     syntax: 'normal | italic | oblique <angle [-90deg,90deg]>?', init: 'normal', inh: true,
@@ -147,8 +147,8 @@ export default [
     tips: ['상자 자체를 가운데로 옮기려면 margin-inline: auto 나 플렉스를 써요. text-align 은 안의 글만 옮겨요.', 'justify 는 좁은 단에서 낱말 사이가 크게 벌어져요. 넓은 문단에만 써요.', 'left 대신 start 를 쓰면 오른쪽에서 쓰는 언어로 바뀌어도 알맞게 붙어요.'],
     demo: { on: 'text', html: '<p class="box">내일은 강릉에 비가 오고 서울은 맑아요. 우산과 모자를 함께 챙겨요.</p>', css: '.box { word-break: keep-all; }', vals: [['center', '가운데에 맞추기'], ['right', '오른쪽에 맞추기'], ['justify', '양쪽 끝을 가지런히'], ['start', '글이 시작하는 쪽에 (초깃값)']] },
     syntax: 'start | end | left | right | center | justify | match-parent', init: 'start', inh: true, applies: '블록 컨테이너', anim: false,
-    see: ['text-indent', 'direction', 'vertical-align', 'margin-inline', 'justify-content', 'html:p'],
-    kw: '가운데정렬 글자가운데 오른쪽정렬 중앙 정렬 왼쪽 정렬 오른쪽 정렬 양쪽 정렬 글 정렬 텍스트 얼라인 글자가운데정렬',
+    see: ['text-indent', 'direction', 'vertical-align', 'margin-inline', 'justify-content', 'html:p', 'text-align-last', 'text-justify'],
+    kw: '가운데 가운데정렬 글자가운데 오른쪽정렬 중앙 정렬 왼쪽 정렬 오른쪽 정렬 양쪽 정렬 글 정렬 텍스트 얼라인 글자가운데정렬 text-justify',
   },
   {
     id: 'text-decoration', name: 'text-decoration', ko: '글자에 선 긋기', cat: 'text', lv: 1, kind: 'prop',
@@ -160,7 +160,7 @@ export default [
     init: 'none solid currentcolor auto', inh: false, anim: true,
     parts: ['text-decoration-line', 'text-decoration-style', 'text-decoration-color', 'text-decoration-thickness'],
     see: ['text-decoration-thickness', 'text-underline-offset', 'color', 'link', 'html:a', 'html:del'],
-    kw: '밑줄 취소선 가운데 줄 윗줄 언더라인 밑줄 없애기 물결 밑줄 링크 밑줄',
+    kw: '밑줄 취소선 가운데줄 윗줄 언더라인 밑줄 없애기 물결 밑줄 링크 밑줄',
   },
   {
     id: 'text-decoration-thickness', name: 'text-decoration-thickness', ko: '꾸밈 선 굵기', cat: 'text', lv: 3, kind: 'prop',
@@ -201,7 +201,7 @@ export default [
     tips: ['한국어 문단은 1em 쯤 들이면 알맞아요. em 으로 적으면 글자 크기가 바뀌어도 한 글자만큼 들여 써요.', '음수로 첫 줄을 내밀 때는 같은 만큼 padding-left 를 줘야 글자가 상자 밖으로 나가지 않아요.', '안에 든 inline-block 단추의 첫 줄까지 들여 써지면 그 단추에 text-indent: 0 을 줘요.'],
     demo: { on: 'text', vals: [['2em', '두 글자만큼 들이기'], ['60px', '60픽셀 들이기'], ['-1em', '첫 줄을 한 글자만큼 내밀기'], ['0', '들이지 않음 (초깃값)']] },
     syntax: '<length-percentage> && hanging? && each-line?', init: '0', inh: true, applies: '블록 컨테이너', anim: true,
-    see: ['text-align', 'padding', 'unit-em', 'first-line', 'html:p'],
+    see: ['text-align', 'padding', 'unit-em', 'first-line', 'html:p', 'hanging-punctuation'],
     kw: '들여쓰기 첫 줄 들여쓰기 내어쓰기 문단 들여쓰기 인덴트',
   },
   {
@@ -221,7 +221,7 @@ export default [
     tips: ['플렉스 아이템 안에서 말줄임표가 안 생기면 그 아이템에 min-width: 0 을 줘요.', 'span 같은 인라인 요소에는 먹지 않아요. display: block 이나 inline-block 을 줘요.', '가려진 글 전체를 볼 수 있게 title 속성이나 펼쳐 보는 단추를 같이 둬요.'],
     demo: { on: 'text', base: 'white-space: nowrap; overflow: hidden', vals: [['ellipsis', '넘친 끝을 … 로'], ['clip', '넘친 끝을 그냥 자르기 (초깃값)']] },
     syntax: '[ clip | ellipsis | <string> ]{1,2}', init: 'clip', inh: false, applies: '블록 컨테이너', anim: false,
-    see: ['white-space', 'overflow', 'line-clamp', 'width', 'html:attr-title'],
+    see: ['white-space', 'overflow', 'line-clamp', 'width', 'html:attr-title', 'idea-truncate'],
     kw: '말줄임표 말줄임 점점점 생략 한 줄 자르기 글 넘침 ellipsis 텍스트 오버플로 글넘칠때',
   },
   {
@@ -232,7 +232,7 @@ export default [
     demo: { html: WS, css: BOXED, vals: [['pre-wrap', '공백과 줄바꿈을 살리고 끝에서 줄 바꾸기'], ['pre', '그대로 살리고 줄은 바꾸지 않기'], ['pre-line', '줄바꿈만 살리기'], ['nowrap', '모두 한 줄로'], ['normal', '공백과 줄바꿈을 한 칸으로 접기 (초깃값)']] },
     syntax: "normal | pre | pre-wrap | pre-line | <'white-space-collapse'> || <'text-wrap-mode'>", init: 'normal', inh: true, anim: false,
     parts: ['white-space-collapse', 'text-wrap-mode'],
-    see: ['text-overflow', 'word-break', 'overflow-wrap', 'text-wrap', 'tab-size', 'html:pre'],
+    see: ['text-overflow', 'word-break', 'overflow-wrap', 'text-wrap', 'tab-size', 'html:pre', 'space-nowrap', 'space-pre-wrap'],
     kw: '줄바꿈 공백 유지 띄어쓰기 살리기 줄 안 바꾸기 한 줄로 nowrap pre 화이트 스페이스 줄바꿈막기 줄바꿈안되게',
   },
   {
@@ -242,7 +242,7 @@ export default [
     tips: ['한글 본문에 keep-all 을 주면 낱말이 줄 끝에서 쪼개지지 않아 읽기 좋아요.', 'keep-all 에서는 띄어쓰기 없이 긴 글이 상자 밖으로 나갈 수 있어요. overflow-wrap: anywhere 를 같이 줘요.', 'break-all 은 넘치지 않아도 낱말을 끊어요. 넘칠 때만 끊으려면 overflow-wrap 을 써요.'],
     demo: { html: LONG, css: BOXED, vals: [['keep-all', '한글도 띄어 쓴 자리에서만 끊기'], ['break-all', '영어 낱말도 아무 데서나 끊기'], ['normal', '한글은 글자 사이, 영어는 낱말 사이에서 (초깃값)']] },
     syntax: 'normal | break-all | keep-all | break-word', init: 'normal', inh: true, anim: false,
-    see: ['overflow-wrap', 'white-space', 'hyphens', 'text-wrap', 'html:wbr'],
+    see: ['overflow-wrap', 'white-space', 'hyphens', 'text-wrap', 'html:wbr', 'break-keep-all'],
     kw: '한글 줄바꿈 단어 끊기 낱말 단위 줄바꿈 단어 잘림 keep-all break-all 워드 브레이크',
   },
   {
@@ -252,7 +252,7 @@ export default [
     tips: ['주소나 파일 이름처럼 긴 글이 들어올 자리에는 overflow-wrap: anywhere 를 미리 줘요.', 'word-break: break-all 은 넘치지 않아도 아무 데서나 끊어요. 넘칠 때만 끊으려면 이 속성을 써요.', '플렉스 안에서 break-word 가 안 먹으면 anywhere 로 바꾸거나 그 아이템에 min-width: 0 을 줘요.'],
     demo: { html: OW, css: OW_CSS, vals: [['anywhere', '넘치면 끊고, 플렉스 안 상자도 줄어들어요'], ['break-word', '넘치면 끊지만 플렉스 안 상자는 줄지 않아요'], ['normal', '끊지 않아 넘쳐요 (초깃값)']] },
     syntax: 'normal | break-word | anywhere', init: 'normal', inh: true, anim: false,
-    see: ['word-break', 'white-space', 'hyphens', 'text-overflow', 'val-min-content', 'flex'],
+    see: ['word-break', 'white-space', 'hyphens', 'text-overflow', 'val-min-content', 'flex', 'vs-word-break-wrap'],
     kw: '긴 단어 줄바꿈 긴 주소 줄바꿈 url 넘침 word-wrap 워드랩 break-word 단어 넘침',
   },
   {
@@ -264,7 +264,7 @@ export default [
     syntax: "<'text-wrap-mode'> || <'text-wrap-style'>", init: 'wrap', inh: true, applies: '글과 블록 컨테이너', anim: false,
     parts: ['text-wrap-mode', 'text-wrap-style'],
     since: 2024,
-    see: ['white-space', 'word-break', 'text-align', 'hyphens', 'html:h1'],
+    see: ['white-space', 'word-break', 'text-align', 'hyphens', 'html:h1', 'wrap-balance', 'wrap-pretty'],
     kw: '제목 줄 맞추기 줄 균형 줄 고르게 고아 단어 마지막 줄 balance pretty 텍스트 랩',
   },
   {
@@ -304,7 +304,7 @@ export default [
     tips: ['auto 는 lang 속성이 있어야 작동해요. html 태그에 lang 을 꼭 적어요.', '좁은 단의 영어 글을 양쪽 맞춤할 때 auto 를 주면 낱말 사이가 덜 벌어져요.', '한글 줄바꿈에는 붙임표가 없어요. 한글은 word-break 로 다뤄요.'],
     demo: { html: '<p class="box" lang="en">Jeju is extra&shy;ordinarily beautiful, and the journey feels unforgettable.</p>', css: '.box { margin: 0; width: 130px; padding: 6px 8px; background: #eef0ff; text-align: left; }', vals: [['auto', '사전을 보고 나누기'], ['none', '&shy; 가 있어도 나누지 않기'], ['manual', '&shy; 자리에서만 나누기 (초깃값)']] },
     syntax: 'none | manual | auto', init: 'manual', inh: true, anim: false,
-    see: ['word-break', 'overflow-wrap', 'text-align', 'html:attr-lang', 'html:wbr', 'html:idea-entity', 'hyphenate-character'],
+    see: ['word-break', 'overflow-wrap', 'text-align', 'html:attr-lang', 'html:wbr', 'html:idea-entity', 'hyphenate-character', 'hyphenate-limit-chars'],
     kw: '하이픈 붙임표 단어 나누기 음절 나누기 영어 줄바꿈 하이프네이션 shy',
   },
   {
@@ -337,7 +337,7 @@ export default [
     demo: { on: 'list', vals: [['square inside', '네모 점을 글 안쪽에'], ['decimal', '1, 2, 3 번호'], ["'- '", '적은 글자를 점으로'], ['none', '점 없음'], ['disc', '검은 동그라미 (초깃값)']] },
     syntax: "<'list-style-position'> || <'list-style-image'> || <'list-style-type'>", init: 'disc outside none', inh: true, applies: '목록 항목 (display: list-item)', anim: false,
     parts: ['list-style-type', 'list-style-position', 'list-style-image'],
-    see: ['list-style-type', 'list-style-position', 'list-style-image', 'marker', 'html:ul', 'html:li'],
+    see: ['list-style-type', 'list-style-position', 'list-style-image', 'marker', 'html:ul', 'html:li', 'html:role-list'],
     kw: '목록 점 불릿 글머리 기호 점 없애기 점 지우기 리스트 스타일 ul 점',
   },
   {
@@ -347,7 +347,7 @@ export default [
     tips: ['차례에 뜻이 있는 목록은 모양만 바꾸지 말고 ol 태그를 써요.', 'hangul(가, 나, 다)과 hangul-consonant(ㄱ, ㄴ, ㄷ)는 표준에 없는 이름이에요. 크롬과 사파리만 알고, 파이어폭스는 1, 2, 3 으로 보여요.', '점의 색과 크기만 바꾸려면 ::marker 를 써요.'],
     demo: { on: 'list', vals: [['decimal', '1, 2, 3 번호'], ['hangul', '가, 나, 다 (표준 밖이라 파이어폭스는 1, 2, 3)'], ['upper-roman', 'I, II, III 로마 숫자'], ['square', '네모 점'], ['disc', '검은 동그라미 (초깃값)']] },
     syntax: '<counter-style> | <string> | none', init: 'disc', inh: true, applies: '목록 항목 (display: list-item)', anim: false,
-    see: ['list-style', 'list-style-position', 'marker', 'fn-counter', 'html:ol', 'html:ul'],
+    see: ['list-style', 'list-style-position', 'marker', 'fn-counter', 'html:ol', 'html:ul', 'at-counter-style', 'marker-hangul'],
     kw: '번호 매기기 목록 기호 숫자 목록 로마 숫자 가나다 점 모양 불릿 종류',
   },
   {
@@ -397,7 +397,7 @@ export default [
     tips: ['칸 너비를 똑같이 나누려면 table-layout: fixed 와 width: 100% 를 같이 줘요.', 'fixed 에서 긴 낱말이 칸 밖으로 나가면 overflow-wrap: anywhere 를 같이 줘요.', '첫 줄의 칸이나 col 에 width 를 적으면 그 너비가 그 열 전체에 쓰여요.'],
     demo: { html: '<table class="box"><tr><th>도시</th><th>날씨</th></tr><tr><td>서울</td><td>맑고 바람이 조금 불어요</td></tr><tr><td>제주</td><td>비</td></tr></table>', css: '.box { border-collapse: collapse; }\nth, td { border: 1px solid #7b88d9; padding: 4px 8px; text-align: left; }\nth { background: #eef0ff; }', base: 'width: 240px', vals: [['fixed', '칸 너비를 똑같이 나누기'], ['auto', '내용에 맞춰 나누기 (초깃값)']] },
     syntax: 'auto | fixed', init: 'auto', inh: false, applies: '표 (display: table, inline-table)', anim: false,
-    see: ['border-collapse', 'width', 'overflow-wrap', 'html:table', 'html:col'],
+    see: ['border-collapse', 'width', 'overflow-wrap', 'html:table', 'html:col', 'display-table'],
     kw: '표너비고정 칸 너비 같게 테이블 레이아웃 셀너비고정 표 칸 균등',
   },
   {
@@ -437,7 +437,7 @@ export default [
     tips: ['한 요소에서 카운터 둘을 올리려면 counter-increment: a b 처럼 한 줄에 적어요. 나눠 적으면 뒤의 것만 남아요.', 'li 는 list-item 카운터를 저절로 올려요. 따로 세려면 새 이름을 지어요.', '숨긴 항목을 번호에서 빼려면 visibility 가 아니라 display: none 으로 숨겨요.'],
     demo: { on: 'list', css: ".box { list-style: none; padding-left: 12px; counter-reset: city; }\n.box li::before { content: counter(city) '. '; color: #b3400a; font-weight: 700; }", target: 'li', vals: [['city 2', '2씩 올리기'], ['city -1', '1씩 내리기'], ['city', '1씩 올리기 (수를 빼면 1)'], ['none', '올리지 않음 (초깃값)']] },
     syntax: '[ <counter-name> <integer>? ]+ | none', init: 'none', inh: false, anim: false,
-    see: ['counter-reset', 'fn-counter', 'content', 'before', 'html:ol'],
+    see: ['counter-reset', 'fn-counter', 'content', 'before', 'html:ol', 'counter-set'],
     kw: '카운터 번호 올리기 자동 번호 매기기 counter 증가 번호 붙이기',
   },
 ] satisfies CssEntry[]

@@ -1,16 +1,17 @@
 // 세 언어의 사전이 같이 쓰는 것: 찾기 · 묶음 거름, 목차 화면, 항목 옆 목록, 항목 머리.
 // 사전이니 항목은 늘 전부 보여 줘요 (입문 · 전문은 이름의 차례와 설명의 깊이만 바꿔요).
-import { useCallback, useDeferredValue, useEffect, useMemo, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useDeferredValue, useEffect, useMemo, useReducer, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { ArrowLeft, ExternalLink, Link2, Search } from 'lucide-react'
 import type { AnyEntry, Lang } from '../types'
-import { ALL, byId, entryHref, grouped, mdnIsEnglish, mdnUrl } from '../data'
+import { ALL, byId, dataVersion, entryHref, grouped, mdnIsEnglish, mdnUrl } from '../data'
 import { FIRST } from '../data/home'
 import { CATS, FAMILIES, LANG_NAME, LANG_ROLE } from '../data/plan'
 import { search } from '../lib/search'
 import { familyOf, go, keepList, useRoute } from '../lib/route'
-import { setPrefs, usePrefs } from '../lib/store'
+import { setPrefs } from '../lib/store'
 import { sentence } from '../lib/prose'
-import { Badge, Empty, LvBadge, MarkBtn, Names, Prose, copyText, useLevel } from './bits'
+import { needOf, useReady } from '../lib/need'
+import { Badge, Empty, Failed, LvBadge, MarkBtn, Names, Prose, copyText, seams, useLevel, useView } from './bits'
 import { Card } from './Pic'
 import { Letter, Picto } from './Picto'
 import { titleEgg } from '../eggs'
@@ -24,6 +25,8 @@ export interface Dict<T extends AnyEntry> {
   list: T[]
   groups: { family: string; cat: string; items: T[] }[]
   searching: boolean
+  /** 잘못 친 말이라서 대신 찾은 말 */
+  near?: string
 }
 
 /** 언어마다 마지막으로 거른 묶음: 항목의 '목록으로' 가 보던 묶음으로 돌아가요 */
@@ -39,14 +42,19 @@ export function useDict<T extends AnyEntry>(lang: Lang): Dict<T> {
   // 목차 화면의 묶음은 주소를 따르고, 항목을 연 동안에는 옆 목록만 걸러요. 찾던 말은 돌아왔을 때(y)만 남겨요
   useEffect(() => { if (!r.arg) { set(asked); last[lang] = r.q.get('f') === 'all' ? 'all' : asked; if (r.y === undefined) setQ('') } }, [r, asked, lang])
   const setFamily = useCallback((f: string) => { set(f); last[lang] = f }, [lang])
-  const dq = useDeferredValue(q).trim()
+  const dq = useDeferredValue(q).trim(), ver = dataVersion() // 찾는 동안 설명과 본문이 더 오면 다시 찾아요
   return useMemo(() => {
     const cats = family ? FAMILIES[lang].find((f) => f.id === family)?.cats : undefined
     // 찾을 때는 묶음으로 거르지 않고, 잘 맞는 순서로 보여 줘요
-    const list = dq ? (search(dq, { lang }).map((h) => h.entry) as T[]) : cats ? all.filter((e) => cats.includes(e.cat)) : all
-    return { q, setQ, family, setFamily, list, searching: !!dq, groups: dq ? [{ family: '', cat: '', items: list }] : grouped(lang, list) }
-  }, [all, lang, q, dq, family, setFamily])
+    const hits = dq ? search(dq, { lang }) : []
+    const list = dq ? (hits.map((h) => h.entry) as T[]) : cats ? all.filter((e) => cats.includes(e.cat)) : all
+    return { q, setQ, family, setFamily, list, searching: !!dq, near: hits[0]?.near, groups: dq ? [{ family: '', cat: '', items: list }] : grouped(lang, list) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [all, lang, q, dq, family, setFamily, ver])
 }
+
+/** 찾은 목록의 제목. 이름이 꼭 맞지 않으면 비슷한 것이라고 알려요 */
+const found = (d: { near?: string }) => (d.near ? '비슷한 것' : '찾은 것')
 
 export function DictHead<T extends AnyEntry>({ d, lang, placeholder, extra }: { d: Dict<T>; lang: Lang; placeholder: string; extra?: ReactNode }) {
   const all = ALL[lang]
@@ -61,25 +69,25 @@ export function DictHead<T extends AnyEntry>({ d, lang, placeholder, extra }: { 
       </label>
       <div className="index-opts">
         {d.searching
-          ? <span className="muted" aria-hidden>찾은 것</span>
+          ? <span className="muted" aria-hidden>{found(d)}</span>
           : <select className="select" value={d.family} onChange={(e) => d.setFamily(e.target.value)} aria-label="묶음으로 거르기">
               <option value="">모든 묶음</option>
               {counts.map(([f, n]) => n ? <option key={f.id} value={f.id}>{f.ko} ({n})</option> : null)}
             </select>}
-        <span className="muted" aria-live="polite"><span className="sr">{d.searching ? '찾은 것 ' : '항목 '}</span>{d.list.length.toLocaleString()}개</span>
+        <span className="muted" aria-live="polite"><span className="sr">{d.searching ? found(d) + ' ' : '항목 '}</span>{d.list.length.toLocaleString()}개</span>
         {extra}
       </div>
     </div>
   )
 }
 
-export function GroupHead({ lang, cat, n }: { lang: Lang; cat: string; n: number }) {
+export function GroupHead({ lang, cat, n, title }: { lang: Lang; cat: string; n: number; title: string }) {
   return cat
     ? <div className="group-h"><h2 title={CATS[lang][cat].hint}>{CATS[lang][cat].ko}</h2><small>{n}</small></div>
-    : <div className="group-h"><h2>찾은 것</h2><small>{n}</small></div>
+    : <div className="group-h"><h2>{title}</h2><small>{n}</small></div>
 }
 
-/** 줄로 된 목록 (HTML · JS 가 써요. CSS 는 그림 목록을 따로 그려요) */
+/** 줄로 된 목록 (항목 화면의 왼쪽) */
 export function DictRows<T extends AnyEntry>({ d, lang, current, row = (e) => <span className="nm"><Names e={e} /></span> }: { d: Dict<T>; lang: Lang; current: string; row?: (e: T) => ReactNode }) {
   // 고른 줄이 보이게 목록 칸만 굴려요 (scrollIntoView 는 페이지까지 굴려서 쓰지 않아요)
   useEffect(() => {
@@ -106,7 +114,7 @@ export function DictRows<T extends AnyEntry>({ d, lang, current, row = (e) => <s
     <div className="rows" onKeyDown={onKey}>
       {d.groups.map((g) => (
         <section key={g.cat || 'found'}>
-          <GroupHead lang={lang} cat={g.cat} n={g.items.length} />
+          <GroupHead lang={lang} cat={g.cat} n={g.items.length} title={found(d)} />
           {g.items.map((e) => <a key={e.id} className="row" href={entryHref(lang, e.id)} aria-current={e.id === current ? 'true' : undefined} tabIndex={e.id === stop ? 0 : -1} onFocus={() => setAt(e.id)}>{row(e)}</a>)}
         </section>
       ))}
@@ -119,7 +127,7 @@ export function DictRows<T extends AnyEntry>({ d, lang, current, row = (e) => <s
 const openRow = (ev: MouseEvent, href: string) => { if (!(ev.target as Element).closest('a') && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !getSelection()?.toString()) go(href) }
 
 /**
- * 언어의 목차: 큰 글자 띠 → 묶음 그림 여덟 → 항목을 그림 카드나 표로 (/html · /html?f=form).
+ * 언어의 목차: 큰 글자 띠 → 묶음 그림 아홉 → 항목을 그림 카드나 표로 (/html · /html?f=form).
  * 묶음을 고르기 전에는 처음 만나는 것(FIRST) 열 가지만 보여 줘요. ?f=all 이면 모두 늘어놓아요.
  */
 export function Contents<T extends AnyEntry>({ d, lang, placeholder, cols, above }: {
@@ -131,15 +139,17 @@ export function Contents<T extends AnyEntry>({ d, lang, placeholder, cols, above
   /** 항목 위에 먼저 보여 줄 것 (묶음마다) */
   above?: ReactNode
 }) {
-  const level = useLevel()
-  const pref = usePrefs((p) => p.view)
-  const view = pref ?? (level === 'pro' ? 'list' : 'grid')
-  const all = useRoute().q.get('f') === 'all'
+  const view = useView()
+  const r = useRoute(), all = r.q.get('f') === 'all'
   const f = d.searching ? undefined : familyOf(lang, d.family)
   const start = !d.searching && !f && !all
   const groups = start ? [{ cat: '', items: FIRST[lang].flatMap((id) => (byId(lang, id) as T | undefined) ?? []) }] : d.groups
+  // 찾은 것에는 이 언어의 어느 항목이든 나와서 본문을 통째로 받아요. 그림은 다 올 때까지 기다리지 않고 0.5초마다 온 만큼 그려요
+  const rest = useReady(d.searching ? [lang] : needOf(r)), coming = view === 'grid' && !rest.ready && !rest.failed, [, draw] = useReducer((n: number) => n + 1, 0)
+  useEffect(() => { if (!coming) return; const t = setInterval(draw, 500); return () => clearInterval(t) }, [coming])
   return (
     <div className="contents" id="doc" tabIndex={-1} data-l={lang}>
+      {rest.failed && <Failed part retry={rest.retry} />}
       <div className="band">
         <div className="band-in">
           <Letter l={lang} />
@@ -156,7 +166,7 @@ export function Contents<T extends AnyEntry>({ d, lang, placeholder, cols, above
       </nav>
       <div className="shelf">
         <div className="shelf-h">
-          <h2>{d.searching ? '찾은 것' : f ? f.ko : all ? '모든 항목' : '처음 만나는 것'}</h2>
+          <h2>{d.searching ? found(d) : f ? f.ko : all ? '모든 항목' : '처음 만나는 것'}</h2>
           <small aria-live="polite">{start ? groups[0].items.length : d.list.length}개</small>
           <div className="seg" role="group" aria-label="보는 모양">
             <button type="button" aria-pressed={view === 'grid'} onClick={() => setPrefs({ view: 'grid' })}>그림</button>
@@ -164,14 +174,17 @@ export function Contents<T extends AnyEntry>({ d, lang, placeholder, cols, above
           </div>
         </div>
         {!d.searching && above}
+        {d.near && <p className="shelf-hint">비슷한 말로 찾았어요: {d.near}</p>}
+        {/* 갈래가 셋이 넘는 묶음은 길어서, 갈래로 바로 내려가는 길을 둬요 */}
+        {f && groups.length > 2 && <nav className="jumps" aria-label="이 묶음의 갈래">{groups.map((g) => <button key={g.cat} type="button" onClick={() => { const h = document.getElementById(`cat-${g.cat}`); h?.scrollIntoView({ block: 'start' }); h?.focus({ preventScroll: true }) }}>{CATS[lang][g.cat].ko}<small>{g.items.length}</small></button>)}</nav>}
         {groups.map((g) => (
           <section key={g.cat}>
-            {g.cat && (groups.length > 1 && CATS[lang][g.cat].ko !== f?.ko ? <h3>{CATS[lang][g.cat].ko}<small>{CATS[lang][g.cat].hint}</small></h3> : <p className="shelf-hint">{CATS[lang][g.cat].hint}</p>)}
+            {g.cat && (groups.length > 1 && CATS[lang][g.cat].ko !== f?.ko ? <h3 id={`cat-${g.cat}`} tabIndex={-1}>{CATS[lang][g.cat].ko}<small>{CATS[lang][g.cat].hint}</small></h3> : <p className="shelf-hint" id={`cat-${g.cat}`} tabIndex={-1}>{CATS[lang][g.cat].hint}</p>)}
             {view === 'grid'
               ? <ul className="cards">{g.items.map((e) => <li key={e.id}><Card lang={lang} e={e} /></li>)}</ul>
               : <div className="tbl-wrap flat"><table className="tbl">
                   <thead><tr><th>이름</th><th>풀이</th>{cols.map(([n]) => <th key={n} className="more">{n}</th>)}</tr></thead>
-                  <tbody>{g.items.map((e) => <tr key={e.id} className="trow" onClick={(ev) => openRow(ev, entryHref(lang, e.id))}><td><a className="see" href={entryHref(lang, e.id)}><Names e={e} /></a></td><td><Prose text={sentence(e.easy)} /></td>{cols.map(([n, cell]) => <td key={n} className="more">{cell(e)}</td>)}</tr>)}</tbody>
+                  <tbody>{g.items.map((e) => <tr key={e.id} className="trow" onClick={(ev) => openRow(ev, entryHref(lang, e.id))}><td><a className="see" href={entryHref(lang, e.id)}><Names e={e} /></a></td><td><Prose text={sentence(e.easy ?? '')} /></td>{cols.map(([n, cell]) => <td key={n} className="more">{cell(e)}</td>)}</tr>)}</tbody>
                 </table></div>}
           </section>
         ))}
@@ -214,6 +227,17 @@ export function More({ pro }: { pro?: string }) {
   if (!pro) return null
   const body = <p className="pro"><Prose text={pro} /></p>
   return level === 'pro' ? body : <details className="sec more"><summary>자세히</summary>{body}</details>
+}
+
+/** 헷갈리는 짝의 견주는 표: 이름마다 한 칸, 줄마다 견줄 것 하나. 좁은 화면에서는 줄 이름이 칸들 위로 올라가요 (app.css 의 .vs) */
+export function VsTable({ e }: { e: AnyEntry }) {
+  if (!e.vs) return null
+  return (
+    <div className="tbl-wrap"><table className="tbl vs" style={{ '--n': e.vs.of.length } as CSSProperties}>
+      <thead><tr><td />{e.vs.of.map((n) => <th key={n} scope="col"><code>{seams(n)}</code></th>)}</tr></thead>
+      <tbody>{e.vs.rows.map(([what, ...cells]) => <tr key={what}><th scope="row">{what}</th>{cells.map((c, i) => <td key={i}><Prose text={c} /></td>)}</tr>)}</tbody>
+    </table></div>
+  )
 }
 
 /** 주의할 점 */

@@ -1,0 +1,15 @@
+{
+"": "ixl6cl",
+"promise-try": {"do":"Promise.try(getTemp, '서울')"},
+"headers": {"do":"headers.get('content-type')","to":"'application/json'"},
+"request-object": {"do":"request.bodyUsed","to":"false"},
+"response-object": {"do":"new Response('없는 도시예요', { … })"},
+"fetch-stream-read": {"do":"response.body.getReader()"},
+"send-beacon": {"do":"navigator.sendBeacon('/api/visit', data)"},
+"event-source": {"do":"new EventSource('/api/weather-live')"},
+"abort-signal-any": {"do":"AbortSignal.any([…])"},
+"readable-stream": {"do":"new ReadableStream({ … })"},
+"writable-stream": {"do":"new WritableStream({ … })"},
+"transform-stream": {"do":"temps.pipeThrough(toText)"},
+"text-decoder-stream": {"do":"new TextDecoderStream()"}
+}

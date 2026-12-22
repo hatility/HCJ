@@ -1,0 +1,23 @@
+{
+"": "z7cy5g",
+"document-title": {"do":"document.title = '나의 여행 기록'","to":"'나의 여행 기록'"},
+"get-elements-by-class-name": {"do":"document.getElementsByClassName('todo')","to":["<li class=\"todo\">우산</li>","<li class=\"todo\">충전기</li>","<li class=\"todo\">물병</li>"]},
+"inner-text": {"rows":[["msg.textContent","'맑음 (밤에 비)'"],["msg.innerText","'맑음'"]]},
+"outer-html": {"as":"sky","of":["<li>흐림</li>"],"do":"sky.outerHTML = '<li><b>비</b></li>'","to":["<li>…</li>"],"self":1},
+"element-checked": {"as":"hat","of":["<input id=\"hat\" type=\"checkbox\">"],"do":"hat.checked = true","to":"true"},
+"select-options": {"do":"city.selectedIndex = 1","to":"1"},
+"form-elements": {"do":"fields.namedItem('sky')","to":["<input type=\"radio\" name=\"sky\" value=\"맑음\" checked=\"\">","<input type=\"radio\" name=\"sky\" value=\"비\">"]},
+"remove-attribute": {"as":"save","of":["<button id=\"save\" disabled=\"false\">저장</button>"],"do":"save.removeAttribute('disabled')","to":["<button id=\"save\">저장</button>"],"self":1},
+"create-text-node": {"do":"document.createTextNode('18')","to":"'18'"},
+"insert-before": {"as":"route","of":["<li>제주</li>"],"do":"route.insertBefore(busan, jeju)","to":["<li>부산</li>","<li>제주</li>"],"self":1},
+"replace-with": {"as":"sky","of":["<b id=\"sky\">맑음</b>"],"do":"sky.replaceWith(rain)","to":["<b class=\"rain\">비</b>"],"self":1},
+"sibling": {"as":"now","of":["<li id=\"now\">부산</li>"],"do":"now.nextElementSibling","to":"<li>제주</li>"},
+"contains": {"as":"menu","of":["<button id=\"open\">도시 고르기</button>","<ul id=\"list\" hidden=\"\">…</ul>"],"do":"menu.contains(seoul)","to":"true"},
+"element-size": {"rows":[["note.offsetWidth","210"],["note.clientWidth","200"]]},
+"element-from-point": {"do":"document.elementFromPoint(120, 40)","to":"<p style=\"position: fixed; inset: 0; margin: 0\">지도</p>"},
+"scroll-top": {"do":"log.scrollTop = 10","to":"10"},
+"popover-api": {"do":"info.showPopover()"},
+"get-selection": {"do":"window.getSelection()"},
+"shadow-dom": {"do":"card.attachShadow({ mode: 'open' })"},
+"custom-elements": {"do":"customElements.define('weather-card', WeatherCard)"}
+}

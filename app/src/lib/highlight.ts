@@ -1,11 +1,24 @@
 // 코드에 색 입히기. 편집기(CodeMirror)와 같은 문법 분석기를 써서, 보기만 하는 코드도 똑같은 색으로 보여요.
+// 편집기 꾸러미(@codemirror)는 부르지 않아요. 그림 속 코드의 색 때문에 편집기 묶음까지 처음부터 받게 되거든요.
+// 그래서 문법 분석기(@lezer)만 쓰고, HTML 안의 CSS · JS 를 겹쳐 읽는 규칙은 @codemirror/lang-html 의 것을 그대로 옮겼어요.
 import { classHighlighter, highlightTree } from '@lezer/highlight'
-import { htmlLanguage } from '@codemirror/lang-html'
-import { cssLanguage } from '@codemirror/lang-css'
-import { javascriptLanguage } from '@codemirror/lang-javascript'
+import { configureNesting, parser as html } from '@lezer/html'
+import { parser as css } from '@lezer/css'
+import { parser as js } from '@lezer/javascript'
 import type { Lang } from '../types'
 
-export const PARSERS = { html: htmlLanguage.parser, css: cssLanguage.parser, js: javascriptLanguage.parser }
+const EVENTS = 'beforeunload copy cut dragstart dragover dragleave dragenter dragend drag paste focus blur change click load mousedown mouseenter mouseleave mouseup keydown keyup resize scroll unload'.split(' ').map((n) => 'on' + n)
+type Attrs = Record<string, string>
+const nested = configureNesting([
+  { tag: 'script', attrs: (a: Attrs) => a.type === 'text/typescript' || a.lang === 'ts', parser: js.configure({ dialect: 'ts' }) },
+  { tag: 'script', attrs: (a: Attrs) => a.type === 'text/babel' || a.type === 'text/jsx', parser: js.configure({ dialect: 'jsx' }) },
+  { tag: 'script', attrs: (a: Attrs) => a.type === 'text/typescript-jsx', parser: js.configure({ dialect: 'jsx ts' }) },
+  { tag: 'script', attrs: (a: Attrs) => /^(importmap|speculationrules|application\/(.+\+)?json)$/i.test(a.type), parser: js.configure({ top: 'SingleExpression' }) },
+  { tag: 'script', attrs: (a: Attrs) => !a.type || /^(?:text|application)\/(?:x-)?(?:java|ecma)script$|^module$|^$/i.test(a.type), parser: js },
+  { tag: 'style', attrs: (a: Attrs) => (!a.lang || a.lang === 'css') && (!a.type || /^(text\/)?(x-)?(stylesheet|css)$/i.test(a.type)), parser: css },
+], [{ name: 'style', parser: css.configure({ top: 'Styles' }) }, ...EVENTS.map((name) => ({ name, parser: js }))])
+
+export const PARSERS = { html: html.configure({ wrap: nested }), css, js }
 export interface Tok { text: string; cls?: string }
 
 /** 한글 낱말들과 그 사이 · 앞뒤의 빈칸 한 칸. 고정폭 글꼴은 한글 글자와 빈칸(0.6em)을 넓게 그려서,

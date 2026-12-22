@@ -100,7 +100,7 @@ await trips.removeEntry('jeju.txt');`,
     mdn: 'Web/API/File_System_API/Origin_private_file_system',
   },
   {
-    id: 'media-element', name: 'HTMLMediaElement', ko: '소리와 영상 조종하기', cat: 'web', lv: 2, kind: 'api', tok: ['HTMLMediaElement', 'currentTime', 'duration', 'volume', 'muted', 'playbackRate', 'paused', 'ended'],
+    id: 'media-element', name: 'HTMLMediaElement', ko: '소리와 영상 조종하기', cat: 'web', lv: 2, kind: 'api', tok: ['HTMLMediaElement', 'currentTime', 'duration', 'volume', 'muted', 'playbackRate', 'paused', 'ended', 'buffered', 'preservesPitch'],
     easy: 'audio 와 video 요소를 JS 로 다뤄요. 틀고 멈추고, 원하는 곳으로 옮기고, 소리 크기와 빠르기를 바꿔서 나만의 재생 단추를 만들어요.',
     pro: 'audio 와 video 는 둘 다 HTMLMediaElement 를 이어받아서 쓰는 법이 같아요. currentTime 은 지금 위치(초)이고 값을 넣으면 그 자리로 옮겨 가요. duration 은 전체 길이인데, 파일 정보를 읽기 전에는 NaN 이라 loadedmetadata 뒤에 읽어요. volume 은 0~1 이고 벗어난 값을 넣으면 IndexSizeError 가 나요. playbackRate 는 빠르기로 1 이 보통이에요. paused 는 멈춰 있는지, ended 는 끝까지 틀었는지 알려 줘요.',
     tips: [
@@ -146,7 +146,7 @@ try {
 } catch (e) {
   console.log('volume 은 0~1 이에요:', e.name, sound.volume);
 }`,
-    see: ['audio-play', 'event-media', 'web-audio', 'html:audio', 'html:video', 'html:attr-controls'],
+    see: ['audio-play', 'event-media', 'web-audio', 'html:audio', 'html:video', 'html:attr-controls', 'barcode-detector'],
     kw: '오디오 비디오 재생 제어 미디어 컨트롤 currentTime duration volume playbackRate 재생 속도 배속 건너뛰기 seek 음소거 muted 플레이어 만들기',
     mdn: 'Web/API/HTMLMediaElement',
   },
@@ -670,7 +670,7 @@ card.toBlob((blob) => console.log('webp:', blob.type), 'image/webp');`,
     mdn: 'Web/API/HTMLCanvasElement/toBlob',
   },
   {
-    id: 'image-decode', name: 'img.decode() · createImageBitmap()', ko: '그림 미리 풀어 두기', cat: 'web', lv: 3, kind: 'method', async: true, tok: ['decode', 'createImageBitmap', 'ImageBitmap'],
+    id: 'image-decode', name: 'img.decode() · createImageBitmap()', ko: '그림 미리 풀어 두기', cat: 'web', lv: 3, kind: 'method', async: true, tok: ['decode', 'createImageBitmap', 'ImageBitmap', 'naturalWidth', 'naturalHeight'],
     easy: '그림을 화면에 넣기 전에 미리 풀어(디코딩해) 둬요. 큰 그림을 넣는 순간 화면이 멈칫하거나 반쯤 그려진 그림이 보이는 것을 막아요.',
     pro: 'img.decode() 는 그림을 받아서 그릴 수 있는 픽셀로 다 풀면 이행하는 프로미스예요. 다 푼 뒤에 DOM 에 넣으면 넣는 순간 화면이 멈추지 않아요. 주소가 틀렸거나 풀 수 없는 그림이면 EncodingError 로 거부돼요. createImageBitmap(그림, 설정) 은 img, canvas, Blob 같은 것을 캔버스에 바로 그릴 수 있는 ImageBitmap 으로 풀어 줘요. { resizeWidth, resizeHeight } 를 주면 작게 풀어서 메모리를 아끼고, ImageBitmap 은 워커로 옮겨 보낼 수도 있어요. 다 쓴 ImageBitmap 은 close() 로 메모리를 돌려줘요.',
     tips: [
@@ -719,7 +719,7 @@ show();`,
     tips: [
       '같은 모양을 여러 번 그릴 때 경로를 다시 짜지 않아도 돼요. 움직이는 그림에서 코드가 짧아져요.',
       "isPointInPath 의 마지막 인수로 'evenodd' 를 주면 가운데가 뚫린 모양도 알맞게 가려내요.",
-      '캔버스 그림은 화면 읽기 프로그램이 읽지 못해요. 누를 수 있는 곳은 단추나 목록으로도 함께 둬요.',
+      '캔버스 그림은 화면 낭독기가 읽지 못해요. 누를 수 있는 곳은 단추나 목록으로도 함께 둬요.',
     ],
     sig: 'new Path2D(path)', params: [['path', "다른 Path2D 나 'M10 10 L90 10 Z' 같은 SVG 경로 글자. 안 주면 빈 모양"]], ret: '모양을 담는 Path2D 객체',
     html: `<canvas id="map" width="240" height="110"></canvas>
@@ -1038,7 +1038,7 @@ function sortPhotos(deadline) {
 
 whenIdle(sortPhotos);
 console.log('급한 일을 먼저 해요');`,
-    see: ['request-animation-frame', 'set-timeout', 'queue-microtask', 'event-loop', 'performance-now', 'send-beacon'],
+    see: ['request-animation-frame', 'set-timeout', 'queue-microtask', 'event-loop', 'performance-now', 'send-beacon', 'scheduler'],
     kw: '한가할 때 실행 유휴 시간 idle 백그라운드 작업 미루기 나중에 하기 requestIdleCallback timeRemaining 작업 나누기 버벅임 줄이기',
     mdn: 'Web/API/Window/requestIdleCallback',
   },

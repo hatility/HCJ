@@ -23,7 +23,7 @@ export default [
     code: `<p>내일 제주는 비가 와요.
   <strong>바람이 세서 배는 뜨지 않아요.</strong></p>`,
     parent: ['p', 'li', 'td'], role: 'strong',
-    see: ['b', 'em', 'mark', 'idea-semantic', 'css:font-weight'],
+    see: ['b', 'em', 'mark', 'idea-semantic', 'css:font-weight', 'vs-strong-b'],
     kw: '굵게 굵은 글씨 볼드 bold 강조 경고 스트롱',
   },
   {
@@ -34,7 +34,7 @@ export default [
     code: `<p>저는 <em>제주</em>에 가요. (부산 말고)</p>
 <p><em>제가</em> 제주에 가요. (다른 사람 말고)</p>`,
     parent: ['p', 'li', 'strong'], role: 'emphasis',
-    see: ['i', 'strong', 'cite', 'css:font-style'],
+    see: ['i', 'strong', 'cite', 'css:font-style', 'vs-em-i'],
     kw: '기울임 이탤릭 italic 강조 강세 엠',
   },
   {
@@ -78,8 +78,8 @@ export default [
     tips: ['문서를 고친 기록이면 del, 지금은 맞지 않는 정보면 s 예요.', '‘정가’처럼 무슨 값인지 글로도 적어서 줄을 못 보는 사람도 알게 해요.', '꾸밈으로 줄만 긋고 싶다면 CSS 의 text-decoration: line-through 를 써요.'],
     code: `<p>제주 왕복 배표 <s>정가 120,000원</s> 이번 주만 99,000원</p>`,
     parent: ['p', 'li', 'td'], role: 'deletion',
-    see: ['del', 'ins', 'css:text-decoration'],
-    kw: '취소선 가운데 줄 strike strikethrough line-through 할인',
+    see: ['del', 'ins', 'css:text-decoration', 'old-strike'],
+    kw: '취소선 가운데줄 strike strikethrough line-through 할인',
   },
   {
     id: 'mark', name: '<mark>', ko: '형광펜 표시', cat: 'text', lv: 2, kind: 'el', box: 'inline',
@@ -92,7 +92,7 @@ export default [
   <li>제주 여행: 비가 오니 <mark>우산</mark>을 챙겨요.</li>
 </ul>`,
     parent: ['p', 'li', 'blockquote'], role: 'mark',
-    see: ['strong', 'b', 'em', 'css:background-color'],
+    see: ['strong', 'b', 'em', 'css:background-color', 'css:make-highlighter'],
     kw: '하이라이트 highlight 형광 검색어 칠하기 노란 바탕',
   },
   {
@@ -118,7 +118,7 @@ export default [
 }`,
     attrs: [['class', 'CSS 와 JS 가 고를 이름'], ['lang', '이 부분만 다른 언어일 때', 'en · ja'], ['dir', '글 방향', 'ltr · rtl · auto']],
     parent: ['p', 'a', 'button', 'li'], role: '없음',
-    see: ['div', 'attr-class', 'strong', 'idea-block-inline', 'css:sel-class'],
+    see: ['div', 'attr-class', 'strong', 'idea-block-inline', 'css:sel-class', 'vs-span-div'],
     kw: '스팬 인라인 감싸기 묶기 글자색 일부만',
   },
   {
@@ -131,7 +131,7 @@ export default [
 <p>비 그친 아침<br>
 우산을 접고 길을 나서요</p>`,
     parent: ['p', 'address', 'td'], role: '없음',
-    see: ['wbr', 'p', 'address', 'pre', 'css:white-space'],
+    see: ['wbr', 'p', 'address', 'pre', 'css:white-space', 'vs-br-p'],
     kw: '줄바꿈 엔터 개행 다음 줄 newline',
   },
   {
@@ -140,17 +140,17 @@ export default [
     pro: 'wbr 은 줄 바꿈 기회(line break opportunity)를 하나 만들어요. 줄이 넘칠 때만 그 자리에서 끊기고, 끊겨도 하이픈은 붙지 않아요. 띄어쓰기 없이 이어지는 긴 주소, 파일 이름, 코드 이름에 알맞아요. 닫는 태그가 없는 빈 요소예요.',
     tips: ['끊긴 자리에 하이픈(-)을 보이고 싶으면 wbr 대신 &shy; 를 넣어요.', '아무 곳에서나 끊어도 되면 CSS 의 overflow-wrap: anywhere 가 더 편해요.', '주소는 빗금(/) 뒤처럼 끊어도 읽기 쉬운 자리에 넣어요.'],
     code: `<p class="narrow">
-  wbr 없이: travel.example/jeju/2026/12/rainyday
+  wbr 없이: jeju_trip_2026_12_10_rainy_morning.jpg
 </p>
 <p class="narrow">
-  wbr 넣고: travel.example/<wbr>jeju/<wbr>2026/<wbr>12/<wbr>rainyday
+  wbr 넣고: jeju_trip_<wbr>2026_12_10_<wbr>rainy_morning.jpg
 </p>`,
     css: `.narrow {
   width: 12em;
   border: 1px dashed #9aa5e8;
 }`,
     parent: ['p', 'a', 'td'], role: '없음',
-    see: ['br', 'css:overflow-wrap', 'css:word-break', 'css:hyphens'],
+    see: ['br', 'css:overflow-wrap', 'css:word-break', 'css:hyphens', 'old-nobr'],
     kw: '줄바꿈 기회 긴 주소 긴 단어 넘침 URL 끊기',
   },
   {
@@ -180,7 +180,7 @@ export default [
   background: #eef0ff;
 }`,
     parent: ['p', 'li', 'samp'], child: ['kbd', 'samp'], role: '없음',
-    see: ['code', 'samp', 'var', 'attr-accesskey'],
+    see: ['code', 'samp', 'var', 'attr-accesskey', 'css:make-keycap'],
     kw: '단축키 키보드 키 자판 키 조합 Ctrl 입력',
   },
   {
@@ -226,7 +226,7 @@ export default [
 <p>내일은 비가 와요.<sup><a href="#note1">1</a></sup></p>
 <p id="note1"><small>1. 오늘 저녁 6시 예보예요.</small></p>`,
     parent: ['p', 'td', 'li'], role: 'superscript',
-    see: ['sub', 'small', 'math', 'a', 'css:vertical-align'],
+    see: ['sub', 'small', 'math', 'a', 'css:vertical-align', 'make-footnote'],
     kw: '위첨자 윗첨자 제곱 지수 각주 superscript',
   },
   {
@@ -238,7 +238,7 @@ export default [
   <abbr title="Cascading Style Sheets">CSS</abbr> 로 꾸며요.</p>`,
     attrs: [['title', '줄이기 전의 말', 'HyperText Markup Language']],
     parent: ['p', 'dfn', 'td'], role: '없음',
-    see: ['dfn', 'attr-title', 'idea-a11y'],
+    see: ['dfn', 'attr-title', 'idea-a11y', 'old-acronym'],
     kw: '약어 약자 줄임 두문자어 acronym 풀네임 툴팁',
   },
   {
@@ -263,7 +263,7 @@ export default [
     code: `<p>가람이 <q>비 그친 제주 바다가 제일 예뻐요</q> 라고 했어요.</p>`,
     attrs: [['cite', '인용한 곳의 주소 (화면에는 안 보여요)']],
     parent: ['p', 'li', 'td'], role: '없음',
-    see: ['blockquote', 'cite', 'css:quotes', 'css:before'],
+    see: ['blockquote', 'cite', 'css:quotes', 'css:before', 'attr-cite'],
     kw: '인용 따옴표 큰따옴표 인용문 quote 말 옮기기',
   },
   {
@@ -288,7 +288,7 @@ export default [
 <p>바닷가 걷기는 <time datetime="PT2H">두 시간</time> 걸려요.</p>`,
     attrs: [['datetime', '컴퓨터가 읽는 날짜와 시각', '2026-12-10 · 19:30 · PT2H']],
     parent: ['p', 'li', 'td'], role: 'time',
-    see: ['data', 'input-date', 'js:date-new', 'js:intl-date-time-format'],
+    see: ['data', 'input-date', 'js:date-new', 'js:intl-date-time-format', 'attr-datetime'],
     kw: '날짜 시간 일시 기간 예약일 마감일',
   },
   {
@@ -316,7 +316,7 @@ export default [
   <ins datetime="2026-12-10">비</ins>예요.</p>`,
     attrs: [['datetime', '지운 때', '2026-12-10 · 2026-12-10T09:00+09:00'], ['cite', '고친 까닭을 적은 문서의 주소']],
     parent: ['p', 'li', 'td'], role: 'deletion',
-    see: ['ins', 's', 'time', 'css:text-decoration'],
+    see: ['ins', 's', 'time', 'css:text-decoration', 'old-strike', 'make-notice-page'],
     kw: '삭제 취소선 고친 기록 수정 이력 변경 내역',
   },
   {
@@ -330,7 +330,7 @@ export default [
 </ins>`,
     attrs: [['datetime', '더한 때', '2026-12-10'], ['cite', '고친 까닭을 적은 문서의 주소']],
     parent: ['p', 'li', 'td'], role: 'insertion',
-    see: ['del', 'u', 's', 'css:text-decoration'],
+    see: ['del', 'u', 's', 'css:text-decoration', 'make-notice-page'],
     kw: '추가 삽입 밑줄 고친 기록 수정 이력 변경 내역',
   },
   {

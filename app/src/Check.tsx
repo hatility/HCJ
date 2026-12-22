@@ -38,16 +38,17 @@ export function Check() {
     let cssVals = 0
     for (const e of CSS) {
       if (!pick('css', e.id)) continue
-      for (const [v] of e.demo?.vals ?? []) { cssVals++; if (!validValue(e, v)) fail({ kind: 'CSS 무대 값', what: `${e.name}: ${v}`, href: entryHref('css', e.id), why: `${e.demo?.prop ?? e.name} 에 쓸 수 없는 값이에요` }) }
+      for (const [v] of e.demo?.vals ?? []) { cssVals++; if (!validValue(e, v)) fail({ kind: 'CSS 무대 값', what: `${e.name}: ${v}`, href: entryHref('css', e.id), why: '이 브라우저가 아직 모르는 값이거나, 잘못 적은 값이에요' }) }
       if (e.sel && !validSelector(e.sel.pick)) fail({ kind: '선택자', what: `${e.name}: ${e.sel.pick}`, href: entryHref('css', e.id), why: '브라우저가 읽지 못하는 선택자예요' })
     }
     log.push(`CSS 무대 값 ${cssVals}개`)
     // 2) 돌려 봐야 하는 것
-    type Job = { kind: string; what: string; href?: string; src: Src; checks?: string[]; expect?: 'all' | 'notall' }
+    type Job = { kind: string; what: string; href?: string; src: Src; checks?: string[]; expect?: 'all' | 'notall'; /** 이 오류가 나야 맞아요 */ err?: string }
     const jobs: Job[] = []
     for (const e of HTML) { if (!pick('html', e.id)) continue; const fix = viewMap(e); jobs.push({ kind: 'HTML 예시', what: e.name, href: entryHref('html', e.id), src: { html: fix(e.code), css: withBase(e.css ?? '') } }) }
     for (const e of CSS) if (e.code && pick('css', e.id)) jobs.push({ kind: 'CSS 예시', what: e.name, href: entryHref('css', e.id), src: { html: e.html ?? '', css: withBase(e.code) } })
     for (const e of JS) if (!e.norun && !e.manual && pick('js', e.id)) jobs.push({ kind: 'JS 예시', what: e.name, href: entryHref('js', e.id), src: { html: e.html ?? '', css: e.css ?? '', js: e.code, ...(e.module ? { module: true } : {}) } })
+    for (const e of JS) if (e.bad && !e.norun && !e.manual && pick('js', e.id)) jobs.push({ kind: 'JS 틀린 코드', what: e.name, href: entryHref('js', e.id), src: { html: e.html ?? '', css: e.css ?? '', js: e.bad, ...(e.module ? { module: true } : {}) }, err: e.err })
     if (!only) for (const l of ['html', 'css', 'js'] as Lang[]) LESSONS[l].forEach((les, i) => {
       const fixed = (s: Src): Src => ({ ...s, ...Object.fromEntries((['html', 'css', 'js'] as Lang[]).filter((x) => !les.edit.includes(x)).map((x) => [x, les.start[x] ?? ''])) })
       const checks = les.steps.map((s) => s.check)
@@ -60,6 +61,10 @@ export function Check() {
       const r = await runOnce(j.src, { checks: j.checks, timeout: j.checks ? 8000 : 5000, signal: gone })
       if (gone.aborted) return
       const errs = r.lines.filter((x) => x.kind === 'error')
+      if (j.err) {
+        if (!errs.some((x) => new RegExp(j.err!, 'iu').test(x.text))) fail({ kind: j.kind, what: j.what, href: j.href, why: `나야 할 오류가 아니에요: ${errs.map((x) => x.text).join(' / ') || '오류가 나지 않았어요'}` })
+        return
+      }
       // 답이 없으면 오류도 없어서 통과처럼 보여요. 시간 초과도 실패로 쳐요
       if (r.timedOut && j.expect !== 'notall') fail({ kind: j.kind, what: j.what, href: j.href, why: '실행 창이 시간 안에 답하지 않았어요' })
       if (errs.length && j.expect !== 'notall') fail({ kind: j.kind, what: j.what, href: j.href, why: errs.map((x) => x.text + (x.line ? ` (${x.line}번째 줄)` : '')).join(' / ') })

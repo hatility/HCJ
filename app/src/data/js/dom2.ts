@@ -296,7 +296,7 @@ console.log(names());
 
 route.insertBefore(route.lastElementChild, route.firstElementChild);
 console.log(names());`,
-    see: ['before-after', 'append', 'replace-with', 'create-text-node', 'parent-element'],
+    see: ['before-after', 'append', 'replace-with', 'create-text-node', 'parent-element', 'move-before'],
     kw: '사이에 넣기 앞에 넣기 끼워 넣기 insertAfter appendChild 노드 삽입 인서트비포',
     mdn: 'Web/API/Node/insertBefore',
   },
@@ -586,13 +586,14 @@ setTimeout(() => {
     mdn: 'Web/API/Popover_API',
   },
   {
-    id: 'get-selection', name: 'getSelection()', ko: '사용자가 고른 글자', cat: 'dom', lv: 3, kind: 'method', tok: ['getSelection', 'selectAllChildren', 'removeAllRanges', 'addRange', 'createRange'],
+    id: 'get-selection', name: 'getSelection()', ko: '사용자가 고른 글자', cat: 'dom', lv: 3, kind: 'method', tok: ['getSelection', 'selectAllChildren', 'removeAllRanges', 'addRange', 'createRange', 'anchorNode', 'focusNode', 'rangeCount'],
     easy: '사용자가 마우스나 키보드로 고른 글자가 무엇인지 알아내요. JS 로 글자를 골라 두거나 고른 것을 풀 수도 있어요.',
     pro: 'Selection 객체를 돌려주고, sel.toString() 이나 String(sel) 이 고른 글자예요. 고른 곳은 Range 로 다루며 rangeCount 와 getRangeAt(0) 으로 꺼내요. 아무것도 안 고르고 커서만 있으면 isCollapsed 가 true 예요. 고른 곳이 바뀔 때마다 document 에서 selectionchange 이벤트가 일어나요. JS 로 고를 때는 selectAllChildren(요소) 나 addRange(범위) 를 쓰고, removeAllRanges() 로 풀어요.',
     tips: ['input 과 textarea 안에서 고른 글자는 브라우저마다 다르게 잡혀요. 그 칸의 selectionStart 와 selectionEnd 로 읽어요.', 'getSelection() 이 주는 객체는 살아 있어서 고른 곳이 바뀌면 값도 바뀌어요. 글자가 필요하면 그때 toString() 으로 꺼내 둬요.', '고른 글자의 색은 CSS 의 ::selection 으로 꾸미고, 고르지 못하게 하려면 user-select: none 을 줘요.'],
     sig: 'window.getSelection()', ret: 'Selection 객체',
     html: `<p id="note">제주는 내일 <b id="rain">비가 오고</b>, 모레는 맑아요.</p>
-<p id="out">위 글의 일부를 마우스로 골라 보세요</p>`,
+<p>위 글에서 다른 곳을 마우스로 골라 보세요.</p>
+<p id="out">고른 글자: 없음</p>`,
     code: `const note = document.querySelector('#note');
 const out = document.querySelector('#out');
 const sel = window.getSelection();
@@ -608,10 +609,14 @@ sel.removeAllRanges();
 sel.addRange(range);
 console.log(String(sel));
 
-document.addEventListener('selectionchange', () => {
-  out.textContent = \`고른 글자: \${sel.toString()}\`;
-});`,
-    see: ['event-clipboard', 'clipboard', 'inner-text', 'focus', 'css:user-select', 'css:selection', 'event-selectionchange'],
+function show() {
+  out.textContent = \`고른 글자: \${sel.toString() || '없음'}\`;
+}
+
+// selectionchange 는 조금 뒤에 오니, 코드로 고른 것은 바로 한 번 보여 줘요
+show();
+document.addEventListener('selectionchange', show);`,
+    see: ['event-clipboard', 'clipboard', 'inner-text', 'focus', 'css:user-select', 'css:selection', 'event-selectionchange', 'range-object'],
     kw: '선택 영역 고른 글자 드래그한 글자 블록 지정 Selection Range selectionchange 셀렉션 범위',
     mdn: 'Web/API/Window/getSelection',
   },

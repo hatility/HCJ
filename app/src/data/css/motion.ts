@@ -44,7 +44,7 @@ export default [
     tips: ['transform 의 함수와 달리 쉼표 없이 띄어 적어요: translate: 10px 20px.', '따로 떼어 둔 속성이라 :hover 에서 scale 만 바꿔도 translate 는 그대로 남아요.', 'translate: -50% -50% 는 자기 크기의 절반만큼 되돌아가서 가운데 맞추기에 자주 써요.'],
     demo: { html: SPOT, css: SPOT_CSS, vals: [['40px 12px', '오른쪽으로 40, 아래로 12'], ['-30px', '하나만 적으면 가로로만, 왼쪽으로 30'], ['50% -50%', '자기 너비의 절반만큼 오른쪽, 높이의 절반만큼 위로'], ['none', '옮기지 않음 (초깃값)']] },
     syntax: 'none | <length-percentage> [ <length-percentage> <length>? ]?', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true, since: 2022,
-    see: ['transform', 'rotate', 'scale', 'fn-transform', 'position'],
+    see: ['transform', 'rotate', 'scale', 'fn-transform', 'position', 'vs-translate-top'],
     kw: '이동 옮기기 위치 이동 트랜슬레이트 개별 변형 가운데로옮기기',
   },
   {
@@ -54,7 +54,7 @@ export default [
     tips: ['1turn 은 360도라서 0.25turn 처럼 바퀴 수로 적으면 읽기 쉬워요.', '가로축(x)이나 세로축(y)으로 돌릴 때 입체로 보이려면 부모에 perspective 를 줘요.'],
     demo: { html: SPOT, css: SPOT_CSS, vals: [['30deg', '시계 방향으로 30도'], ['-0.25turn', '시계 반대 방향으로 4분의 1바퀴'], ['x 60deg', '가로축을 중심으로 60도 (납작해 보여요)'], ['none', '돌리지 않음 (초깃값)']] },
     syntax: 'none | <angle> | [ x | y | z | <number>{3} ] && <angle>', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true, since: 2022,
-    see: ['transform', 'translate', 'scale', 'transform-origin', 'unit-deg', 'perspective'],
+    see: ['transform', 'translate', 'scale', 'transform-origin', 'unit-deg', 'perspective', 'make-orbit'],
     kw: '회전 돌리기 각도 로테이트 개별 변형 빙글',
   },
   {
@@ -64,7 +64,7 @@ export default [
     tips: ['마우스를 올렸을 때 살짝 키우는 꾸밈은 1.05 쯤이면 충분해요.', '안의 글자와 테두리도 같이 커지니, 상자의 크기를 바꾸려면 width 나 font-size 를 써요.'],
     demo: { html: SPOT, css: SPOT_CSS, vals: [['1.5', '1.5배로 키우기'], ['0.6', '0.6배로 줄이기'], ['1.5 0.8', '가로 1.5배, 세로 0.8배'], ['-1 1', '좌우 뒤집기'], ['none', '그대로 (초깃값)']] },
     syntax: 'none | [ <number> | <percentage> ]{1,3}', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true, since: 2022,
-    see: ['transform', 'translate', 'rotate', 'transform-origin', 'transition'],
+    see: ['transform', 'translate', 'rotate', 'transform-origin', 'transition', 'zoom'],
     kw: '크기 확대 축소 키우기 줄이기 스케일 뒤집기 반전 개별 변형',
   },
   {
@@ -104,7 +104,7 @@ export default [
     demo: { on: 'box', css: '.box:hover { transform: scale(1.25) rotate(6deg); background: #ffd65a; }', hover: true, vals: [['transform 0.3s', '모양만 0.3초 동안'], ['transform 1.2s', '느리게 1.2초'], ['transform 0.4s ease-in-out, background 1s', '속성마다 따로'], ['none', '부드럽게 바꾸지 않음']] },
     syntax: '<single-transition>#', init: 'all 0s ease 0s', inh: false, anim: false,
     parts: ['transition-property', 'transition-duration', 'transition-timing-function', 'transition-delay', 'transition-behavior'],
-    see: ['transition-duration', 'transition-timing-function', 'animation', 'transform', 'hover', 'mq-prefers-reduced-motion'],
+    see: ['transition-duration', 'transition-timing-function', 'animation', 'transform', 'hover', 'mq-prefers-reduced-motion', 'vs-transition-animation'],
     kw: '트랜지션 부드럽게 애니메이션 전환 서서히',
   },
   {
@@ -139,7 +139,7 @@ export default [
       vals: [['steps(4)', '네 번에 나눠 뚝뚝 끊어 가요'], ['linear', '처음부터 끝까지 같은 빠르기'], ['ease-in', '천천히 출발해 점점 빨라져요'], ['ease-out', '빠르게 출발해 천천히 멈춰요'], ['cubic-bezier(0.3, 1.5, 0.6, 1)', '끝을 살짝 지나쳤다 돌아와요'], ['ease', '점점 빨라졌다가 끝에서 천천히 멈춰요 (초깃값)']],
     },
     syntax: '<easing-function>#', init: 'ease', inh: false, anim: false,
-    see: ['transition', 'animation-timing-function', 'fn-cubic-bezier', 'fn-steps', 'transition-duration'],
+    see: ['transition', 'animation-timing-function', 'fn-cubic-bezier', 'fn-steps', 'transition-duration', 'ease-out', 'ease-in-out', 'ease-back'],
     kw: '이징 가속 감속 속도 곡선 베지어 easing 타이밍 함수 부드럽게',
   },
   {
@@ -175,7 +175,7 @@ export default [
     demo: { html: LANE, css: `${LANE_CSS}\n${SLIDE}`, vals: [['d-slide 1.5s ease-in-out infinite alternate', '1.5초 동안 오가기를 끝없이'], ['d-slide 0.8s linear infinite', '빠르게 한쪽으로만 되풀이'], ['d-slide 2s steps(5) infinite', '다섯 번에 끊어 가기를 되풀이'], ['d-slide 1s ease-out 0.5s 2 alternate both', '0.5초 기다렸다 한 번 갔다 오고 멈추기'], ['none', '움직임 없음 (초깃값)']] },
     syntax: '<single-animation>#', init: '세부 속성마다 다름', inh: false, anim: false,
     parts: ['animation-name', 'animation-duration', 'animation-timing-function', 'animation-delay', 'animation-iteration-count', 'animation-direction', 'animation-fill-mode', 'animation-play-state', 'animation-timeline', 'animation-range-start', 'animation-range-end'],
-    see: ['at-keyframes', 'animation-name', 'animation-duration', 'transition', 'mq-prefers-reduced-motion', 'js:element-animate'],
+    see: ['at-keyframes', 'animation-name', 'animation-duration', 'transition', 'mq-prefers-reduced-motion', 'js:element-animate', 'vs-transition-animation'],
     kw: '애니메이션 키프레임 움직이기 반복 무한 회전 깜빡임 움직임 효과 움직이게 깜빡이기',
   },
   {
@@ -225,7 +225,7 @@ export default [
     tips: ['끝없이 움직이는 것은 눈길을 빼앗아 읽기를 방해하니 꼭 필요한 곳에만 써요.', '끝난 뒤 마지막 모습을 남기려면 animation-fill-mode: forwards 를 같이 써요.', 'alternate 로 오가다 처음 자리에서 멈추려면 횟수를 짝수로 줘요.'],
     demo: { html: LANE, css: `${LANE_CSS}\n${SLIDE}`, base: 'animation-name: d-slide; animation-duration: 0.8s; animation-direction: alternate; animation-fill-mode: forwards', vals: [['infinite', '끝없이 오가요'], ['2', '갔다가 돌아와서 멈춰요'], ['3', '갔다, 왔다, 다시 가서 멈춰요'], ['0.5', '시간으로 절반만 돌고 멈춰요. 빠르기 곡선 때문에 길의 5분의 4쯤에 서요'], ['1', '한 번 가서 멈춰요 (초깃값)']] },
     syntax: '[ infinite | <number [0,∞]> ]#', init: '1', inh: false, anim: false,
-    see: ['animation', 'animation-direction', 'animation-fill-mode', 'animation-duration'],
+    see: ['animation', 'animation-direction', 'animation-fill-mode', 'animation-duration', 'anim-infinite', 'make-bar-loading'],
     kw: '반복 횟수 무한 몇 번 되풀이 루프 infinite 계속',
   },
   {
@@ -235,7 +235,7 @@ export default [
     tips: ['alternate 는 두 번 이상 되풀이해야 차이가 보여요.', '끝에서 처음으로 툭 끊겨 보이면 alternate 로 바꿔 오가게 해요.'],
     demo: { html: LANE, css: `${LANE_CSS}\n${SLIDE}`, base: 'animation-name: d-slide; animation-duration: 1.5s; animation-iteration-count: infinite', vals: [['alternate', '갔다가 거꾸로 돌아오기를 되풀이'], ['reverse', '끝에서 처음 쪽으로 거꾸로'], ['alternate-reverse', '거꾸로 시작해서 오가기'], ['normal', '처음에서 끝으로, 다시 처음부터 (초깃값)']] },
     syntax: '[ normal | reverse | alternate | alternate-reverse ]#', init: 'normal', inh: false, anim: false,
-    see: ['animation', 'animation-iteration-count', 'animation-timing-function', 'at-keyframes'],
+    see: ['animation', 'animation-iteration-count', 'animation-timing-function', 'at-keyframes', 'anim-alternate'],
     kw: '방향 거꾸로 역방향 왕복 오가기 되돌아오기 alternate reverse',
   },
   {
@@ -245,7 +245,7 @@ export default [
     tips: ['forwards 로 남은 값은 다른 CSS 를 이겨서, 나중에 바꾼 값이 안 먹는 것처럼 보일 수 있어요.', 'animation-delay 가 있을 때 출발하며 모습이 툭 바뀌면 backwards 나 both 를 줘요.'],
     demo: { html: LANE, css: `${LANE_CSS}\n${FILL}`, base: 'animation-name: d-fill; animation-duration: 1s; animation-delay: 0.5s', vals: [['forwards', '끝난 뒤 노란 모습으로 오른쪽에 머물러요'], ['backwards', '기다리는 0.5초 동안 첫 모습(노랑)을 미리 보여요'], ['both', '기다릴 때도, 끝난 뒤에도 키프레임 모습'], ['none', '움직일 때만 노랗고 앞뒤는 원래 모습 (초깃값)']] },
     syntax: '[ none | forwards | backwards | both ]#', init: 'none', inh: false, anim: false,
-    see: ['animation', 'animation-delay', 'animation-iteration-count', 'animation-direction'],
+    see: ['animation', 'animation-delay', 'animation-iteration-count', 'animation-direction', 'animation-composition', 'anim-forwards'],
     kw: '끝 상태 유지 머무르기 마지막 프레임 forwards both 채우기 모드 원래대로',
   },
   {

@@ -59,7 +59,7 @@ const note = document.querySelector('.note');
 console.log(note.textContent);
 
 console.log(document.querySelector('.none'));`,
-    see: ['query-selector-all', 'get-element-by-id', 'closest', 'text-content', 'css:sel-class', 'css:sel-id'],
+    see: ['query-selector-all', 'get-element-by-id', 'closest', 'text-content', 'css:sel-class', 'css:sel-id', 'vs-query-selector-get-element'],
     kw: '요소가져오기 요소찾기 요소선택 찾기 선택 요소 가져오기 쿼리셀렉터 태그선택 html요소가져오기',
     mdn: 'Web/API/Document/querySelector',
   },
@@ -86,7 +86,7 @@ const names = [...items].map((item) => item.textContent);
 console.log(names);
 
 console.log(document.querySelectorAll('.none').length);`,
-    see: ['query-selector', 'node-list', 'get-element-by-id', 'array-for-each', 'array-from', 'css:sel-descendant'],
+    see: ['query-selector', 'node-list', 'get-element-by-id', 'array-for-each', 'array-from', 'css:sel-descendant', 'x-path'],
     kw: '여러 개 모두 전부 찾기 목록 쿼리셀렉터올 getElementsByClassName',
     mdn: 'Web/API/Document/querySelectorAll',
   },
@@ -125,7 +125,7 @@ msg.textContent = '<b>비</b>로 바뀌었어요';
 console.log(msg.textContent);
 console.log(msg.children.length);`,
     see: ['inner-html', 'input-value', 'query-selector', 'create-element', 'string-trim'],
-    kw: '글자 텍스트 내용 바꾸기 문구 innerText 텍스트콘텐트 글자넣기',
+    kw: '글자바꾸기 글자 텍스트 내용 바꾸기 문구 innerText 텍스트콘텐트 글자넣기',
     mdn: 'Web/API/Node/textContent',
   },
   {
@@ -145,7 +145,7 @@ console.log(cities.outerHTML);
 const note = document.querySelector('#note');
 note.textContent = '<b>제주</b>';
 console.log(note.innerHTML);`,
-    see: ['text-content', 'outer-html', 'insert-adjacent-html', 'append', 'template-clone', 'create-element', 'dom-parser'],
+    see: ['text-content', 'outer-html', 'insert-adjacent-html', 'sanitizer', 'template-clone', 'create-element', 'dom-parser', 'idea-xss'],
     kw: 'HTML 넣기 바꾸기 outerHTML 이너에이치티엠엘 XSS 보안',
     mdn: 'Web/API/Element/innerHTML',
   },
@@ -175,14 +175,16 @@ document.querySelector('#btn').addEventListener('click', () => {
     mdn: 'Web/API/HTMLInputElement/value',
   },
   {
-    id: 'get-attribute', name: 'getAttribute() · setAttribute()', ko: 'HTML 속성 읽고 쓰기', cat: 'dom', lv: 2, kind: 'method', tok: ['getAttribute', 'setAttribute', 'removeAttribute', 'hasAttribute'],
+    id: 'get-attribute', name: 'getAttribute() · setAttribute()', ko: 'HTML 속성 읽고 쓰기', cat: 'dom', lv: 2, kind: 'method', tok: ['getAttribute', 'setAttribute', 'removeAttribute', 'hasAttribute', 'hasAttributes', 'getAttributeNames'],
     easy: 'HTML 태그에 적힌 속성 값을 읽거나 바꿔요. href, title, data-* 처럼 어떤 속성이든 이름으로 다룰 수 있어요.',
     pro: "getAttribute 는 HTML 에 적힌 글자 그대로를 주고, 속성이 없으면 null 이에요. 같은 이름의 JS 속성(property)은 다를 수 있어요. 입력 칸의 getAttribute('value') 는 처음 값이고 el.value 는 지금 값이에요. a 의 getAttribute('href') 는 적힌 그대로, a.href 는 완전한 주소예요. setAttribute 는 값을 문자열로 바꿔 넣어요.",
     tips: ["setAttribute('disabled', false) 를 해도 꺼지지 않아요. 속성이 있기만 하면 켜지니 removeAttribute 로 지워요.", 'id 처럼 자주 쓰는 속성은 el.id 로 바로 읽어도 돼요. href 와 value 는 el.href 가 완전한 주소, el.value 가 지금 값이라 다를 수 있어요.', 'data-* 속성은 dataset 으로 다루면 더 편해요.'],
     sig: 'el.getAttribute(name)', params: [['name', "속성 이름. 'href', 'title', 'data-id'"], ['value', 'setAttribute(name, value) 로 넣을 값. 문자열로 바뀌어요']], ret: 'getAttribute 는 적힌 문자열 또는 null, setAttribute 는 없음',
     html: `<a id="link" href="#seoul">서울 날씨</a>
 <input id="temp" value="18">
-<button id="btn">저장</button>`,
+<button id="btn">저장</button>
+<p id="seoul">서울은 18도예요.</p>
+<p id="busan">부산은 21도예요.</p>`,
     code: `const link = document.querySelector('#link');
 console.log(link.getAttribute('href'));
 console.log(link.getAttribute('title'));
@@ -198,7 +200,7 @@ console.log(temp.getAttribute('value'), temp.value);
 const btn = document.querySelector('#btn');
 btn.setAttribute('disabled', '');
 console.log(btn.hasAttribute('disabled'), btn.disabled);`,
-    see: ['dataset', 'input-value', 'class-list', 'element-hidden', 'html:idea-attr', 'html:attr-data'],
+    see: ['dataset', 'input-value', 'class-list', 'element-hidden', 'html:idea-attr', 'html:attr-data', 'remove-attribute'],
     kw: '속성 attribute 어트리뷰트 읽기 쓰기 지우기 removeAttribute hasAttribute',
     mdn: 'Web/API/Element/getAttribute',
   },
@@ -222,12 +224,12 @@ console.log(city.dataset.temp + 1, temp + 1);
 city.dataset.sky = '맑음';
 console.log(city.getAttribute('data-sky'));
 console.log('sky' in city.dataset);`,
-    see: ['get-attribute', 'closest', 'event-delegation', 'html:attr-data', 'css:sel-attr-value', 'css:fn-attr'],
+    see: ['get-attribute', 'closest', 'event-delegation', 'html:attr-data', 'css:sel-attr-value', 'css:fn-attr', 'make-camel-kebab'],
     kw: '데이터 속성 데이터셋 사용자 정의 속성 낙타 표기 camelCase',
     mdn: 'Web/API/HTMLElement/dataset',
   },
   {
-    id: 'class-list', name: 'classList', ko: 'class 넣고 빼기', cat: 'dom', lv: 1, kind: 'prop', tok: ['classList', 'add', 'toggle', 'contains'],
+    id: 'class-list', name: 'classList', ko: 'class 넣고 빼기', cat: 'dom', lv: 1, kind: 'prop', tok: ['classList', 'add', 'toggle', 'contains', 'className'],
     easy: '요소의 class 를 넣고, 빼고, 켰다 껐다 해요. 꾸밈은 CSS 에 적어 두고 JS 는 class 만 바꾸는 방식이 깔끔해요.',
     pro: 'DOMTokenList 를 돌려줘요. add 와 remove 는 이름을 여럿 받고, 이미 있거나 없는 이름은 조용히 넘어가요. toggle(이름) 은 없으면 넣고 있으면 빼며, 끝난 뒤 그 class 가 있으면 true 를 돌려줘요. toggle(이름, 조건) 처럼 둘째 인수를 주면 참일 때 넣기만, 거짓일 때 빼기만 해요. contains 로 있는지 보고 replace(옛것, 새것) 으로 바꿔요.',
     tips: ["add('on off') 처럼 한 문자열에 띄어 쓰면 오류가 나요. add('on', 'off') 로 나눠 넣어요.", "className = 'on' 은 다른 class 를 모두 지워요. 하나만 바꿀 때는 classList 를 써요.", 'toggle 의 둘째 인수로 조건을 주면 if 문 없이 한 줄로 켜고 꺼요.'],
@@ -258,12 +260,12 @@ document.querySelector('#btn').addEventListener('click', () => {
   const on = item.classList.toggle('packed');
   console.log('챙김:', on);
 });`,
-    see: ['style', 'get-attribute', 'element-hidden', 'event-click', 'css:sel-class', 'html:attr-class'],
+    see: ['style', 'get-attribute', 'element-hidden', 'event-click', 'css:sel-class', 'html:attr-class', 'msg-class-token'],
     kw: '클래스바꾸기 클래스추가 클래스삭제 클래스 추가 제거 토글 켜기 끄기 className 클래스리스트 remove replace',
     mdn: 'Web/API/Element/classList',
   },
   {
-    id: 'style', name: 'el.style', ko: '인라인 스타일 바꾸기', cat: 'dom', lv: 2, kind: 'prop',
+    id: 'style', name: 'el.style', ko: '인라인 스타일 바꾸기', cat: 'dom', lv: 2, kind: 'prop', tok: ['style', 'setProperty', 'removeProperty', 'cssText'],
     easy: '요소 하나의 CSS 를 JS 에서 바로 바꿔요. 이름은 background-color 대신 backgroundColor 처럼 붙여 써요.',
     pro: 'style 속성(인라인 스타일)을 다루는 CSSStyleDeclaration 이에요. 읽을 때도 인라인에 적힌 값만 주고, CSS 파일이나 style 태그로 준 값은 빈 문자열이에요. 실제로 적용된 값은 getComputedStyle 로 읽어요. 값은 단위까지 문자열로 넣고, 빈 문자열을 넣으면 그 선언이 지워져요. --main 같은 사용자 정의 속성은 setProperty 로 넣어요.',
     tips: ["el.style.width = 100 처럼 단위를 빼면 무시돼요. '100px' 처럼 문자열로 넣어요.", 'CSS 파일에 준 값은 el.style 로 읽히지 않아요. getComputedStyle 로 읽어요.', '여러 꾸밈을 한꺼번에 바꿀 때는 class 를 만들어 classList 로 붙이는 편이 관리하기 쉬워요.'],
@@ -280,12 +282,12 @@ console.log(city.style.backgroundColor);
 
 city.style.color = '';
 console.log(city.getAttribute('style'));`,
-    see: ['class-list', 'get-computed-style', 'element-animate', 'html:attr-style', 'css:idea-specificity'],
+    see: ['class-list', 'get-computed-style', 'element-animate', 'html:attr-style', 'css:idea-specificity', 'html:style'],
     kw: '스타일 바꾸기 인라인 CSS 색 바꾸기 cssText setProperty backgroundColor 카멜 표기',
     mdn: 'Web/API/HTMLElement/style',
   },
   {
-    id: 'get-computed-style', name: 'getComputedStyle()', ko: '실제로 적용된 스타일', cat: 'dom', lv: 3, kind: 'func',
+    id: 'get-computed-style', name: 'getComputedStyle()', ko: '실제로 적용된 스타일', cat: 'dom', lv: 3, kind: 'func', tok: ['getComputedStyle', 'getPropertyValue'],
     easy: '요소에 실제로 적용된 CSS 값을 읽어요. CSS 파일에서 준 값도, 부모에게서 물려받은 값도 다 읽을 수 있어요.',
     pro: "모든 규칙과 상속을 계산한 뒤의 값(resolved value)을 읽기 전용 CSSStyleDeclaration 으로 돌려줘요. 길이는 대부분 px 로, #3451c6 같은 색은 rgb() 로 바뀌어 나와요. 돌려받은 객체는 살아 있어서 나중에 스타일이 바뀌면 값도 따라 바뀌어요. 둘째 인수로 '::before' 를 주면 가상 요소의 값을 읽어요.",
     tips: ['읽기만 할 수 있어요. 값을 바꿀 때는 el.style 이나 classList 를 써요.', "--main 같은 CSS 변수는 getPropertyValue('--main') 으로 읽어요.", '스타일을 바꾸고 바로 읽기를 되풀이하면 브라우저가 매번 다시 계산해서 느려져요.'],
@@ -307,7 +309,7 @@ console.log(cs.getPropertyValue('--main'));
 
 city.style.fontSize = '2rem';
 console.log(cs.fontSize, cs.paddingTop);`,
-    see: ['style', 'class-list', 'get-bounding-client-rect', 'css:idea-cascade', 'css:idea-inheritance', 'css:fn-var'],
+    see: ['style', 'class-list', 'get-bounding-client-rect', 'css:idea-cascade', 'css:idea-inheritance', 'css:fn-var', 'computed-style-map', 'check-visibility'],
     kw: '계산된 스타일 실제 값 computed 적용된 CSS 읽기 CSS 변수 읽기 스타일가져오기',
     mdn: 'Web/API/Window/getComputedStyle',
   },
@@ -340,7 +342,7 @@ for (const name of ['제주', '강릉']) {
   cities.append(item);
 }
 console.log(cities.children.length);`,
-    see: ['append', 'text-content', 'class-list', 'document-fragment', 'template-clone', 'insert-adjacent-html'],
+    see: ['append', 'text-content', 'class-list', 'document-fragment', 'template-clone', 'insert-adjacent-html', 'svg-element'],
     kw: '태그추가 요소만들기 요소 만들기 생성 추가 새로 만들기 동적 크리에이트엘리먼트',
     mdn: 'Web/API/Document/createElement',
   },
@@ -375,7 +377,7 @@ console.log(pack.children.length, bag.children.length);`,
     mdn: 'Web/API/Element/append',
   },
   {
-    id: 'remove', name: 'remove()', ko: '요소 지우기', cat: 'dom', lv: 2, kind: 'method',
+    id: 'remove', name: 'remove()', ko: '요소 지우기', cat: 'dom', lv: 2, kind: 'method', tok: ['remove', 'removeChild'],
     easy: '요소를 문서에서 떼어 내요. 화면에서 사라지지만 변수에 담아 두었다면 다시 넣을 수 있어요.',
     pro: '요소를 부모에서 떼어 내고 돌려주는 값은 없어요. 부모가 없는 요소에 불러도 오류 없이 아무 일도 안 해요. 옛 방식인 parent.removeChild(el) 은 지운 요소를 돌려줘요. 자식만 모두 비우려면 el.replaceChildren() 을 불러요.',
     tips: ['떼어 낸 요소에 걸어 둔 리스너는 다시 넣으면 그대로 살아 있어요.', "찾은 요소를 모두 지울 때는 querySelectorAll('.packed').forEach((el) => el.remove()) 처럼 써요.", '잠깐 숨길 거라면 지우지 말고 hidden 을 써요.'],
@@ -461,7 +463,7 @@ list.append(copy);
 
 console.log(copy.outerHTML);
 console.log(document.querySelectorAll('.card').length);`,
-    see: ['template-clone', 'append', 'create-element', 'document-fragment', 'structured-clone'],
+    see: ['template-clone', 'append', 'create-element', 'document-fragment', 'structured-clone', 'make-memory-cards'],
     kw: '복사 복제 클론 똑같이 만들기 깊은 복사 얕은 복사',
     mdn: 'Web/API/Node/cloneNode',
   },
@@ -485,7 +487,7 @@ pack.insertAdjacentHTML('afterend', '<p>내일은 비가 와요.</p>');
 console.log(pack.children.length);
 console.log(first === pack.children[1]);
 console.log(document.body.firstElementChild);`,
-    see: ['inner-html', 'append', 'before-after', 'template-clone', 'text-content', 'insert-adjacent-element'],
+    see: ['inner-html', 'append', 'before-after', 'template-clone', 'text-content', 'insert-adjacent-element', 'document-write'],
     kw: 'HTML 넣기 자리 지정 끼워 넣기 beforeend afterbegin insertAdjacentText 인서트',
     mdn: 'Web/API/Element/insertAdjacentHTML',
   },
@@ -572,7 +574,7 @@ console.log(items[1].matches('li:last-child'));`,
     mdn: 'Web/API/Element/matches',
   },
   {
-    id: 'parent-element', name: 'parentElement · children', ko: '부모와 자식 요소', cat: 'dom', lv: 2, kind: 'prop', tok: ['parentElement', 'children', 'nextElementSibling', 'previousElementSibling'],
+    id: 'parent-element', name: 'parentElement · children', ko: '부모와 자식 요소', cat: 'dom', lv: 2, kind: 'prop', tok: ['parentElement', 'children', 'nextElementSibling', 'previousElementSibling', 'parentNode', 'childNodes', 'firstElementChild', 'lastElementChild', 'firstChild', 'lastChild', 'childElementCount', 'hasChildNodes'],
     easy: '요소의 부모, 자식, 바로 옆 형제 요소로 옮겨 다녀요. 새로 찾지 않고 나무를 따라 한 칸씩 움직여요.',
     pro: 'parentElement 는 부모 요소, children 은 자식 요소만 담은 살아 있는 HTMLCollection 이에요. nextElementSibling 과 previousElementSibling 은 바로 옆 형제 요소이고, 없으면 null 이에요. 이름에 Element 가 없는 childNodes 와 nextSibling 은 글자 노드와 주석까지 세요. parentNode 는 요소가 아닌 document 도 돌려줘요.',
     tips: ['nextSibling 은 줄바꿈 글자 노드를 줄 때가 많아요. 요소가 필요하면 nextElementSibling 을 써요.', 'children 은 배열이 아니라서 forEach 가 없어요. [...el.children] 로 바꿔 써요.', 'html 요소의 parentElement 는 null 이에요. 그 위의 document 는 요소가 아니기 때문이에요.'],
@@ -592,7 +594,7 @@ console.log(now.nextSibling);
 
 now.nextElementSibling.classList.add('on');
 now.parentElement.firstElementChild.classList.add('on');`,
-    see: ['closest', 'dom-tree', 'node-list', 'query-selector-all', 'before-after'],
+    see: ['closest', 'dom-tree', 'node-list', 'query-selector-all', 'before-after', 'sibling'],
     kw: '부모 자식 형제 다음 요소 이전 요소 parentNode childNodes firstElementChild nextSibling',
     mdn: 'Web/API/Node/parentElement',
   },
@@ -655,7 +657,7 @@ const after = note.getBoundingClientRect();
 console.log(before.top, after.top);
 console.log(Math.round(before.top - after.top));`,
     see: ['scroll-into-view', 'scroll-to', 'get-computed-style', 'intersection-observer', 'event-scroll', 'event-resize', 'offset-props'],
-    kw: '위치 크기 좌표 너비 높이 rect 바운딩 offsetTop offsetWidth 화면 위치',
+    kw: '위치 크기 좌표 너비 높이 rect 바운딩 offsetTop offsetWidth 화면 위치 getClientRects',
     mdn: 'Web/API/Element/getBoundingClientRect',
   },
   {
@@ -728,15 +730,15 @@ document.querySelector('#up').addEventListener('click', () => {
 document.querySelector('#down').addEventListener('click', () => {
   box.scrollBy({ top: 40, behavior: 'smooth' });
 });`,
-    see: ['scroll-into-view', 'get-bounding-client-rect', 'event-scroll', 'window', 'css:scroll-behavior', 'event-scrollend'],
+    see: ['scroll-into-view', 'get-bounding-client-rect', 'event-scroll', 'window', 'css:scroll-behavior', 'event-scrollend', 'make-back-to-top'],
     kw: '스크롤이동 맨 위로 scrollBy scrollTop scrollY 스크롤위치 스크롤투',
     mdn: 'Web/API/Window/scrollTo',
   },
   {
     id: 'focus', name: 'focus() · blur()', ko: '입력 칸에 커서 두기', cat: 'dom', lv: 2, kind: 'method', tok: ['focus', 'blur'],
-    easy: 'focus 는 입력 칸이나 단추를 골라서 키보드로 바로 쓸 수 있게 해요. 이렇게 고른 상태를 포커스라고 하고, blur 는 포커스를 풀어요.',
-    pro: '포커스를 받는 것은 입력 칸, 단추, href 가 있는 a 같은 요소와 tabindex 를 준 요소예요. 지금 포커스를 가진 요소는 document.activeElement 로 알 수 있어요. focus({ preventScroll: true }) 는 그 요소로 화면을 스크롤하지 않아요. 숨겼거나 disabled 인 요소는 포커스를 받지 못해요.',
-    tips: ['페이지를 열자마자 포커스를 옮기면 화면 읽기 프로그램을 쓰는 사람이 길을 잃을 수 있어요.', 'div 처럼 포커스를 못 받는 요소는 tabindex="-1" 을 붙이면 focus() 로 옮길 수 있어요.', '포커스를 받은 요소는 CSS 의 :focus-visible 로 테두리를 꾸며요.'],
+    easy: 'focus 는 입력 칸이나 단추를 골라서 키보드로 바로 쓸 수 있게 해요. 이렇게 고른 상태를 초점(포커스)이라고 하고, blur 는 초점을 풀어요.',
+    pro: '초점을 받는 것은 입력 칸, 단추, href 가 있는 a 같은 요소와 tabindex 를 준 요소예요. 지금 초점을 가진 요소는 document.activeElement 로 알 수 있어요. focus({ preventScroll: true }) 는 그 요소로 화면을 스크롤하지 않아요. 숨겼거나 disabled 인 요소는 초점을 받지 못해요.',
+    tips: ['페이지를 열자마자 초점을 옮기면 화면 낭독기를 쓰는 사람이 길을 잃을 수 있어요.', 'div 처럼 초점을 못 받는 요소는 tabindex="-1" 을 붙이면 focus() 로 옮길 수 있어요.', '초점을 받은 요소는 CSS 의 :focus-visible 로 테두리를 꾸며요.'],
     sig: 'el.focus(options)', params: [['options', '{ preventScroll: true } 처럼 주는 설정. 안 줘도 돼요']], ret: '없음 (undefined)',
     html: `<input id="place" placeholder="가고 싶은 도시를 적고 Enter">
 <button id="go">도시 칸으로</button>`,
@@ -755,7 +757,7 @@ input.addEventListener('keydown', (event) => {
   input.blur();
   console.log(document.activeElement);
 });`,
-    see: ['input-value', 'event-focus', 'event-keydown', 'css:focus-visible', 'html:attr-tabindex', 'html:attr-autofocus', 'active-element'],
+    see: ['input-value', 'event-focus', 'event-keydown', 'css:focus-visible', 'html:attr-tabindex', 'html:attr-autofocus', 'active-element', 'css:focus'],
     kw: '포커스 커서 두기 선택 activeElement 블러 초점 키보드',
     mdn: 'Web/API/HTMLElement/focus',
   },
@@ -763,7 +765,7 @@ input.addEventListener('keydown', (event) => {
     id: 'element-hidden', name: 'hidden (속성)', ko: '요소 숨기기', cat: 'dom', lv: 2, kind: 'prop', tok: ['hidden'],
     easy: 'el.hidden 에 true 를 넣으면 요소가 화면에서 사라지고, false 를 넣으면 다시 보여요.',
     pro: 'HTML 의 hidden 속성과 이어져 있어서 true 를 넣으면 hidden 속성이 붙고 false 면 빠져요. 브라우저 기본 CSS 가 [hidden] 에 display: none 을 줘서 자리도 차지하지 않아요. 그래서 CSS 로 display 를 따로 준 요소는 hidden 을 붙여도 보일 수 있어요. 지우는 것이 아니라서 다시 보여 줘도 안의 상태가 그대로예요.',
-    tips: ['.card { display: flex } 처럼 display 를 준 요소는 hidden 이 먹지 않아요. CSS 에 [hidden] { display: none !important; } 를 더해요.', 'el.hidden = !el.hidden 한 줄로 보였다 숨겼다 해요.', '숨긴 요소는 화면 읽기 프로그램도 읽지 않아요.'],
+    tips: ['.card { display: flex } 처럼 display 를 준 요소는 hidden 이 먹지 않아요. CSS 에 [hidden] { display: none !important; } 를 더해요.', 'el.hidden = !el.hidden 한 줄로 보였다 숨겼다 해요.', '숨긴 요소는 화면 낭독기도 읽지 않아요.'],
     html: `<button id="btn">자세히 보기</button>
 <p id="info" hidden>내일은 비가 와요. 우산을 챙겨요.</p>`,
     code: `const info = document.querySelector('#info');
@@ -817,7 +819,7 @@ btn.addEventListener('click', async () => {
   {
     id: 'dialog-show-modal', name: 'dialog.showModal()', ko: '대화 상자 띄우기', cat: 'dom', lv: 2, kind: 'method', manual: true, tok: ['showModal', 'close'],
     easy: 'dialog 요소를 화면 가운데에 띄우고 뒤쪽은 누를 수 없게 막아요. 닫을 때는 close 를 불러요.',
-    pro: 'showModal 로 연 dialog 는 맨 위 층(top layer)에 올라가고, 나머지 문서는 누르거나 포커스할 수 없게 돼요. ::backdrop 으로 뒤 배경을 꾸미고, Esc 키를 누르면 닫혀요. show() 는 뒤를 막지 않고 그냥 보여 줘요. close(값) 으로 닫으면 그 값이 returnValue 에 남고 close 이벤트가 일어나요.',
+    pro: 'showModal 로 연 dialog 는 맨 위 층(top layer)에 올라가고, 나머지 문서는 누르거나 초점을 둘 수 없게 돼요. ::backdrop 으로 뒤 배경을 꾸미고, Esc 키를 누르면 닫혀요. show() 는 뒤를 막지 않고 그냥 보여 줘요. close(값) 으로 닫으면 그 값이 returnValue 에 남고 close 이벤트가 일어나요.',
     tips: ['form method="dialog" 안의 단추를 누르면 JS 없이 닫히고, 그 단추의 value 가 returnValue 에 남아요.', 'Esc 로 닫으면 브라우저에 따라 전에 남은 returnValue 가 그대로일 수 있어요. 열기 전에 빈 문자열로 비워 둬요.', 'open 속성을 직접 붙이면 뒤가 막히지 않는 그냥 창이 돼요. 모달은 showModal 로 열어요.'],
     sig: 'dialog.showModal()', ret: '없음 (undefined)',
     html: `<button id="open">여행 기록 지우기</button>

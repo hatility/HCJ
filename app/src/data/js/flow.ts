@@ -21,8 +21,8 @@ export default [
 advise(28);
 advise(18);
 advise(-3);`,
-    see: ['switch', 'op-ternary', 'truthy-falsy', 'op-compare', 'op-logical', 'op-equality'],
-    kw: '조건문 만약 분기 아니면 이프 엘스 조건 걸기',
+    see: ['switch', 'op-ternary', 'truthy-falsy', 'op-compare', 'op-logical', 'op-equality', 'idea-early-return'],
+    kw: '조건 조건문 만약 분기 아니면 이프 엘스 조건 걸기',
     mdn: 'Web/JavaScript/Reference/Statements/if...else',
     tok: ['if', 'else'],
   },
@@ -229,7 +229,7 @@ for (let i = 1; i <= 6; i++) {
 
 console.log(readWeather('{"sky":"맑음"}'));
 console.log(readWeather('맑음 18도'));`,
-    see: ['throw', 'error-object', 'error-types', 'custom-error', 'json-parse', 'async-function'],
+    see: ['throw', 'error-object', 'error-types', 'custom-error', 'json-parse', 'async-function', 'msg-try-without-catch'],
     kw: '예외 처리 에러 잡기 오류 처리 exception 트라이 캐치 파이널리',
     mdn: 'Web/JavaScript/Reference/Statements/try...catch',
     tok: ['try', 'catch', 'finally'],
@@ -342,7 +342,7 @@ console.log(check(18));
 
 function nothing() {}
 console.log(nothing());`,
-    see: ['function', 'arrow-function', 'undefined', 'semicolon', 'destructuring-array'],
+    see: ['function', 'arrow-function', 'undefined', 'semicolon', 'destructuring-array', 'vs-return-log', 'msg-return-outside'],
     kw: '리턴 반환 반환값 결과 내보내기 함수끝내기',
     mdn: 'Web/JavaScript/Reference/Statements/return',
     tok: ['return'],
@@ -366,7 +366,7 @@ function addItem(trip) {
 const trip = { city: '전주', packList: ['충전기'] };
 addItem(trip);
 console.log(trip);`,
-    see: ['default-parameters', 'op-rest', 'function', 'destructuring-object', 'object-reference'],
+    see: ['default-parameters', 'op-rest', 'function', 'destructuring-object', 'object-reference', 'msg-rest-last'],
     kw: '파라미터 인자 argument parameter 넘기기 전달 arguments',
     mdn: 'Glossary/Parameter',
   },
@@ -437,7 +437,7 @@ console.log(a());
 
 const b = makeCounter();
 console.log(b());`,
-    see: ['scope', 'function', 'arrow-function', 'callback', 'iife'],
+    see: ['scope', 'function', 'arrow-function', 'callback', 'iife', 'idea-module-pattern', 'idea-scope-chain'],
     kw: '클로저 렉시컬 스코프 기억 은닉 private',
     mdn: 'Web/JavaScript/Guide/Closures',
   },
@@ -460,7 +460,7 @@ function total(list) {
   return sum;
 }
 console.log(total([1, [2, 3], [4, [5]]]));`,
-    see: ['function', 'closure', 'array-flat', 'for-of', 'error-types'],
+    see: ['make-fractal-tree', 'closure', 'array-flat', 'for-of', 'error-types', 'idea-call-stack', 'make-hanoi', 'make-permutation'],
     kw: '재귀 함수 recursion 자기 호출 호출 스택 스택 오버플로 트리',
     mdn: 'Glossary/Recursion',
   },
@@ -511,7 +511,7 @@ other('가람');
 
 console.log(invite === trip.invite);
 console.log(invite.name);`,
-    see: ['this', 'call-apply', 'arrow-function', 'remove-event-listener', 'closure'],
+    see: ['this', 'call-apply', 'arrow-function', 'remove-event-listener', 'closure', 'msg-illegal-invocation'],
     kw: '바인드 this고정 묶기 부분 적용 partial 컨텍스트',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Function/bind',
     tok: ['bind'],
@@ -581,7 +581,7 @@ function discount(rate) {
 const half = discount(0.5);
 console.log(half(120000));
 console.log([30000, 50000].map(discount(0.1)));`,
-    see: ['callback', 'closure', 'array-map', 'array-filter', 'array-reduce', 'arrow-function'],
+    see: ['callback', 'closure', 'array-map', 'array-filter', 'array-reduce', 'arrow-function', 'idea-decorator'],
     kw: '고차함수 higher-order 일급 함수 함수형 프로그래밍 함수 돌려주기',
   },
   {
@@ -708,7 +708,7 @@ const rainy = new RainyWeather('부산', '우산');
 console.log(rainy.report());
 console.log(rainy);
 console.log(rainy instanceof Weather);`,
-    see: ['class', 'super', 'constructor', 'prototype', 'op-instanceof', 'custom-error', 'class-expression', 'mixin'],
+    see: ['class', 'super', 'constructor', 'prototype', 'op-instanceof', 'custom-error', 'idea-composition', 'mixin'],
     kw: '상속 익스텐즈 자식 클래스 부모 클래스 하위 클래스 subclass',
     mdn: 'Web/JavaScript/Reference/Classes/extends',
     tok: ['extends'],
@@ -789,7 +789,7 @@ console.log(budget.spend(12000));
 console.log(budget);
 console.log(budget.spent);
 console.log(Object.keys(budget));`,
-    see: ['class', 'class-getter', 'closure', 'static', 'object-keys', 'private-methods'],
+    see: ['class', 'class-getter', 'closure', 'static', 'object-keys', 'private-methods', 'idea-encapsulation'],
     kw: '프라이빗 private 비공개 숨기기 은닉 캡슐화 해시 샵',
     since: 2021,
     mdn: 'Web/JavaScript/Reference/Classes/Private_elements#private_fields',
@@ -865,7 +865,7 @@ import * as math from './math.js';
 
 console.log(tripCost(40000, 3) + UNIT);
 console.log(math.total(25000, 2) + math.UNIT);`,
-    see: ['export', 'export-default', 'import-dynamic', 'module-script', 'strict-mode', 'module-namespace', 'module-cycles'],
+    see: ['export', 'export-default', 'import-dynamic', 'module-script', 'msg-bare-specifier', 'module-namespace', 'module-cycles', 'msg-no-export'],
     kw: '임포트 모듈 불러오기 ES 모듈 ESM require 파일나누기 가져오기',
     mdn: 'Web/JavaScript/Reference/Statements/import',
     tok: ['import'],
@@ -934,7 +934,7 @@ console.log(weather.default, weather.temp);
 
 const again = await import(url);
 console.log(again === weather);`,
-    see: ['import', 'export-default', 'await', 'top-level-await', 'promise'],
+    see: ['import', 'export-default', 'await', 'top-level-await', 'promise', 'import-json', 'idea-code-splitting'],
     kw: '동적 임포트 다이내믹 지연 로딩 코드 분할 lazy loading',
     mdn: 'Web/JavaScript/Reference/Operators/import',
   },

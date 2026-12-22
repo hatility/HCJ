@@ -81,7 +81,7 @@ export default [
     id: 'mask-mode', name: 'mask-mode', ko: '가리개 읽는 기준', cat: 'effect', lv: 3, kind: 'prop',
     easy: '가리개 그림을 투명도로 읽을지 밝기로 읽을지 정해요. 흑백으로 그린 그림을 가리개로 쓰려면 밝기로 읽게 해요.',
     pro: 'alpha 는 투명도만 봐서, 색이 무엇이든 불투명한 곳이 보여요. luminance 는 밝기에 투명도를 곱해서 봐요. 흰 곳은 보이고 검은 곳은 가려지고, 회색은 밝은 만큼 비쳐요. 초깃값 match-source 는 그림과 그라디언트를 alpha 로 읽어요. url(#id) 로 SVG mask 요소를 가리키면 그 요소의 mask-type 을 따라요. 겹마다 쉼표로 다르게 줄 수 있어요.',
-    tips: ['흰 바탕에 검은 무늬를 그린 그림은 투명한 곳이 없어서, alpha 로 읽으면 아무것도 가려지지 않아요. luminance 를 줘요.', 'mask-type 은 SVG mask 요소에, mask-mode 는 가려지는 요소에 줘요. mask-mode 에 alpha 나 luminance 를 적으면 그쪽이 앞서요.', '사파리는 HTML 요소에서 SVG mask 요소를 url(#id) 로 쓰면 밝기 대신 투명도로 읽어요.'],
+    tips: ['흰 바탕에 검은 무늬를 그린 그림은 투명한 곳이 없어서, alpha 로 읽으면 아무것도 가려지지 않아요. luminance 를 줘요.', 'mask-type 은 SVG mask 요소에, mask-mode 는 가려지는 요소에 줘요. mask-mode 에 alpha 나 luminance 를 적으면 그쪽이 앞서요.', '사파리는 HTML 요소에서 SVG mask 요소를 url(#id) 로 쓰면 밝기 대신 투명도로 읽어요. 이때 luminance 를 주면 요소가 통째로 사라져요.'],
     demo: {
       html: '<div class="frame"><div class="box"></div></div><div class="key"><span>흰색</span><span>회색</span><span>검정</span></div><p class="hint">위 그림에 이 세 색을 가리개로 씌웠어요</p>',
       css: `${MASKED(210, 90)}\n.key { display: flex; width: 210px; margin: 8px auto 0; font-size: 11px; outline: 1px solid #c5cad6; }\n.key span { flex: 1; }\n.key span:nth-child(1) { background: white; color: black; }\n.key span:nth-child(2) { background: gray; color: black; }\n.key span:nth-child(3) { background: black; color: white; }\n${HINT}`,

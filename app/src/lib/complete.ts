@@ -12,30 +12,35 @@ import { javascript, javascriptLanguage, scopeCompletionSource } from '@codemirr
 import { EditorState, Prec, type Extension } from '@codemirror/state'
 import { keymap, placeholder, type EditorView } from '@codemirror/view'
 import { CSS, HTML, JS } from '../data'
+import { inSvg } from './word'
 
+/** 사전의 항목 그대로예요. 쉬운 설명(easy)은 나중에 오기도 해서, 목록을 띄울 때 읽어요 */
 interface Info { ko: string; easy: string }
 
 /** '<h1> ~ <h6>' · 'top · right' 처럼 여러 이름을 담은 항목을 이름 하나하나로 나눠 담아요 (처음 것이 이겨요) */
 function index<T extends Info>(list: T[], keys: (e: T) => string[]) {
   const map = new Map<string, Info>()
-  for (const e of list) for (const k of keys(e)) if (k && !map.has(k)) map.set(k, { ko: e.ko, easy: e.easy })
+  for (const e of list) for (const k of keys(e)) if (k && !map.has(k)) map.set(k, e)
   return map
 }
 const parts = (name: string) => name.split(' · ').map((s) => s.trim())
 
-const TAGS = index(HTML.filter((e) => e.kind === 'el'), (e) => [...e.name.matchAll(/<([a-z][a-z0-9-]*)/g)].map((m) => m[1]))
+// 지금 쓰는 태그만 권해요. 옛 태그는 빼고, <svg> 안에서는 svg 의 것을 따로 띄워요
+const NOW = HTML.filter((e) => !e.old), tagsIn = (e: { name: string }) => [...e.name.matchAll(/<([a-z][a-z0-9-]*)/gi)].map((m) => m[1])
+const TAGS = index(NOW.filter((e) => e.kind === 'el' && e.box !== 'svg' && e.box !== 'math'), tagsIn)
+const SVGS = index(NOW.filter((e) => e.kind === 'el' && e.box === 'svg'), tagsIn)
 for (const n of [2, 3, 4, 5]) if (TAGS.has('h1')) TAGS.set(`h${n}`, TAGS.get('h1')!)
 const VOID = new Set('area base br col embed hr img input link meta source track wbr'.split(' '))
-const ATTRS = index(HTML.filter((e) => e.kind === 'attr'), (e) => parts(e.name).filter((s) => /^[a-z][a-z-]*$/.test(s)))
+const ATTRS = index(NOW.filter((e) => e.kind === 'attr'), (e) => parts(e.name).filter((s) => /^[a-z][a-z-]*$/.test(s)))
 const TYPES = index(HTML.filter((e) => e.kind === 'input'), (e) => [/type="([a-z-]+)"/.exec(e.name)?.[1] ?? ''])
 // 함수는 'round()' 처럼 괄호째 담아요. 값 낱말 round(stroke-linecap: round)가 round() 함수 뜻을 얻지 않게요
-const CSSI = index(CSS, (e) => parts(e.name))
+const CSSI = index(CSS.filter((e) => e.kind !== 'vs' && e.kind !== 'make'), (e) => parts(e.name))
 // JS 는 이름이 겹치면(배열의 includes 와 문자열의 includes) 뜻이 틀릴 수 있어서, 하나뿐인 이름만 써요
 const JSI = (() => {
   const seen = new Map<string, Info | null>()
-  for (const e of JS) for (const p of parts(e.name)) {
+  for (const e of JS) if (!/^(vs|make|msg)$/.test(e.kind)) for (const p of parts(e.name)) {
     const k = /([A-Za-z_$][\w$]*)\s*(?:\(\))?\s*$/.exec(p)?.[1]
-    if (k) seen.set(k, seen.has(k) && seen.get(k)?.ko !== e.ko ? null : { ko: e.ko, easy: e.easy })
+    if (k) seen.set(k, seen.has(k) && seen.get(k)?.ko !== e.ko ? null : e)
   }
   return seen
 })()
@@ -140,7 +145,7 @@ const htmlSmart: CompletionSource = async (ctx: CompletionContext) => {
   if (open) {
     return {
       from: open.from + 1,
-      options: [...TAGS].map(([tag, info]) => tagOption(tag, abbrTemplate(tag)!, info, 1)),
+      options: inSvg(ctx.state, ctx.pos) ? [...SVGS].map(([tag, info]) => tagOption(tag, `<${tag} ${'${}'}></${tag}>`, info, 1)) : [...TAGS].map(([tag, info]) => tagOption(tag, abbrTemplate(tag)!, info, 1)),
       validFor: /^[\w-]*$/,
     }
   }
@@ -166,10 +171,12 @@ const htmlSmart: CompletionSource = async (ctx: CompletionContext) => {
 const cssSmart: CompletionSource = async (ctx) => {
   const r = await cssCompletionSource(ctx)
   if (!r) return r
+  // 값을 고르는 중이면 그 값의 뜻을 붙여요: 'justify-content: ' 다음의 space-between → 양 끝에 붙이기
+  const prop = /([\w-]+)\s*:[^;{}]*$/.exec(ctx.state.sliceDoc(Math.max(0, r.from - 200), r.from))?.[1]
   return {
     ...r,
     options: r.options.map((o) => {
-      const out = withInfo(o, CSSI.get(o.label) ?? CSSI.get(':' + o.label) ?? CSSI.get('::' + o.label) ?? (o.type === 'function' ? CSSI.get(o.label + '()') : undefined))
+      const out = withInfo(o, (o.type === 'property' ? undefined : CSSI.get(`${prop}: ${o.label}`)) ?? CSSI.get(o.label) ?? CSSI.get(':' + o.label) ?? CSSI.get('::' + o.label) ?? (o.type === 'function' ? CSSI.get(o.label + '()') : undefined))
       if (o.type !== 'property') return out
       // 속성은 'display: ;' 로 넣고 값 목록을 이어서 띄워요. 뒤에 이미 ':' 가 있으면 이름만 바꿔요
       return {

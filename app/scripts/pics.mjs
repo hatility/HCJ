@@ -1,25 +1,30 @@
 // JS 항목의 그림 자료를 만들어요: npm run pics (개발 서버가 켜져 있어야 해요. 주소는 첫 인자, 기본 http://localhost:5185/)
-// 예시 코드에서 그 항목의 식을 골라 크롬에서 진짜로 돌리고, 처음 값 → 식 → 결과를 src/data/js/pics.json 에 적어요.
-// 손으로 적지 않아서 그림이 코드와 어긋나지 않아요. 예시를 고쳤으면 다시 돌려요 (data.test.ts 가 낡은 그림을 알려 줘요).
+// 예시 코드에서 그 항목의 식을 골라 크롬에서 진짜로 돌리고, 처음 값 → 식 → 결과를 src/data/js/pics/ 에 적어요(항목 파일마다 하나: array.ts 의 그림은 array.json).
+// 손으로 적지 않아서 그림이 코드와 어긋나지 않아요. 예시를 고쳤으면 다시 돌려요 (src/js/pics.test.ts 가 낡은 그림을 알려 줘요).
 //  { as, of, do, to }  값이 보이는 것 (as 는 식에 쓴 변수의 이름, of 는 그 처음 값, self 면 to 는 돌려준 값이 아니라 바뀐 그 변수)
 //  화면을 다루는 항목은 예시의 HTML 을 올려 두고 돌려서, 요소를 <li>우산</li> 처럼 적어요 (바뀐 요소가 새 칸이에요)
 //  { rows }        식과 결과 여러 줄 (연산자처럼 견줘 봐야 아는 것)
 //  { do, log }     console 을 쓰는 항목: 우리 콘솔에 찍힌 첫 줄들 [종류, 글, 들여 쓴 단계]
 //  { do }          비동기 · 이벤트처럼 값을 그릴 수 없는 것: 쓰는 모습 한 줄
+//  { snap }        만들기(화면이 있는 것): 예시를 돌린 뒤의 화면을 HTML 로 옮긴 것. act 가 있으면 그 일까지 한 뒤예요
+//  헷갈리는 짝은 예시가 찍는 식 셋과 결과, 오류 글은 틀린 코드에서 오류가 난 줄과 그 글이에요
 //  적지 않은 항목은 코드의 앞부분을 보여 줘요
-import { writeFileSync } from 'node:fs'
+// --only=make-todo,msg-cors 면 그 항목만 다시 만들어 끼워 넣어요 (쓰는 중에 볼 때. 다 쓴 뒤에는 통째로 한 번 돌려요)
+import { existsSync, readFileSync } from 'node:fs'
 import ts from 'typescript'
 import { chromium } from 'playwright-core'
-import { sumOf } from './sum.mjs'
+import { save, sumOf } from './sum.mjs'
 
 const BASE = process.argv.find((a) => /^https?:/.test(a)) || 'http://localhost:5185/'
-const OUT = new URL('../src/data/js/pics.json', import.meta.url)
+const OUT = new URL('../src/data/js/pics/', import.meta.url)
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).replace(/js:/g, '').split(',')
 
 // 저절로 고른 식이 엉뚱할 때 손으로 정해요. 0 은 그림 없이 코드, '?' 는 쓰는 모습 한 줄('?speak' 처럼 적으면 그 낱말을 부르는 줄), 글 하나는 그 식, 여럿은 여러 줄. 앞의 ! 는 결과 대신 바뀐 원본을 보여 줘요.
 // { html, set, see } 는 예시의 값이 길어서 한눈에 안 들어올 때: 예시 대신 html 을 올리고 set 을 돌린 뒤 see(여럿이면 여러 줄)를 봐요. bare 면 처음 값은 빼요
 const PICK = {
-  ...Object.fromEntries('comment semicolon var naming block hoisting strict-mode numeric-separator expression-statement string-literal while try-catch throw function function-expression return arguments default-parameters iife generator yield-star memoize closure once class constructor extends super static static-block private-fields private-methods class-getter class-expression new new-target prototype object-create get-prototype-of is-prototype-of op-ternary op-logical-assign string-normalize object-freeze object-seal object-define-property object-define-properties object-reference object-copy symbol well-known-symbols reflect weak-set weak-map weak-ref fetch-options error-cause aggregate-error console-error console-trace regex-has-indices regex-literal date-to-string date-add clear-timeout string-escape custom-error map-vs-object reserved-words tdz pure-function class-fields mixin debounce throttle'.split(' ').map((id) => [id, 0])),
+  ...Object.fromEntries('vs-promise-combinators vs-sequential-parallel vs-micro-macro vs-timeout-raf vs-storage comment semicolon var naming block hoisting strict-mode numeric-separator expression-statement string-literal while try-catch throw function function-expression return arguments default-parameters iife generator yield-star memoize closure once class constructor extends super static static-block private-fields private-methods class-getter class-expression new new-target prototype object-create get-prototype-of is-prototype-of op-ternary op-logical-assign string-normalize object-freeze object-seal object-define-property object-define-properties object-reference object-copy symbol well-known-symbols reflect weak-set weak-map weak-ref fetch-options error-cause aggregate-error console-error console-trace regex-has-indices regex-literal date-to-string date-add clear-timeout string-escape custom-error map-vs-object reserved-words tdz pure-function class-fields mixin debounce throttle'.split(' ').map((id) => [id, 0])),
   ...Object.fromEntries('bind proxy date-now promise-with-resolvers abort-signal-any get-random-values performance-mark shadow-dom tree-walker adopted-style-sheets highlight-api input-selection current-script performance-observer gamepad path2d canvas-to-blob'.split(' ').map((id) => [id, '?'])),
+  'math-random': 'cities[Math.floor(Math.random() * cities.length)]', 'get-selection': '?',
   'temporal-now': '?plainDateISO', 'dom-parser': '?parseFromString', 'highlight-api': '?set', 'local-storage': '?getItem', 'session-storage': '?getItem',
   'iterator-helpers': 'skies.values().drop(1).take(2).toArray()',
   types: ["'3' + 1", '3 + 1'],
@@ -73,7 +78,6 @@ const PICK = {
   'array-copy': '[...cities]',
   'array-like': 'Array.from(trip)',
   'array-holes': "days.map((d) => d + '!')",
-  'to-json': 'JSON.stringify(trip)',
   iterator: '[...countdown]',
   'property-access': 'weather.city',
   'symbol-for': ["id === Symbol.for('trip.id')", "id === Symbol('trip.id')"],
@@ -226,9 +230,9 @@ function usage(e, sf, only) {
 }
 
 const b = await chromium.launch({ channel: 'chrome' })
-const p = await b.newPage()
+const p = await b.newPage({ locale: 'ko-KR', timezoneId: 'Asia/Seoul' }) // 날짜 그림이 이 컴퓨터의 시간대를 따라가지 않게
 await p.goto(BASE)
-const entries = await p.evaluate(async () => (await import('/src/data/index.ts')).JS.map(({ id, name, code, kind, mut, tok, html, css, sig, ret, manual, norun, module, async: a }) => ({ id, name, code, kind, mut, tok, html, css, sig, ret, blind: manual || norun || module || a || kind === 'event' })))
+const entries = await p.evaluate(async () => { const data = await import('/src/data/index.ts'); await data.load('js'); return data.JS.map(({ id, file, name, code, kind, mut, tok, html, css, sig, ret, bad, says, act, w, manual, norun, module, async: a }) => ({ id, file, name, code, kind, mut, tok, html, css, sig, ret, bad, says, act, w, module, stuck: manual || norun, blind: manual || norun || module || a || kind === 'event' })) })
 await p.goto('about:blank')
 await p.addScriptTag({ content: `
 // 값을 칸에 적을 글로 바꿔요: 배열은 글의 배열, 객체는 이름과 글의 짝, 나머지는 글 하나. 칸에 적을 수 없는 것은 null
@@ -258,13 +262,15 @@ const val = (v) => {
 }
 const quiet = new Proxy({}, { get: () => () => {} }), sheet = document.head.appendChild(document.createElement('style'))
 window.go = (code, html = '', css = '') => {
-  let hit
+  let hit, s = 1234567
+  // 무작위도 늘 같은 차례로: 그림이 만들 때마다 달라지지 않아요
+  Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647
   document.body.innerHTML = html; sheet.textContent = css
   const see = (of, f) => {
     if (hit) return f()
     const x = of && of(), el = x instanceof Element && x, up = el && el.parentElement
     const was = el ? kids(el) : of ? val(x) : undefined, upWas = up && kids(up), r = f()
-    hit = { was, out: val(r), after: of && val(of()) }
+    hit = { was, out: val(r), after: of && val(of()), set: x instanceof Set || r instanceof Set }
     // 요소를 다루는 식은 그 요소의 안쪽이 바뀌었으면 안쪽을, 아니면 부모의 안쪽(지우기 · 앞에 넣기 · class 바꾸기)을 보여 줘요
     for (const [box, before] of [[el, was], [up, upWas]]) if (box && JSON.stringify(kids(box)) !== JSON.stringify(before)) { hit = { was: before, after: kids(box), self: true }; break }
     return r
@@ -273,9 +279,58 @@ window.go = (code, html = '', css = '') => {
   return hit ?? { err: '닿지 않음' }
 }` })
 
+// 만들기와 오류 글은 사이트의 실행 창처럼 문서 한 장으로 돌려요. 시각(2026-12-24 10:00)과 무작위는 늘 같게 해서, 다시 만들어도 그림이 그대로예요
+const ctx = await b.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+await ctx.addInitScript(() => {
+  let s = 1234567
+  Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647
+  addEventListener('error', (e) => (window.__at ??= [e.message, e.lineno]))
+  addEventListener('unhandledrejection', (e) => (window.__at ??= [String(e.reason), Number(/user\.js:(\d+)/.exec(e.reason?.stack)?.[1])]))
+})
+const open = async (e, code) => {
+  const page = await ctx.newPage()
+  await page.clock.setFixedTime(new Date('2026-12-24T10:00:00+09:00'))
+  await page.setViewportSize({ width: e.w ?? 380, height: 600 })
+  await page.route(BASE + 'snap/**', (r) => r.fulfill(r.request().url().endsWith('.js') ? { contentType: 'text/javascript; charset=utf-8', body: code } : { contentType: 'text/html; charset=utf-8', body: `<!doctype html><html lang="ko"><meta charset="utf-8"><base href="${BASE}ex/"><style>body { font: 15px/1.6 system-ui, sans-serif; margin: 12px; }\n${e.css ?? ''}</style><body>${e.html ?? ''}<script${e.module ? ' type="module"' : ''} src="${BASE}snap/user.js"></script>` }))
+  await page.goto(BASE + 'snap/')
+  await page.evaluate(() => localStorage.clear())
+  await page.waitForTimeout(400)
+  return page
+}
+const snap = async (e) => {
+  const page = await open(e, e.code)
+  if (e.act) { await page.evaluate(`(async () => { ${e.act} })()`); await page.waitForTimeout(400) }
+  const wrong = await page.evaluate(() => window.__at)
+  if (wrong) throw new Error(`${e.id}: 그림을 찍다가 오류가 났어요 — ${wrong[0]}`)
+  const html = await page.evaluate(() => {
+    const all = (q) => document.body.querySelectorAll(q)
+    all('script').forEach((x) => x.remove())
+    // 스크립트 없이도 같은 모습이게: 적은 값은 속성으로, 캔버스의 그림은 바탕 그림으로
+    all('input').forEach((x) => (/checkbox|radio/.test(x.type) ? x.toggleAttribute('checked', x.checked) : x.type !== 'file' && x.setAttribute('value', x.value)))
+    all('textarea').forEach((x) => (x.textContent = x.value))
+    all('option').forEach((x) => x.toggleAttribute('selected', x.selected))
+    all('canvas').forEach((x) => { const s = getComputedStyle(x), own = s.backgroundImage === 'none' ? '' : `${s.backgroundImage} ${s.backgroundPosition} / ${s.backgroundSize} ${s.backgroundRepeat}`; x.style.background = `url(${x.toDataURL('image/webp', 0.8)}) 0 0 / 100% 100%, ${own} ${s.backgroundColor}` })
+    all('[popover]').forEach((x) => (x.matches(':popover-open') ? x.removeAttribute('popover') : x.remove()))
+    return document.body.innerHTML.trim().replace(/\n\s+/g, '\n')
+  })
+  await page.close()
+  // 캔버스의 바탕 그림은 셈한 값이라 이 개발 서버의 주소가 붙어 있어요. 연습 파일의 이름만 남기면 카드가 제 주소를 붙여요 (lib/run.ts 의 siteFiles)
+  return html.replace(new RegExp(`&quot;${BASE}ex/([\\w.-]+)&quot;`, 'g'), '$1')
+}
+/** 틀린 코드에서 오류가 난 줄. 여기서 돌릴 수 없는 것은 마지막 줄이에요 */
+const wrongLine = async (e) => {
+  const page = e.stuck ? undefined : await open(e, e.bad), at = await page?.evaluate(() => window.__at)
+  await page?.close()
+  const all = e.bad.split('\n'), clean = (l = '') => l.replace(/\s*\/\/.*$/, '').trim().replace(/;$/, '')
+  return clean(all[at?.[1] - 1]) || all.map(clean).filter((l) => /\w/.test(l)).at(-1)
+}
+/** 칸에 적을 값을 한 줄로 */
+const flat = (v) => typeof v === 'string' ? v : Array.isArray(v) ? `[${v.join(', ')}]` : `{ ${Object.entries(v).map(([k, x]) => `${k}: ${x}`).join(', ')} }`
+
 for (const id of Object.keys(PICK)) if (!entries.some((e) => e.id === id)) throw new Error(`손으로 고른 항목이 사전에 없어요: ${id}`)
-const pics = {}, left = { 코드: [], 쓰는모습: [], 값: [], 여러줄: [] }
+const pics = {}, left = { 코드: [], 쓰는모습: [], 값: [], 여러줄: [], 화면: [], 오류: [] }
 for (const e of entries) {
+  if (only && !only.includes(e.id)) continue
   const own = PICK[e.id]?.see, src = own ? `${[PICK[e.id].set ?? '', own].flat().join(';\n')}` : e.code
   const sf = parse(src), vars = topVars(sf), pick = own ?? PICK[e.id]
   const run = async (node) => {
@@ -291,12 +346,27 @@ for (const e of entries) {
     const to = self ? r.after : r.out
     // 처음 값은 칸에 들어갈 만할 때만. 식 자체가 그 값이면 같은 것을 두 번 적지 않아요
     const was = !PICK[e.id]?.bare && r.was !== undefined && r.was !== null && r.of !== r.text && JSON.stringify(r.was).length <= (r.self ? 220 : 130) ? r.was : undefined
-    return { ...(was === undefined ? {} : { as: r.of, of: was }), do: r.text, to, ...(self ? { self: 1 } : {}) }
+    return { ...(was === undefined ? {} : { as: r.of, of: was }), do: r.text, to, ...(self ? { self: 1 } : {}), ...(r.set ? { set: 1 } : {}) }
   }
   if (pick === 0) { left.코드.push(e.id); continue }
+  // 만들기와 캔버스는 식보다 그린 모습이 그 항목이에요
+  if ((e.kind === 'make' || e.id.startsWith('canvas-')) && e.html && !pick) { pics[e.id] = { snap: await snap(e) }; left.화면.push(e.id); continue }
+  if (e.kind === 'msg') { pics[e.id] = { do: await wrongLine(e), log: [['error', e.says[0]]] }; left.오류.push(e.id); continue }
+  if (e.kind === 'vs' && !pick && !e.blind) {
+    const rows = []
+    for (const { expression: c } of sf.statements.filter((s) => ts.isExpressionStatement(s) && ts.isCallExpression(s.expression) && s.expression.expression.getText(sf) === 'console.log')) {
+      const a = c.arguments.at(-1), t = a?.getText(sf) ?? ''
+      if (!a || ts.isLiteralExpression(a) || ts.isTemplateExpression(a) || t.length > 36 || t.includes('\n')) continue
+      const r = await run(a)
+      if (!r.err && r.out !== null && r.out !== undefined && flat(r.out).length <= 36) rows.push([t, flat(r.out)])
+    }
+    // 한 줄에 들어가는 식이 둘 넘으면 그것만 셋까지, 아니면 앞의 둘
+    const short = rows.filter(([a, v]) => a.length + v.length <= 28), use = short.length > 1 ? short.slice(0, 3) : rows.filter(([a]) => !/^\w+$/.test(a)).slice(0, 2)
+    if (use.length > 1) { pics[e.id] = { rows: use }; left.여러줄.push(e.id); continue }
+  }
   if (Array.isArray(pick)) {
     const rows = []
-    for (const t of pick) { const r = await run(byText(sf, t)); if (r.err || r.out === null) throw new Error(`${e.id}: ${t} — ${r.err ?? '칸에 적을 수 없는 값'}`); rows.push([t, typeof r.out === 'string' ? r.out : Array.isArray(r.out) ? `[${r.out.join(', ')}]` : JSON.stringify(r.out)]) }
+    for (const t of pick) { const r = await run(byText(sf, t)); if (r.err || r.out === null) throw new Error(`${e.id}: ${t} — ${r.err ?? '칸에 적을 수 없는 값'}`); rows.push([t, flat(r.out)]) }
     pics[e.id] = { rows }; left.여러줄.push(e.id); continue
   }
   if (pick && pick[0] !== '?') {
@@ -317,7 +387,7 @@ for (const e of entries) {
   if (use) { pics[e.id] = { do: use }; left.쓰는모습.push(e.id) } else left.코드.push(e.id)
 }
 // 콘솔에 찍는 것이 일인 항목은, 항목 화면을 열어 우리 콘솔에 찍힌 첫 줄들을 옮겨요
-for (const e of entries.filter((x) => /^console-/.test(x.id) && !/time|dir/.test(x.id))) {
+for (const e of entries.filter((x) => /^console-/.test(x.id) && !/time|dir/.test(x.id) && (!only || only.includes(x.id)))) {
   await p.goto(`${BASE}js/w/${e.id}`); await p.waitForSelector('.cl', { timeout: 8000 }); await p.waitForTimeout(400)
   // 보여 줄 식은 그 낱말을 부르는 첫 식, 콘솔은 그것이 찍은 줄 (경고 · 오류는 그 색 줄의 첫 줄, 묶기 · 세기 · 표는 세 줄)
   const word = e.id.slice(8), sf = parse(e.code)
@@ -328,6 +398,12 @@ for (const e of entries.filter((x) => /^console-/.test(x.id) && !/time|dir/.test
   pics[e.id] = { do: brief(call, sf), log }
 }
 await b.close()
-writeFileSync(OUT, '{\n' + [`"": ${JSON.stringify(sumOf(entries))}`, ...Object.entries(pics).map(([id, v]) => `${JSON.stringify(id)}: ${JSON.stringify(v)}`)].join(',\n') + '\n}\n')
-console.log(`JS ${entries.length}개 · ${Object.entries(left).map(([k, ids]) => `${k} ${ids.length}`).join(' · ')}`)
+for (const [file, list] of Map.groupBy(entries, (e) => e.file)) {
+  if (only && !list.some((e) => only.includes(e.id))) continue
+  const out = new URL(`${file}.json`, OUT), old = only && existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : {}
+  const rows = list.flatMap(({ id }) => { const from = only && !only.includes(id) ? old : pics; return Object.hasOwn(from, id) ? `${JSON.stringify(id)}: ${JSON.stringify(from[id])}` : [] })
+  save(out, '{\n' + [`"": ${JSON.stringify(only ? old[''] ?? '' : sumOf(list))}`, ...rows].join(',\n') + '\n}\n')
+}
+if (only) for (const id of only) if (!entries.some((e) => e.id === id)) console.log(`사전에 아직 없어요: ${id} (npm run light 를 돌렸는지 봐요)`)
+console.log(`JS ${only ? only.length : entries.length}개 · ${Object.entries(left).map(([k, ids]) => `${k} ${ids.length}`).join(' · ')}`)
 if (process.argv.includes('--list')) for (const [k, ids] of Object.entries(left)) console.log(`── ${k}\n` + ids.map((id) => `${id}  ${JSON.stringify(pics[id]) ?? ''}`).join('\n'))

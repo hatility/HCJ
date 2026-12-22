@@ -128,7 +128,7 @@ export default [
       vals: [['stroke', '선을 먼저 그려 테두리가 글자 바깥에만'], ['stroke fill markers', '셋 다 적은 꼴, 뜻은 같아요'], ['normal', '칠 다음에 선, 선이 글자 안쪽을 덮어요 (초깃값)']],
     },
     syntax: 'normal | [ fill || stroke || markers ]', init: 'normal', inh: true, applies: 'SVG 도형과 글자', anim: false,
-    see: ['stroke', '-webkit-text-stroke', 'text-shadow', 'marker-props', 'stroke-linecap'],
+    see: ['stroke', '-webkit-text-stroke', 'text-shadow', 'marker-props', 'stroke-linecap', 'text-anchor', 'make-text-outline'],
     kw: '페인트 오더 글자 테두리 바깥 테두리 외곽선 글씨 테두리 아웃라인 텍스트 스트로크 칠 순서 그리는 순서',
     since: 2024,
   },
@@ -200,7 +200,7 @@ svg:hover .wave {
 </svg>
 <p>그림에 마우스를 올려 보세요.</p>
 <p class="note">이 브라우저는 아직 CSS 의 d 를 지원하지 않아요.</p>`,
-    syntax: 'none | path(<string>)', init: 'none', inh: false,
+    syntax: 'none | path(<string>)', init: 'none', inh: false, applies: 'SVG path 요소',
     see: ['offset-path', 'fn-basic-shape', 'svg-geometry', 'transition', 'at-supports', 'html:svg'],
     kw: '디 속성 경로 패스 모양 바꾸기 모핑 morph 아이콘 변신 path 애니메이션 svg 모양 변형',
     mdn: 'Web/CSS/d',
@@ -278,7 +278,7 @@ svg:hover .wave {
       vals: [['sRGB', '화면 색 그대로 섞어요. 어두운 줄이 넓어 보여요'], ['auto', '브라우저가 골라요'], ['linearRGB', '빛의 세기로 섞어요. 밝은 줄이 번져요 (초깃값)']],
     },
     syntax: 'auto | sRGB | linearRGB', init: 'linearRGB', inh: true, applies: 'SVG 필터 조각 (filter primitive)', anim: false,
-    see: ['flood-color', 'filter', 'idea-color-space', 'fn-blur', 'stop-color'],
+    see: ['flood-color', 'filter', 'idea-color-space', 'fn-blur', 'stop-color', 'html:svg-filter'],
     kw: '색 공간 선형 linearRGB sRGB 필터 색 감마 color-interpolation 그라디언트 색 공간 흐림 밝기 컬러 인터폴레이션',
   },
   {

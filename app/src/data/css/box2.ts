@@ -34,7 +34,7 @@ export default [
   {
     id: 'border-sides', name: 'border-top · border-right · border-bottom · border-left', ko: '한쪽 테두리', cat: 'border', lv: 2, kind: 'prop',
     easy: '상자의 위, 오른쪽, 아래, 왼쪽 가운데 한쪽에만 테두리를 그려요. 제목 밑줄이나 인용문 옆의 세로 막대를 만들 때 써요.',
-    pro: 'border-top, border-right, border-bottom, border-left 는 그쪽 한 변의 굵기, 모양, 색을 한 번에 정하는 단축 속성이에요. 그래서 border-left 는 border-left-width, border-left-style, border-left-color 를 묶어요. 적지 않은 값은 초깃값으로 돌아가서 굵기는 medium(3px), 모양은 none, 색은 글자색이에요. 이웃한 두 변의 굵기나 색이 다르면 모서리에서 비스듬히 나뉘어 만나요. 같은 변을 정하는 border 와 함께 쓰면 뒤에 적은 쪽이 이겨요.',
+    pro: 'border-top, border-right, border-bottom, border-left 는 그쪽 한 변의 굵기, 모양, 색을 한 번에 정하는 단축 속성이에요. 그래서 border-left 는 border-left-width, border-left-style, border-left-color 를 묶어요. 적지 않은 값은 초깃값으로 돌아가서 굵기는 medium 이라 3px 이고, 모양은 none, 색은 글자색이에요. 이웃한 두 변의 굵기나 색이 다르면 모서리에서 비스듬히 나뉘어 만나요. 같은 변을 정하는 border 와 함께 쓰면 뒤에 적은 쪽이 이겨요.',
     tips: ['border 를 먼저 적고 border-bottom: none 처럼 뺄 변을 뒤에 적으면 세 변만 그릴 수 있어요.', '선택된 탭에만 아래 선을 주면 높이가 흔들리니, 다른 탭에도 같은 굵기의 transparent 선을 깔아 둬요.', '너비와 높이를 0 으로 두고 한 변에만 색을, 이웃한 두 변에 transparent 를 주면 세모가 돼요.'],
     demo: {
       html: '<p class="box">내일은 비가 와요. 우산을 챙겨요.</p>',
@@ -91,7 +91,7 @@ export default [
       vals: [['pixelated', '픽셀을 그대로 키워 네모가 또렷해요'], ['crisp-edges', '색을 섞지 않고 경계를 살려요'], ['auto', '브라우저가 골라요. 보통 색을 섞어 흐릿해요 (초깃값)']],
     },
     syntax: 'auto | smooth | high-quality | pixelated | crisp-edges', init: 'auto', inh: true, anim: false,
-    see: ['object-fit', 'background-size', 'filter', 'html:img', 'html:canvas', 'js:canvas-2d'],
+    see: ['object-fit', 'background-size', 'filter', 'html:img', 'html:canvas', 'js:canvas-2d', 'image-orientation'],
     kw: '이미지 렌더링 픽셀 아트 도트 그림 흐림 방지 또렷하게 확대 계단 레트로 게임 최근접 이웃 nearest neighbor pixelated crisp-edges',
   },
   {
@@ -137,7 +137,7 @@ export default [
       vals: [['3', '세 단. 왼쪽 단부터 위에서 아래로 채워요'], ['2', '두 단으로'], ['auto', '나누지 않음 (초깃값)']],
     },
     syntax: 'auto | <integer [1,∞]>', init: 'auto', inh: false, applies: '블록 컨테이너 (표 바깥 상자는 빼고)', anim: true,
-    see: ['columns', 'column-width', 'column-rule', 'break-inside', 'gap', 'grid-template-columns'],
+    see: ['columns', 'column-width', 'column-rule', 'break-inside', 'gap', 'grid-template-columns', 'column-fill'],
     kw: '단 수 몇 단 다단 칼럼 개수 컬럼 카운트 신문 두 단 세 단 목록 나누기 column-fill',
   },
   {
@@ -178,7 +178,7 @@ export default [
       html: '<div class="box"><div class="a">일정</div><div class="b">날씨</div><div class="c">지도</div></div>',
       css: '.a { grid-area: plan; }\n.b { grid-area: sky; }\n.c { grid-area: map; }',
       base: 'display: grid; gap: 4px; height: 120px',
-      vals: [['"plan plan" 34px "sky map" 1fr / 1fr 2fr', '줄마다 칸 이름과 높이, 빗금 뒤에 열 너비'], ['"sky plan" 1fr "sky map" 1fr / 80px 1fr', '날씨 칸을 왼쪽에 세로로 길게'], ['"plan sky" "map map" / 2fr 1fr', '줄 높이를 빼면 auto 예요'], ['"plan" "sky" "map"', '한 줄에 하나씩. 열 너비도 빼면 auto']],
+      vals: [['"plan plan" 34px "sky map" 1fr / 1fr 2fr', '줄마다 칸 이름과 높이, 빗금 뒤에 열 너비'], ['"sky plan" 1fr "sky map" 1fr / 80px 1fr', '날씨 칸을 왼쪽에 세로로 길게'], ['"plan sky" "map map" / 2fr 1fr', '줄 높이를 빼면 auto 예요'], ['"plan" "sky" "map"', '한 줄에 하나씩. 빗금 뒤를 빼면 열 너비는 grid-auto-columns 를 따라요 (초깃값 auto)']],
     },
     syntax: "none | [ <'grid-template-rows'> / <'grid-template-columns'> ] | [ <line-names>? <string> <track-size>? <line-names>? ]+ [ / <explicit-track-list> ]?",
     init: 'none', inh: false, applies: '그리드 컨테이너',
@@ -287,7 +287,7 @@ export default [
       vals: [['path("M 20 120 Q 120 -20 220 120")', '무지개처럼 둥근 길을 따라가요'], ['circle(50px at 120px 70px)', '원을 따라 돌아요'], ['path("M 20 110 L 80 40 L 140 110 L 200 40")', '꺾인 길에서는 방향을 바꿔 돌아요'], ['none', '길이 없어 왼쪽 위 제자리에 있어요 (초깃값)']],
     },
     syntax: 'none | <offset-path> || <coord-box>', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true, since: 2022,
-    see: ['offset-distance', 'offset-rotate', 'animation', 'at-keyframes', 'fn-basic-shape', 'html:svg', 'fn-ray', 'fn-shape'],
+    see: ['offset-distance', 'offset-rotate', 'html:svg-animatemotion', 'at-keyframes', 'fn-basic-shape', 'html:svg', 'fn-ray', 'fn-shape'],
     kw: '모션 패스 경로 따라 움직이기 길 따라 곡선 이동 궤도 offset-distance offset-rotate offset-anchor path motion path',
   },
   {

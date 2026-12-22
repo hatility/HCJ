@@ -1,0 +1,14 @@
+{
+"": "1b7swua",
+"set-timeout": {"do":"setTimeout(…, 1000)"},
+"set-interval": {"do":"setInterval(…, 1000)"},
+"promise": {"do":"new Promise(…)"},
+"promise-then": {"do":"getTemp('서울').then(…).then(…).then(…)"},
+"promise-all": {"do":"Promise.all([…])"},
+"promise-all-settled": {"do":"Promise.allSettled(tasks)"},
+"promise-race": {"do":"Promise.race(tasks)"},
+"request-animation-frame": {"do":"requestAnimationFrame(step)"},
+"fetch": {"do":"fetch(url)"},
+"response-json": {"do":"response.json()"},
+"abort-controller": {"do":"new AbortController()"}
+}

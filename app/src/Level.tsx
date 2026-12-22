@@ -6,7 +6,7 @@ import type { Lang, Quiz } from './types'
 import { LESSONS, QUIZ, resolve } from './data'
 import { FAMILIES, LANG_NAME } from './data/plan'
 import { setPrefs, usePrefs, type QuizResult } from './lib/store'
-import { Empty, Prose, SeeAlso, cx } from './ui/bits'
+import { Empty, Prose, SeeAlso, cx, seams } from './ui/bits'
 import { Pre } from './ui/Pre'
 import { cheer } from './eggs'
 
@@ -81,7 +81,7 @@ export function Level({ lang }: { lang: Lang }) {
             <button key={k} type="button" disabled={answered && !picked && !isRight}
               className={cx('pick', answered && isRight && 'right', answered && picked && !isRight && 'wrong')} onClick={() => choose(k)}>
               <span className="pick-k" aria-hidden>{answered && isRight ? <Check size={14} /> : answered && picked ? <X size={14} /> : 'ABCD'[k]}</span>
-              <span className="pick-t">{looksLikeCode(q.pick[o]) ? <code>{q.pick[o]}</code> : q.pick[o]}</span>
+              <span className="pick-t">{looksLikeCode(q.pick[o]) ? <code>{seams(q.pick[o], 25)}</code> : q.pick[o]}</span>
               {answered && (picked || isRight) && <span className="sr">{picked && '내가 고른 답'}{picked && isRight && ', '}{isRight && '맞는 답'}</span>}
             </button>
           )
@@ -89,7 +89,8 @@ export function Level({ lang }: { lang: Lang }) {
       </div>
       {answered && (
         <div className={cx('why', right ? 'ok' : 'no')} role="status">
-          <b>{right ? '맞았어요.' : '아쉬워요.'}</b> {!right && <span className="sr">맞는 답은 {q.pick[0]} 예요. </span>}<Prose text={q.why} />
+          <b>{right ? '맞았어요.' : '아쉬워요.'}</b>
+          <p>{!right && <span className="sr">맞는 답은 {q.pick[0]} 예요. </span>}<Prose text={q.why} /></p>
           <SeeAlso refs={q.see} from={lang} />
           <div className="acts"><button type="button" className="btn" onClick={next} autoFocus>다음<ArrowRight size={16} aria-hidden /></button></div>
         </div>
@@ -113,7 +114,7 @@ function LevelIntro({ lang, saved, onStart }: { lang: Lang; saved?: QuizResult; 
       <div className="learn-hero">
         <div>
           <h2 tabIndex={-1}>{LANG_NAME[lang]}, 나는 어디쯤일까요</h2>
-          <p>1단계(입문)부터 세 문제씩 풀어요. 둘 이상 맞히면 다음 단계로 올라가요. 처음이면 금방 끝나고, 잘 알면 4단계(고급)까지 가요. 길어도 5분이면 돼요.</p>
+          <p>1단계(입문)부터 세 문제씩 풀어요. 둘 이상 맞히면 다음 단계로 올라가요. 처음이면 금방 끝나고, 잘 알면 4단계&#8288;(고급)&#8288;까지 가요. 길어도 5분이면 돼요.</p>
           <p className="muted">결과는 이 브라우저에만 남아요. 몇 번이든 다시 해도 돼요.</p>
         </div>
         <button type="button" className="btn" onClick={onStart}>{saved ? '다시 알아보기' : '시작'}<ArrowRight size={16} aria-hidden /></button>

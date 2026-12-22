@@ -20,7 +20,7 @@ export default [
 </form>`,
     attrs: [['action', '값을 보낼 주소 (없으면 지금 페이지)', '/trip'], ['method', '보내는 방식', 'get · post · dialog'], ['novalidate', '브라우저의 검사를 건너뛰어요'], ['enctype', '값을 싸는 방식 (파일을 보낼 때)', 'multipart/form-data'], ['autocomplete', '자동 완성을 쓸지', 'on · off'], ['target', '결과를 어디에 열지', '_self · _blank']],
     parent: ['main', 'section', 'search', 'dialog'], child: ['label', 'input', 'fieldset', 'button'], role: 'form (이름이 있어야 랜드마크)',
-    see: ['label', 'input', 'button', 'fieldset', 'attr-name', 'js:event-submit'],
+    see: ['label', 'input', 'button', 'fieldset', 'attr-name', 'js:event-submit', 'attr-form', 'make-login'],
     kw: '양식 서식 제출 전송 submit 회원가입 로그인',
   },
   {
@@ -37,7 +37,7 @@ export default [
 </p>`,
     attrs: [['for', '이을 입력 칸의 id']],
     parent: ['form', 'p', 'div', 'fieldset'], child: ['input', 'select', 'textarea', 'span'], role: '없음',
-    see: ['attr-for', 'input', 'fieldset', 'legend', 'attr-placeholder', 'idea-a11y'],
+    see: ['attr-for', 'input', 'fieldset', 'legend', 'attr-placeholder', 'idea-a11y', 'make-contact-form'],
     kw: '레이블 라벨 스크린 리더 꼬리표',
   },
   {
@@ -75,14 +75,14 @@ export default [
 <textarea id="memo" name="memo" rows="3" cols="30">창가 자리 부탁해요.</textarea>`,
     attrs: [['rows', '보이는 줄 수', '3'], ['cols', '보이는 너비 (글자 수)', '30'], ['maxlength', '적을 수 있는 글자 수', '200'], ['placeholder', '비어 있을 때 보이는 도움말'], ['wrap', '보낼 때 줄 바꿈을 넣을지', 'soft · hard'], ['name', '폼으로 보낼 때의 이름']],
     parent: ['form', 'label', 'p'], role: 'textbox',
-    see: ['input-text', 'label', 'attr-maxlength', 'attr-placeholder', 'css:resize', 'js:input-value'],
+    see: ['input-text', 'label', 'attr-maxlength', 'attr-placeholder', 'css:resize', 'js:input-value', 'vs-input-textarea', 'make-contact-form'],
     kw: '텍스트에어리어 메모 내용 본문 댓글 자기소개',
   },
   {
     id: 'select', name: '<select>', ko: '펼쳐 고르는 목록', cat: 'form', lv: 1, kind: 'el', box: 'inline',
     easy: '누르면 목록이 펼쳐지고 그 가운데 하나를 고르는 칸이에요. 고를 것 하나하나는 option 으로 적어요.',
     pro: '보내지는 값은 고른 option 의 value 이고, value 가 없으면 option 의 글자예요. selected 가 없으면 첫 option 이 골라져 있어요. multiple 을 적거나 size 를 2 이상으로 주면 펼쳐진 목록 상자가 돼요. 이때 역할도 listbox 로 바뀌어요. required 를 쓰려면 value="" 인 option 을 맨 앞에 둬요. 그것이 골라져 있으면 고르지 않은 것으로 쳐요.',
-    tips: ['고를 것이 서너 개뿐이면 radio 가 한눈에 보여서 더 편해요.', '‘골라 주세요’ 같은 안내는 value="" 인 첫 option 으로 둬요.', '펼쳐진 목록은 보통 운영체제가 그려요. 크롬과 사파리는 appearance: base-select 로 꾸밀 수 있고, 파이어폭스는 아직이에요.'],
+    tips: ['고를 것이 서너 개뿐이면 radio 가 한눈에 보여서 더 편해요.', '‘골라 주세요’ 같은 안내는 value="" 인 첫 option 으로 둬요.', '펼쳐진 목록은 브라우저나 운영체제가 따로 그려요. 크롬과 사파리는 appearance: base-select 로 꾸밀 수 있고, 파이어폭스는 아직이에요.'],
     code: `<form action="#">
   <label for="city">여행할 도시</label>
   <select id="city" name="city" required>
@@ -94,8 +94,8 @@ export default [
 </form>`,
     attrs: [['name', '폼으로 보낼 때의 이름'], ['multiple', '여러 개를 고를 수 있어요'], ['size', '한 번에 보이는 줄 수', '4'], ['required', '고르지 않으면 보낼 수 없어요'], ['disabled', '고를 수 없게 막아요']],
     parent: ['form', 'label', 'p'], child: ['option', 'optgroup'], role: 'combobox (multiple 이나 size 가 1보다 크면 listbox)',
-    see: ['option', 'optgroup', 'datalist', 'input-radio', 'attr-selected', 'attr-multiple'],
-    kw: '셀렉트 드롭다운 콤보박스 선택 박스 풀다운',
+    see: ['option', 'optgroup', 'datalist', 'input-radio', 'attr-selected', 'attr-multiple', 'vs-select-radio'],
+    kw: '셀렉트 드롭다운 콤보박스 선택 박스 풀다운 base-select picker selectedcontent',
   },
   {
     id: 'option', name: '<option>', ko: '고를 것 하나', cat: 'form', lv: 1, kind: 'el', box: 'etc',
@@ -149,7 +149,7 @@ export default [
 </datalist>`,
     attrs: [['id', 'input 의 list 속성에 적을 이름']],
     parent: ['form', 'label', 'p'], child: ['option'], role: 'listbox',
-    see: ['input-text', 'select', 'option', 'input-search', 'input-range'],
+    see: ['input-text', 'select', 'option', 'input-search', 'input-range', 'attr-list', 'vs-datalist-select'],
     kw: '데이터리스트 자동 완성 검색어 제안 콤보박스',
   },
   {
@@ -166,7 +166,7 @@ export default [
 </fieldset>`,
     attrs: [['disabled', '안의 입력 칸을 모두 막아요'], ['name', 'JS 에서 찾을 때의 이름'], ['form', '이을 form 의 id']],
     parent: ['form', 'section', 'div'], child: ['legend', 'label', 'input'], role: 'group',
-    see: ['legend', 'input-radio', 'input-checkbox', 'form', 'attr-disabled', 'optgroup'],
+    see: ['legend', 'input-radio', 'input-checkbox', 'form', 'attr-disabled', 'optgroup', 'make-survey', 'role-form'],
     kw: '필드셋 그룹 묶기 상자 구역',
   },
   {
@@ -195,7 +195,7 @@ export default [
 </form>`,
     attrs: [['for', '계산에 쓰인 입력 칸의 id 들'], ['name', 'JS 에서 찾을 때의 이름'], ['form', '이을 form 의 id']],
     parent: ['form', 'p', 'label'], role: 'status',
-    see: ['input-range', 'input-number', 'progress', 'meter', 'attr-for', 'js:event-input'],
+    see: ['input-range', 'input-number', 'progress', 'meter', 'attr-for', 'js:event-input', 'role-status'],
     kw: '아웃풋 출력 실시간 계산기 총액',
   },
   {
@@ -213,8 +213,8 @@ export default [
 </p>`,
     attrs: [['value', '지금까지 한 만큼', '70'], ['max', '다 끝났을 때의 값', '100']],
     parent: ['label', 'p', 'div'], role: 'progressbar',
-    see: ['meter', 'output', 'label', 'css:accent-color', 'css:appearance'],
-    kw: '프로그레스 로딩 바 진척 퍼센트 진행률',
+    see: ['meter', 'output', 'label', 'css:accent-color', 'css:appearance', 'vs-progress-meter', 'role-progressbar'],
+    kw: '진행바 프로그레스바 프로그레스 로딩 바 진척 퍼센트 진행률 webkit-progress-bar webkit-progress-value moz-progress-bar',
   },
   {
     id: 'meter', name: '<meter>', ko: '잰 값 막대', cat: 'form', lv: 3, kind: 'el', box: 'inline',
@@ -233,7 +233,7 @@ export default [
 </p>`,
     attrs: [['value', '잰 값'], ['min · max', '범위의 양 끝', '0 · 100'], ['low · high', '낮은 구간과 높은 구간의 경계', '20 · 60'], ['optimum', '가장 좋은 값', '100']],
     parent: ['label', 'p', 'div'], role: 'meter',
-    see: ['progress', 'output', 'input-range', 'label'],
-    kw: '미터 게이지 계기 수치 눈금 용량',
+    see: ['progress', 'output', 'input-range', 'label', 'attr-high-low', 'role-meter'],
+    kw: '미터 게이지 계기 수치 눈금 용량 webkit-meter-bar',
   },
 ] satisfies HtmlEntry[]

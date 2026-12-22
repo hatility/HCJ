@@ -16,8 +16,10 @@ export interface Entry {
   ko: string
   /** 갈래 id (plan.ts 의 CATS) */
   cat: string
+  /** 이 항목이 든 파일('js/array.ts' 의 array). 적지 않아요: npm run light 가 색인에 넣어 줘요 (화면이 그 파일만 받게요) */
+  file?: string
   lv: Lv
-  /** 입문 설명. 한두 문장, 쉬운 낱말로. 처음 보는 사람이 읽고 뜻을 알 수 있게 */
+  /** 입문 설명. 한두 문장, 쉬운 낱말로. 처음 보는 사람이 읽고 뜻을 알 수 있게 (화면에서는 본문과 함께 와서, 목록은 빈 글도 견뎌야 해요) */
   easy: string
   /** 전문 설명. 정확한 동작 · 조건 · 예외. 두세 문장 */
   pro?: string
@@ -29,20 +31,26 @@ export interface Entry {
   kw?: string
   /** 주요 브라우저가 모두 지원하기 시작한 해. 2020년 뒤에 생긴 것만, 확실할 때만 적어요 */
   since?: number
-  /** MDN 문서 경로 ('Web/CSS/gap'). 안 적으면 규칙으로 만들어요 (HTML 요소 · CSS 속성만) */
+  /** MDN 문서 경로 ('Web/CSS/gap'). 안 적으면 규칙으로 만들어요 (HTML 요소 · CSS 속성만). 맞는 문서가 없으면 '' 로 적어서 링크를 빼요 */
   mdn?: string
   /** 이제는 쓰지 않기를 권하는 것 (옛 코드에서 보이는 것) */
   old?: boolean
+  /** 헷갈리는 짝(kind: 'vs')의 견주는 표. of 는 견주는 이름들, rows 의 한 줄은 [무엇을 견주는지, 첫째는, 둘째는 …] */
+  vs?: { of: string[]; rows: string[][] }
+  /** 목록 그림을 이 너비(px)의 작은 화면으로 그려요. 화면에 붙는 것(fixed) · 100vh · 너비를 꽉 채우는 것만 적어요. 안 적으면 내용 크기에 맞춰요 */
+  w?: number
+  /** 목록 그림에서 움직임을 멈춰 둘 자리 (0~1, 기본 0.4) */
+  still?: number
 }
 
 // ─── HTML ───
 /** [속성 이름, 뜻, 값 예] */
 export type Attr = [name: string, ko: string, vals?: string]
 export interface HtmlEntry extends Entry {
-  /** el 요소 · input 입력 칸 종류 · attr 속성 · idea 개념 */
-  kind: 'el' | 'input' | 'attr' | 'idea'
-  /** 요소가 기본으로 놓이는 꼴. block 줄 전체 · inline 글자처럼 · hidden 화면에 없음 · etc 그 밖(표 칸 · 목록 줄 · 뜨는 창) */
-  box?: 'block' | 'inline' | 'hidden' | 'etc'
+  /** el 요소 · input 입력 칸 종류 · attr 속성 · idea 개념 · char 특수 문자 · role 역할 · vs 헷갈리는 짝 · make 만들기 */
+  kind: 'el' | 'input' | 'attr' | 'idea' | 'char' | 'role' | 'vs' | 'make'
+  /** 요소가 기본으로 놓이는 꼴. block 줄 전체 · inline 글자처럼 · hidden 화면에 없음 · etc 그 밖(표 칸 · 목록 줄 · 뜨는 창) · svg <svg> 안 · math <math> 안 */
+  box?: 'block' | 'inline' | 'hidden' | 'etc' | 'svg' | 'math'
   /** 닫는 태그가 없는 요소 */
   void?: boolean
   /** 고쳐 볼 수 있는 예시 HTML. 열두 줄 안쪽 */
@@ -61,6 +69,8 @@ export interface HtmlEntry extends Entry {
   role?: string
   /** 화면에 보이지 않는 요소 (미리보기 대신 안내를 보여 줘요) */
   nosee?: boolean
+  /** 화면 낭독기가 예시를 읽는 말: '닫기, 단추'. 눈에 보이지 않는 것(aria-* · role)을 그림으로 보여 줄 때 써요 */
+  say?: string
 }
 
 // ─── CSS ───
@@ -95,8 +105,8 @@ export interface SelDemo {
   decl?: string
 }
 export interface CssEntry extends Entry {
-  /** prop 속성 · sel 선택자 · unit 단위 · fn 함수와 값 · at @규칙 · idea 개념 */
-  kind: 'prop' | 'sel' | 'unit' | 'fn' | 'at' | 'idea'
+  /** prop 속성 · val 속성의 값 하나 · sel 선택자 · unit 단위 · fn 함수와 값 · at @규칙 · idea 개념 · vs 헷갈리는 짝 · make 만들기 */
+  kind: 'prop' | 'val' | 'sel' | 'unit' | 'fn' | 'at' | 'idea' | 'vs' | 'make'
   /** 속성 무대: 값을 바꾸면 바로 달라져요 (prop 은 꼭, 단위 · 함수도 되도록) */
   demo?: Demo
   /** 선택자 무대: 선택자를 고치면 고른 요소가 칠해져요 (sel 은 꼭) */
@@ -120,9 +130,29 @@ export interface CssEntry extends Entry {
 }
 
 // ─── JS ───
+/** JS 항목의 그림에 적는 값: 글 하나, 배열의 칸들, 객체의 이름과 값 */
+export type PicVal = string | string[] | Record<string, string>
+/** JS 항목의 그림. 예시를 진짜로 돌려서 만들어요 (scripts/pics.mjs → data/js/pics/) */
+export interface JsPicData {
+  /** 식에 쓴 변수의 이름과 처음 값 */
+  as?: string
+  of?: PicVal
+  do?: string
+  to?: PicVal
+  /** to 가 돌려준 값이 아니라 바뀐 그 변수예요 (push 처럼 원본을 바꾸는 것) */
+  self?: 1
+  /** Set 이 들어 있어요: 번호로 꺼낼 수 없으니 칸 밑에 자리 번호를 적지 않아요 */
+  set?: 1
+  /** 식과 결과 여러 줄 */
+  rows?: [string, string][]
+  /** 콘솔에 찍힌 줄: 종류(log · warn · error), 글, 들여 쓴 단계 */
+  log?: [string, string, number?][]
+  /** 돌린 뒤의 화면 (만들기 · 캔버스). 자바스크립트 없이도 그려지는 HTML 이에요 */
+  snap?: string
+}
 export interface JsEntry extends Entry {
-  /** syntax 문법 · method 메서드 · prop 속성 · func 함수 · class 클래스 · api 브라우저 기능 · event 이벤트 · idea 개념 */
-  kind: 'syntax' | 'method' | 'prop' | 'func' | 'class' | 'api' | 'event' | 'idea'
+  /** syntax 문법 · method 메서드 · prop 속성 · func 함수 · class 클래스 · api 브라우저 기능 · event 이벤트 · idea 개념 · msg 오류 글 · vs 헷갈리는 짝 · make 만들기 */
+  kind: 'syntax' | 'method' | 'prop' | 'func' | 'class' | 'api' | 'event' | 'idea' | 'msg' | 'vs' | 'make'
   /** 서명: 'arr.map(fn)' · 'str.slice(start, end)' */
   sig?: string
   /** [넣는 값 이름, 뜻] */
@@ -146,6 +176,16 @@ export interface JsEntry extends Entry {
   module?: boolean
   /** 편집기에서 이 낱말에 커서를 두면 이 항목을 보여 줘요. 안 적으면 name 에서 뽑아요 */
   tok?: string[]
+  /** 오류 글(kind: 'msg'): 그 오류가 나는 코드. code 에는 고친 코드를 적어요 */
+  bad?: string
+  /** 오류 글: 같은 오류를 브라우저마다 어떻게 말하는지 [크롬 · 엣지, 사파리, 파이어폭스] */
+  says?: [chrome: string, safari: string, firefox: string]
+  /** 오류 글: 그 글을 알아보는 정규식. 콘솔의 오류를 이 항목으로 잇고, 오류 글을 붙여 넣어 찾을 때 써요. says 셋에 모두 맞아야 해요 */
+  err?: string
+  /** 만들기: 목록 그림을 찍기 전에 할 일 ('document.querySelector("#open").click()'). 눌러야 보이는 것만 적어요 */
+  act?: string
+  /** 목록과 항목 화면의 그림. 손으로 적지 않아요 (npm run pics 가 만들어요) */
+  pic?: JsPicData
 }
 
 export type AnyEntry = HtmlEntry | CssEntry | JsEntry

@@ -4,8 +4,8 @@ import type { Lang } from '../types'
 import { tokens, type Tok } from '../lib/highlight'
 import { CopyBtn, cx, koSpace } from './bits'
 
-/** 줄을 바꿔야 하면 점 앞에서 바꿔요: document⏎.querySelector('#title') */
-const paint = (toks: Tok[]) => toks.map((t, i) => <Fragment key={i}>{t.text === '.' && <wbr />}{t.cls ? <span className={t.cls}>{koSpace(t.text)}</span> : koSpace(t.text)}</Fragment>)
+/** 줄을 바꿔야 하면 점 앞이나 여는 괄호 뒤에서 바꿔요: document⏎.querySelector(⏎'#title') */
+const paint = (toks: Tok[]) => toks.map((t, i) => <Fragment key={i}>{t.text === '.' && <wbr />}{t.cls ? <span className={t.cls}>{koSpace(t.text)}</span> : koSpace(t.text)}{t.text === '(' && <wbr />}</Fragment>)
 
 export function Pre({ code, lang, className, copy, label }: { code: string; lang: Lang; className?: string; copy?: boolean; label?: string }) {
   const toks = useMemo(() => tokens(code, lang), [code, lang])

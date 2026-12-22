@@ -1,0 +1,15 @@
+{
+"": "ebqd1e",
+"map-set": {"as":"costs","of":{"'교통'":"52000","'숙소'":"80000"},"do":"costs.set('식비', 30000)","to":{"'교통'":"52000","'숙소'":"80000","'식비'":"30000"},"self":1},
+"map-iterate": {"as":"temps","of":{"'서울'":"18","'제주'":"23","'강릉'":"15"},"do":"[...temps.keys()]","to":["'서울'","'제주'","'강릉'"]},
+"set-add": {"as":"bag","of":["'우산'","'충전기'"],"do":"bag.add('지도')","to":["'우산'","'충전기'","'지도'"],"self":1,"set":1},
+"set-union": {"as":"bag","of":["'우산'","'충전기'"],"do":"bag.union(new Set(['충전기', '모자']))","to":["'우산'","'충전기'","'모자'"],"set":1},
+"set-intersection": {"as":"spring","of":["3","4","5","11"],"do":"spring.intersection(new Set([4, 5, 6]))","to":["4","5"],"set":1},
+"set-difference": {"as":"need","of":["'우산'","'충전기'","'물병'"],"do":"need.difference(new Set(['충전기']))","to":["'우산'","'물병'"],"set":1},
+"set-symmetric-difference": {"as":"yesterday","of":["'서울'","'부산'"],"do":"yesterday.symmetricDifference(new Set(['부산', '제주']))","to":["'서울'","'제주'"],"set":1},
+"set-is-subset-of": {"as":"bag","of":["'우산'","'충전기'","'지도'"],"do":"new Set(['우산']).isSubsetOf(bag)","to":"true","set":1},
+"iterator-from": {"do":"Iterator.from('제주도').toArray()","to":["'제'","'주'","'도'"]},
+"iterator-take": {"do":"[...days().take(3)]","to":["'1일째'","'2일째'","'3일째'"]},
+"iterator-map": {"as":"costs","of":{"'교통'":"52000","'숙소'":"80000","'식비'":"30000"},"do":"[...costs.values().filter((won) => won > 30000)]","to":["52000","80000"]},
+"iterator-to-array": {"do":"days().toArray()","to":["'첫날'","'둘째 날'","'마지막 날'"]}
+}

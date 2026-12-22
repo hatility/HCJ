@@ -1,0 +1,17 @@
+{
+"": "1kc7lts",
+"promise-resolve": {"do":"Promise.resolve('맑음')"},
+"promise-with-resolvers": {"do":"Promise.withResolvers()"},
+"promise-any": {"do":"Promise.any(all)"},
+"sleep": {"do":"sleep(1000)"},
+"queue-microtask": {"do":"queueMicrotask(…)"},
+"fetch-error": {"do":"response.ok"},
+"abort-signal-timeout": {"do":"AbortSignal.timeout(5000)"},
+"console-warn": {"do":"console.warn(message)","log":[["warn","강릉 기온이 없어서 0 으로 대신해요"]]},
+"console-count": {"do":"console.count('검색')","log":[["log","검색: 1"],["log","검색: 2"],["log","검색: 3"]]},
+"console-assert": {"do":"console.assert(temp > -50 && temp < 60, '기온이 이상해요:', temp)","log":[["error","Assertion failed: 기온이 이상해요: -80"]]},
+"console-trace": {"do":"console.trace('저장:', city)","log":[["log","저장: 부산"]]},
+"console-dir": {"do":"console.dir(today)"},
+"error-stack": {"do":"err.stack.includes('checkSky')"},
+"global-error": {"do":"window.addEventListener('error', …)"}
+}

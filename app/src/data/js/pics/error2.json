@@ -1,0 +1,5 @@
+{
+"": "1quxjo8",
+"error-is-error": {"as":"fake","of":{"name":"'TypeError'","message":"'숫자가 아니에요'"},"do":"Error.isError(fake)","to":"false"},
+"console-clear": {"do":"console.clear()","log":[["log","여기부터 새로 봐요"]]}
+}

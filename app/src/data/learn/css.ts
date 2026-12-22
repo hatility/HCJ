@@ -1,4 +1,4 @@
-// CSS 배우기: 첫 규칙부터 화면 너비에 맞추기까지 열 단계 (여행 기록과 날씨 카드를 조금씩 꾸며 가요)
+// CSS 배우기: 첫 규칙부터 스스로 움직이기까지 열다섯 단계 (여행 기록과 날씨 카드를 조금씩 꾸며 가요)
 import type { Lesson } from '../../types'
 
 export default [
@@ -349,7 +349,7 @@ img {
     },
     edit: ['css'],
     steps: [
-      { text: '.bar 에 justify-content: space-between 을 넣어 양 끝으로 벌려 보세요.', check: "css('.bar', 'justify-content') === 'space-between'", hint: '.bar 규칙 안에 한 줄을 더해요.' },
+      { text: '.bar 의 justify-content 에 space-between 을 넣어 양 끝으로 벌려 보세요.', check: "css('.bar', 'justify-content') === 'space-between'", hint: '.bar 규칙 안에 한 줄을 더해요.' },
       { text: '.bar 에 align-items: center 를 넣어 세로 가운데에 맞춰 보세요.', check: "css('.bar', 'align-items') === 'center'", hint: '위아래로 늘어나 있던 단추가 제 높이로 줄어들어요.' },
       { text: '.hero 의 글을 가로세로 모두 한가운데에 놓아 보세요.', check: "(() => { const a = $('.hero').getBoundingClientRect(), b = $('.hero p').getBoundingClientRect(); return Math.abs(a.left + a.right - b.left - b.right) < 4 && Math.abs(a.top + a.bottom - b.top - b.bottom) < 4 })()", hint: '.hero 규칙에 justify-content 와 align-items 를 둘 다 center 로 적어요.' },
     ],
@@ -492,5 +492,298 @@ img {
 `,
     },
     see: ['css:at-media', 'css:mq-width', 'css:idea-responsive', 'css:flex-direction', 'css:font-size'],
+  },
+  {
+    id: 'css-11',
+    title: '격자로 놓기',
+    goal: 'display: grid 로 상자를 가로세로 칸에 맞춰 놓을 수 있어요.',
+    body: [
+      '`display: flex` 는 한 줄로 늘어놓아요. 가로와 세로를 함께 맞춰 바둑판처럼 놓으려면 부모에 `display: grid` 를 줘요. 이런 배치를 격자(그리드)라고 해요.',
+      '`grid-template-columns` 는 세로 칸을 몇 개, 얼마나 넓게 둘지 정해요. `1fr 1fr 1fr` 은 너비가 같은 세 칸이에요. `fr` 은 남는 자리를 나눠 갖는 몫이에요.',
+      '같은 값이 이어지면 `repeat(3, 1fr)` 로 줄여 적어요. 아이템은 왼쪽 위부터 차례로 칸을 채우고, 한 줄이 차면 다음 줄로 넘어가요.',
+      '`gap` 은 플렉스에서처럼 칸 사이의 틈을 정해요. 아이템에 `grid-column: span 2` 를 주면 그 아이템만 두 칸을 차지해요.',
+    ],
+    start: {
+      html: `<h1>오늘의 날씨</h1>
+<div class="cities">
+  <div class="city wide">서울 맑음 18도</div>
+  <div class="city">부산 흐림 15도</div>
+  <div class="city">제주 비 16도</div>
+  <div class="city">강릉 눈 -3도</div>
+  <div class="city">전주 맑음 12도</div>
+</div>`,
+      css: `.cities {
+  padding: 12px;
+  background-color: #eef0ff;
+}
+
+.city {
+  padding: 16px;
+  background-color: #dbe1ff;
+  border-radius: 8px;
+}
+`,
+    },
+    edit: ['css'],
+    steps: [
+      { text: '.cities 에 display: grid 를 넣어 보세요.', check: "['grid', 'inline-grid'].includes(css('.cities', 'display'))", hint: '.city 가 아니라 부모인 .cities 에 적어요. 아직은 모습이 달라지지 않아요.' },
+      { text: 'grid-template-columns 로 칸을 셋으로 나눠 보세요.', check: "new Set($$('.city').map((e) => Math.round(e.getBoundingClientRect().left))).size === 3", hint: '.cities 규칙에 grid-template-columns: repeat(3, 1fr); 를 적어요.' },
+      { text: 'gap 으로 칸 사이를 띄워 보세요.', check: "parseFloat(css('.cities', 'column-gap')) > 0", hint: '.cities 규칙에 gap: 8px; 를 더해요.' },
+      { text: '.wide 규칙을 새로 써서 서울 카드가 두 칸을 차지하게 해 보세요.', check: "$('.wide').offsetWidth > $$('.city')[1].offsetWidth * 1.5", hint: '.wide { grid-column: span 2; } 를 적어요.' },
+    ],
+    answer: {
+      css: `.cities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  background-color: #eef0ff;
+}
+
+.city {
+  padding: 16px;
+  background-color: #dbe1ff;
+  border-radius: 8px;
+}
+
+.wide {
+  grid-column: span 2;
+}
+`,
+    },
+    see: ['css:grid-template-columns', 'css:unit-fr', 'css:fn-repeat', 'css:gap', 'css:grid-column'],
+  },
+  {
+    id: 'css-12',
+    title: '자리 잡기',
+    goal: 'position 으로 요소를 부모의 구석에 띄워 놓을 수 있어요.',
+    body: [
+      '요소는 보통 적힌 차례대로 놓여요. `position` 을 쓰면 그 흐름에서 꺼내 원하는 자리에 놓을 수 있어요.',
+      '`position: absolute` 를 준 요소는 흐름에서 빠져 다른 요소 위에 떠요. 자리는 `top`, `right`, `bottom`, `left` 로 정해요. `top: 12px` 은 위에서 12px 떨어진 곳이에요.',
+      '기준은 `position` 을 준 가장 가까운 조상이에요. 그래서 기준으로 삼을 부모에 `position: relative` 를 적어요. `relative` 만 적으면 부모의 자리는 바뀌지 않아요.',
+      '그런 조상이 없으면 페이지의 맨 위를 기준으로 삼아서 엉뚱한 곳으로 가요. 꼬리표가 카드 밖으로 나가면 부모부터 살펴봐요.',
+    ],
+    start: {
+      html: `<h1>오늘의 날씨</h1>
+<div class="card">
+  <span class="badge">비</span>
+  <h2>제주</h2>
+  <p>내일은 비가 와요. 우산을 챙겨요.</p>
+</div>`,
+      css: `.card {
+  padding: 16px;
+  background-color: #dbe1ff;
+  border-radius: 12px;
+}
+
+.badge {
+  padding: 2px 10px;
+  background-color: #3451c6;
+  color: white;
+  border-radius: 999px;
+}
+`,
+    },
+    edit: ['css'],
+    steps: [
+      { text: '.card 에 position: relative 를 넣어 꼬리표의 기준으로 삼아 보세요.', check: "css('.card', 'position') === 'relative'", hint: '.card 규칙 안에 한 줄을 더해요. 아직은 모습이 달라지지 않아요.' },
+      { text: '.badge 에 position: absolute 를 넣어 흐름에서 꺼내 보세요.', check: "css('.badge', 'position') === 'absolute'", hint: '.badge 규칙 안에 position: absolute; 를 적어요.' },
+      { text: '.badge 에 top 과 right 를 12px 로 줘서 카드의 오른쪽 위 구석에 놓아 보세요.', check: "(() => { const a = $('.card').getBoundingClientRect(), b = $('.badge').getBoundingClientRect(); return css('.badge', 'position') === 'absolute' && Math.abs(a.right - b.right) < 40 && b.top - a.top >= 0 && b.top - a.top < 40 })()", hint: '.badge 규칙에 top: 12px; 와 right: 12px; 를 한 줄씩 적어요. 카드 밖으로 나가면 .card 의 position 을 봐요.' },
+    ],
+    answer: {
+      css: `.card {
+  position: relative;
+  padding: 16px;
+  background-color: #dbe1ff;
+  border-radius: 12px;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 10px;
+  background-color: #3451c6;
+  color: white;
+  border-radius: 999px;
+}
+`,
+    },
+    see: ['css:position', 'css:top', 'css:inset', 'css:z-index', 'css:idea-containing-block'],
+  },
+  {
+    id: 'css-13',
+    title: '그림자 넣기',
+    goal: 'box-shadow 로 상자가 살짝 떠 있는 것처럼 보이게 할 수 있어요.',
+    body: [
+      '`box-shadow` 는 상자 뒤에 그림자를 깔아요. 카드가 바닥에서 살짝 떠 있는 것처럼 보여요.',
+      '`box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2)` 처럼 적어요. 차례로 오른쪽으로 옮길 거리, 아래로 옮길 거리, 번지는 정도, 색이에요.',
+      '색은 `rgba(0, 0, 0, 0.2)` 같은 옅은 검정이 자연스러워요. 마지막 숫자는 진하기예요. 0 은 투명, 1 은 조금도 비치지 않는 색이에요.',
+      '그림자는 자리를 차지하지 않아서 옆의 요소를 밀어내지 않아요. 글자의 그림자는 `text-shadow` 로 넣고, 값을 적는 차례는 같아요.',
+    ],
+    start: {
+      html: `<div class="hero">
+  <h1>강릉 여행</h1>
+  <div class="card">
+    <h2>오늘의 날씨</h2>
+    <p>눈이 와요. 기온은 -3도예요.</p>
+  </div>
+</div>`,
+      css: `.hero {
+  padding: 24px;
+  background-color: #3451c6;
+}
+
+h1 {
+  color: white;
+}
+
+.card {
+  padding: 16px;
+  background-color: white;
+  border-radius: 12px;
+}
+`,
+    },
+    edit: ['css'],
+    steps: [
+      { text: '.card 에 box-shadow 를 넣어 보세요.', check: "css('.card', 'box-shadow') !== 'none'", hint: '.card 규칙에 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 처럼 적어요.' },
+      { text: '번지는 정도(셋째 숫자)를 10px 이상으로 키워 그림자를 부드럽게 해 보세요.', check: "parseFloat((css('.card', 'box-shadow').replace(/[a-z-]+\\([^)]*\\)/g, '').match(/-?[\\d.]+px/g) || [])[2]) >= 10", hint: '0 4px 12px 에서 12px 이 번지는 정도예요. 0 이면 가장자리가 또렷한 그림자가 돼요.' },
+      { text: 'h1 에 text-shadow 를 넣어 글자 뒤에도 그림자를 깔아 보세요.', check: "css('h1', 'text-shadow') !== 'none'", hint: 'h1 규칙에 text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); 를 더해요.' },
+    ],
+    answer: {
+      css: `.hero {
+  padding: 24px;
+  background-color: #3451c6;
+}
+
+h1 {
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.card {
+  padding: 16px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+`,
+    },
+    see: ['css:box-shadow', 'css:text-shadow', 'css:fn-rgb', 'css:fn-drop-shadow', 'css:border-radius'],
+  },
+  {
+    id: 'css-14',
+    title: '변수로 색 모으기',
+    goal: '자주 쓰는 색에 이름을 붙여 한곳에서 바꿀 수 있어요.',
+    body: [
+      '같은 색을 여러 곳에 적으면 바꿀 때 하나하나 찾아 고쳐야 해요. 색에 이름을 붙여 한곳에 모아 두면 한 번만 고치면 돼요.',
+      '이름은 `--main: #3451c6;` 처럼 하이픈 두 개로 시작해요. 이것을 사용자 정의 속성이라고 하고, 흔히 CSS 변수라고 불러요.',
+      '변수는 보통 `:root { … }` 안에 적어요. `:root` 는 문서의 맨 위 요소인 html 을 골라요. 여기 적은 변수는 페이지 어디서나 쓸 수 있어요.',
+      '쓸 때는 `color: var(--main);` 처럼 `var()` 안에 이름을 넣어요. 변수의 값을 바꾸면 그 변수를 쓴 곳이 모두 함께 바뀌어요.',
+    ],
+    start: {
+      html: `<h1>나의 여행 기록</h1>
+<p>다음 달에 제주로 떠나요.</p>
+<button class="btn">새 기록</button>`,
+      css: `:root {
+  --main: #3451c6;
+}
+
+h1 {
+  color: #3451c6;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3451c6;
+  color: white;
+}
+`,
+    },
+    edit: ['css'],
+    steps: [
+      { text: 'h1 의 color 값을 var(--main) 으로 바꿔 보세요.', check: "/h1\\s*[{][^}]*color\\s*:\\s*var\\(\\s*--main\\b/.test(src.css)", hint: 'color: #3451c6; 을 color: var(--main); 으로 고쳐요. 색은 그대로예요.' },
+      { text: '.btn 의 background-color 값도 var(--main) 으로 바꿔 보세요.', check: "/\\.btn\\s*[{][^}]*background(-color)?\\s*:\\s*var\\(\\s*--main\\b/.test(src.css)", hint: 'background-color: var(--main); 으로 고쳐요.' },
+      { text: ':root 에 있는 --main 의 값을 다른 색으로 바꿔 보세요. 제목과 단추가 함께 바뀌어요.', check: "css('h1', 'color') !== 'rgb(52, 81, 198)' && css('h1', 'color') === css('.btn', 'background-color')", hint: '--main: #b3400a; 처럼 고쳐요. 앞의 두 가지를 먼저 해야 함께 바뀌어요.' },
+      { text: ':root 에 --point 변수를 새로 만들고, p 규칙을 써서 글자색으로 써 보세요.', check: "css(':root', '--point') !== '' && /(^|[\\s}])p\\s*[{][^}]*color\\s*:\\s*var\\(\\s*--point\\b/.test(src.css)", hint: ':root 안에 --point: #4f7a5a; 를 더하고, p { color: var(--point); } 를 적어요.' },
+    ],
+    answer: {
+      css: `:root {
+  --main: #b3400a;
+  --point: #4f7a5a;
+}
+
+h1 {
+  color: var(--main);
+}
+
+p {
+  color: var(--point);
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--main);
+  color: white;
+}
+`,
+    },
+    see: ['css:idea-custom-property', 'css:fn-var', 'css:root', 'css:idea-color-tokens', 'css:color'],
+  },
+  {
+    id: 'css-15',
+    title: '스스로 움직이기',
+    goal: '@keyframes 와 animation 으로 요소가 스스로 움직이게 할 수 있어요.',
+    body: [
+      '`transition` 은 마우스를 올릴 때처럼 값이 바뀌어야 움직여요. 가만히 있어도 스스로 움직이게 하려면 `@keyframes` 와 `animation` 을 써요.',
+      '`@keyframes float { … }` 처럼 움직임에 이름을 붙이고, 안에 `from`(처음)과 `to`(끝)의 모습을 적어요. 그 사이는 브라우저가 이어 줘요.',
+      '움직일 요소에는 이름, 걸리는 시간, 되풀이할 횟수를 차례로 적어요(`animation: float 2s infinite`). `infinite` 는 끝없이 되풀이한다는 뜻이에요.',
+      '`alternate` 를 더하면 끝까지 갔다가 거꾸로 돌아와서 뚝 끊기지 않아요. 움직임이 많으면 어지러우니 꼭 필요한 곳에만 써요.',
+    ],
+    start: {
+      html: `<h1>오늘의 날씨</h1>
+<img class="sun" src="weather.svg" alt="해와 구름">
+<p>서울은 맑아요.</p>`,
+      css: `.sun {
+  width: 120px;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+}
+`,
+    },
+    edit: ['css'],
+    steps: [
+      { text: '@keyframes float 안의 from 아래에 to 를 쓰고, transform: translateY(-12px) 로 끝 모습을 정해 보세요.', check: "/\\b(to|100%)\\s*[{][^}]*(transform|translate)\\s*:/.test(src.css)", hint: 'from { … } 을 본떠 to { transform: translateY(-12px); } 를 적어요. 중괄호의 짝이 맞는지 봐요.' },
+      { text: '.sun 에 animation: float 2s 를 넣어 그림을 움직여 보세요.', check: "css('.sun', 'animation-name') !== 'none' && css('.sun', 'animation-duration').split(',').some((t) => parseFloat(t) > 0)", hint: '.sun 규칙에 적어요. 이름은 @keyframes 뒤에 적은 float 와 같아야 해요.' },
+      { text: 'animation 에 infinite 를 더해 끝없이 되풀이하게 해 보세요.', check: "css('.sun', 'animation-iteration-count').split(',').some((t) => t.trim() === 'infinite')", hint: 'animation: float 2s infinite; 처럼 한 칸 띄고 이어 적어요.' },
+      { text: 'alternate 도 더해 올라갔다가 부드럽게 내려오게 해 보세요.', check: "css('.sun', 'animation-direction').includes('alternate')", hint: 'animation: float 2s infinite alternate; 로 적어요.' },
+    ],
+    answer: {
+      css: `.sun {
+  width: 120px;
+  animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-12px);
+  }
+}
+`,
+    },
+    see: ['css:at-keyframes', 'css:animation', 'css:animation-iteration-count', 'css:animation-direction', 'css:transform'],
   },
 ] satisfies Lesson[]

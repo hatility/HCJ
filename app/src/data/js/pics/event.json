@@ -1,0 +1,21 @@
+{
+"": "1yk54mf",
+"add-event-listener": {"do":"btn.addEventListener('click', …)"},
+"remove-event-listener": {"do":"rain.removeEventListener('click', notify)"},
+"event-target": {"do":"event.target"},
+"prevent-default": {"do":"event.preventDefault()"},
+"stop-propagation": {"do":"event.stopPropagation()"},
+"event-click": {"do":"like.addEventListener('click', …)"},
+"event-input": {"do":"city.addEventListener('input', …)"},
+"event-submit": {"do":"form.addEventListener('submit', …)"},
+"event-keydown": {"do":"memo.addEventListener('keydown', …)"},
+"event-pointer": {"do":"pad.addEventListener('pointerdown', …)"},
+"event-mouse": {"do":"map.addEventListener('mousedown', …)"},
+"event-focus": {"do":"input.addEventListener('focus', …)"},
+"event-scroll": {"do":"box.addEventListener('scroll', …)"},
+"event-resize": {"do":"window.addEventListener('resize', …)"},
+"event-load": {"do":"window.addEventListener('load', …)"},
+"event-drag": {"do":"bag.addEventListener('drop', …)"},
+"event-clipboard": {"do":"document.addEventListener('copy', …)"},
+"event-visibility": {"do":"document.addEventListener('visibilitychange', …)"}
+}

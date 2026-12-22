@@ -29,5 +29,5 @@ html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; backgrou
 .og-lang .letter { justify-self: center; height: 380px; }
 .og-lang b { font-size: 92px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
 .og-lang p { margin-top: 4px; font-size: 40px; font-weight: 700; }
-.og-lang ul { display: grid; grid-template-columns: repeat(4, 112px); gap: 14px; margin-top: 36px; }
-.og-lang li { display: grid; place-items: center; height: 112px; border-radius: 20px; background: var(--leaf); }
+.og-lang ul { display: grid; grid-template-columns: repeat(5, 98px); gap: 14px; margin-top: 36px; }
+.og-lang li { display: grid; place-items: center; height: 98px; border-radius: 20px; background: var(--leaf); }

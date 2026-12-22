@@ -182,7 +182,7 @@ export default [
   {
     id: 'at-counter-style', name: '@counter-style', ko: '목록 번호 모양 만들기', cat: 'at', lv: 3, kind: 'at', since: 2023,
     easy: '목록 앞에 붙는 번호나 기호의 모양을 새로 만들어요. "1일째", "◆" 처럼 원하는 글자로 번호를 매기고, 지은 이름을 list-style 에 적어 써요.',
-    pro: 'system 으로 세는 방식을 정해요. cyclic 은 기호를 돌려 쓰고, fixed 는 기호 수만큼만, symbolic 은 * ** 처럼 겹쳐서, alphabetic 은 a … z, aa 처럼, numeric 은 진법처럼, additive 는 로마 숫자처럼 더해서 세요. extends decimal 처럼 있는 모양을 이어받아 prefix(앞 글자)와 suffix(뒤 글자)만 바꿀 수도 있어요. 기호는 symbols 에, 쓸 번호의 범위는 range 에 적고, 범위 밖에서는 fallback 의 모양(처음 값 decimal)을 써요.',
+    pro: 'system 으로 세는 방식을 정해요. cyclic 은 기호를 돌려 쓰고, fixed 는 기호 수만큼만, symbolic 은 * ** 처럼 겹쳐서, alphabetic 은 a … z, aa 처럼, numeric 은 진법처럼, additive 는 로마 숫자처럼 더해서 세요. extends decimal 처럼 있는 모양을 이어받아 prefix(앞 글자)와 suffix(뒤 글자)만 바꿀 수도 있어요. 기호는 symbols 에, 쓸 번호의 범위는 range 에 적고, 범위 밖에서는 fallback 의 모양(초깃값 decimal)을 써요.',
     tips: ['숫자를 기호로 쓸 때는 "1" 처럼 따옴표로 감싸요. 따옴표가 없으면 그 줄이 무시돼요.', 'suffix 를 적지 않으면 마침표와 빈칸 ". " 이 붙어요.', 'decimal, disc, square, circle 같은 이름은 새로 정할 수 없어서, 다른 이름을 지어요.'],
     code: `@counter-style day {
   system: extends decimal;

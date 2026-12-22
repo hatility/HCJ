@@ -161,7 +161,7 @@ p {
   {
     id: 'idea-box-model', name: '박스 모델', ko: '상자의 네 겹', cat: 'idea', lv: 1, kind: 'idea',
     easy: '모든 요소는 네 겹으로 된 상자예요. 안에서부터 내용, 안쪽 여백(padding), 테두리(border), 바깥 여백(margin) 순서예요.',
-    pro: 'width 와 height 가 어디까지를 재는지는 box-sizing 이 정해요. 기본값 content-box 는 내용만 재서 여백과 테두리만큼 상자가 커지고, border-box 는 테두리까지 포함해요. 바깥 여백은 상자의 크기에 들어가지 않고 배경도 칠해지지 않아요.',
+    pro: 'width 와 height 가 어디까지를 재는지는 box-sizing 이 정해요. 초깃값 content-box 는 내용만 재서 여백과 테두리만큼 상자가 커지고, border-box 는 테두리까지 포함해요. 바깥 여백은 상자의 크기에 들어가지 않고 배경도 칠해지지 않아요.',
     tips: ['* { box-sizing: border-box } 를 맨 위에 두면 크기 계산이 쉬워져요.', '위아래로 맞닿은 바깥 여백은 큰 쪽 하나로 합쳐져요.'],
     code: `.box {
   width: 160px;
@@ -171,7 +171,7 @@ p {
   background: #dbe1ff;
 }`,
     html: `<div class="box">내용</div>`,
-    see: ['padding', 'border', 'margin', 'box-sizing', 'idea-margin-collapse', 'width'],
+    see: ['padding', 'border', 'margin', 'box-sizing', 'idea-margin-collapse', 'width', 'idea-devtools'],
     kw: '박스모델 상자 여백 테두리 콘텐츠 구조',
     mdn: 'Web/CSS/CSS_box_model/Introduction_to_the_CSS_box_model',
   },
@@ -221,7 +221,7 @@ span, a {
 <div class="box">3. 제주</div>
 <div class="box">4. 강릉</div>
 <p>2번 상자의 class 에서 out 을 지우면 다시 차례대로 놓여요.</p>`,
-    see: ['idea-block-inline', 'position', 'float', 'idea-bfc', 'display', 'writing-mode'],
+    see: ['idea-block-inline', 'position', 'float', 'idea-bfc', 'display', 'writing-mode', 'position-static'],
     kw: '노멀플로우 normal flow out-of-flow 기본배치 차례대로 문서흐름 흐름에서빠짐 순서',
     mdn: 'Web/CSS/CSS_display/Flow_layout',
   },

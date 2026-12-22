@@ -1,4 +1,4 @@
-// 수준 알아보기: JS 문제. 단계마다 여덟 개(묶음마다 하나씩), 첫 보기가 정답이에요.
+// 수준 알아보기: JS 문제. 단계마다 열두 개(묶음마다 하나씩 + 네 개 더), 첫 보기가 정답이에요.
 import type { Quiz } from '../../types'
 
 export default [
@@ -82,6 +82,46 @@ setTimeout(show, 2000);`,
     why: 'alert 는 알림 창을 띄우고, 창을 닫을 때까지 코드가 기다려요. console.log 는 화면이 아니라 콘솔에 찍어요.',
     see: ['alert', 'console-log', 'window'],
   },
+  {
+    id: 'js-1-09', lv: 1, topic: 'syntax', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `let temp = 18;
+temp = temp + 3;
+console.log(temp);`,
+    pick: ['21', '18', '183', '3'],
+    why: '= 는 오른쪽을 먼저 계산해서 왼쪽 이름에 넣어요. 18 에 3 을 더한 21 이 temp 에 다시 들어가요.',
+    see: ['let', 'op-assign', 'op-arithmetic'],
+  },
+  {
+    id: 'js-1-10', lv: 1, topic: 'array', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const packList = ['우산', '지도'];
+packList.push('모자');
+console.log(packList.length);`,
+    pick: ['3', '2', '모자', '4'],
+    why: 'push 는 배열 끝에 값을 하나 더해요. 둘이던 배열이 셋이 되어서 length 는 3 이에요.',
+    see: ['array-push', 'array-length', 'array-literal'],
+  },
+  {
+    id: 'js-1-11', lv: 1, topic: 'dom',
+    q: '찾아 둔 문단 out 의 글자를 화면에서 ‘맑음’ 으로 바꾸는 코드는 무엇일까요?',
+    code: `const out = document.querySelector('#out');`,
+    pick: ["out.textContent = '맑음';", "out.value = '맑음';", "out = '맑음';", "out.text('맑음');"],
+    why: 'textContent 는 요소 안의 글자예요. 값을 넣으면 화면의 글자가 바뀌어요. value 는 입력 칸에 적힌 값을 읽고 쓸 때 써요.',
+    see: ['text-content', 'query-selector', 'input-value'],
+  },
+  {
+    id: 'js-1-12', lv: 1, topic: 'func', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `function toWon(cost) {
+  return cost + '원';
+}
+const label = toWon(5000);
+console.log(label);`,
+    pick: ['5000원', '5000', 'cost원', 'undefined'],
+    why: '부를 때 넣은 5000 이 cost 에 들어가요. return 이 돌려준 값이 label 에 담겨서 5000원이 찍혀요.',
+    see: ['return', 'function', 'parameters'],
+  },
 
   // ─── 2 기초 ───
   {
@@ -162,6 +202,45 @@ const v = localStorage.getItem('temp');`,
     pick: ["문자열 '3'", '숫자 3', 'undefined', 'null'],
     why: 'localStorage 는 값을 모두 문자열로 바꿔 담아요. 숫자로 쓰려면 Number(v) 로 바꾸고, 객체는 JSON.stringify 로 바꿔 담아요.',
     see: ['local-storage', 'json-stringify', 'number-convert'],
+  },
+  {
+    id: 'js-2-09', lv: 2, topic: 'object', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const trip = { city: '제주' };
+trip.days = 3;
+console.log(trip.days, trip.cost);`,
+    pick: ['3 undefined', '3 null', 'undefined undefined', '3 0'],
+    why: '없는 이름에 값을 넣으면 새 속성이 생겨요. 없는 속성을 읽으면 오류가 아니라 undefined 가 나와요.',
+    see: ['property-access', 'object-literal', 'undefined'],
+  },
+  {
+    id: 'js-2-10', lv: 2, topic: 'syntax', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const temp = 12;
+const label = temp >= 20 ? '따뜻해요' : '쌀쌀해요';
+console.log(label);`,
+    pick: ['쌀쌀해요', '따뜻해요', 'false', 'undefined'],
+    why: '조건 ? 참일 때 값 : 거짓일 때 값 꼴이에요. 12 는 20 이상이 아니라서 콜론 뒤의 값이 label 에 들어가요.',
+    see: ['op-ternary', 'if', 'op-compare'],
+  },
+  {
+    id: 'js-2-11', lv: 2, topic: 'value',
+    q: "title 에 '여행' 이 들어 있는지를 참, 거짓으로 알려 주는 코드는 무엇일까요?",
+    code: `const title = '제주 여행 기록';`,
+    pick: ["title.includes('여행')", "title.indexOf('여행')", "title.contains('여행')", "title.has('여행')"],
+    why: 'includes 는 들어 있으면 true, 없으면 false 를 돌려줘요. indexOf 는 참, 거짓이 아니라 찾은 자리 번호를 돌려주고, 없으면 -1 이에요.',
+    see: ['string-includes', 'string-index-of', 'array-includes'],
+  },
+  {
+    id: 'js-2-12', lv: 2, topic: 'dom',
+    q: '새로 만든 li 를 목록의 맨 끝에 보이게 하려고 해요. 빈칸에 맞는 것은 무엇일까요?',
+    code: `const list = document.querySelector('ul');
+const li = document.createElement('li');
+li.textContent = '모자';
+____;`,
+    pick: ['list.append(li)', 'li.append(list)', 'list.push(li)', 'list.textContent = li'],
+    why: 'append 는 점 앞의 요소 안 맨 끝에 붙여요. 만들기만 한 요소는 문서에 붙이기 전까지 보이지 않아요. push 는 배열의 메서드예요.',
+    see: ['append', 'create-element', 'array-push'],
   },
 
   // ─── 3 중급 ───
@@ -255,6 +334,50 @@ list.addEventListener('click', (e) => {
     why: '모듈은 파일마다 스코프가 따로라서 맨 바깥 변수도 그 안에만 있어요. 또 늘 엄격 모드이고, 문서를 다 읽은 뒤에 한 번만 돌아요.',
     see: ['module-script', 'import', 'export', 'strict-mode'],
   },
+  {
+    id: 'js-3-09', lv: 3, topic: 'array', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const temps = [10, 9, 1, 25];
+temps.sort();
+console.log(temps);`,
+    pick: ['[1, 10, 25, 9]', '[1, 9, 10, 25]', '[25, 10, 9, 1]', '[10, 9, 1, 25]'],
+    why: "견주는 함수를 넣지 않으면 값을 문자열로 바꿔 견줘서 '10' 과 '25' 가 '9' 보다 앞에 와요. 숫자 차례로 놓으려면 sort((a, b) => a - b) 를 써요.",
+    see: ['array-sort', 'array-to-sorted', 'type-conversion'],
+  },
+  {
+    id: 'js-3-10', lv: 3, topic: 'syntax', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const trip = { city: '제주', temp: 0 };
+console.log(trip.temp || '모름', trip.temp ?? '모름');`,
+    pick: ['모름 0', '0 0', '모름 모름', '0 모름'],
+    why: '|| 는 왼쪽이 0 이나 빈 문자열 같은 거짓 같은 값이면 오른쪽으로 넘어가요. ?? 는 왼쪽이 null 이나 undefined 일 때만 넘어가서 0 을 그대로 써요.',
+    see: ['op-nullish', 'op-logical', 'truthy-falsy'],
+  },
+  {
+    id: 'js-3-11', lv: 3, topic: 'async',
+    q: 'getWeather 는 프로미스를 돌려줘요. 두 결과를 배열 하나로 한 번에 받으려고 해요. 빈칸에 맞는 것은 무엇일까요?',
+    code: `async function load() {
+  const seoul = getWeather('서울');
+  const jeju = getWeather('제주');
+  const both = ____;
+  console.log(both);
+}`,
+    pick: ['await Promise.all([seoul, jeju])', 'await [seoul, jeju]', 'await Promise.race([seoul, jeju])', 'await (seoul + jeju)'],
+    why: 'Promise.all 은 모두 끝나면 결과를 넣은 차례대로 배열에 담아 줘요. 배열에 await 를 붙이면 안의 프로미스는 기다리지 않고, race 는 먼저 끝난 하나만 줘요.',
+    see: ['promise-all', 'promise-race', 'await', 'destructuring-array'],
+  },
+  {
+    id: 'js-3-12', lv: 3, topic: 'dom',
+    q: '폼을 보내도 브라우저가 페이지를 옮기지 않게 하고, 여기서 직접 처리하려고 해요. 빈칸에 맞는 것은 무엇일까요?',
+    code: `const form = document.querySelector('form');
+form.addEventListener('submit', (e) => {
+  ____;
+  console.log('여기서 직접 처리해요');
+});`,
+    pick: ['e.preventDefault()', 'e.stopPropagation()', 'return false', 'e.target.reset()'],
+    why: 'preventDefault 는 브라우저가 원래 하던 일(폼 보내기)을 막아요. stopPropagation 은 이벤트가 위로 퍼지는 것만 막고, addEventListener 의 리스너에서는 return false 가 통하지 않아요.',
+    see: ['prevent-default', 'event-submit', 'stop-propagation'],
+  },
 
   // ─── 4 고급 ───
   {
@@ -343,5 +466,53 @@ document.querySelector('ul').append(li);`,
     pick: ['같은 출처를 연 다른 탭이나 창에서만', '값을 바꾼 그 탭에서만', '값을 바꾼 탭과 다른 탭 모두에서', '어디에서도 일어나지 않아요'],
     why: 'storage 이벤트는 다른 탭과 값을 맞추라고 있는 것이라, 값을 바꾼 문서에서는 일어나지 않아요. 같은 탭 안에 알리려면 이벤트를 직접 만들어 보내요.',
     see: ['local-storage', 'session-storage', 'custom-event'],
+  },
+  {
+    id: 'js-4-09', lv: 4, topic: 'func', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const fns = [];
+for (var i = 0; i < 3; i++) {
+  fns.push(() => i);
+}
+console.log(fns.map((fn) => fn()));`,
+    pick: ['[3, 3, 3]', '[0, 1, 2]', '[2, 2, 2]', '[undefined, undefined, undefined]'],
+    why: 'var 로 만든 i 는 반복 전체에 하나뿐이라 세 함수가 같은 i 를 봐요. 반복이 끝난 뒤의 i 는 3 이에요. let 은 돌 때마다 새 i 를 만들어서 0, 1, 2 가 돼요.',
+    see: ['closure', 'var', 'let', 'scope'],
+  },
+  {
+    id: 'js-4-10', lv: 4, topic: 'value', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `console.log(0.1 + 0.2 === 0.3, 0.1 + 0.2);`,
+    pick: ['false 0.30000000000000004', 'true 0.3', 'false 0.3', 'true 0.30000000000000004'],
+    why: '숫자는 2진 부동소수점이라 0.1 과 0.2 를 딱 맞게 담지 못해요. 그 작은 차이가 더할 때 드러나요. 견줄 때는 차이가 아주 작은지를 보거나 정수로 바꿔 계산해요.',
+    see: ['floating-point', 'number-epsilon', 'to-fixed'],
+  },
+  {
+    id: 'js-4-11', lv: 4, topic: 'object', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const visits = {};
+visits[1] = '서울';
+visits['1'] = '부산';
+console.log(Object.keys(visits).length, visits[1]);`,
+    pick: ['1 부산', '2 서울', '2 부산', '1 서울'],
+    why: "객체의 키는 문자열이나 심볼이라서 숫자 1 은 '1' 로 바뀌어요. 두 줄이 같은 속성에 값을 넣은 셈이에요. 숫자와 문자열 키를 따로 두려면 Map 을 써요.",
+    see: ['map-vs-object', 'property-access', 'map'],
+  },
+  {
+    id: 'js-4-12', lv: 4, topic: 'async', run: true,
+    q: '콘솔에 무엇이 찍힐까요?',
+    code: `const order = [];
+async function visit(city) {
+  await null;
+  order.push(city);
+}
+['서울', '부산'].forEach(async (city) => {
+  await visit(city);
+});
+order.push('끝');
+console.log(order.join(' '));`,
+    pick: ['끝', '서울 부산 끝', '끝 서울 부산', '서울 끝 부산'],
+    why: 'forEach 는 콜백이 돌려준 프로미스를 기다리지 않아요. 도시가 담기기 전에 다음 줄로 넘어가서 끝만 들어 있어요. 차례로 기다리려면 for...of 안에서 await 를 써요.',
+    see: ['async-in-loops', 'array-for-each', 'await', 'for-of'],
   },
 ] satisfies Quiz[]

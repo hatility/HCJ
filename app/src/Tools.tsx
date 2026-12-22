@@ -10,7 +10,7 @@ import { outline, escapeHtml, unescapeHtml } from './lib/outline'
 import { compareSpec, specificity, specText, validSelector } from './lib/spec'
 import { WHITE, contrast, over, parseColor, toHex, toHsl, toOklch, toRgb } from './lib/color'
 import { placeOf, scanJson } from './lib/json'
-import { Code } from './ui/Code'
+import { Code } from './ui/CodeLazy'
 import { CopyBtn, cx } from './ui/bits'
 
 const kept = new Map<string, unknown>()
@@ -95,7 +95,7 @@ function EntityTool() {
         <div className="tool-field"><span>글자로 되돌리면 <CopyBtn text={unescapeHtml(code)} label="글자 복사" /></span><pre className="pre out">{unescapeHtml(code)}</pre></div>
       </div>
       <h3>자주 쓰는 표기</h3>
-      <div className="tbl-wrap"><table className="tbl"><thead><tr><th>표기</th><th>보이는 글자</th><th>뜻</th><th aria-label="복사" /></tr></thead>
+      <div className="tbl-wrap"><table className="tbl"><thead><tr><th>표기</th><th>보이는 글자</th><th>뜻</th><th><span className="sr">복사</span></th></tr></thead>
         <tbody>{ENTITIES.map(([e, ch, ko]) => <tr key={e}><td><code>{e}</code></td><td>{ch}</td><td>{ko}</td><td><CopyBtn text={e} label={`${e} 복사`} /></td></tr>)}</tbody></table></div>
     </div>
   )
@@ -280,7 +280,7 @@ function RegexTool() {
             <tbody>{found.slice(0, 30).map((m, i) => <tr key={i}><td>{m.g[0] ? <code>{m.g[0]}</code> : <span className="muted">길이 0</span>}</td>{m.g.slice(1).map((g, k) => <td key={k}><code>{g ?? ''}</code></td>)}</tr>)}</tbody></table></div>
         )}
         {found.length > 30 && found[0].g.length > 1 && <p className="muted">표에는 앞의 30개만 보여요.</p>}
-        <p className="muted">플래그: g 모두 찾기 · i 대소문자 무시 · m 줄마다 ^ $ · s 점이 줄바꿈도 · u 유니코드</p>
+        <p className="muted">플래그: g&nbsp;모두&nbsp;찾기 · i&nbsp;대소문자&nbsp;무시 · m&nbsp;줄마다&nbsp;^&nbsp;$ · s&nbsp;점이&nbsp;줄바꿈도 · u&nbsp;유니코드</p>
       </div>
     </div>
   )

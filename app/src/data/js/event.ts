@@ -104,7 +104,7 @@ card.addEventListener('click', (event) => {
 
   if (event.target.closest('button')) console.log('단추 안을 눌렀어요');
 });`,
-    see: ['event-object', 'event-bubbling', 'event-delegation', 'closest', 'this', 'event-composed-path'],
+    see: ['event-object', 'event-bubbling', 'event-delegation', 'closest', 'this', 'event-composed-path', 'vs-target-current-target'],
     kw: '타깃 타겟 대상 누른 요소 커런트타깃 this 이벤트가 난 곳',
     mdn: 'Web/API/Event/target',
   },
@@ -136,7 +136,7 @@ document.querySelector('#tag').addEventListener('keydown', (event) => {
     mdn: 'Web/API/Event/preventDefault',
   },
   {
-    id: 'stop-propagation', name: 'stopPropagation()', ko: '부모로 올라가지 않게 막기', cat: 'event', lv: 2, kind: 'method', tok: ['stopPropagation'],
+    id: 'stop-propagation', name: 'stopPropagation()', ko: '부모로 올라가지 않게 막기', cat: 'event', lv: 2, kind: 'method', tok: ['stopPropagation', 'stopImmediatePropagation'],
     easy: '이벤트가 부모 요소로 올라가는 것을 그 자리에서 멈춰요. 안쪽 단추를 눌렀을 때 바깥 상자의 click 까지 일어나지 않게 할 때 써요.',
     pro: '캡처와 버블링 어느 단계에서든 다음 요소로 넘어가지 못하게 해요. 같은 요소에 걸린 다른 리스너는 그대로 불리고, 그것까지 막으려면 stopImmediatePropagation() 을 써요. 기본 동작은 막지 않아서 링크는 그대로 이동해요. 문서 전체에 건 리스너(바깥을 누르면 닫기, 통계 모으기 등)도 이벤트를 받지 못하게 되니 꼭 필요할 때만 써요.',
     tips: ['바깥을 누르면 닫히는 메뉴가 안 닫히면, 어딘가에서 stopPropagation 을 부르는지 찾아봐요.', '부모 리스너에서 event.target 을 보고 나누는 편이 더 깔끔할 때가 많아요.', '기본 동작까지 막으려면 preventDefault() 를 함께 불러요.'],
@@ -275,7 +275,7 @@ for (const type of ['wheel', 'touchmove']) {
   },
   {
     id: 'event-click', name: 'click', ko: '누르기', cat: 'event', lv: 1, kind: 'event',
-    easy: '요소를 눌렀다 뗐을 때 일어나요. 마우스뿐 아니라 손가락으로 누르거나, 단추에 포커스를 두고 Enter 나 스페이스를 눌러도 일어나요.',
+    easy: '요소를 눌렀다 뗐을 때 일어나요. 마우스뿐 아니라 손가락으로 누르거나, 단추에 초점을 두고 Enter 나 스페이스를 눌러도 일어나요.',
     pro: '같은 요소 위에서 누르고(mousedown) 뗄(mouseup) 때 일어나요. button 과 a 는 키보드로 눌러도 click 이 일어나서, div 에 click 을 거는 것보다 모두에게 좋아요. 주 단추(보통 왼쪽)만 click 이고, 가운데와 오른쪽 단추는 auxclick 과 contextmenu 가 따로 있어요. disabled 인 단추에서는 일어나지 않아요. 빠르게 두 번 누르면 click 두 번 뒤에 dblclick 이 한 번 일어나요.',
     tips: ['div 나 span 에 click 을 걸면 키보드로는 누를 수 없어요. 누르는 것은 button 으로 만들어요.', 'onclick 속성에는 함수가 하나만 들어가요. addEventListener 는 여러 리스너를 걸 수 있어요.', '결제처럼 한 번만 해야 하는 일은 누른 뒤 단추를 disabled 로 바꿔 두 번 눌리지 않게 해요.'],
     html: `<button id="like">가고 싶어요</button>
@@ -300,8 +300,8 @@ like.addEventListener('dblclick', () => {
   {
     id: 'event-input', name: 'input · change', ko: '적은 값이 바뀔 때', cat: 'event', lv: 1, kind: 'event',
     easy: 'input 은 입력 칸의 값이 바뀔 때마다, 한 글자를 적을 때마다 일어나요. change 는 다 적고 칸을 벗어나거나 고르기를 마쳤을 때 한 번 일어나요.',
-    pro: 'input 은 사용자가 값을 바꿀 때마다 바로 일어나요. change 는 값이 확정될 때 일어나요. 글 칸은 바뀐 채로 포커스를 잃을 때, 체크 상자와 select 는 고르는 즉시, range 는 손을 뗄 때예요. 두 이벤트 모두 JS 로 el.value 를 바꿀 때는 일어나지 않아요. 한글을 적을 때는 글자를 조합하는 중에도 input 이 일어나요.',
-    tips: ['적는 대로 보여 줄 때는 input, 다 적은 값을 한 번 받을 때는 change 를 써요.', '값은 늘 문자열이에요. 숫자로 계산하려면 Number() 나 valueAsNumber 를 써요.', '한글 조합 중에 일어난 input 은 event.isComposing 이 true 예요. 검색 요청은 조합이 끝난 뒤에 보내요.'],
+    pro: 'input 은 사용자가 값을 바꿀 때마다 바로 일어나요. change 는 값이 확정될 때 일어나요. 글 칸은 바뀐 채로 초점을 잃을 때, 체크 상자와 select 는 고르는 즉시, range 는 손을 뗄 때예요. 두 이벤트 모두 JS 로 el.value 를 바꿀 때는 일어나지 않아요. 한글을 적을 때는 글자를 조합하는 중에도 input 이 일어나요.',
+    tips: ['적는 대로 보여 줄 때는 input, 다 적은 값을 한 번 받을 때는 change 를 써요.', '값은 늘 문자열이에요. 숫자로 계산하려면 Number() 나 valueAsNumber 를 써요.', '한글 조합 중에 일어난 input 은 event.isComposing 이 true 예요. 사파리는 한글을 칠 때 늘 false 예요. 검색 요청은 조합이 끝난 뒤에 보내요.'],
     html: `<input id="city" placeholder="도시 이름을 적어 보세요">
 <p id="live">적는 중:</p>
 <p id="done">다 적고 칸 바깥을 누르면 여기에 나와요</p>`,
@@ -316,8 +316,8 @@ city.addEventListener('change', () => {
   document.querySelector('#done').textContent = '다 적은 도시: ' + city.value;
   console.log('change:', city.value);
 });`,
-    see: ['input-value', 'event-keydown', 'event-submit', 'event-focus', 'html:input', 'html:select'],
-    kw: '입력 이벤트 값 바뀜 체인지 인풋 실시간 onchange oninput 타이핑 글자 입력 입력할때 바뀌면',
+    see: ['input-value', 'event-keydown', 'event-submit', 'event-focus', 'html:input', 'html:select', 'vs-keydown-input'],
+    kw: '입력 변경 선택 이벤트 값 바뀜 체인지 인풋 실시간 onchange oninput 타이핑 글자 입력 입력할때 바뀌면 바뀌었을때 바뀔때',
     mdn: 'Web/API/Element/input_event',
   },
   {
@@ -349,10 +349,10 @@ form.addEventListener('submit', (event) => {
     mdn: 'Web/API/HTMLFormElement/submit_event',
   },
   {
-    id: 'event-keydown', name: 'keydown · keyup', ko: '키를 누르고 떼기', cat: 'event', lv: 2, kind: 'event',
+    id: 'event-keydown', name: 'keydown · keyup', ko: '키를 누르고 떼기', cat: 'event', lv: 2, kind: 'event', tok: ['keydown', 'keyup'],
     easy: '키보드의 키를 누를 때 keydown, 뗄 때 keyup 이 일어나요. 어떤 키인지는 event.key 로 알아요.',
-    pro: 'key 는 그 키가 만든 글자나 이름(a, A, Enter, ArrowUp)이에요. code 는 자판 위의 자리(KeyA, Space)라서 언어 설정과 Shift 에 따라 달라지지 않아요. 키를 누르고 있으면 keydown 이 되풀이되고 event.repeat 가 true 예요. 한글을 조합하는 중에는 event.isComposing 이 true 이고, key 가 Process 로 올 수도 있어요. keypress 는 이제는 쓰지 않아요.',
-    tips: ['단축키는 key 로, 게임처럼 자리가 중요한 키는 code 로 따져요.', '한글을 적다가 누른 Enter 는 조합 중인 keydown 으로 먼저 올 수 있어요. event.isComposing 이면 넘겨요.', 'keydown 은 포커스가 있는 요소에서 일어나요. 페이지 전체의 단축키는 document 에 걸어요.'],
+    pro: 'key 는 그 키가 만든 글자나 이름(a, A, Enter, ArrowUp)이에요. code 는 자판 위의 자리(KeyA, Space)라서 언어 설정과 Shift 에 따라 달라지지 않아요. 키를 누르고 있으면 keydown 이 되풀이되고 event.repeat 가 true 예요. Shift · Ctrl · Alt · ⌘ 를 함께 눌렀는지는 event.shiftKey · ctrlKey · altKey · metaKey 로 알아요. 한글을 조합하는 중에는 event.isComposing 이 true 이고(사파리는 늘 false 예요), key 가 Process 로 올 수도 있어요. keypress 는 이제는 쓰지 않아요.',
+    tips: ['단축키는 key 로, 게임처럼 자리가 중요한 키는 code 로 따져요.', '한글을 적다가 누른 Enter 는 조합 중인 keydown 으로 먼저 올 수 있어요. event.isComposing 이면 넘기고, 사파리까지 막으려면 event.keyCode === 229 도 함께 봐요.', 'keydown 은 초점이 있는 요소에서 일어나요. 페이지 전체의 단축키는 document 에 걸어요.'],
     html: `<input id="memo" placeholder="여기에서 키를 눌러 보세요">
 <p id="out">아직 누른 키가 없어요</p>`,
     code: `const memo = document.querySelector('#memo');
@@ -369,8 +369,8 @@ memo.addEventListener('keydown', (event) => {
 });
 
 memo.addEventListener('keyup', (event) => console.log('keyup', event.key));`,
-    see: ['event-input', 'event-object', 'prevent-default', 'focus', 'event-focus'],
-    kw: '키보드 엔터키 엔터누르면 키입력 키 입력 단축키 엔터 Enter keyCode keypress 키다운 키업 isComposing 한글 조합 방향키',
+    see: ['key-names', 'key-code-vs-key', 'key-modifiers', 'event-composition', 'prevent-default', 'event-input', 'focus', 'make-snake'],
+    kw: '키보드 엔터키 엔터누르면 키입력 키 입력 단축키 엔터 Enter keyCode keypress 키다운 키업 isComposing 한글 조합 방향키 키 컨트롤 시프트',
     mdn: 'Web/API/Element/keydown_event',
   },
   {
@@ -407,12 +407,12 @@ pad.addEventListener('pointermove', (event) => {
 pad.addEventListener('pointerup', (event) => {
   console.log('pointerup', event.pointerType);
 });`,
-    see: ['event-mouse', 'event-click', 'event-drag', 'css:touch-action', 'request-animation-frame', 'pointer-capture'],
+    see: ['event-mouse', 'event-click', 'event-drag', 'css:touch-action', 'request-animation-frame', 'pointer-capture', 'make-paint'],
     kw: '포인터 터치 펜 손가락 pointerdown pointermove pointerup pointerType 끌기 드래그 멀티터치 touchstart 터치 이벤트',
     mdn: 'Web/API/Pointer_events',
   },
   {
-    id: 'event-mouse', name: 'mouse 이벤트', ko: '마우스 움직임과 누르기', cat: 'event', lv: 2, kind: 'event', tok: ['mousedown', 'mouseup', 'mousemove', 'mouseover', 'mouseout'],
+    id: 'event-mouse', name: 'mouse 이벤트', ko: '마우스 움직임과 누르기', cat: 'event', lv: 2, kind: 'event', tok: ['mousedown', 'mouseup', 'mousemove', 'mouseover', 'mouseout', 'clientX', 'clientY', 'pageX', 'pageY', 'offsetX', 'offsetY', 'screenX', 'screenY'],
     easy: '마우스를 누르면 mousedown, 떼면 mouseup, 움직이면 mousemove 가 일어나요. 요소 위로 들어오고 나갈 때는 mouseenter 와 mouseleave 가 일어나요.',
     pro: 'clientX 와 clientY 는 화면(뷰포트) 기준 자리예요. pageX 와 pageY 는 스크롤까지 더한 문서 기준, offsetX 와 offsetY 는 이벤트가 난 요소 기준이에요. event.button 은 누른 단추로, 0 은 주 단추(보통 왼쪽), 1 은 가운데, 2 는 오른쪽이에요. mouseover 와 mouseout 은 올라가는 이벤트라 자식 사이를 오갈 때도 일어나요. mouseenter 와 mouseleave 는 올라가지 않고 그 요소를 드나들 때 한 번씩만 일어나요.',
     tips: ['마우스를 올렸을 때 꾸밈만 바꿀 거라면 CSS :hover 로 충분해요.', '손가락 터치에서는 mousemove 가 거의 오지 않아요. 둘 다 다루려면 pointer 이벤트를 써요.', '자식 위를 오갈 때 자꾸 불리면 mouseover 대신 mouseenter 를 써요.'],
@@ -445,14 +445,14 @@ map.addEventListener('mousemove', (event) => {
 map.addEventListener('mousedown', (event) => {
   console.log('mousedown, 누른 단추:', event.button);
 });`,
-    see: ['event-pointer', 'event-click', 'css:hover', 'get-bounding-client-rect', 'event-drag', 'event-mouseenter'],
+    see: ['event-pointer', 'event-click', 'css:hover', 'get-bounding-client-rect', 'event-drag', 'event-mouseenter', 'vs-mouseover-mouseenter'],
     kw: '마우스 이벤트 mousemove mousedown mouseup mouseenter mouseleave mouseover 좌표 위치 clientX 호버 오른쪽 클릭',
     mdn: 'Web/API/MouseEvent',
   },
   {
-    id: 'event-focus', name: 'focus · blur', ko: '포커스를 얻고 잃을 때', cat: 'event', lv: 2, kind: 'event',
-    easy: '입력 칸이나 단추가 포커스를 받으면 focus, 잃으면 blur 가 일어나요. 포커스는 키보드로 적거나 누를 수 있게 골라진 상태예요.',
-    pro: 'focus 와 blur 는 부모로 올라가지 않아요. 폼 전체에서 한 번에 받으려면 올라가는 focusin 과 focusout 을 써요. event.relatedTarget 은 blur 에서는 새로 포커스를 받는 요소, focus 에서는 포커스를 잃은 요소이고, 없으면 null 이에요. 다른 탭이나 창으로 옮겨 가도 blur 가 일어나요.',
+    id: 'event-focus', name: 'focus · blur', ko: '초점을 얻고 잃을 때', cat: 'event', lv: 2, kind: 'event',
+    easy: '입력 칸이나 단추가 초점을 받으면 focus, 잃으면 blur 가 일어나요. 초점(포커스)은 키보드로 적거나 누를 수 있게 골라진 상태예요.',
+    pro: 'focus 와 blur 는 부모로 올라가지 않아요. 폼 전체에서 한 번에 받으려면 올라가는 focusin 과 focusout 을 써요. event.relatedTarget 은 blur 에서는 새로 초점을 받는 요소, focus 에서는 초점을 잃은 요소이고, 없으면 null 이에요. 다른 탭이나 창으로 옮겨 가도 blur 가 일어나요.',
     tips: ['부모에서 한꺼번에 받으려면 focus 대신 focusin 을 써요.', 'blur 에서 바로 오류를 띄우면 칸을 지나가기만 해도 빨개져요. 무언가 적었을 때만 따져요.', '꾸밈만 바꾸려면 CSS 의 :focus 나 :focus-within 이 더 쉬워요.'],
     html: `<input id="city" placeholder="도시">
 <input id="date" placeholder="날짜">
@@ -466,7 +466,7 @@ for (const input of document.querySelectorAll('input')) {
   });
 
   input.addEventListener('blur', (event) => {
-    console.log('blur', input.id, '다음 포커스:', event.relatedTarget);
+    console.log('blur', input.id, '다음 초점:', event.relatedTarget);
   });
 }`,
     see: ['focus', 'event-input', 'event-bubbling', 'css:focus', 'css:focus-within', 'event-visibility', 'event-focusin'],
@@ -507,7 +507,7 @@ box.addEventListener('scroll', () => {
 
   if (box.scrollTop >= max - 1) console.log('끝까지 내려왔어요');
 });`,
-    see: ['scroll-to', 'scroll-into-view', 'intersection-observer', 'listener-options', 'css:overflow', 'css:scroll-behavior', 'event-scrollend'],
+    see: ['scroll-to', 'scroll-into-view', 'intersection-observer', 'listener-options', 'css:overflow', 'css:scroll-behavior', 'event-scrollend', 'event-animation-frame-scroll'],
     kw: '스크롤 scrollTop scrollY 무한 스크롤 내려간 만큼 진행률 스크롤위치 onscroll 스크롤할때',
     mdn: 'Web/API/Element/scroll_event',
   },
@@ -564,7 +564,7 @@ window.addEventListener('load', () => {
     mdn: 'Web/API/Window/load_event',
   },
   {
-    id: 'event-drag', name: 'drag · drop', ko: '끌어다 놓기', cat: 'event', lv: 3, kind: 'event', tok: ['drag', 'drop', 'dragstart', 'dragend', 'dragenter', 'dragleave', 'dragover', 'dataTransfer'],
+    id: 'event-drag', name: 'drag · drop', ko: '끌어다 놓기', cat: 'event', lv: 3, kind: 'event', tok: ['drag', 'drop', 'dragstart', 'dragend', 'dragenter', 'dragleave', 'dragover', 'dataTransfer', 'setData', 'getData', 'setDragImage', 'dropEffect', 'effectAllowed'],
     easy: '요소를 마우스로 끌어서 다른 곳에 놓을 때 일어나는 이벤트들이에요. 끄는 쪽에서는 dragstart, 놓는 곳에서는 dragover 와 drop 이 일어나요.',
     pro: '끌 요소에는 draggable="true" 를 붙여요. 그림과 링크는 처음부터 끌 수 있어요. 놓을 곳의 dragover 에서 preventDefault() 를 불러야 drop 이 일어나요. 옮길 값은 dragstart 에서 event.dataTransfer.setData() 로 담고 drop 에서 getData() 로 꺼내요. 컴퓨터의 파일을 끌어 놓으면 dataTransfer.files 로 들어와요.',
     tips: ['drop 이 안 일어나면 dragover 에서 preventDefault() 를 불렀는지 봐요.', 'getData() 는 drop 에서 불러요. 크롬과 사파리는 dragover 에서 빈 문자열을 줘요.', '손가락 터치에서는 잘 안 될 수 있어요. 터치까지 다루려면 pointer 이벤트로 직접 만들어요.'],
@@ -682,7 +682,7 @@ save.addEventListener('click', () => {
   save.dispatchEvent(event);
   console.log('dispatchEvent 다음 줄');
 });`,
-    see: ['dispatch-event', 'add-event-listener', 'event-bubbling', 'event-object', 'remove-event-listener'],
+    see: ['dispatch-event', 'add-event-listener', 'event-bubbling', 'event-object', 'remove-event-listener', 'idea-pub-sub'],
     kw: '커스텀 이벤트 사용자 정의 이벤트 이벤트 만들기 detail 이벤트 보내기 발생시키기 EventTarget',
     mdn: 'Web/API/CustomEvent',
   },

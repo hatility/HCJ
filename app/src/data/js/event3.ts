@@ -46,14 +46,14 @@ pin.addEventListener('pointermove', (event) => {
 for (const type of ['gotpointercapture', 'lostpointercapture']) {
   pin.addEventListener(type, () => console.log(type));
 }`,
-    see: ['event-pointer', 'event-drag', 'event-mouse', 'pointer-lock', 'get-bounding-client-rect', 'css:touch-action'],
+    see: ['event-pointer', 'event-drag', 'event-mouse', 'pointer-lock', 'get-bounding-client-rect', 'css:touch-action', 'make-paint'],
     kw: '포인터 캡처 캡쳐 끌기 드래그 놓침 끊김 손잡이 슬라이더 만들기 지도 핀 밖으로 나가도 releasePointerCapture gotpointercapture',
     mdn: 'Web/API/Element/setPointerCapture',
   },
   {
     id: 'event-pageshow', name: 'pageshow · pagehide', ko: '페이지가 보이고 숨을 때', cat: 'event', lv: 3, kind: 'event', tok: ['pageshow', 'pagehide', 'persisted', 'PageTransitionEvent', 'onpageshow', 'onpagehide'],
-    easy: '페이지가 나타나면 pageshow, 떠나면 pagehide 가 window 에서 일어나요. 뒤로 가기로 돌아올 때는 load 없이 pageshow 만 일어날 때가 많아요.',
-    pro: '주요 브라우저는 떠난 페이지를 통째로 얼려 두었다가, 뒤로 가기를 누르면 그대로 되살려요. 이것을 뒤로 가기 캐시(bfcache)라고 해요. 되살릴 때는 DOMContentLoaded 와 load 가 다시 일어나지 않고, persisted 가 true 인 pageshow 만 와요. 처음 열 때는 load 바로 뒤에 persisted 가 false 로 와요. pagehide 의 persisted 가 true 면 얼려 둘 수도 있다는 뜻이지, 꼭 얼려 둔다는 뜻은 아니에요.',
+    easy: '페이지가 나타나면 pageshow, 떠나면 pagehide 가 window 에서 일어나요. 뒤로 가기로 돌아올 때는 load 없이 pageshow 가 일어날 때가 많아요.',
+    pro: '주요 브라우저는 떠난 페이지를 통째로 얼려 두었다가, 뒤로 가기를 누르면 그대로 되살려요. 이것을 뒤로 가기 캐시(bfcache)라고 해요. 되살릴 때는 DOMContentLoaded 와 load 가 다시 일어나지 않고, 대신 persisted 가 true 인 pageshow 가 와요. 처음 열 때는 load 바로 뒤에 persisted 가 false 로 와요. pagehide 의 persisted 가 true 면 얼려 둘 수도 있다는 뜻이지, 꼭 얼려 둔다는 뜻은 아니에요.',
     tips: ['되살아난 페이지는 떠날 때의 화면 그대로예요. 날씨나 로그인 상태처럼 그사이 바뀌었을 것은 persisted 가 true 일 때 다시 받아요.', '떠날 때 할 일은 unload 대신 pagehide 나 visibilitychange 에서 해요. unload 를 걸면 페이지를 얼려 두지 않는 브라우저가 있어요.', '크롬 개발자 도구의 Application 탭에 있는 Back/forward cache 에서 시험해 보면, 얼려 두지 못한 까닭도 알려 줘요.'],
     html: `<button id="back">뒤로 가기로 돌아온 흉내 내기</button>
 <p id="out"></p>`,
@@ -165,10 +165,10 @@ document.addEventListener('selectionchange', (event) => {
     mdn: 'Web/API/Document/selectionchange_event',
   },
   {
-    id: 'event-focusin', name: 'focusin · focusout', ko: '묶음 안팎의 포커스', cat: 'event', lv: 3, kind: 'event', tok: ['focusin', 'focusout', 'relatedTarget'],
-    easy: 'focus 와 blur 처럼 포커스를 얻고 잃을 때 일어나지만, 부모로 올라와요. 폼이나 메뉴에 리스너 하나만 걸어도 안쪽 칸들의 포커스를 모두 알 수 있어요.',
-    pro: '다음 칸으로 옮기면 blur, focusout, focus, focusin 차례로 일어나요. relatedTarget 은 focusout 에서는 새로 포커스를 받을 요소, focusin 에서는 포커스를 잃은 요소예요. 포커스를 받을 수 없는 곳을 누르거나 다른 창으로 가면 null 이에요. 그래서 focusout 에서 relatedTarget 이 묶음 안에 있으면 칸만 옮긴 것이고, 아니면 묶음을 벗어난 것으로 봐요.',
-    tips: ['맥의 사파리에서는 단추를 눌러도 단추가 포커스를 받지 않아요. 묶음 안의 단추를 눌러도 relatedTarget 이 null 이라 벗어난 것으로 보여요.', 'focusout 이 한 번 왔다고 묶음을 벗어난 것은 아니에요. 칸과 칸 사이를 옮길 때도 일어나요.', '칸이 든 묶음의 꾸밈만 바꿀 거라면 JS 없이 CSS :focus-within 으로 돼요.'],
+    id: 'event-focusin', name: 'focusin · focusout', ko: '묶음 안팎의 초점', cat: 'event', lv: 3, kind: 'event', tok: ['focusin', 'focusout', 'relatedTarget'],
+    easy: 'focus 와 blur 처럼 초점을 얻고 잃을 때 일어나지만, 부모로 올라와요. 폼이나 메뉴에 리스너 하나만 걸어도 안쪽 칸들의 초점을 모두 알 수 있어요.',
+    pro: '다음 칸으로 옮기면 blur, focusout, focus, focusin 차례로 일어나요. relatedTarget 은 focusout 에서는 새로 초점을 받을 요소, focusin 에서는 초점을 잃은 요소예요. 초점을 받을 수 없는 곳을 누르거나 다른 창으로 가면 null 이에요. 그래서 focusout 에서 relatedTarget 이 묶음 안에 있으면 칸만 옮긴 것이고, 아니면 묶음을 벗어난 것으로 봐요.',
+    tips: ['맥의 사파리에서는 단추를 눌러도 단추가 초점을 받지 않아요. 묶음 안의 단추를 눌러도 relatedTarget 이 null 이라 벗어난 것으로 보여요.', 'focusout 이 한 번 왔다고 묶음을 벗어난 것은 아니에요. 칸과 칸 사이를 옮길 때도 일어나요.', '칸이 든 묶음의 꾸밈만 바꿀 거라면 JS 없이 CSS :focus-within 으로 돼요.'],
     html: `<form id="trip">
   <label>도시 <input id="city"></label>
   <label>며칠 <input id="days" type="number"></label>
@@ -187,7 +187,7 @@ trip.addEventListener('focusin', (event) => {
 trip.addEventListener('focusout', (event) => {
   const next = event.relatedTarget;
   console.log('focusout', event.target.id, '다음:', next);
-  // 다음 포커스가 폼 안이면 칸만 옮긴 것이에요
+  // 다음 초점이 폼 안이면 칸만 옮긴 것이에요
   if (trip.contains(next)) return;
   out.textContent = '폼을 벗어났어요. 적은 것을 저장해요';
 });`,
@@ -199,7 +199,7 @@ trip.addEventListener('focusout', (event) => {
     id: 'event-mouseenter', name: 'mouseenter · mouseleave', ko: '마우스가 드나들 때', cat: 'event', lv: 2, kind: 'event', tok: ['mouseenter', 'mouseleave', 'mouseover', 'mouseout'],
     easy: '마우스가 요소 위로 들어오면 mouseenter, 벗어나면 mouseleave 가 한 번씩만 일어나요. 그 안의 글자나 그림 사이를 오가는 것은 나간 것으로 치지 않아요.',
     pro: '요소와 그 안쪽 전체를 한 덩어리로 보고, 부모로 올라가지 않아요. 이름이 비슷한 mouseover 와 mouseout 은 올라가는 이벤트라서, 마우스가 안쪽 요소 사이를 지날 때마다 부모에서도 일어나요. relatedTarget 은 들어올 때는 떠나온 요소, 나갈 때는 새로 들어간 요소예요. 자식들의 mouseenter 를 부모 하나에서 모아 들으려면 { capture: true } 로 걸어요. 손가락과 펜까지 다루려면 pointerenter 와 pointerleave 를 써요.',
-    tips: ['mouseover 로 메뉴를 여닫으면 안쪽 글자 위를 지날 때마다 깜빡여요. mouseenter 와 mouseleave 로 바꿔요.', '터치 화면에는 마우스를 올려 두는 동작이 없어요. 올려야만 보이는 내용은 누르거나 포커스를 받아도 보이게 해요.'],
+    tips: ['mouseover 로 메뉴를 여닫으면 안쪽 요소로 옮길 때마다 깜빡여요. mouseenter 와 mouseleave 로 바꿔요.', '터치 화면에는 마우스를 올려 두는 동작이 없어요. 올려야만 보이는 내용은 누르거나 초점을 받아도 보이게 해요.'],
     html: `<ul id="list">
   <li>서울 <b>맑음</b>, 18도</li>
   <li>부산 <b>흐림</b>, 21도</li>
@@ -415,7 +415,7 @@ memo.addEventListener('close', () => {
   console.log('close:', result);
   document.querySelector('#out').textContent = result;
 });`,
-    see: ['dialog-show-modal', 'event-beforetoggle', 'event-keydown', 'prevent-default', 'html:dialog', 'html:attr-closedby'],
+    see: ['dialog-show-modal', 'event-beforetoggle', 'event-keydown', 'prevent-default', 'html:dialog', 'html:attr-closedby', 'close-watcher'],
     kw: '모달 닫힐 때 다이얼로그 닫기 이벤트 esc 막기 이스케이프 키 닫기 막기 취소 저장 안 한 글 경고 returnValue 결과 받기 팝업 닫힘 감지',
     since: 2022,
     mdn: 'Web/API/HTMLDialogElement/cancel_event',
@@ -585,7 +585,7 @@ document.querySelector('#take').addEventListener('click', () => {
   {
     id: 'event-is-trusted', name: 'event.isTrusted', ko: '진짜 이벤트인지 보기', cat: 'event', lv: 3, kind: 'prop', tok: ['isTrusted'],
     easy: '브라우저가 알린 이벤트면 true, 코드가 dispatchEvent() 나 click() 으로 만든 이벤트면 false 예요. 읽기만 할 수 있어요.',
-    pro: 'true 라고 꼭 사람이 한 일은 아니에요. focus() 로 옮긴 포커스, scrollTop 을 바꿔서 난 scroll, form.reset() 의 reset 처럼 코드가 시킨 일을 브라우저가 알릴 때도 true 예요. el.click() 만은 따로 false 로 정해져 있어요. 그런데 el.click() 으로 체크 상자를 바꿨다면, 뒤따르는 input 과 change 는 true 예요. 생성자에 넘기거나 값을 넣어서 바꿀 수 없어요.',
+    pro: 'true 라고 꼭 사람이 한 일은 아니에요. focus() 로 옮긴 초점, scrollTop 을 바꿔서 난 scroll, form.reset() 의 reset 처럼 코드가 시킨 일을 브라우저가 알릴 때도 true 예요. el.click() 만은 따로 false 로 정해져 있어요. 그런데 el.click() 으로 체크 상자를 바꿨다면, 뒤따르는 input 과 change 는 true 예요. 생성자에 넘기거나 값을 넣어서 바꿀 수 없어요.',
     tips: ['자동화 도구로 누른 것도 true 라서 봇이나 매크로를 막는 데는 쓸 수 없어요. 그런 검사는 서버에서 해요.', '전체 화면처럼 사용자가 눌러야만 되는 기능은 코드로 만든 click 만으로는 켜지지 않아요.', '테스트 코드가 만든 이벤트도 false 예요. isTrusted 를 따지는 코드는 테스트하기가 어려워져요.'],
     html: `<button id="real">우산 챙기기</button>
 <button id="fake">코드로 누르기</button>
@@ -606,7 +606,7 @@ real.addEventListener('focus', (event) => {
 document.querySelector('#fake').addEventListener('click', () => {
   real.click();
   real.dispatchEvent(new MouseEvent('click'));
-  // 코드가 시켜도 포커스를 옮기고 알리는 것은 브라우저예요
+  // 코드가 시켜도 초점을 옮기고 알리는 것은 브라우저예요
   real.focus();
 });`,
     see: ['dispatch-event', 'event-object', 'event-click', 'custom-event', 'focus', 'fullscreen'],

@@ -69,11 +69,11 @@ console.log('비 소식이 없어져서 알림을 취소했어요');`,
     mdn: 'Web/API/Window/clearTimeout',
   },
   {
-    id: 'promise', name: 'Promise', ko: '나중에 올 값의 약속', cat: 'async', lv: 2, kind: 'class', tok: ['Promise'],
+    id: 'promise', name: 'Promise', ko: '나중에 올 값의 약속', cat: 'async', lv: 2, kind: 'class', tok: ['Promise', 'resolve', 'reject'],
     easy: '시간이 걸리는 일의 결과를 나중에 주겠다는 약속 객체예요. 이것을 프로미스라고 하고, 일이 잘되면 결과를 then 으로, 실패하면 까닭을 catch 로 받아요.',
     pro: '상태는 대기(pending), 이행(fulfilled), 거부(rejected) 셋이에요. 대기에서 이행이나 거부로 한 번만 바뀌고, 그 뒤로는 그대로예요. new Promise 에 넘긴 함수는 그 자리에서 바로 실행되고 resolve 와 reject 를 받아요. 그 함수에서 바로 던진 오류는 거부로 바뀌지만, 안의 setTimeout 콜백에서 던진 오류는 잡히지 않아요. 이미 끝난 프로미스에 건 then 도 지금 코드가 다 끝난 뒤에 불려요.',
     tips: ['resolve 나 reject 를 여러 번 불러도 처음 한 번만 먹어요.', 'reject 에는 Error 객체를 넘겨요. 어디서 났는지 stack 이 남아요.', '이미 프로미스를 주는 fetch 같은 함수를 new Promise 로 다시 감싸지 않아요. then 이나 await 로 바로 이어요.'],
-    sig: 'new Promise(executor)', params: [['executor(resolve, reject)', '바로 실행되는 함수. 잘되면 resolve(값), 실패하면 reject(오류)를 불러요']], ret: '새 프로미스',
+    sig: 'new Promise(executor)', params: [['executor(resolve, reject)', '바로 실행되는 함수. 잘되면 resolve(값), 실패하면 reject(오류)를 불러서 알려요']], ret: '새 프로미스',
     code: `function checkWeather(city) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -86,12 +86,12 @@ console.log('비 소식이 없어져서 알림을 취소했어요');`,
 checkWeather('제주').then((sky) => console.log('제주:', sky));
 checkWeather('강릉').catch((err) => console.log(err.message));
 console.log('결과를 기다려요');`,
-    see: ['promise-then', 'async-function', 'await', 'promise-all', 'microtask', 'callback'],
+    see: ['promise-then', 'async-function', 'await', 'promise-all', 'microtask', 'callback', 'promise-states'],
     kw: '프로미스 약속 비동기 resolve reject pending fulfilled rejected 대기 이행 거부',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Promise',
   },
   {
-    id: 'promise-then', name: '.then() · .catch()', ko: '끝나면 이어서 하기', cat: 'async', lv: 2, kind: 'method', async: true, tok: ['then', 'catch', 'finally'],
+    id: 'promise-then', name: '.then() · .catch()', ko: '끝나면 이어서 하기', cat: 'async', lv: 2, kind: 'method', async: true, tok: ['then', 'catch'],
     easy: '프로미스가 끝나면 부를 함수를 걸어요. then 은 결과를 받고, catch 는 실패한 까닭을 받고, finally 는 어느 쪽이든 마지막에 불려요.',
     pro: 'then 은 늘 새 프로미스를 돌려줘서 줄줄이 이을 수 있어요. 콜백이 돌려준 값이 다음 then 으로 가고, 프로미스를 돌려주면 그것이 끝날 때까지 기다려요. 콜백에서 오류를 던지면 사이의 then 을 건너뛰고 가장 가까운 catch 로 가요. 끝까지 catch 가 없으면 처리하지 않은 거부가 되어 콘솔에 오류가 떠요. finally 는 값을 받지 않고 앞의 결과를 그대로 넘겨요.',
     tips: ['then 안에서 return 을 빼먹으면 다음 then 은 undefined 를 받아요.', 'catch 는 줄의 맨 끝에 하나 두면 위에서 난 오류를 모두 받아요.', 'then 안에 then 을 겹쳐 넣지 말고, 프로미스를 돌려준 다음 바깥에서 이어요.'],
@@ -112,7 +112,7 @@ getTemp('서울')
   .then(() => console.log('이 줄은 건너뛰어요'))
   .catch((err) => console.log('잡았어요:', err.message))
   .finally(() => console.log('날씨 확인 끝'));`,
-    see: ['promise', 'promise-all', 'async-function', 'await', 'try-catch', 'microtask'],
+    see: ['promise', 'promise-all', 'async-function', 'await', 'try-catch', 'microtask', 'promise-finally', 'promise-chain'],
     kw: '덴 캐치 파이널리 체이닝 이어 붙이기 오류 처리 unhandledrejection 처리하지 않은 거부',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Promise/then',
   },
@@ -311,7 +311,7 @@ console.log('동기 코드');`,
     mdn: 'Web/API/HTML_DOM_API/Microtask_guide',
   },
   {
-    id: 'request-animation-frame', name: 'requestAnimationFrame()', ko: '화면 그리기 직전에 하기', cat: 'async', lv: 3, kind: 'func', tok: ['requestAnimationFrame'],
+    id: 'request-animation-frame', name: 'requestAnimationFrame()', ko: '화면 그리기 직전에 하기', cat: 'async', lv: 3, kind: 'func', tok: ['requestAnimationFrame', 'cancelAnimationFrame'],
     easy: '브라우저가 다음 화면을 그리기 바로 전에 함수를 한 번 불러 줘요. 안에서 자기를 다시 걸면 장면마다 조금씩 움직이는 애니메이션이 돼요.',
     pro: '보통 화면이 바뀌는 빠르기에 맞춰 불려서, 60Hz 화면이면 1초에 60번쯤이고 120Hz 화면이면 더 자주 불릴 수 있어요. 그래서 움직임은 불린 횟수가 아니라 콜백이 받는 시각(밀리초)으로 계산해요. 한 번만 불리니 이어 가려면 콜백 안에서 다시 걸어요. 탭이 뒤에 가려지면 대개 멈추고, cancelAnimationFrame(id) 로 취소해요.',
     tips: ['1초에 몇 번 불릴지는 화면마다 달라요. 지난 시간만큼 움직이게 계산해요.', 'CSS 의 transition 이나 animation 으로 되는 움직임은 CSS 로 하는 편이 가볍고 쉬워요.', '멈출 때는 돌려받은 id 를 cancelAnimationFrame 에 넘겨요.'],
@@ -346,7 +346,7 @@ function step(time) {
 
 requestAnimationFrame(step);
 console.log('출발해요');`,
-    see: ['set-interval', 'event-loop', 'element-animate', 'performance-now', 'css:transition', 'css:animation', 'request-idle-callback'],
+    see: ['set-interval', 'event-loop', 'element-animate', 'performance-now', 'vs-timeout-raf', 'css:animation', 'request-idle-callback', 'canvas-loop'],
     kw: '애니메이션 프레임 움직임 rAF 60fps 부드럽게 cancelAnimationFrame 리퀘스트애니메이션프레임',
     mdn: 'Web/API/Window/requestAnimationFrame',
   },
@@ -368,8 +368,8 @@ async function load() {
 }
 
 load();`,
-    see: ['fetch-options', 'response-json', 'response-object', 'headers', 'await', 'promise', 'abort-controller', 'json-parse'],
-    kw: 'API호출 요청 통신 API 서버 ajax 가져오기 불러오기 데이터가져오기',
+    see: ['fetch-options', 'response-json', 'response-object', 'headers', 'await', 'promise', 'abort-controller', 'idea-http'],
+    kw: '데이터가져오기 서버에서가져오기 API호출 요청 통신 API 서버 ajax 페치 패치 가져오기 불러오기',
     mdn: 'Web/API/Window/fetch',
   },
   {
@@ -391,7 +391,7 @@ async function save() {
 }
 
 save();`,
-    see: ['fetch', 'response-json', 'json-stringify', 'form-data', 'abort-controller', 'url-search-params'],
+    see: ['fetch', 'response-json', 'json-stringify', 'form-data', 'abort-controller', 'url-search-params', 'xml-http-request'],
     kw: 'POST PUT DELETE 메서드 헤더 headers body 보내기 전송 요청 옵션 credentials RequestInit 쿠키보내기',
     mdn: 'Web/API/RequestInit',
   },
@@ -426,7 +426,7 @@ main();`,
     id: 'abort-controller', name: 'AbortController', ko: '하던 요청 취소하기', cat: 'async', lv: 3, kind: 'class', tok: ['AbortController', 'abort', 'signal'],
     easy: '진행 중인 fetch 같은 일을 중간에 그만두게 해요. signal 을 fetch 에 건네 두었다가 abort() 를 부르면 취소돼요.',
     pro: 'abort() 를 부르면 그 signal 을 받은 fetch 가 AbortError 로 거부돼요. 한 번 취소된 signal 은 되돌릴 수 없으니 새 요청마다 컨트롤러를 새로 만들어요. 같은 signal 을 여러 fetch 와 addEventListener 에 주면 한 번에 모두 멈춰요. AbortSignal.timeout(ms) 로 만든 signal 은 시간이 지나면 TimeoutError 로 취소돼요.',
-    tips: ['검색 칸처럼 요청이 이어질 때는 새 요청 전에 앞 요청을 abort 해요. 늦게 온 옛 답이 새 답을 덮어쓰지 않아요.', 'catch 에서 err.name 이 AbortError 이면 사용자가 그만둔 것이니 오류 알림을 띄우지 않아요.'],
+    tips: ['검색 칸처럼 요청이 이어질 때는 새 요청 전에 앞 요청을 abort 해요. 늦게 온 옛 답이 새 답을 덮어쓰지 않아요.', '사용자가 그만둔 것이면 오류 알림을 띄우지 않아요. 시간 제한도 걸었다면 signal.reason.name 이 TimeoutError 인지 먼저 봐요.'],
     sig: 'new AbortController()', ret: 'signal 과 abort() 를 가진 컨트롤러',
     code: `const url = 'data:application/json,{"city":"전주","sky":"맑음"}';
 
@@ -444,7 +444,7 @@ load(first.signal);
 first.abort();
 
 load(new AbortController().signal);`,
-    see: ['fetch', 'fetch-options', 'promise-race', 'listener-options', 'remove-event-listener', 'clear-timeout'],
+    see: ['fetch', 'fetch-options', 'promise-race', 'listener-options', 'remove-event-listener', 'clear-timeout', 'msg-abort'],
     kw: '취소 중단 요청 취소 타임아웃 timeout AbortError AbortSignal 어보트',
     mdn: 'Web/API/AbortController',
   },

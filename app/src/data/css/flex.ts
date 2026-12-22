@@ -57,8 +57,8 @@ export default [
     tips: ['display: flex 나 grid 가 있어야 작동해요.', '가로로 늘어선 상자에서 세로 가운데는 align-items 가 맡아요.', '아이템에 margin: auto 가 있으면 그쪽이 먼저 남는 공간을 가져가요.'],
     demo: { on: 'row', base: 'display: flex', vals: [['space-between', '양 끝에 붙이고 사이를 똑같이'], ['center', '가운데로 모으기'], ['flex-end', '끝으로 모으기'], ['space-around', '둘레를 똑같이'], ['space-evenly', '모든 틈을 똑같이'], ['flex-start', '처음으로 모으기']] },
     syntax: 'normal | <content-distribution> | <overflow-position>? [ <content-position> | left | right ]', init: 'normal', inh: false, applies: '플렉스 컨테이너, 그리드 컨테이너, 다단 컨테이너', anim: false,
-    see: ['align-items', 'flex-direction', 'gap', 'place-content', 'display'],
-    kw: '가운데정렬 양끝 벌리기 주축 메인축 가로 정렬 양쪽끝 간격균등',
+    see: ['align-items', 'flex-direction', 'gap', 'place-content', 'display', 'justify-center', 'justify-space-between', 'justify-space-around'],
+    kw: '가운데 가운데정렬 양끝 벌리기 주축 메인축 가로 정렬 양쪽끝 간격균등',
   },
   {
     id: 'align-items', name: 'align-items', ko: '엇갈린 쪽으로 맞추기', cat: 'flex', lv: 1, kind: 'prop',
@@ -67,7 +67,7 @@ export default [
     tips: ['세로 가운데 정렬은 display: flex 와 align-items: center 두 줄이면 돼요.', '플렉스 안의 그림이 세로로 늘어나 찌그러지면 stretch 때문이에요. center 나 flex-start 로 바꿔요.', '크기가 다른 글자를 나란히 놓을 때는 baseline 으로 글줄을 맞추면 깔끔해요.'],
     demo: { on: 'row', html: '<div class="box"><div>서울</div><div class="big">부산</div><div>제주<br>강릉</div></div>', css: '.box { height: 120px; }\n.box .big { font-size: 26px; }', base: 'display: flex', vals: [['center', '가운데에 맞추기'], ['flex-start', '위에 맞추기'], ['flex-end', '아래에 맞추기'], ['baseline', '첫 줄 글자의 밑선에 맞추기'], ['stretch', '줄 높이만큼 늘리기. 초깃값 normal 도 이렇게']] },
     syntax: 'normal | stretch | <baseline-position> | [ <overflow-position>? <self-position> ]', init: 'normal', inh: false, applies: '모든 요소 (효과는 플렉스 · 그리드 컨테이너에서)', anim: false,
-    see: ['justify-content', 'align-self', 'align-content', 'place-items', 'flex-direction', 'idea-equal-height'],
+    see: ['justify-content', 'align-self', 'align-content', 'place-items', 'flex-direction', 'idea-equal-height', 'align-center', 'align-baseline'],
     kw: '세로 정렬 세로 가운데 수직 중앙 교차축 크로스축 높이 맞추기',
   },
   {
@@ -77,7 +77,7 @@ export default [
     tips: ['값을 바꿔도 그대로라면 flex-wrap: wrap 이 있는지, 상자에 남는 높이가 있는지 봐요.', '초깃값 normal 은 플렉스에서 stretch 처럼 줄을 늘려 높이를 채워요.', '한 줄짜리 상자의 세로 정렬은 align-items 가 맡아요.'],
     demo: { on: 'row', html: SIX, css: SIX_FLEX + '\n.box { height: 130px; }', base: 'display: flex; flex-wrap: wrap', vals: [['center', '줄 묶음을 가운데로'], ['space-between', '첫 줄은 위, 끝 줄은 아래로'], ['flex-end', '아래로 모으기'], ['space-around', '줄마다 위아래 틈을 똑같이'], ['normal', '줄이 늘어나 높이를 채워요 (초깃값)']] },
     syntax: 'normal | <baseline-position> | <content-distribution> | <overflow-position>? <content-position>', init: 'normal', inh: false, applies: '블록 컨테이너, 다단 컨테이너, 플렉스 컨테이너, 그리드 컨테이너', anim: false,
-    see: ['align-items', 'flex-wrap', 'justify-content', 'place-content', 'grid-template-rows'],
+    see: ['align-items', 'flex-wrap', 'justify-content', 'place-content', 'grid-template-rows', 'vs-align-items-content'],
     kw: '여러 줄 정렬 줄 간격 줄 사이 세로 정렬 교차축 세로 가운데',
   },
   {
@@ -99,7 +99,7 @@ export default [
     syntax: "<'row-gap'> <'column-gap'>?", init: 'normal', inh: false, applies: '플렉스 컨테이너, 그리드 컨테이너, 다단 컨테이너', anim: true,
     parts: ['row-gap', 'column-gap'],
     since: 2021,
-    see: ['margin', 'padding', 'justify-content', 'flex-wrap', 'grid-template-columns', 'columns', 'row-gap', 'idea-spacing-scale'],
+    see: ['margin', 'vs-gap-margin', 'justify-content', 'flex-wrap', 'grid-template-columns', 'columns', 'row-gap', 'idea-spacing-scale'],
     kw: '간격 여백 거터 gutter 틈 띄우기 row-gap column-gap 갭 칸사이',
   },
   {
@@ -110,7 +110,7 @@ export default [
     demo: { html: ITEMS, css: FLEX_ITEM + '\n.wrap > div { flex: 1; }', vals: [['2', '옆 상자(flex: 1)의 두 배 몫'], ['1', '셋이 똑같이 나누기'], ['0 0 100px', '늘거나 줄지 않고 100픽셀'], ['none', '늘지도 줄지도 않기 (0 0 auto)'], ['0 1 auto', '늘지 않고 줄기만 해요 (초깃값)']] },
     syntax: "none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> ]", init: '0 1 auto', inh: false, applies: '플렉스 아이템', anim: true,
     parts: ['flex-grow', 'flex-shrink', 'flex-basis'],
-    see: ['flex-grow', 'flex-shrink', 'flex-basis', 'min-width', 'idea-shorthand'],
+    see: ['flex-grow', 'flex-shrink', 'flex-basis', 'min-width', 'idea-shorthand', 'flex-1', 'flex-auto', 'flex-none'],
     kw: '플렉스 1 꽉 채우기 나머지 채우기 비율 늘리기 줄이기 균등 분배',
   },
   {
@@ -150,7 +150,7 @@ export default [
     tips: ['차례가 뜻을 가지는 내용이면 CSS 가 아니라 HTML 의 차례를 바꿔요.', '보이는 차례와 Tab 키 차례가 어긋나면 키보드로 쓰는 사람이 길을 잃어요.', '화면 크기에 따라 사진과 글의 자리를 바꾸는 것처럼 꾸밈의 차례에만 써요.'],
     demo: { html: ITEMS, css: FLEX_ITEM, vals: [['-1', '맨 앞으로'], ['1', '맨 뒤로'], ['0', 'HTML 에 적은 차례대로 (초깃값)']] },
     syntax: '<integer>', init: '0', inh: false, applies: '플렉스 아이템, 그리드 아이템', anim: true,
-    see: ['flex-direction', 'grid-auto-flow', 'grid-row', 'html:attr-tabindex', 'html:idea-a11y'],
+    see: ['flex-direction', 'grid-auto-flow', 'grid-row', 'html:attr-tabindex', 'html:idea-a11y', 'reading-flow'],
     kw: '순서 바꾸기 앞으로 뒤로 재배치 자리 바꾸기',
   },
   // ─── 그리드 ───
@@ -162,7 +162,7 @@ export default [
     demo: { on: 'row', html: SIX, css: SIX_GRID, base: 'display: grid', vals: [['1fr 2fr 1fr', '가운데 열을 두 배로'], ['repeat(3, 1fr)', '똑같이 세 열'], ['60px 1fr', '60픽셀 열 하나와 나머지'], ['repeat(auto-fill, minmax(50px, 1fr))', '50픽셀 넘는 열을 들어가는 만큼'], ['none', '열을 정하지 않아 하나씩 쌓여요 (초깃값)']] },
     syntax: 'none | <track-list> | <auto-track-list> | subgrid <line-name-list>?', init: 'none', inh: false, applies: '그리드 컨테이너', anim: true,
     see: ['grid-template-rows', 'grid-template-areas', 'grid-auto-columns', 'unit-fr', 'fn-repeat', 'fn-minmax'],
-    kw: '칼럼 컬럼 칸 나누기 바둑판 레이아웃 반응형 트랙 auto-fill',
+    kw: '칼럼 컬럼 칸 나누기 바둑판 레이아웃 반응형 트랙 auto-fill 한줄에세개 한줄에네개 카드세줄',
   },
   {
     id: 'grid-template-rows', name: 'grid-template-rows', ko: '가로줄 나누기', cat: 'grid', lv: 2, kind: 'prop',
@@ -191,7 +191,7 @@ export default [
     tips: ['dense 는 빈칸을 메우는 대신 보이는 차례를 HTML 차례와 다르게 만들어요.', 'column 으로 채울 때 grid-template-rows 로 줄 수를 정하지 않으면 아이템이 모두 한 줄로 옆으로만 늘어서요.'],
     demo: { on: 'row', html: '<div class="box"><div>1</div><div>2</div><div class="w">3</div><div>4</div><div>5</div></div>', css: '.box .w { grid-column: span 2; background: #4f7a5a; }', base: 'display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, auto)', vals: [['column', '세로 열부터 채우기'], ['row dense', '빈칸을 뒤의 것으로 메우기'], ['row', '가로줄부터 채우기 (초깃값)']] },
     syntax: '[ row | column ] || dense', init: 'row', inh: false, applies: '그리드 컨테이너', anim: false,
-    see: ['grid-auto-columns', 'grid-template-columns', 'grid-column', 'order'],
+    see: ['grid-auto-columns', 'grid-template-columns', 'grid-column', 'order', 'grid-dense'],
     kw: '자동 배치 채우기 순서 빈칸 메우기 촘촘하게 메이슨리',
   },
   {
@@ -212,7 +212,7 @@ export default [
     demo: { html: '<div class="wrap"><div class="box">서울</div><div>부산</div><div>제주</div><div>강릉</div><div>전주</div></div>', css: GRID_ITEM, vals: [['1 / -1', '처음 선부터 끝 선까지'], ['span 2', '두 열 차지하기'], ['2 / 4', '2번 선부터 4번 선까지'], ['auto', '차례대로 한 칸 (초깃값)']] },
     syntax: '<grid-line> [ / <grid-line> ]?', init: 'auto', inh: false, applies: '그리드 아이템, 그리드가 기준인 절대 위치 요소', anim: false,
     parts: ['grid-column-start', 'grid-column-end'],
-    see: ['grid-row', 'grid-area', 'grid-template-columns', 'grid-auto-flow', 'grid-column-start', 'idea-full-bleed'],
+    see: ['grid-row', 'grid-area', 'grid-template-columns', 'grid-auto-flow', 'grid-column-start', 'idea-full-bleed', 'grid-span'],
     kw: '칼럼 합치기 셀 병합 가로로 길게 colspan 스팬 선 번호 전체 너비',
   },
   {

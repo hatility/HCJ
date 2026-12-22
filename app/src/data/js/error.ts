@@ -16,7 +16,7 @@ console.log(city, temp);
 console.log(\`\${city} 날씨: \${temp}도\`);
 console.log({ city, temp });
 console.log([1, 2, 3], true, null, undefined);`,
-    see: ['console-error', 'console-table', 'console-group', 'debugger', 'template-literal', 'property-shorthand'],
+    see: ['console-error', 'console-table', 'console-group', 'debugger', 'template-literal', 'property-shorthand', 'console-clear', 'vs-return-log'],
     kw: '콘솔 출력 찍기 로그 디버깅 확인 print 프린트 콘솔로그',
     mdn: 'Web/API/console/log_static',
   },
@@ -59,12 +59,12 @@ console.log('그래도 다음 줄은 돌아가요');`,
 console.table(weather);
 console.table(weather, ['city', 'temp']);
 console.table({ 서울: 18, 부산: 21 });`,
-    see: ['console-log', 'console-group', 'console-time', 'array-literal', 'object-literal'],
+    see: ['console-log', 'console-group', 'console-time', 'array-literal', 'object-literal', 'console-dir'],
     kw: '표 테이블 표로 보기 배열 보기 콘솔테이블',
     mdn: 'Web/API/console/table_static',
   },
   {
-    id: 'console-time', name: 'console.time()', ko: '걸린 시간 재기', cat: 'error', lv: 3, kind: 'method',
+    id: 'console-time', name: 'console.time()', ko: '걸린 시간 재기', cat: 'error', lv: 3, kind: 'method', tok: ['time', 'timeEnd', 'timeLog'],
     easy: 'console.time 과 console.timeEnd 사이의 코드가 얼마나 걸렸는지 밀리초로 재서 찍어 줘요.',
     pro: "같은 이름표로 time 을 부르고 timeEnd 를 부르면 그 사이의 시간을 이름표와 함께 찍어요. timeLog 는 재기를 멈추지 않고 중간 시간만 찍어요. 이름표를 안 주면 'default' 로 재요. 잰 시간을 값으로 받아 계산하려면 performance.now() 두 번의 차이를 써요.",
     tips: ['time 과 timeEnd 의 이름표 글자가 같아야 해요. 하나라도 다르면 재지 못해요.', '한 번 잰 값은 들쭉날쭉해요. 여러 번 돌려서 견줘요.', '재는 동안 찍은 console.log 의 시간도 함께 들어가요.'],
@@ -84,7 +84,7 @@ console.timeEnd('합계');`,
     mdn: 'Web/API/console/time_static',
   },
   {
-    id: 'console-group', name: 'console.group()', ko: '찍은 줄 묶기', cat: 'error', lv: 3, kind: 'method',
+    id: 'console-group', name: 'console.group()', ko: '찍은 줄 묶기', cat: 'error', lv: 3, kind: 'method', tok: ['group', 'groupEnd', 'groupCollapsed'],
     easy: 'console.group 과 console.groupEnd 사이에 찍은 줄을 들여 써서 한 묶음으로 보여 줘요.',
     pro: '묶음 안에 다시 묶음을 만들 수 있고, 깊어질수록 더 들여 써요. 개발자 도구에서는 이름표를 눌러 묶음을 접고 펼 수 있어요. groupCollapsed 는 처음부터 접힌 채로 보여 줘요. groupEnd 를 빼먹으면 그 뒤에 찍는 줄이 모두 묶음 안에 들어가요.',
     tips: ['group 과 groupEnd 의 짝을 꼭 맞춰요.', '반복문에서 한 번 돌 때마다 묶으면 어느 차례의 값인지 알아보기 쉬워요.', 'Node 에서는 접히지 않고 들여쓰기만 돼요.'],
@@ -127,7 +127,7 @@ try {
 } catch (e) {
   console.log(e instanceof Error, e.message);
 }`,
-    see: ['throw', 'try-catch', 'error-types', 'custom-error', 'error-cause', 'console-error'],
+    see: ['throw', 'try-catch', 'error-types', 'custom-error', 'error-cause', 'console-error', 'error-is-error'],
     kw: '에러 예외 exception message stack 메시지 스택 오류 만들기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Error',
   },
@@ -176,7 +176,7 @@ try {
     console.log(\`\${err.city} 날씨는 잠시 뒤에 다시 받아요\`);
   }
 }`,
-    see: ['error-object', 'class', 'extends', 'super', 'op-instanceof', 'error-cause'],
+    see: ['error-object', 'class', 'extends', 'super', 'op-instanceof', 'error-cause', 'msg-instanceof'],
     kw: '사용자 정의 오류 커스텀 에러 custom error extends Error 에러 클래스 상속',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Error#사용자_정의_에러_타입',
   },
@@ -222,7 +222,7 @@ for (const cost of costs) {
 }
 
 console.log('경비 합계', total);`,
-    see: ['console-log', 'try-catch', 'error-object', 'for-of'],
+    see: ['console-log', 'try-catch', 'error-object', 'for-of', 'idea-devtools'],
     kw: '디버거 디버깅 중단점 브레이크포인트 breakpoint 멈추기 개발자 도구',
     mdn: 'Web/JavaScript/Reference/Statements/debugger',
   },

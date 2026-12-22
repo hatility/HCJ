@@ -60,6 +60,7 @@ const open = async () => {
   return page
 }
 const first = await open(), all = await first.evaluate(() => window.pages)
+if (!all.length) { console.error('그릴 화면 목록이 비었어요. 그림은 그대로 뒀어요'); process.exit(1) }
 const todo = all.filter(([path, file]) => (!words.length || words.some((x) => path.includes(x))) && (!NEW || !existsSync(join(OUT, file))))
 console.log(`그릴 그림 ${todo.length}장 (모두 ${all.length}장)`)
 let bytes = 0, done = 0

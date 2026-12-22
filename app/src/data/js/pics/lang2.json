@@ -1,0 +1,10 @@
+{
+"": "1w830dj",
+"tagged-template": {"as":"city","of":"'제주'","do":"mark`${city} 여행`","to":"'[제주] 여행'"},
+"global-this": {"do":"globalThis.city","to":"'서울'"},
+"object-is": {"rows":[["Object.is(NaN, NaN)","true"],["NaN === NaN","false"],["Object.is(0, -0)","false"]]},
+"symbol-iterator": {"do":"[...week]","to":["'1일째 맑음'","'2일째 흐림'","'3일째 비'"]},
+"proxy": {"do":"new Proxy(weather, { … })"},
+"map-group-by": {"as":"temps","of":["18","-3","21","5","25","0"],"do":"Map.groupBy(temps, (temp) => Math.floor(temp / 10) * 10)","to":{"10 ":"[18]","-10":"[-3]","20 ":"[21, 25]","0 ":"[5, 0]"}},
+"iterator-helpers": {"as":"skies","of":["'맑음'","'비'","'눈'","'흐림'"],"do":"skies.values().drop(1).take(2).toArray()","to":["'비'","'눈'"]}
+}

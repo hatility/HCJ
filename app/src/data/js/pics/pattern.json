@@ -1,0 +1,13 @@
+{
+"": "1hbf763",
+"idea-immutability": {"as":"trip","of":{"city":"'서울'","days":"2"},"do":"{ ...trip, city: '부산' }","to":{"city":"'부산'","days":"2"}},
+"idea-lookup-table": {"as":"PACK","of":{"맑음":"'물병'","비":"'우산'","눈":"'모자'"},"do":"PACK['비']","to":"'우산'"},
+"idea-options-object": {"do":"book('제주', { people: 4 })","to":"'제주 1박 4명'"},
+"idea-partial-application": {"do":"fromSeoul('부산', '토요일')","to":"'서울-부산 토요일'"},
+"idea-factory": {"do":"makeTrip('서울')","to":{"city":"'서울'","days":"1","title":"'서울 1일'"}},
+"idea-singleton": {"do":"Config.get() === Config.get()","to":"true"},
+"idea-adapter": {"as":"fromServer","of":{"city_name":"'부산'","temp_f":"77"},"do":"toWeather(fromServer)","to":{"city":"'부산'","temp":"25"}},
+"idea-chaining": {"as":"bag","of":{"items":"[]","add":"ƒ"},"do":"bag.add('우산').add('지도').items","to":["'우산'","'지도'"]},
+"idea-dependency-injection": {"do":"pack(() => '비')","to":"'우산'"},
+"idea-type-check": {"do":"[2, '2', null, ['2']].map(kindOf)","to":["'number'","'string'","'null'","'array'"]}
+}

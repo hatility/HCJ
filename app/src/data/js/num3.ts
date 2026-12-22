@@ -299,7 +299,7 @@ console.log(box.resizable, view.length);
 const moved = buffer.transfer();
 console.log(buffer.detached, buffer.byteLength, moved.byteLength);`,
     see: ['typed-array', 'data-view', 'shared-array-buffer', 'blob-read', 'response-object', 'web-worker'],
-    kw: '어레이버퍼 버퍼 이진 자료 바이너리 바이트 덩어리 메모리 뷰 binary buffer 파일 읽기 arrayBuffer resize transfer detached 엔디언 통째로 옮기기',
+    kw: '어레이버퍼 버퍼 이진 자료 바이너리 바이트 덩어리 메모리 뷰 binary buffer 파일 읽기 arrayBuffer resize resizable transfer detached 엔디언 통째로 옮기기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/ArrayBuffer',
   },
   {

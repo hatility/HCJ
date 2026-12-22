@@ -1,0 +1,7 @@
+{
+"": "1a0d414",
+"temporal-add": {"do":"leave.add({ days: 3 })"},
+"temporal-until": {"do":"today.until(trip)"},
+"temporal-with": {"do":"trip.with({ day: 1 })"},
+"temporal-compare": {"do":"jeju.equals(xmas)"}
+}

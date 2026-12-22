@@ -1,0 +1,20 @@
+{
+"": "1719bsf",
+"math-exp": {"do":"Math.exp(0)","to":"1"},
+"math-hyperbolic": {"do":"Math.sinh(1)","to":"1.1752011936438014"},
+"math-constants": {"do":"Math.E","to":"2.718281828459045"},
+"math-fround": {"do":"Math.fround(5.5)","to":"5.5"},
+"math-clz32-imul": {"do":"Math.clz32(1)","to":"31"},
+"math-sum-precise": {"do":"Math.sumPrecise(rain)"},
+"number-max-value": {"do":"Number.MAX_VALUE","to":"1.7976931348623157e+308"},
+"to-exponential": {"as":"meters","of":"325000","do":"meters.toExponential()","to":"'3.25e+5'"},
+"bigint-as-int-n": {"do":"BigInt.asIntN(8, 127n)","to":"127n"},
+"array-buffer": {"do":"buffer.byteLength","to":"4"},
+"data-view": {"do":"view.getInt16(0)","to":"-35"},
+"uint8-base64": {"do":"Uint8Array.fromBase64(text)"},
+"float16-array": {"do":"new Float16Array([18.3, -3.25, 0.1])"},
+"shared-array-buffer": {"do":"new SharedArrayBuffer(4)"},
+"atomics": {"as":"counts","of":["3","0"],"do":"Atomics.compareExchange(counts, 0, 3, 18)","to":["18","0"],"self":1},
+"array-like": {"as":"trip","of":{"0":"'서울'","1":"'부산'","2":"'제주'","length":"3"},"do":"Array.from(trip)","to":["'서울'","'부산'","'제주'"]},
+"array-holes": {"as":"days","of":["'맑음'","","'비'"],"do":"days.map((d) => d + '!')","to":["'맑음!'","","'비!'"]}
+}

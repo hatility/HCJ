@@ -1,0 +1,11 @@
+{
+"": "xhuley",
+"number-literals": {"rows":[["0xff","255"],["0b1010","10"],["0o17","15"]]},
+"eval": {"do":"eval('temp + 2')","to":"20"},
+"op-unary": {"rows":[["+'3.5'","3.5"],["-'5'","-5"],["!'우산'","false"]]},
+"op-comma": {"do":"(1, 2)","to":"2"},
+"op-void": {"do":"void 0 === undefined","to":"true"},
+"currying": {"do":"cost(30000)(2)","to":"60000"},
+"compose": {"do":"round(toF(toNumber(trim(' 18 '))))","to":"64"},
+"function-name-length": {"do":"forecast.name","to":"'forecast'"}
+}

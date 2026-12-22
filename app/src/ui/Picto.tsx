@@ -1,4 +1,4 @@
-// 그림 글자: 묶음 24개의 그림과 큰 글자 HCJ. 말로 읽기 전에 그림으로 알아보게 해요.
+// 그림 글자: 묶음 27개의 그림과 큰 글자 HCJ. 말로 읽기 전에 그림으로 알아보게 해요.
 //  48칸 바둑판에 속을 채운 도형으로만 그려요. 색은 넷: c 언어의 색 · t 그 색을 옅게 · k 먹색 · w 바탕 (app.css 의 .art)
 import { useEffect, useRef, type ReactNode } from 'react'
 import type { Lang } from '../types'
@@ -14,6 +14,7 @@ export const ART: Record<Lang, Record<string, ReactNode>> = {
     active: <><path className="k" d="M8 5h32a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H29l-5 6-5-6H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><rect className="w" x="11" y="11" width="19" height="3" rx="1.5"/><rect className="w" x="11" y="17" width="12" height="3" rx="1.5"/><rect className="c" x="12" y="35" width="24" height="9" rx="3"/></>,
     attr: <><path className="c" d="M6 14h23.5a3 3 0 0 1 2.2 1L41 25a3 3 0 0 1 0 4l-9.3 10a3 3 0 0 1-2.2 1H6a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z"/><circle className="w" cx="32" cy="27" r="3.2"/><path className="kl" d="M32 27C40 26 42 17 39 6" strokeWidth="2.6"/><rect className="w" x="9" y="22" width="14" height="3" rx="1.5"/><rect className="w" x="9" y="29" width="9" height="3" rx="1.5"/></>,
     idea: <><path className="kl" d="M24 15v9M10 31v-7h28v7M24 24v7" strokeWidth="2.6"/><rect className="k" x="17" y="4" width="14" height="12" rx="2"/><rect className="c" x="3.5" y="30" width="13" height="13" rx="2"/><rect className="c" x="17.5" y="30" width="13" height="13" rx="2"/><rect className="c" x="31.5" y="30" width="13" height="13" rx="2"/></>,
+    make: <><rect className="k" x="4" y="5" width="40" height="11" rx="2"/><rect className="c" x="4" y="19" width="19" height="24" rx="2"/><rect className="t" x="26" y="19" width="18" height="10" rx="2"/><path className="kl" d="M35 32v11M29.5 37.5h11" strokeWidth="3.4"/></>,
   },
   css: {
     box: <><rect className="t" x="4" y="4" width="40" height="40" rx="3"/><rect className="c" x="11" y="11" width="26" height="26" rx="2"/><rect className="k" x="18" y="18" width="12" height="12" rx="1"/></>,
@@ -24,6 +25,7 @@ export const ART: Record<Lang, Record<string, ReactNode>> = {
     select: <><rect className="t" x="4" y="4" width="17" height="17" rx="2"/><rect className="c" x="24" y="4" width="17" height="17" rx="2"/><rect className="t" x="4" y="24" width="17" height="17" rx="2"/><rect className="t" x="24" y="24" width="17" height="17" rx="2"/><path className="k ring" d="M28 13v25l6.2-5.6 4.1 9.4 4.6-2-4.1-9.2 8.2-.5z" strokeWidth="2.4"/></>,
     value: <><path className="kl" d="M5 11h38M5 5.5v11M43 5.5v11" strokeWidth="2.8"/><rect className="c" x="3" y="22" width="42" height="20" rx="2.5"/><path className="wl" d="M10 22v9M17 22v6M24 22v9M31 22v6M38 22v9" strokeWidth="2.4"/></>,
     rule: <><path className="cl" d="M17 6c-7 0-6 4-6 9s-1 8-6 9c5 1 6 4 6 9s-1 9 6 9M31 6c7 0 6 4 6 9s1 8 6 9c-5 1-6 4-6 9s1 9-6 9" strokeWidth="4.4"/><rect className="k" x="19" y="17" width="10" height="4.6" rx="1"/><rect className="k" x="19" y="26.5" width="10" height="4.6" rx="1"/></>,
+    make: <><circle className="c" cx="31.5" cy="17" r="9"/><path className="cl" d="M31.5 2.6v1M42.2 6.4l-.7.7M45.9 17h-1M20.8 6.4l.7.7" strokeWidth="3.2"/><path className="k ring" d="M13.5 43a9.5 9.5 0 0 1-1.2-18.9A11.5 11.5 0 0 1 34 26.2 8.5 8.5 0 0 1 34.5 43z" strokeWidth="2.6"/></>,
   },
   js: {
     syntax: <><path className="kl" d="M10 24h8c9 0 6-13 15-13M18 24c9 0 6 13 15 13" strokeWidth="3"/><circle className="k" cx="9" cy="24" r="6"/><rect className="c" x="31" y="4.5" width="13" height="13" rx="2"/><rect className="c" x="31" y="30.5" width="13" height="13" rx="2"/></>,
@@ -34,6 +36,7 @@ export const ART: Record<Lang, Record<string, ReactNode>> = {
     async: <><circle className="c" cx="24" cy="24" r="20"/><path className="k" d="M24 24V4a20 20 0 0 1 17.3 30z"/><path className="wl" d="M24 12v12l9 5.2" strokeWidth="3.6"/></>,
     dom: <><rect className="c" x="3" y="6" width="42" height="36" rx="3"/><path className="k" d="M6 6h36a3 3 0 0 1 3 3v6H3V9a3 3 0 0 1 3-3z"/><rect className="w" x="8" y="20" width="15" height="17" rx="1.5"/><rect className="w" x="27" y="21" width="13" height="3.6" rx="1.5"/><rect className="w" x="27" y="28" width="9" height="3.6" rx="1.5"/></>,
     web: <><circle className="c" cx="22" cy="26" r="18"/><path className="wl" d="M5.5 26h33M22 10c-9 8-9 24 0 32M22 10c9 8 9 24 0 32" strokeWidth="2.4"/><path className="k ring" d="M37 3a8 8 0 0 1 8 8c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 8-8z" strokeWidth="2"/><circle className="w" cx="37" cy="11" r="2.8"/></>,
+    make: <>{[0, 45, 90, 135].map((a) => <rect key={a} className="c" x="19.5" y="3" width="9" height="42" rx="2.5" transform={`rotate(${a} 24 24)`}/>)}<circle className="c" cx="24" cy="24" r="15.5"/><circle className="k" cx="24" cy="24" r="10"/><path className="w" d="m20.8 18.2 9 5.8-9 5.8z"/></>,
   },
 }
 

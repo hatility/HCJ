@@ -35,7 +35,7 @@ export default [
   {
     id: 'idea-link-text', name: '링크 글', ko: '갈 곳을 알리는 링크 글', cat: 'idea', lv: 2, kind: 'idea',
     easy: '링크의 글만 읽어도 어디로 가는지 알 수 있게 적어요. ‘여기를 누르세요’, ‘더 보기’ 대신 ‘제주 여행 기록 보기’처럼 갈 곳을 적어요.',
-    pro: '화면 낭독기 사용자는 링크만 모은 목록을 열어 고르기도 해요. 이때는 앞뒤 문장 없이 링크 글만 들려서 ‘여기’가 여럿이면 무엇이 무엇인지 알 수 없어요. 검색 엔진도 링크 글로 가리키는 페이지의 내용을 짐작해요. 카드마다 ‘더 보기’를 둬야 하면 화면에서만 감춘 글을 더하거나 aria-label 로 이름을 붙여요. 이때 aria-label 은 보이는 글로 시작해야 음성 명령으로 누르는 사람도 쓸 수 있어요.',
+    pro: '화면 낭독기 사용자는 링크만 모은 목록을 열어 고르기도 해요. 이때는 앞뒤 문장 없이 링크 글만 들려서 ‘여기’가 여럿이면 무엇이 무엇인지 알 수 없어요. 검색 엔진도 링크 글로 가리키는 페이지의 내용을 짐작해요. 카드마다 ‘더 보기’를 둬야 하면 화면에서만 감춘 글을 더하거나 aria-label 로 이름을 붙여요. 이때 aria-label 에 보이는 글이 그대로 들어 있어야 음성 명령으로 누르는 사람도 쓸 수 있어요. 보이는 글을 맨 앞에 두면 더 좋아요.',
     tips: ['주소를 그대로 링크 글로 쓰면 화면 낭독기가 한 글자씩 읽기도 해요. 짧은 이름을 붙여요.', '같은 글의 링크는 같은 곳으로 가게 해요. 글이 같은데 가는 곳이 다르면 헷갈려요.', '새 탭이나 내려받기처럼 뜻밖의 일이 생기면 ‘(새 탭)’, ‘(PDF, 2MB)’ 처럼 링크 글에 알려요.'],
     code: `<p>제주 여행 기록은 <a href="/trips/jeju">여기</a>를 누르세요.</p>
 <p>강릉 날씨가 궁금하면 <a href="/weather/gangneung">더 보기</a></p>
@@ -83,8 +83,9 @@ export default [
   <a href="#photos">사진</a>
 </nav>
 <main id="main" tabindex="-1">
-  <h1>제주 여행</h1>
-  <p><a href="#rain">비 오는 날 갈 곳</a></p>
+  <h1 id="trips">제주 여행</h1>
+  <p id="weather">오늘은 비가 와요. <a href="#photos">사진 보기</a></p>
+  <p id="photos">비 오는 숲길 사진 세 장</p>
 </main>
 <script>
   // 주소의 # 을 화면 바꾸기에 쓰는 앱에서도 초점이 본문으로 가게 해요
@@ -92,6 +93,15 @@ export default [
     document.querySelector('#main').focus();
   });
 </script>`,
+    // 카드 그림은 멈춘 화면이라, 초점을 받아 나타난 모습으로 보여 줘요
+    view: `<a class="skip" href="#main" style="position: static">본문으로 건너뛰기</a>
+<nav aria-label="주 메뉴">
+  <a href="#trips">여행</a>
+  <a href="#weather">날씨</a>
+  <a href="#photos">사진</a>
+</nav>
+<h1>제주 여행</h1>
+<p>오늘은 비가 와요. <a href="#photos">사진 보기</a></p>`,
     css: `.skip {
   position: absolute;
   left: 8px;
@@ -325,7 +335,7 @@ th, td {
     css: `/* 어두운 모드에서도 글자색이 바탕을 따라가게 시스템 색을 써요 */
 body { color: CanvasText; }`,
     attrs: [['name="theme-color"', '주소 막대나 앱 창의 색. content 에 CSS 색을 적어요', '#3451c6'], ['name="color-scheme"', '지원하는 밝기. content 에 적어요', 'light dark · only light'], ['media', 'theme-color 를 쓸 화면 조건', '(prefers-color-scheme: dark)']],
-    see: ['meta', 'idea-manifest', 'css:color-scheme', 'css:mq-prefers-color-scheme', 'css:idea-dark-mode', 'css:val-system-color'],
+    see: ['meta', 'idea-manifest', 'css:color-scheme', 'css:mq-prefers-color-scheme', 'css:idea-dark-mode', 'css:val-system-color', 'meta-color-scheme'],
     kw: '테마 컬러 테마 색 주소창 색 주소 표시줄 색 상태 표시줄 다크 모드 어두운 모드 라이트 모드 prefers-color-scheme 흰 화면 번쩍임 깜빡임',
     mdn: 'Web/HTML/Element/meta/name/theme-color',
   },
@@ -353,7 +363,7 @@ body { color: CanvasText; }`,
 }</pre>
 </body>`,
     attrs: [['name · short_name', '앱 이름과 홈 화면에 보일 짧은 이름', '여행 기록'], ['icons', '크기별 아이콘 목록', '192x192 · 512x512'], ['start_url', '앱을 열면 처음 보일 주소', '/'], ['display', '창 모양', 'standalone · minimal-ui · browser'], ['theme_color', '앱 창의 색', '#3451c6'], ['id', '앱을 알아보는 이름', '/']],
-    see: ['link', 'link-icon', 'idea-theme-color', 'attr-crossorigin', 'css:mq-display-mode', 'js:service-worker'],
+    see: ['link', 'link-icon', 'idea-theme-color', 'attr-crossorigin', 'css:mq-display-mode', 'js:service-worker', 'js:idea-pwa'],
     kw: '매니페스트 manifest.json webmanifest PWA 프로그레시브 웹 앱 홈 화면에 추가 앱 설치 standalone 앱 아이콘 설치 가능 installable',
     mdn: 'Web/Manifest',
   },
@@ -383,7 +393,7 @@ body { color: CanvasText; }`,
     id: 'idea-resource-hints', name: '리소스 힌트', ko: '미리 연결하고 받기', cat: 'idea', lv: 3, kind: 'idea',
     easy: '곧 쓸 서버와 파일을 브라우저에 미리 알려서 페이지를 빨리 띄우게 돕는 link 태그들이에요. 무엇을 얼마나 미리 할지에 따라 rel 값이 달라요.',
     pro: 'dns-prefetch 는 다른 서버의 주소 찾기(DNS)만, preconnect 는 연결과 보안 협상까지 미리 해 둬요. preload 는 지금 페이지에서 곧 쓸 파일을 일찍 받아 두고, modulepreload 는 JS 모듈을 받아 읽어 둬요. prefetch 는 다음 페이지에서 쓸 파일을 한가할 때 받아 두는데, 사파리는 아직 지원하지 않아요. dns-prefetch, preconnect, prefetch 는 귀띔이라 브라우저가 따르지 않을 수도 있지만, preload 와 modulepreload 는 적은 대로 꼭 받아요. 미리 하는 일이 클수록 쓰지 않았을 때 버리는 것도 커요.',
-    tips: ['preconnect 는 꼭 쓰는 다른 서버 두세 곳에만 적어요. 쓰지 않은 연결은 곧 닫혀서 헛일이 돼요.', 'preconnect 를 모르는 옛 브라우저를 위해 같은 주소에 dns-prefetch 를 함께 적기도 해요.', 'rel="prerender" 는 이제 쓰지 않아요. 크롬은 script type="speculationrules" 로 다음 페이지를 미리 그려요. 사파리는 27.3(2026년 12월에는 베타)부터 돼요.'],
+    tips: ['preconnect 는 꼭 쓰는 다른 서버 두세 곳에만 적어요. 쓰지 않은 연결은 곧 닫혀서 헛일이 돼요.', 'preconnect 를 모르는 옛 브라우저를 위해 같은 주소에 dns-prefetch 를 함께 적기도 해요.', 'rel="prerender" 는 이제 쓰지 않아요. 크롬은 script type="speculationrules" 로 다음 페이지를 미리 그려요. 사파리는 27.3(2026년 12월에는 베타)부터 이 규칙으로 미리 받기만 해요.'],
     code: `<head>
   <link rel="dns-prefetch" href="https://img.example.com">
   <link rel="preconnect" href="https://cdn.example.com" crossorigin>
@@ -396,7 +406,7 @@ body { color: CanvasText; }`,
   <p><a href="busan.html">다음 글: 부산 여행</a></p>
 </body>`,
     attrs: [['rel="dns-prefetch"', '다른 서버의 주소(DNS)만 미리 찾아요. 가장 가벼워요', 'https://img.example.com'], ['rel="preconnect"', '다른 서버와 연결, 보안 협상까지 미리 해 둬요', 'https://cdn.example.com'], ['rel="preload"', '이 페이지에서 곧 쓸 파일을 일찍 받아요. as 를 꼭 적어요', 'mountain.svg'], ['rel="modulepreload"', 'JS 모듈을 받아 읽어 둬요', 'count.js'], ['rel="prefetch"', '다음 페이지에서 쓸 파일을 한가할 때 받아요. 사파리는 아직 안 돼요', 'busan.html']],
-    see: ['link-preload', 'attr-rel', 'attr-as', 'attr-crossorigin', 'attr-fetchpriority', 'link'],
+    see: ['link-preload', 'link-preconnect', 'link-dns-prefetch', 'link-prefetch', 'link-modulepreload', 'script-speculationrules', 'attr-fetchpriority', 'attr-as'],
     kw: '리소스 힌트 resource hints 프리커넥트 프리페치 프리로드 dns 프리페치 모듈 프리로드 미리 연결 미리 받기 로딩 최적화 speculation rules prerender 웹 성능',
     mdn: 'Web/Performance/Speculative_loading',
   },
@@ -481,7 +491,7 @@ body { color: CanvasText; }`,
   }
 </script>`,
     css: `a { display: block; }`,
-    see: ['attr-target', 'attr-rel', 'attr-referrerpolicy', 'a', 'js:window-open', 'idea-iframe-safety'],
+    see: ['attr-target', 'attr-rel', 'attr-referrerpolicy', 'a', 'js:window-open', 'idea-iframe-safety', 'rel-noopener', 'rel-noreferrer'],
     kw: '탭내빙 탭 내빙 tabnabbing reverse tabnabbing noopener noreferrer window.opener target="_blank" 새 창 보안 링크 보안 javascript: 링크 XSS 사용자 입력 주소 ugc nofollow 외부 링크 COOP',
     mdn: 'Web/HTML/Attributes/rel/noopener',
   },
@@ -536,7 +546,7 @@ X-Frame-Options: SAMEORIGIN</pre>`,
 </script>`,
     css: `/* 오른쪽에서 왼쪽으로 쓰는 줄은 글머리표가 오른쪽에 붙어요 */
 ul { padding-inline: 24px; }`,
-    see: ['attr-lang', 'attr-dir', 'bdi', 'attr-hreflang', 'attr-translate', 'js:intl-date-time-format'],
+    see: ['attr-lang', 'attr-dir', 'bdi', 'attr-hreflang', 'attr-translate', 'js:intl-date-time-format', 'attr-dirname'],
     kw: '국제화 i18n 다국어 지역화 현지화 l10n localization internationalization 번역 로케일 locale 언어 설정 RTL 오른쪽에서 왼쪽 아랍어 히브리어 Intl 날짜 형식 통화 형식 논리 속성',
     mdn: 'Glossary/Internationalization',
   },
@@ -595,7 +605,7 @@ section {
   min-height: 140px;
   scroll-margin-top: 44px;
 }`,
-    see: ['attr-href', 'attr-id', 'css:target', 'css:scroll-margin', 'js:event-hashchange', 'idea-skip-link'],
+    see: ['attr-href', 'attr-id', 'css:target', 'css:scroll-margin', 'js:event-hashchange', 'idea-skip-link', 'old-name-anchor', 'make-toc'],
     kw: '앵커 링크 anchor link 책갈피 링크 북마크 링크 페이지 내 이동 해시 hash 프래그먼트 fragment 목차 링크 맨 위로 가기 고정헤더가림 scroll-margin-top :target 텍스트 조각 text fragment',
     mdn: 'Web/URI/Reference/Fragment',
   },

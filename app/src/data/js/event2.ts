@@ -111,8 +111,8 @@ temp.addEventListener('input', () => {
   {
     id: 'event-composition', name: 'compositionstart · compositionend', ko: '글자 조합 시작과 끝', cat: 'event', lv: 2, kind: 'event', tok: ['compositionstart', 'compositionupdate', 'compositionend', 'isComposing'],
     easy: '한글처럼 자음과 모음을 모아 한 글자를 만드는 것을 조합이라고 해요. 조합을 시작하면 compositionstart, 글자가 다 만들어지면 compositionend 가 일어나요.',
-    pro: '입력기(IME)로 적을 때 일어나는 CompositionEvent 예요. 조합하는 동안 compositionupdate 와 input 이 이어지고, 그사이의 keydown 과 input 은 isComposing 이 true 예요. compositionend 의 data 는 다 만든 글자예요. 브라우저와 운영체제에 따라, 한글을 조합하다 누른 Enter 의 keydown 이 조합 중에 한 번, 조합이 끝난 뒤에 한 번 더 와요. 첫 번째에서 값을 보내고 칸을 비우면, 조합이 끝나며 마지막 글자가 빈 칸에 다시 들어가 한 번 더 보내져요.',
-    tips: ['Enter 로 보내는 코드에서는 isComposing 이 true 인 keydown 을 넘겨요. 사파리까지 챙기려면 keyCode 가 229 인 것도 넘겨요.', 'input 에서 조합 중인 것을 넘겼다면, 다 만든 글자는 compositionend 에서 한 번 더 처리해요.', '이벤트가 오는 차례는 브라우저와 운영체제마다 조금씩 달라요. 한글 입력기로 여러 브라우저에서 시험해 봐요.'],
+    pro: '입력기(IME)로 적을 때 일어나는 CompositionEvent 예요. 조합하는 동안 compositionupdate 와 input 이 이어지고, 그사이의 keydown 과 input 은 isComposing 이 true 예요. compositionend 의 data 는 다 만든 글자예요. 맥과 아이폰의 사파리는 한글을 칠 때 이 이벤트들을 보내지 않고 input 만 보내요. 브라우저와 운영체제에 따라, 한글을 조합하다 누른 Enter 의 keydown 이 조합 중에 한 번, 조합이 끝난 뒤에 한 번 더 와요. 첫 번째에서 값을 보내고 칸을 비우면, 조합이 끝나며 마지막 글자가 빈 칸에 다시 들어가 한 번 더 보내져요.',
+    tips: ['Enter 로 보내는 코드에서는 isComposing 이 true 인 keydown 을 넘겨요. 사파리는 조합을 끝내는 Enter 에서 이 값이 false 로 오기도 하니, keyCode 가 229 인 것도 넘겨요.', 'input 에서 조합 중인 것을 넘겼다면, 다 만든 글자는 compositionend 에서 한 번 더 처리해요.', '이벤트가 오는 차례는 브라우저와 운영체제마다 조금씩 달라요. 한글 입력기로 여러 브라우저에서 시험해 봐요.'],
     html: `<input id="msg" placeholder="한글로 적고 Enter">
 <label>
   <input type="checkbox" id="guard" checked>
@@ -140,7 +140,7 @@ msg.addEventListener('keydown', (event) => {
   list.append(item);
   msg.value = '';
 });`,
-    see: ['event-keydown', 'event-input', 'event-beforeinput', 'event-submit', 'input-value'],
+    see: ['event-keydown', 'event-input', 'event-beforeinput', 'event-submit', 'input-value', 'make-live-search'],
     kw: '한글 입력 조합 IME 입력기 isComposing 엔터 두 번 마지막 글자 중복 한글 엔터 버그 keyCode 229 compositionupdate 일본어 중국어',
     mdn: 'Web/API/CompositionEvent',
   },
@@ -213,7 +213,7 @@ pad.addEventListener('touchend', (event) => {
   pad.textContent = cities[index];
   out.textContent = \`\${index + 1}번째 도시예요\`;
 });`,
-    see: ['event-pointer', 'event-mouse', 'event-click', 'listener-options', 'event-wheel', 'css:touch-action'],
+    see: ['event-pointer', 'event-mouse', 'event-click', 'listener-options', 'event-wheel', 'css:touch-action', 'element-from-point'],
     kw: '터치 이벤트 손가락 스와이프 밀기 넘기기 멀티터치 TouchEvent touchstart touchmove touchend changedTouches 모바일 탭',
     mdn: 'Web/API/Touch_events',
   },

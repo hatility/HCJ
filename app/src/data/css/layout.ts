@@ -18,10 +18,10 @@ export default [
     id: 'display', name: 'display', ko: '상자 놓는 꼴', cat: 'layout', lv: 1, kind: 'prop',
     easy: '요소가 줄 전체를 차지할지, 글자처럼 줄 안에 놓일지, 안의 것을 어떻게 늘어놓을지 정해요. none 을 주면 화면에서 사라져요.',
     pro: '값은 두 가지를 정해요. 바깥 값(block, inline)은 이 상자가 둘레에 놓이는 꼴이고, 안쪽 값(flow, flex, grid)은 안의 것을 놓는 방식이에요. 그래서 inline-block 은 inline flow-root, flex 는 block flex 를 줄인 말이에요. 초깃값은 inline 이지만 div 나 p 는 브라우저 기본 CSS 가 block 을 줘요. none 은 상자를 아예 만들지 않아 자리도 없고 화면 낭독기도 읽지 않아요. contents 는 자기 상자만 없애고 자식은 부모의 자식처럼 놓여요.',
-    tips: ['display: none 은 자리까지 없애요. 자리는 남기고 숨기려면 visibility: hidden 을 써요.', 'inline 요소에는 width, height, 위아래 margin 이 먹지 않아요. inline-block 으로 바꾸면 먹어요.', 'display 는 중간값이 없어서 transition 으로 서서히 바뀌지 않아요. 서서히 나타나게 하려면 display 대신 opacity 와 visibility 를 바꿔요.'],
-    demo: { on: 'row', css: '.box { gap: 8px; grid-template-columns: 1fr 1fr; }', vals: [['flex', '안의 것을 한 줄로 늘어놓기'], ['grid', '바둑판 칸에 놓기 (무대에 두 칸을 정해 뒀어요)'], ['block', '줄 전체를 차지하는 상자 (div 의 기본)'], ['inline', '글자처럼 놓여 너비와 높이가 먹지 않아요 (초깃값)'], ['none', '상자를 아예 만들지 않기']] },
+    tips: ['display: none 은 자리까지 없애요. 자리는 남기고 숨기려면 visibility: hidden 을 써요.', 'inline 요소에는 width, height, 위아래 margin 이 먹지 않아요. inline-block 으로 바꾸면 먹어요.', 'display 는 중간값이 없어서 그냥 바꾸면 바로 사라져요. transition 에 display 0.3s allow-discrete 를 넣으면 opacity 가 다 흐려진 뒤에 사라져요. 파이어폭스는 아직이에요.'],
+    demo: { on: 'row', css: '.box { gap: 8px; grid-template-columns: 1fr 1fr; }', vals: [['flex', '안의 것을 한 줄로 늘어놓기'], ['grid', '바둑판 칸에 놓기 (무대에 두 칸을 정해 뒀어요)'], ['block', '줄 전체를 차지하는 상자 (div 의 기본)'], ['inline', '바깥 상자가 글자처럼 놓여 너비와 높이가 먹지 않아요. 안의 div 는 block 이라 그대로 쌓여요 (초깃값)'], ['none', '상자를 아예 만들지 않기']] },
     syntax: '[ <display-outside> || <display-inside> ] | <display-listitem> | <display-internal> | <display-box> | <display-legacy>', init: 'inline', inh: false, anim: false,
-    see: ['visibility', 'idea-block-inline', 'idea-flow', 'flex-direction', 'grid-template-columns', 'html:div'],
+    see: ['visibility', 'idea-block-inline', 'display-none', 'display-flex', 'display-grid', 'display-contents', 'vs-hide', 'idea-flow'],
     kw: '디스플레이 블록 인라인 인라인블록 inline-block 숨기기 none flex grid 배치 방식 나란히 옆으로나란히',
   },
   {
@@ -31,8 +31,8 @@ export default [
     tips: ['absolute 가 엉뚱한 곳에 붙으면 기준으로 삼을 부모에 position: relative 를 줘요.', 'sticky 가 안 붙으면 top 같은 기준 값을 적었는지, 조상에 overflow: hidden 이 있는지, 부모가 충분히 긴지 봐요.', 'absolute 와 fixed 는 자리를 차지하지 않아서 뒤의 요소가 그 밑으로 들어가요.'],
     demo: { html: POS, css: POS_CSS, base: 'top: 12px; left: 24px', vals: [['absolute', '점선 상자를 기준으로 놓고 자리는 비워요'], ['relative', '제자리에서 옮기고 자리는 남겨요'], ['fixed', '화면(여기서는 무대)을 기준으로'], ['sticky', '점선 상자를 스크롤하면 위쪽 12픽셀에 붙어요'], ['static', '옮기지 않음 (초깃값)']] },
     syntax: 'static | relative | absolute | fixed | sticky', init: 'static', inh: false, anim: false,
-    see: ['top', 'inset', 'z-index', 'idea-containing-block', 'idea-stacking-context', 'display', 'idea-sticky-header'],
-    kw: '고정 헤더고정 상단고정 포지션 위치 지정 절대 위치 상대 위치 따라다니기 absolute relative fixed sticky 화면고정',
+    see: ['position-absolute', 'position-fixed', 'position-sticky', 'vs-positions', 'top', 'inset', 'z-index', 'idea-containing-block'],
+    kw: 'relative absolute 고정 헤더고정 상단고정 fixed sticky 포지션 위치 지정 절대 위치 상대 위치 따라다니기 화면고정',
   },
   {
     id: 'top', name: 'top · right · bottom · left', ko: '기준에서 떨어진 거리', cat: 'layout', lv: 2, kind: 'prop',
@@ -73,7 +73,7 @@ export default [
     tips: ['부모가 띄운 요소를 감싸지 못하면 부모에 display: flow-root 를 줘요.', '칸을 나란히 놓는 배치는 float 대신 플렉스나 그리드로 해요. float 는 글이 그림을 감싸게 할 때 써요.', 'inline-start 와 inline-end 를 쓰면 글 방향이 바뀌어도 알맞은 쪽에 붙어요.'],
     demo: { html: '<div class="wrap"><div class="box">사진</div>제주는 아침에 흐리다가 낮부터 맑아져요. 바람이 세게 부니 모자는 끈이 있는 것으로 챙기고, 저녁에는 겉옷도 챙겨요.</div>', css: '.wrap { width: 230px; text-align: left; }\n.box { width: 56px; height: 44px; margin: 4px; display: grid; place-items: center; background: #3451c6; color: #fff; font-weight: 600; }', vals: [['left', '왼쪽에 띄우고 글이 오른쪽을 감싸요'], ['right', '오른쪽에 띄우고 글이 왼쪽을 감싸요'], ['none', '띄우지 않음 (초깃값)']] },
     syntax: 'left | right | none | inline-start | inline-end', init: 'none', inh: false, anim: false,
-    see: ['clear', 'display', 'idea-bfc', 'idea-flow', 'flex-direction', 'html:img'],
+    see: ['clear', 'display', 'idea-bfc', 'idea-flow', 'flex-direction', 'html:img', 'vs-float-flex'],
     kw: '플로트 띄우기 글 감싸기 그림 옆 글 이미지 텍스트 감싸기 왼쪽 붙이기',
   },
   {
@@ -93,7 +93,7 @@ export default [
     tips: ['자리까지 없애려면 display: none 을 써요.', '숨긴 부모 안에서도 자식에 visibility: visible 을 주면 그 자식은 보여요. display: none 은 이렇게 되살릴 수 없어요.', 'opacity 와 visibility 에 함께 transition 을 주면 서서히 사라진 뒤에 숨겨져요.'],
     demo: { html: '<div class="row"><div>서울</div><div class="box">부산</div><div>제주</div></div>', css: '.row { display: flex; gap: 6px; }\n.row div { padding: 6px 12px; background: #3451c6; color: #fff; border-radius: 6px; }', vals: [['hidden', '안 보이지만 자리는 그대로'], ['visible', '보이기 (초깃값)']] },
     syntax: 'visible | hidden | collapse', init: 'visible', inh: true, anim: false,
-    see: ['display', 'opacity', 'content-visibility', 'transition', 'html:attr-hidden'],
+    see: ['display', 'opacity', 'content-visibility', 'transition', 'html:attr-hidden', 'idea-hide', 'visibility-hidden'],
     kw: '숨기기 감추기 안 보이게 자리 유지 보이기 hidden 비저빌리티',
   },
   {

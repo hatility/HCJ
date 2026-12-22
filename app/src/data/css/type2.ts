@@ -39,7 +39,7 @@ export default [
   {
     id: 'font-kerning', name: 'font-kerning', ko: '글자 짝 사이 맞추기', cat: 'font', lv: 3, kind: 'prop',
     easy: 'A 와 V, T 와 o 처럼 나란히 두면 사이가 떠 보이는 글자 짝을 글꼴에 적힌 대로 좁힐지 정해요. 이렇게 짝마다 사이를 맞추는 것을 커닝이라고 해요.',
-    pro: 'normal 은 글꼴에 든 커닝 정보를 쓰고, none 은 쓰지 않아요. auto 는 브라우저가 정하는데, 작은 글자에서는 커닝을 끄는 브라우저도 있어요. 커닝 정보가 없는 글꼴에서는 달라지지 않아요. 모든 글자 사이를 같은 만큼 바꾸는 letter-spacing 과 달리, 짝마다 글꼴이 정해 둔 만큼만 당기거나 벌려요. font-feature-settings 에 "kern" 을 적으면 그쪽이 이겨요.',
+    pro: 'normal 은 글꼴에 든 커닝 정보를 쓰고, none 은 쓰지 않아요. auto 는 브라우저가 정하는데, 작은 글자에서는 커닝을 끄는 브라우저도 있어요. 커닝 정보가 없는 글꼴에서는 달라지지 않아요. 모든 글자 사이를 같은 만큼 바꾸는 letter-spacing 과 달리, 짝마다 글꼴이 정해 둔 만큼만 당기거나 벌려요. font-feature-settings 에 "kern" 을 함께 적으면 크롬과 파이어폭스에서는 그쪽이 이겨요. 사파리는 "kern" 을 따르지 않고 font-kerning 값만 봐요.',
     tips: ['큰 제목이나 로고 글자에서 짝 사이가 떠 보이면 normal 로 켜요.', '글자 사이를 고르게 벌리거나 좁히려면 letter-spacing 을 써요. 이 속성은 짝마다 정해진 간격만 켜고 꺼요.', '뒤에 font 단축 속성을 쓰면 이 값이 auto 로 돌아가요.'],
     demo: { html: '<p class="box">WAVY Today</p>', css: '.box {\n  margin: 0;\n  font-size: 40px;\n}', vals: [['none', '커닝을 끄기. 짝 사이가 떠요'], ['normal', '글꼴의 커닝 켜기'], ['auto', '브라우저가 정해요 (초깃값)']] },
     syntax: 'auto | normal | none', init: 'auto', inh: true, anim: false,
@@ -50,7 +50,7 @@ export default [
     id: 'font-size-adjust', name: 'font-size-adjust', ko: '글꼴이 달라도 크기 맞추기', cat: 'font', lv: 3, kind: 'prop',
     easy: '글꼴마다 같은 크기라도 더 커 보이거나 작아 보여요. 소문자 높이 같은 기준을 맞춰서, 글꼴이 바뀌어도 비슷한 크기로 보이게 해요.',
     pro: '숫자는 글자 크기에 대한 소문자 높이(x-height)의 비율이에요. 브라우저는 쓰이는 글꼴마다 실제 비율을 재고, 소문자 높이가 font-size 에 이 숫자를 곱한 만큼 되게 글자 크기를 고쳐요. 숫자 앞에 cap-height(대문자 높이), ch-width(숫자 0 의 너비), ic-width 와 ic-height(한자 한 칸의 너비와 높이)를 적어 기준을 바꿀 수 있어요. from-font 는 처음 쓰이는 글꼴의 비율을 재어 그 숫자를 써요. font-size 의 계산값은 그대로라서 em 단위는 달라지지 않아요.',
-    tips: ['웹 글꼴을 불러오는 동안 쓰는 대신 글꼴과 크기 차이가 줄어서, 글꼴이 바뀔 때 화면이 덜 흔들려요.', '한 줄에 여러 글꼴을 섞어 크기가 들쭉날쭉할 때도 이 속성으로 맞춰요.', '알맞은 숫자를 모르겠으면 from-font 를 줘요. 자식에게는 잰 숫자가 그대로 내려가요.'],
+    tips: ['웹 글꼴을 불러오는 동안 쓰는 대신 글꼴과 크기 차이가 줄어서, 글꼴이 바뀔 때 화면이 덜 흔들려요.', '한 줄에 여러 글꼴을 섞어 크기가 들쭉날쭉할 때도 이 속성으로 맞춰요.', '알맞은 숫자를 모르겠으면 from-font 를 줘요. 크롬과 파이어폭스는 잰 숫자를 자식에게 그대로 내려 줘요. 사파리는 자식의 글꼴로 다시 재서, 글꼴이 다른 자식은 크기가 그대로예요.'],
     demo: { html: ADJUST, css: ADJUST_CSS, vals: [['0.55', '소문자 높이를 글자 크기의 0.55배로'], ['0.4', '0.4배로. 두 글꼴이 함께 작아져요'], ['cap-height 0.8', '대문자 높이를 0.8배로'], ['none', '글꼴마다 생긴 대로 (초깃값)']] },
     syntax: 'none | [ ex-height | cap-height | ch-width | ic-width | ic-height ]? [ from-font | <number [0,∞]> ]', init: 'none', inh: true, anim: true,
     since: 2024,
@@ -71,7 +71,7 @@ export default [
   {
     id: 'font-stretch', name: 'font-stretch', ko: '좁은 꼴 넓은 꼴 고르기', cat: 'font', lv: 3, kind: 'prop',
     easy: '글꼴에 든 좁은 꼴이나 넓은 꼴을 골라요. 글자를 억지로 늘이지 않아서, 그런 꼴이 없는 글꼴에서는 그대로예요.',
-    pro: '키워드는 ultra-condensed(50%)부터 condensed(75%), normal(100%), expanded(125%), ultra-expanded(200%)까지 아홉 개이고, 퍼센트로도 적어요. 딱 맞는 너비가 없으면 100% 까지는 더 좁은 꼴부터, 그보다 넓은 값은 더 넓은 꼴부터 찾아요. 너비 축(wdth)이 있는 가변 글꼴에서는 그 값을 축에 바로 넣어요. 새 명세는 이름을 font-width 로 바꿨지만, 크롬은 아직 font-stretch 만 알아들어요.',
+    pro: '키워드는 ultra-condensed 부터 ultra-expanded 까지 아홉 개이고, 퍼센트로도 적어요. 가장 좁은 것이 50%, 가운데인 normal 이 100%, 가장 넓은 것이 200% 예요. 딱 맞는 너비가 없으면 100% 까지는 더 좁은 꼴부터, 그보다 넓은 값은 더 넓은 꼴부터 찾아요. 너비 축(wdth)이 있는 가변 글꼴에서는 그 값을 축에 바로 넣어요. 새 명세는 이름을 font-width 로 바꿨지만, 크롬은 아직 font-stretch 만 알아들어요.',
     tips: ['글꼴에 그 꼴이 있어야 달라져요. 이 무대는 기기의 기본 글꼴을 써서, 기기에 따라 그대로일 수 있어요.', '글자를 억지로 늘이거나 줄이려면 transform: scaleX() 를 써요.', 'font 단축 속성에는 condensed 같은 키워드만 적고, 퍼센트는 적을 수 없어요.'],
     demo: { html: '<p class="box">Jeju Travel 2026<br>제주 여행 기록</p>', css: '.box {\n  margin: 0;\n  font-size: 24px;\n}', vals: [['condensed', '좁은 꼴 (75%)'], ['ultra-condensed', '가장 좁은 꼴 (50%)'], ['expanded', '넓은 꼴 (125%)'], ['normal', '보통 너비 (초깃값, 100%)']] },
     syntax: 'normal | <percentage [0,∞]> | ultra-condensed | extra-condensed | condensed | semi-condensed | semi-expanded | expanded | extra-expanded | ultra-expanded',
@@ -99,7 +99,7 @@ export default [
     demo: { on: 'text', base: 'text-decoration-color: #b3400a', vals: [['underline overline', '밑줄과 윗줄을 함께'], ['line-through', '가운데 줄'], ['underline', '밑줄'], ['overline', '윗줄'], ['none', '선 없음 (초깃값)']] },
     syntax: 'none | [ underline || overline || line-through || blink ] | spelling-error | grammar-error', init: 'none', inh: false, anim: false,
     see: ['text-decoration', 'text-decoration-style', 'text-decoration-color', 'text-decoration-thickness', 'link', 'html:a'],
-    kw: '밑줄 윗줄 취소선 가운데 줄 선 종류 언더라인 오버라인 라인 스루 밑줄 긋기',
+    kw: '밑줄 윗줄 취소선 가운데줄 선 종류 언더라인 오버라인 라인 스루 밑줄 긋기',
   },
   {
     id: 'text-decoration-style', name: 'text-decoration-style', ko: '꾸밈 선 모양', cat: 'text', lv: 3, kind: 'prop',

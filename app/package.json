@@ -1,7 +1,7 @@
 {
   "name": "hcj",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "HTML · CSS · JS 사전 — 찾아보고, 고쳐 보고, 직접 써 보는 곳",
   "author": "이명균 (https://github.com/aodrha03)",
   "license": "MIT",
@@ -17,10 +17,12 @@
     "probe": "node scripts/probe.mjs",
     "flows": "node scripts/flows.mjs",
     "scan": "node scripts/scan.mjs",
+    "light": "node scripts/light.mjs",
     "pics": "node scripts/pics.mjs",
     "og": "node scripts/og.mjs",
     "mdn": "HCJ_MDN=1 vitest run src/data/mdn",
     "flows:safari": "node scripts/flows.mjs --webkit",
+    "flows:firefox": "node scripts/flows.mjs --firefox",
     "probe:safari": "node scripts/probe.mjs --webkit"
   },
   "dependencies": {
@@ -49,5 +51,5 @@
     "vite": "^6.4.5",
     "vitest": "^5.1.0"
   },
-  "homepage": "https://github.com/hatility"
+  "homepage": "https://github.com/hatility/HCJ"
 }

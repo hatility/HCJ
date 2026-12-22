@@ -33,7 +33,8 @@ const pages = (): Plugin => {
     configResolved(c) { out = resolve(c.root, c.build.outDir) },
     async closeBundle() {
       const vite = await createServer({ configFile: false, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } })
-      const { PAGES, fileOf, metaOf, ogOf, parse, tabTitle } = (await vite.ssrLoadModule('/src/lib/pages.ts')) as typeof import('./src/lib/pages')
+      const { PAGES, SITEMAP, fileOf, metaOf, ogOf, parse, tabTitle } = (await vite.ssrLoadModule('/src/lib/pages.ts')) as typeof import('./src/lib/pages')
+      await ((await vite.ssrLoadModule('/src/data/index.ts')) as typeof import('./src/data')).load('words') // 항목의 설명(easy)
       await vite.close()
       const html = readFileSync(resolve(out, 'index.html'), 'utf8')
       for (const path of PAGES) {
@@ -49,6 +50,8 @@ const pages = (): Plugin => {
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(file, html.replace(/<!-- meta -->[^]*<!-- \/meta -->/, () => tags))
       }
+      // 사이트 지도: 검색 로봇에 알릴 주소 목록. 주소의 앞부분(__ORIGIN__)은 nginx 가 접속한 주소로 채워요
+      writeFileSync(resolve(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITEMAP.map((p) => `<url><loc>__ORIGIN__${esc(p)}</loc></url>`).join('\n')}\n</urlset>\n`)
     },
   }
 }
@@ -61,10 +64,13 @@ export default defineConfig({
   preview: { port: 5186 },
   define: { __APP_VERSION__: JSON.stringify(version) },
   // 검사가 찍는 안내(몇 개 썼는지 등)를 늘 보여 줘요
-  test: { silent: false },
+  // 시험에서는 사전의 본문을 처음부터 채워 둬요 (사이트는 화면이 필요로 할 때 받아요)
+  // 자료가 많아서 느린 서버나 바쁜 기계에서는 시험 하나가 5초를 넘어요. 도커를 만들 때도 돌리니 넉넉히 줘요
+  test: { silent: false, setupFiles: ['./src/data/test-setup.ts'], testTimeout: 120_000 },
   build: {
-    // 사전 글(세 언어)과 코드 편집기가 한 번에 실려서 첫 묶음이 커요. 경고 기준만 맞춰요
-    chunkSizeWarningLimit: 3600,
-    rollupOptions: { output: { manualChunks: (id) => (/node_modules\/(@codemirror|@lezer|style-mod|w3c-keyname|crelt)/.test(id) ? 'editor' : /node_modules\/(react|react-dom|scheduler)\//.test(id) ? 'react' : undefined) } },
+    // 첫 묶음은 가벼운 색인까지만 실어요(0.9MB, 압축하면 0.25MB). 항목의 본문은 자료 파일마다 따로 받아요 (src/data/index.ts). 1MB 를 넘으면 본문이 첫 묶음에 끌려 들어온 것이에요
+    chunkSizeWarningLimit: 1000,
+    // 편집기(@codemirror)는 편집기가 화면에 나올 때 받아요. 문법 읽기(@lezer)는 그림 속 코드의 색에도 쓰여서 따로 떼어 둬요
+    rollupOptions: { output: { manualChunks: (id) => (/node_modules\/(@codemirror|style-mod|w3c-keyname|crelt)/.test(id) ? 'editor' : /node_modules\/@lezer/.test(id) ? 'lezer' : /node_modules\/(react|react-dom|scheduler)\//.test(id) ? 'react' : undefined) } },
   },
 })

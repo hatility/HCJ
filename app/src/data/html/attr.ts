@@ -19,7 +19,7 @@ export default [
 </p>`,
     css: `#jeju { color: #3451c6; }`,
     attrs: [['이름', '빈칸 없이, 문서에서 하나만 쓰는 이름', 'jeju']],
-    see: ['attr-class', 'attr-href', 'attr-for', 'css:sel-id', 'css:target', 'js:get-element-by-id'],
+    see: ['attr-class', 'attr-href', 'attr-for', 'css:sel-id', 'css:target', 'js:get-element-by-id', 'vs-id-class'],
     kw: '아이디 고유 이름 식별자 앵커 책갈피 해시',
     mdn: 'Web/HTML/Global_attributes/id',
   },
@@ -115,7 +115,7 @@ export default [
   <li hidden>충전기</li>
 </ul>`,
     attrs: [['hidden', '값 없이 이름만 적어요. 있으면 숨겨요'], ['until-found', '숨기되, 찾기나 #id 링크로 찾아가면 열려요']],
-    see: ['attr-inert', 'details', 'css:display', 'css:visibility', 'js:element-hidden', 'idea-a11y'],
+    see: ['attr-inert', 'details', 'css:display', 'css:visibility', 'js:element-hidden', 'idea-a11y', 'vs-hidden'],
     kw: '숨기기 감추기 안 보이게 display none 보이기 토글 until-found',
     mdn: 'Web/HTML/Global_attributes/hidden',
   },
@@ -123,7 +123,7 @@ export default [
     id: 'attr-tabindex', name: 'tabindex', ko: '키보드 초점 차례', cat: 'attr', lv: 2, kind: 'attr',
     easy: '어느 태그에나 붙여서 Tab 키로 초점이 들를지, 몇 번째로 들를지 정해요. 초점은 키보드로 지금 고른 자리예요.',
     pro: '0 은 원래 초점을 받지 않는 요소도 문서 차례대로 Tab 키가 들르게 해요. -1 은 Tab 키로는 가지 않지만 JS 의 focus() 나 마우스로는 초점을 받아요. 대화 상자나 오류 안내로 초점을 옮길 때 써요. 1 이상의 양수는 그 숫자 차례로 먼저 들르고 나머지는 그 뒤에 들러서 차례가 꼬여요. 그래서 양수는 쓰지 않아요.',
-    tips: ['양수(1, 2, 3)는 쓰지 않아요. 페이지 전체의 Tab 차례가 꼬여요.', 'div 에 tabindex="0" 을 붙여도 단추가 되지는 않아요. Enter 와 Space 로 눌리게 하려면 button 을 써요.', 'button, input, href 가 있는 a 는 원래 초점을 받아요. tabindex 를 따로 적지 않아도 돼요.'],
+    tips: ['양수(1, 2, 3)는 쓰지 않아요. 페이지 전체의 Tab 차례가 꼬여요.', 'div 에 tabindex="0" 을 붙여도 단추가 되지는 않아요. Enter 와 Space 로 눌리게 하려면 button 을 써요.', 'button, input, href 가 있는 a 는 tabindex 없이도 초점을 받아요. 다만 맥 사파리는 처음 설정에서 Tab 키가 단추와 링크를 건너뛰니 Option 키와 함께 눌러 확인해요.'],
     code: `<p>Tab 키를 눌러 보세요.</p>
 <button type="button">단추는 원래 초점을 받아요</button>
 <div tabindex="0">tabindex="0" 이라서 Tab 키가 들러요</div>
@@ -211,7 +211,7 @@ export default [
     id: 'attr-role', name: 'role', ko: '요소의 역할', cat: 'attr', lv: 3, kind: 'attr',
     easy: '어느 태그에나 붙여서 그 요소가 무슨 일을 하는지 화면 낭독기에 알려요. 생김새와 동작은 바뀌지 않아요.',
     pro: 'button, nav, ul 같은 태그는 저마다 역할을 이미 가지고 있고, role 은 그 역할을 덮어써요. 그래서 nav 에 role="navigation" 처럼 같은 역할을 다시 적는 것은 쓸모없어요. 다른 역할로 덮으면 원래의 뜻을 잃어요. role="button" 을 단 div 는 낭독기에만 단추로 들리고 키보드로는 눌리지 않아요. 초점과 Enter, Space 키를 JS 로 맞춰야 해요. 그러니 먼저 알맞은 태그를 써요.',
-    tips: ['nav 에 role="navigation", button 에 role="button" 처럼 이미 가진 역할을 다시 적지 않아요.', 'role="none" 은 태그의 뜻을 지워요. 꾸밈으로만 쓴 표처럼 드문 곳에만 써요.', '탭처럼 알맞은 태그가 없는 부품에는 tablist, tab, tabpanel 같은 역할을 붙여요.'],
+    tips: ['role="button" 을 붙인 div 는 Tab 키가 들르지 않아요. 맥 사파리는 처음 설정에서 진짜 단추도 건너뛰니 Option 키와 함께 눌러 견줘요.', 'role="none" 은 태그의 뜻을 지워요. 꾸밈으로만 쓴 표처럼 드문 곳에만 써요.', '탭처럼 알맞은 태그가 없는 부품에는 tablist, tab, tabpanel 같은 역할을 붙여요.'],
     code: `<p>Tab 키를 눌러 보세요. role 만 붙인 div 에는 초점이 가지 않아요.</p>
 <button type="button">진짜 단추</button>
 <div role="button">role 만 붙인 div</div>
@@ -224,7 +224,7 @@ export default [
   background: #efefef;
 }`,
     attrs: [['button', '단추'], ['tab · tablist · tabpanel', '탭 부품의 탭, 탭 줄, 탭 내용'], ['dialog', '대화 상자'], ['alert', '바로 읽어 주는 급한 알림'], ['status', '하던 말을 마치고 읽어 주는 알림'], ['none', '태그의 뜻을 지워요 (presentation 과 같아요)']],
-    see: ['attr-aria', 'idea-a11y', 'idea-semantic', 'button', 'nav', 'dialog'],
+    see: ['attr-aria', 'idea-a11y', 'idea-semantic', 'button', 'nav', 'dialog', 'role-button'],
     kw: '롤 역할 접근성 ARIA 랜드마크 스크린 리더 시맨틱',
     mdn: 'Web/Accessibility/ARIA/Roles',
   },
@@ -241,7 +241,7 @@ export default [
   border: 1px dashed #3451c6;
 }`,
     attrs: [['true', '고쳐 쓸 수 있어요. 값 없이 적어도 같아요'], ['false', '고칠 수 없어요. 고칠 수 있는 곳 안에서 일부를 막을 때 써요'], ['plaintext-only', '꾸밈 없이 글자만 고쳐요']],
-    see: ['textarea', 'attr-spellcheck', 'attr-enterkeyhint', 'js:inner-html', 'js:event-input', 'css:read-only'],
+    see: ['textarea', 'attr-spellcheck', 'attr-enterkeyhint', 'js:inner-html', 'js:event-input', 'css:read-only', 'js:design-mode', 'role-textbox'],
     kw: '편집 가능 에디터 편집기 위지윅 WYSIWYG 수정 가능 글 수정',
     mdn: 'Web/HTML/Global_attributes/contenteditable',
   },
@@ -286,7 +286,7 @@ export default [
 </fieldset>`,
     css: `[inert] { opacity: 0.5; }`,
     attrs: [['inert', '값 없이 이름만 적어요. 있으면 잠기고 지우면 풀려요']],
-    see: ['attr-hidden', 'attr-disabled', 'dialog', 'attr-tabindex', 'idea-a11y', 'css:pointer-events'],
+    see: ['attr-hidden', 'attr-disabled', 'dialog', 'attr-tabindex', 'idea-a11y', 'css:pointer-events', 'css:interactivity'],
     kw: '비활성 잠그기 클릭 막기 포커스 막기 모달 배경 막기 상호 작용 막기',
     since: 2023,
     mdn: 'Web/HTML/Global_attributes/inert',
@@ -310,7 +310,7 @@ export default [
   border-radius: 8px;
 }`,
     attrs: [['auto', '바깥을 누르거나 Esc 를 누르면 닫혀요. 값 없이 적어도 같아요'], ['manual', '닫는 단추나 JS 로만 닫혀요'], ['popovertarget', '단추에 적는 속성. 열고 닫을 팝오버의 id', 'tip'], ['popovertargetaction', '단추가 할 일', 'toggle · show · hide']],
-    see: ['dialog', 'button', 'attr-autofocus', 'details', 'css:popover-open', 'css:backdrop', 'css:idea-tooltip', 'js:event-beforetoggle'],
+    see: ['dialog', 'button', 'vs-dialog-popover', 'details', 'css:popover-open', 'css:backdrop', 'css:idea-tooltip', 'js:event-beforetoggle'],
     kw: '팝오버 팝업 툴팁 드롭다운 메뉴 레이어 띄우기 top layer',
     since: 2024,
     mdn: 'Web/HTML/Global_attributes/popover',

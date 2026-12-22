@@ -1,0 +1,22 @@
+{
+"": "1ift06q",
+"node-type": {"rows":[["document.body.nodeType","1"],["document.body.nodeName","'BODY'"],["document.createTextNode('비').nodeType","3"]]},
+"insert-adjacent-element": {"as":"pack","of":["<li>우산</li>"],"do":"pack.insertAdjacentElement('beforeend', item)","to":["<li>우산</li>","<li>충전기</li>"],"self":1},
+"dom-parser": {"do":"parser.parseFromString(html, 'text/html')"},
+"tree-walker": {"do":"document.createTreeWalker(note, show, keep)"},
+"adopted-style-sheets": {"do":"document.adoptedStyleSheets = […]"},
+"css-supports": {"do":"CSS.supports('display', 'grid')","to":"true"},
+"css-register-property": {"do":"CSS.registerProperty({ … })"},
+"style-sheets": {"do":"sheet.insertRule(rule, sheet.cssRules.length)","to":"2"},
+"highlight-api": {"do":"CSS.highlights.set('found', new Highlight(...ranges))"},
+"input-selection": {"do":"memo.setSelectionRange(0, 2)"},
+"form-request-submit": {"do":"form.requestSubmit(draft)"},
+"constraint-validation": {"do":"mail.checkValidity()","to":"false"},
+"element-internals": {"do":"this.attachInternals()"},
+"offset-props": {"as":"pin","of":["<span id=\"pin\"></span>"],"do":"pin.offsetParent","to":"<div id=\"map\">…</div>"},
+"active-element": {"do":"document.activeElement","to":"<input id=\"city\">"},
+"design-mode": {"do":"document.designMode","to":"'off'"},
+"document-collections": {"do":"document.forms.length","to":"1"},
+"current-script": {"do":"document.currentScript"},
+"document-write": {"do":"document.write('<p id=\"w\">wri…')"}
+}

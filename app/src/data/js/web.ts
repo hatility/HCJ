@@ -21,12 +21,12 @@ function show() {
 }
 show();
 window.addEventListener('resize', show);`,
-    see: ['document', 'location', 'navigator', 'event-resize', 'scope', 'var'],
+    see: ['document', 'location', 'navigator', 'event-resize', 'scope', 'var', 'global-this'],
     kw: '윈도우 전역 객체 globalThis 창 크기 innerWidth innerHeight scrollY',
     mdn: 'Web/API/Window',
   },
   {
-    id: 'location', name: 'location', ko: '지금 페이지의 주소', cat: 'web', lv: 2, kind: 'api',
+    id: 'location', name: 'location', ko: '지금 페이지의 주소', cat: 'web', lv: 2, kind: 'api', tok: ['location', 'reload'],
     easy: '지금 열린 페이지의 주소를 알려 줘요. 주소를 조각조각 읽을 수 있고, 새 주소를 넣으면 그 페이지로 옮겨 가요.',
     pro: 'href 는 주소 전체이고 protocol, host, pathname, search, hash 로 조각을 읽어요. href 에 새 주소를 넣거나 assign() 을 부르면 옮겨 가면서 방문 기록이 남아요. replace() 는 기록을 남기지 않아서 뒤로 가기로 돌아오지 못해요. hash 만 바꾸면 페이지를 다시 불러오지 않고 hashchange 이벤트가 일어나요. reload() 는 지금 페이지를 다시 불러요.',
     tips: ['물음표 뒤의 값은 search 를 직접 자르지 말고 URLSearchParams 로 읽어요.', '로그인을 마치고 돌려보낼 때처럼 뒤로 가기로 돌아오면 안 되는 이동은 replace() 를 써요.', "사용자가 준 주소를 href 에 그대로 넣지 않아요. 'javascript:' 로 시작하면 코드가 돌아가요."],
@@ -41,11 +41,11 @@ console.log('# 뒤:', location.hash || '없음');
 // 아래 줄은 다른 페이지로 옮겨 가요. 이 창에서는 돌리지 않으려고 막아 두었어요
 // location.assign('/trips/jeju');`,
     see: ['url', 'url-search-params', 'history', 'window', 'html:a', 'html:attr-href'],
-    kw: '새로고침 페이지이동 주소 URL 이동 페이지 이동 리다이렉트 href 쿼리 해시 로케이션',
+    kw: '새로고침 페이지이동 주소 URL 이동 페이지 이동 리다이렉트 href 쿼리 해시 로케이션 reload replace assign pathname',
     mdn: 'Web/API/Window/location',
   },
   {
-    id: 'history', name: 'history', ko: '방문 기록 다루기', cat: 'web', lv: 3, kind: 'api', tok: ['history', 'pushState'],
+    id: 'history', name: 'history', ko: '방문 기록 다루기', cat: 'web', lv: 3, kind: 'api', tok: ['history', 'pushState', 'replaceState'],
     easy: '뒤로 가기와 앞으로 가기에 쓰는 방문 기록을 다뤄요. 페이지를 새로 불러오지 않고 주소만 바꿀 수도 있어요.',
     pro: "back(), forward(), go(n) 은 방문 기록을 따라 옮겨 가요. pushState(state, '', url) 은 페이지를 다시 불러오지 않고 기록을 하나 더하면서 주소를 바꿔요. replaceState 는 기록을 더하지 않고 지금 기록을 바꿔요. 주소는 같은 출처 안에서만 바꿀 수 있어요. 뒤로 가기나 앞으로 가기를 하면 popstate 이벤트가 일어나고 event.state 에 넣어 둔 값이 와요. pushState 를 부를 때는 popstate 가 일어나지 않아요.",
     tips: ['pushState 로 바꾼 주소에서 새로 고침하면 서버가 그 주소에도 페이지를 줘야 해요. 아니면 404 가 나요.', 'state 에는 structuredClone 으로 복제되는 값만 넣어요. 함수나 요소를 넣으면 DataCloneError 가 나요.', '페이지를 처음 열 때는 popstate 가 일어나지 않아요. 첫 화면은 location 을 읽어 직접 그려요.'],
@@ -78,14 +78,14 @@ window.addEventListener('popstate', (event) => {
   console.log('popstate', event.state);
 });
 show();`,
-    see: ['location', 'url', 'url-search-params', 'structured-clone', 'event-load', 'navigation-api'],
-    kw: '히스토리 방문 기록 뒤로 가기 앞으로 가기 replaceState popstate 라우터 SPA 주소 바꾸기 뒤로가기',
+    see: ['location', 'url', 'url-search-params', 'structured-clone', 'event-load', 'navigation-api', 'idea-spa'],
+    kw: '히스토리 방문 기록 뒤로 가기 앞으로 가기 replaceState popstate 라우터 SPA 주소 바꾸기 뒤로가기 back forward go',
     mdn: 'Web/API/History_API',
   },
   {
-    id: 'navigator', name: 'navigator', ko: '브라우저와 기기 정보', cat: 'web', lv: 2, kind: 'api',
+    id: 'navigator', name: 'navigator', ko: '브라우저와 기기 정보', cat: 'web', lv: 2, kind: 'api', tok: ['navigator', 'userAgent', 'hardwareConcurrency', 'deviceMemory', 'maxTouchPoints', 'cookieEnabled'],
     easy: '지금 쓰는 브라우저와 기기에 대해 알려 줘요. 사용자가 고른 언어, 인터넷에 붙어 있는지 같은 것을 읽을 수 있어요.',
-    pro: 'language 는 사용자가 가장 먼저 고른 언어 태그(ko-KR 등)이고, languages 는 고른 차례대로 담은 배열이에요. onLine 이 false 면 네트워크가 끊긴 것이지만, true 라고 인터넷이 꼭 되는 것은 아니에요. clipboard, geolocation, serviceWorker 같은 기능도 navigator 아래에 있어요. userAgent 문자열은 브라우저가 줄이거나 꾸며 내기도 해서 기능을 가리는 데 믿을 수 없어요.',
+    pro: 'language 는 사용자가 가장 먼저 고른 언어 태그(ko-KR 등)이고, languages 는 고른 차례대로 담은 배열이에요. onLine 이 false 면 네트워크가 끊긴 것이지만, true 라고 인터넷이 꼭 되는 것은 아니에요. clipboard, geolocation, serviceWorker 같은 기능도 navigator 아래에 있어요. 휴대폰을 떨게 하는 vibrate() 는 안드로이드의 크롬 계열에서만 돼요. userAgent 문자열은 브라우저가 줄이거나 꾸며 내기도 해서 기능을 가리는 데 믿을 수 없어요.',
     tips: ["기능이 있는지는 userAgent 로 짐작하지 말고 'geolocation' in navigator 처럼 직접 확인해요.", '연결이 바뀌면 window 에서 online 과 offline 이벤트가 일어나요.', 'language 로 첫 화면의 언어를 고르더라도 사용자가 바꿀 수 있게 해 둬요.'],
     html: '<ul id="info"></ul>',
     code: `const info = document.querySelector('#info');
@@ -104,12 +104,12 @@ for (const [name, value] of rows) {
 console.log(navigator.language, navigator.onLine);
 window.addEventListener('offline', () => console.log('연결이 끊겼어요'));
 window.addEventListener('online', () => console.log('다시 연결됐어요'));`,
-    see: ['window', 'clipboard', 'geolocation', 'match-media', 'intl-date-time-format', 'navigator-language'],
-    kw: '내비게이터 브라우저 정보 언어 userAgent 유저 에이전트 온라인 오프라인 기기',
+    see: ['window', 'clipboard', 'geolocation', 'match-media', 'intl-date-time-format', 'navigator-language', 'event-online'],
+    kw: '내비게이터 브라우저 정보 언어 userAgent 유저 에이전트 온라인 오프라인 기기 휴대폰 진동 vibrate connection platform',
     mdn: 'Web/API/Navigator',
   },
   {
-    id: 'local-storage', name: 'localStorage', ko: '브라우저에 남겨 두기', cat: 'web', lv: 2, kind: 'api',
+    id: 'local-storage', name: 'localStorage', ko: '브라우저에 남겨 두기', cat: 'web', lv: 2, kind: 'api', tok: ['localStorage', 'getItem', 'setItem', 'removeItem'],
     easy: '브라우저에 글자를 저장해 둬요. 창을 닫았다 열어도 남아 있어요.',
     pro: '출처(주소의 앞부분)마다 따로 있는 저장소로, 문자열만 담을 수 있고 5MB 쯤까지 들어가요. 읽고 쓰는 동안 다른 코드가 멈추는 동기 방식이에요. 객체는 JSON.stringify 로 바꿔 넣고 JSON.parse 로 꺼내요.',
     tips: ['숫자를 넣어도 꺼내면 문자열이에요.', '비밀번호나 토큰처럼 지켜야 하는 것은 넣지 않아요. 페이지의 모든 스크립트가 읽을 수 있어요.', '사생활 보호 모드이거나 저장 공간이 꽉 차면 오류가 날 수 있어요.'],
@@ -122,7 +122,7 @@ console.log(count + '번째 실행이에요');
 localStorage.setItem('user', JSON.stringify({ name: '봄' }));
 const user = JSON.parse(localStorage.getItem('user'));
 console.log(user.name);`,
-    see: ['session-storage', 'json-stringify', 'json-parse', 'cookie'],
+    see: ['session-storage', 'json-stringify', 'json-parse', 'cookie', 'msg-quota'],
     kw: '저장 로컬스토리지 기억 유지 웹 스토리지 데이터저장',
     mdn: 'Web/API/Window/localStorage',
   },
@@ -166,7 +166,7 @@ console.log(decodeURIComponent(cookies.memo));
 
 document.cookie = 'memo=; max-age=0';
 console.log(document.cookie);`,
-    see: ['local-storage', 'session-storage', 'encode-uri-component', 'fetch-options', 'document'],
+    see: ['local-storage', 'session-storage', 'encode-uri-component', 'fetch-options', 'document', 'idea-cookie-session', 'cookie-store'],
     kw: '쿠키 저장 세션 로그인 HttpOnly 만료 max-age expires SameSite',
     mdn: 'Web/API/Document/cookie',
   },
@@ -192,7 +192,7 @@ console.log(photo.href);
 console.log(URL.canParse('/trips'));
 console.log(URL.canParse('/trips', 'https://example.com'));`,
     see: ['url-search-params', 'location', 'encode-uri-component', 'fetch', 'html:attr-href', 'url-can-parse', 'url-pattern'],
-    kw: '주소 파싱 쿼리 경로 도메인 호스트 상대 주소 절대 주소 URL 객체',
+    kw: '주소 파싱 쿼리 경로 도메인 호스트 상대 주소 절대 주소 URL 객체 hostname pathname origin',
     mdn: 'Web/API/URL',
   },
   {
@@ -268,11 +268,11 @@ console.log(name);`,
     mdn: 'Web/API/Window/alert',
   },
   {
-    id: 'intersection-observer', name: 'IntersectionObserver', ko: '보이는지 지켜보기', cat: 'web', lv: 3, kind: 'class',
+    id: 'intersection-observer', name: 'IntersectionObserver', ko: '보이는지 지켜보기', cat: 'web', lv: 3, kind: 'class', tok: ['IntersectionObserver', 'isIntersecting', 'rootMargin', 'intersectionRatio'],
     easy: '요소가 화면에 들어오거나 나갈 때 알려 줘요. 스크롤하다 닿은 그림을 그때 불러오거나, 글을 서서히 보여 줄 때 써요.',
     pro: 'observe(el) 로 지켜볼 요소를 더해요. 보이는 정도가 threshold 를 넘나들 때마다 콜백이 IntersectionObserverEntry 배열을 받아요. isIntersecting 은 threshold 의 가장 작은 값만큼 겹쳤는지를 알려 줘요. 안 주면 조금만 겹쳐도 true 예요. intersectionRatio 는 얼마나 보이는지(0~1)예요. root 를 안 주면 브라우저 화면(뷰포트)을 기준으로 보고, rootMargin 으로 그 테두리를 넓히거나 좁혀요. 스크롤 이벤트에서 위치를 계속 재는 것보다 가벼워요.',
     tips: ['처음 observe 할 때도 콜백이 불려요. 안 보이는 요소는 isIntersecting 이 false 로 와요.', '그림을 늦게 불러오기만 할 거면 img 에 loading="lazy" 를 주는 것으로 충분해요.', '한 번만 알면 되는 요소는 unobserve 로 그만 지켜봐요.'],
-    sig: 'new IntersectionObserver(callback, options)', params: [['callback(entries, observer)', '보이는 정도가 바뀌면 불리는 함수'], ['options', '{ root, rootMargin, threshold } 설정. 안 줘도 돼요']], ret: 'IntersectionObserver 객체',
+    sig: 'new IntersectionObserver(callback, options)', params: [['callback(entries, observer)', '보이는 정도가 바뀌면 불리는 함수'], ['options', '{ root, rootMargin, threshold } 설정. 안 줘도 돼요']], ret: '지켜보는 객체. observe(el) 로 시작해요',
     html: `<div id="box">
   <p class="card">서울 맑음</p>
   <p class="card">부산 흐림</p>
@@ -306,8 +306,8 @@ const observer = new IntersectionObserver((entries) => {
 for (const card of document.querySelectorAll('.card')) {
   observer.observe(card);
 }`,
-    see: ['get-bounding-client-rect', 'event-scroll', 'mutation-observer', 'resize-observer', 'class-list', 'html:attr-loading'],
-    kw: '인터섹션 옵저버 스크롤 감지 화면 진입 지연 로딩 lazy load 무한 스크롤 보이면',
+    see: ['get-bounding-client-rect', 'event-scroll', 'mutation-observer', 'resize-observer', 'class-list', 'html:attr-loading', 'make-back-to-top'],
+    kw: '인터섹션 옵저버 스크롤 감지 화면 진입 지연 로딩 lazy load 무한 스크롤 보이면 observe unobserve disconnect 스크롤내리면나타나기 스크롤하면나타나기',
     mdn: 'Web/API/IntersectionObserver',
   },
   {
@@ -340,7 +340,7 @@ document.querySelector('#add').addEventListener('click', add);
 add();
 add();`,
     see: ['append', 'create-element', 'intersection-observer', 'resize-observer', 'microtask'],
-    kw: '뮤테이션 옵저버 DOM 변화 감지 바뀜 감지 자식 추가 속성 변경',
+    kw: '뮤테이션 옵저버 DOM 변화 감지 바뀜 감지 자식 추가 속성 변경 observe disconnect takeRecords',
     mdn: 'Web/API/MutationObserver',
   },
   {
@@ -378,7 +378,7 @@ setTimeout(() => {
   box.style.width = '240px';
 }, 1000);`,
     see: ['event-resize', 'get-bounding-client-rect', 'intersection-observer', 'mutation-observer', 'css:resize', 'css:at-container'],
-    kw: '리사이즈 옵저버 크기 변화 감지 요소 크기 너비 높이 반응형',
+    kw: '리사이즈 옵저버 크기 변화 감지 요소 크기 너비 높이 반응형 observe unobserve disconnect',
     mdn: 'Web/API/ResizeObserver',
   },
   {
@@ -429,12 +429,12 @@ document.querySelector('#copy').addEventListener('click', async () => {
     console.log('이 창에서는 막혀 있어요:', e.name);
   }
 });`,
-    see: ['navigator', 'event-clipboard', 'async-function', 'try-catch', 'event-click', 'clipboard-item'],
+    see: ['navigator', 'event-clipboard', 'async-function', 'try-catch', 'event-click', 'clipboard-item', 'web-share', 'make-copy-button'],
     kw: '클립보드 복사 붙여넣기 copy paste 복사 단추 writeText readText',
     mdn: 'Web/API/Clipboard_API',
   },
   {
-    id: 'geolocation', name: 'navigator.geolocation', ko: '지금 위치 알아내기', cat: 'web', lv: 3, kind: 'api', manual: true, tok: ['geolocation', 'getCurrentPosition'],
+    id: 'geolocation', name: 'navigator.geolocation', ko: '지금 위치 알아내기', cat: 'web', lv: 3, kind: 'api', manual: true, tok: ['geolocation', 'getCurrentPosition', 'watchPosition', 'clearWatch'],
     easy: '사용자의 허락을 받아 지금 있는 곳의 위도와 경도를 알아내요. 가까운 곳의 날씨나 지도를 보여 줄 때 써요.',
     pro: 'getCurrentPosition(success, error, options) 은 위치를 한 번 알아내요. watchPosition 은 움직일 때마다 알려 주고, clearWatch 로 멈춰요. 성공하면 position.coords 에 latitude, longitude, accuracy(미터)가 담겨요. 사용자가 거절하거나, 위치를 못 찾거나, 시간이 넘으면 error 콜백이 code 1, 2, 3 을 받아요. https 나 localhost 같은 보안 맥락에서만 돼요. iframe 안에서는 바깥 페이지가 allow="geolocation" 을 줘야 해요.',
     tips: ['페이지를 열자마자 묻지 말고, 사용자가 위치 단추를 눌렀을 때 물어요.', '거절당해도 쓸 수 있게 도시를 직접 고르는 길을 함께 둬요.', '{ enableHighAccuracy: true } 는 더 정확하지만 느리고 배터리를 더 써요.'],
@@ -485,7 +485,7 @@ document.querySelector('#where').addEventListener('click', () => {
 
 const dice = crypto.getRandomValues(new Uint8Array(3));
 console.log(dice);`,
-    see: ['get-random-values', 'math-random', 'map', 'local-storage', 'array-find'],
+    see: ['get-random-values', 'math-random', 'map', 'local-storage', 'array-find', 'make-random-id'],
     kw: 'UUID 고유 아이디 id 만들기 랜덤 난수 식별자 유니크 키 getRandomValues',
     since: 2022,
     mdn: 'Web/API/Crypto/randomUUID',
@@ -566,15 +566,15 @@ document.querySelector('#pick').addEventListener('change', async (event) => {
   console.log(file.name, file.size + '바이트', file.type);
   document.querySelector('#out').textContent = (await file.text()).slice(0, 60);
 });`,
-    see: ['fetch', 'form-data', 'atob-btoa', 'web-worker', 'html:input-file', 'html:attr-download', 'blob-read'],
+    see: ['fetch', 'form-data', 'atob-btoa', 'web-worker', 'html:input-file', 'html:attr-download', 'blob-read', 'make-file-size'],
     kw: '블롭 파일 바이너리 내려받기 다운로드 createObjectURL 파일 만들기 파일 읽기 FileReader',
     mdn: 'Web/API/Blob',
   },
   {
-    id: 'canvas-2d', name: 'canvas 2D', ko: '캔버스에 그리기', cat: 'web', lv: 3, kind: 'api', tok: ['getContext', 'fillRect'],
+    id: 'canvas-2d', name: 'canvas 2D', ko: '캔버스에 그리기', cat: 'web', lv: 3, kind: 'api', tok: ['getContext'],
     easy: 'canvas 요소에 JS 로 네모, 선, 글자를 그려요. 그래프나 간단한 놀이 화면을 만들 때 써요.',
     pro: "canvas.getContext('2d') 로 받은 CanvasRenderingContext2D 에 그려요. fillStyle 로 색을 정하고 fillRect, beginPath, arc, fill, fillText 같은 메서드로 그려요. 좌표는 왼쪽 위가 0, 0 이고 y 는 아래로 커져요. 그린 것은 요소가 아니라 픽셀이라서 나중에 따로 고치거나 무엇을 눌렀는지 알 수 없어요. width 와 height 속성이 그림판의 픽셀 수이고, CSS 크기가 이와 다르면 늘어나서 흐려져요.",
-    tips: ['화면 읽기 프로그램은 그림 속 글자를 읽지 못해요. 같은 내용을 글이나 aria-label 로 함께 둬요.', 'CSS 로만 크기를 키우면 흐려져요. width 와 height 속성으로 픽셀 수를 맞춰요.', '움직이는 그림은 requestAnimationFrame 안에서 clearRect 로 지우고 다시 그려요.'],
+    tips: ['화면 낭독기는 그림 속 글자를 읽지 못해요. 같은 내용을 글이나 aria-label 로 함께 둬요.', 'CSS 로만 크기를 키우면 흐려져요. width 와 height 속성으로 픽셀 수를 맞춰요.', '움직이는 그림은 requestAnimationFrame 안에서 clearRect 로 지우고 다시 그려요.'],
     html: `<canvas id="chart" width="300" height="160" role="img">
   도시별 기온 막대그래프
 </canvas>`,
@@ -598,8 +598,8 @@ const label = temps.map(([city, temp]) => \`\${city} \${temp}도\`).join(', ');
 canvas.setAttribute('aria-label', label);
 console.log(canvas.getAttribute('aria-label'));
 console.log(ctx.getImageData(30, 90, 1, 1).data);`,
-    see: ['html:canvas', 'path2d', 'canvas-image-data', 'canvas-to-blob', 'offscreen-canvas', 'request-animation-frame', 'html:svg', 'html:idea-a11y'],
-    kw: '캔버스 그리기 그래픽 2D 차트 그래프 게임 픽셀 도형 getContext',
+    see: ['html:canvas', 'canvas-rect', 'canvas-path', 'canvas-arc', 'canvas-text', 'canvas-draw-image', 'canvas-loop', 'html:vs-svg-canvas'],
+    kw: '캔버스 그리기 그래픽 2D 차트 그래프 게임 픽셀 도형 getContext save restore',
     mdn: 'Web/API/CanvasRenderingContext2D',
   },
   {
@@ -621,7 +621,7 @@ console.log('걸린 시간:', (end - start).toFixed(2) + 'ms');
 console.log(end >= start);
 
 console.log(performance.now(), Date.now());`,
-    see: ['date-now', 'console-time', 'request-animation-frame', 'set-timeout', 'performance-mark', 'temporal-now'],
+    see: ['date-now', 'console-time', 'request-animation-frame', 'set-timeout', 'performance-mark', 'temporal-now', 'make-reaction'],
     kw: '시간 측정 성능 벤치마크 걸린 시간 타이머 밀리초 퍼포먼스 정밀 시간',
     mdn: 'Web/API/Performance/now',
   },
@@ -663,7 +663,7 @@ document.addEventListener('fullscreenchange', () => {
   toggle.textContent = on ? '돌아가기' : '전체 화면';
   console.log('전체 화면:', on);
 });`,
-    see: ['css:fullscreen', 'css:backdrop', 'event-click', 'html:video', 'dialog-show-modal'],
+    see: ['css:fullscreen', 'css:backdrop', 'event-click', 'html:video', 'dialog-show-modal', 'wake-lock'],
     kw: '전체 화면 풀스크린 크게 보기 fullscreenElement exitFullscreen fullscreenchange 전체화면',
     mdn: 'Web/API/Fullscreen_API',
   },
@@ -696,7 +696,7 @@ document.querySelector('#start').addEventListener('click', () => {
   out.textContent = '워커가 계산하는 중이에요. 그동안 이 글을 골라 보세요.';
   worker.postMessage(100000000);
 });`,
-    see: ['blob-file', 'event-loop', 'structured-clone', 'performance-now', 'websocket', 'message-channel', 'shared-array-buffer', 'array-buffer'],
+    see: ['blob-file', 'event-loop', 'structured-clone', 'shared-worker', 'websocket', 'message-channel', 'shared-array-buffer', 'array-buffer'],
     kw: '웹 워커 스레드 백그라운드 병렬 무거운 계산 멀티 스레드 postMessage onmessage',
     mdn: 'Web/API/Web_Workers_API',
   },
@@ -722,7 +722,7 @@ socket.addEventListener('message', (event) => {
 socket.addEventListener('close', (event) => {
   console.log('연결이 끊겼어요', event.code);
 });`,
-    see: ['fetch', 'web-worker', 'json-stringify', 'json-parse', 'event-object', 'event-source'],
+    see: ['fetch', 'web-worker', 'json-stringify', 'json-parse', 'event-object', 'event-source', 'webrtc'],
     kw: '웹소켓 실시간 채팅 소켓 양방향 통신 ws wss 푸시 소켓연결',
     mdn: 'Web/API/WebSocket',
   },

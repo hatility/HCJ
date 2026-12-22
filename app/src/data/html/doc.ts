@@ -5,7 +5,7 @@ export default [
   {
     id: 'doctype', name: '<!doctype html>', ko: '문서형 선언', cat: 'doc', lv: 1, kind: 'idea',
     easy: '이 파일이 요즘 HTML 문서라고 브라우저에 알리는 첫 줄이에요. 모든 HTML 파일의 맨 위에 한 번 적어요.',
-    pro: '태그가 아니라 문서의 종류를 밝히는 선언이에요. 없으면 브라우저가 옛 페이지를 흉내 내는 쿼크 모드로 그려서 퍼센트 높이, 표 안의 글자 크기 같은 계산이 표준과 달라져요. 대소문자는 가리지 않아요. HTML 4 와 XHTML 시절의 긴 선언 대신 이 한 줄이면 돼요. 표준 모드인지는 document.compatMode 가 CSS1Compat 인지로 알 수 있어요.',
+    pro: '태그가 아니라 문서의 종류를 밝히는 선언이에요. 없으면 브라우저가 옛 페이지를 흉내 내는 쿼크 모드로 그려서 퍼센트 높이, 표 안의 글자 크기 같은 계산이 표준과 달라져요. 대소문자는 가리지 않아요. HTML 4 와 XHTML 시절의 긴 선언 대신 이 한 줄이면 돼요. 쿼크 모드인지는 document.compatMode 가 BackCompat 인지로 알 수 있어요.',
     tips: ['맨 첫 줄에 둬요. 앞에 올 수 있는 것은 빈 줄과 주석뿐이에요.', '빠져도 화면은 나오지만 CSS 가 뜻밖에 다르게 보일 수 있어요.'],
     code: `<!doctype html>
 <html lang="ko">
@@ -18,7 +18,7 @@ export default [
     <p>다녀온 도시와 그날의 날씨를 적어요.</p>
   </body>
 </html>`,
-    see: ['html', 'head', 'body', 'idea-head-body', 'js:document', 'idea-quirks-mode'],
+    see: ['html', 'head', 'body', 'idea-head-body', 'js:document', 'idea-quirks-mode', 'meta-x-ua-compatible'],
     kw: '독타입 DOCTYPE 문서 형식 html5 표준 모드 쿼크 모드 quirks',
     mdn: 'Glossary/Doctype',
   },
@@ -67,7 +67,7 @@ export default [
   <title>제주 여행 - 나의 여행 기록</title>
 </head>`,
     parent: ['head'],
-    see: ['head', 'h1', 'meta', 'js:document'],
+    see: ['head', 'h1', 'meta', 'js:document', 'js:document-title'],
     kw: '타이틀 탭 이름 페이지 이름 문서 제목 검색결과제목',
   },
   {
@@ -80,7 +80,7 @@ export default [
 <meta name="description" content="다섯 도시의 오늘 날씨를 알려 줘요">`,
     attrs: [['charset', '글자를 적는 방식', 'utf-8'], ['name', '정보의 종류', 'viewport · description · theme-color'], ['content', '정보의 내용'], ['property', '공유 미리보기 정보', 'og:title · og:image']],
     parent: ['head'],
-    see: ['head', 'title', 'link', 'idea-theme-color'],
+    see: ['head', 'title', 'link', 'idea-theme-color', 'meta-generator'],
     kw: '메타 뷰포트 인코딩 한글 깨짐 오픈그래프',
   },
   {
@@ -95,7 +95,7 @@ export default [
 </head>`,
     attrs: [['rel', '무엇을 잇는지', 'stylesheet · icon · preload · preconnect'], ['href', '이을 파일의 주소'], ['media', '이 조건일 때만 써요', 'print · (max-width: 600px)'], ['as', 'preload 로 받을 파일의 종류', 'style · script · font · image'], ['type', '파일의 종류', 'text/css · image/svg+xml'], ['crossorigin', '다른 서버의 파일을 받는 방식', 'anonymous · use-credentials']],
     parent: ['head'],
-    see: ['style', 'head', 'a', 'attr-rel', 'css:at-import', 'idea-manifest'],
+    see: ['style', 'head', 'a', 'attr-rel', 'css:at-import', 'idea-manifest', 'link-stylesheet'],
     kw: '스타일시트 외부 css 연결 css 파일 불러오기 파비콘 favicon 아이콘 프리로드',
   },
   {
@@ -127,8 +127,14 @@ export default [
   <base href="/trips/" target="_blank">
 </head>
 <body>
-  <a href="jeju.html">제주 여행</a>
-  <img src="weather.svg" alt="해와 구름">
+  <p>base 를 기준으로 풀면 두 링크는 여기로 가요.</p>
+  <p><a href="jeju.html">제주 여행</a></p>
+  <p><a href="#top">맨 위로</a></p>
+  <script>
+    for (const link of document.links) {
+      link.after(\`: \${link.href}\`);
+    }
+  </script>
 </body>`,
     attrs: [['href', '짧은 주소의 기준이 될 주소', '/trips/ · https://…'], ['target', '링크가 기본으로 열릴 곳', '_self · _blank']],
     parent: ['head'],
@@ -158,7 +164,7 @@ export default [
 <p>서울</p>
 <!-- <p>부산</p> 사진을 고르는 중이라 잠시 숨겨요 -->
 <p>제주</p>`,
-    see: ['idea-tag', 'doctype', 'css:idea-comment', 'js:comment'],
+    see: ['idea-tag', 'doctype', 'css:idea-comment', 'js:comment', 'old-conditional-comment'],
     kw: '코멘트 comment 메모 숨기기 주석 처리 주석 달기',
   },
   {
@@ -169,13 +175,13 @@ export default [
     code: `<header>
   <h1>나의 여행 기록</h1>
   <nav>
-    <a href="#trips">여행 목록</a>
-    <a href="#weather">오늘의 날씨</a>
+    <a href="/trips">여행 목록</a>
+    <a href="/weather">오늘의 날씨</a>
   </nav>
 </header>`,
     parent: ['body', 'main', 'article', 'section'], child: ['h1', 'nav', 'hgroup', 'search'],
     role: 'banner (article · aside · main · nav · section 밖에 있을 때만)',
-    see: ['footer', 'nav', 'main', 'h1', 'head', 'idea-semantic'],
+    see: ['footer', 'nav', 'main', 'h1', 'head', 'idea-semantic', 'make-travel-blog'],
     kw: '헤더 머리말 상단 로고 머리글 배너 상단 메뉴',
   },
   {
@@ -185,14 +191,14 @@ export default [
     tips: ['푸터의 작은 링크까지 모두 nav 로 감쌀 필요는 없어요.', 'nav 가 둘 이상이면 aria-label 로 이름을 달아요.'],
     code: `<nav aria-label="주 메뉴">
   <ul>
-    <li><a href="#trips">여행 목록</a></li>
-    <li><a href="#weather">오늘의 날씨</a></li>
-    <li><a href="#packing">준비물</a></li>
+    <li><a href="/trips">여행 목록</a></li>
+    <li><a href="/weather">오늘의 날씨</a></li>
+    <li><a href="/packing">준비물</a></li>
   </ul>
 </nav>`,
     attrs: [['aria-label', '메뉴의 이름 (nav 가 여럿일 때)', '주 메뉴 · 쪽 번호']],
     parent: ['header', 'body', 'aside', 'footer'], child: ['ul', 'ol', 'a'], role: 'navigation',
-    see: ['a', 'ul', 'header', 'menu', 'attr-aria', 'css:list-style'],
+    see: ['a', 'ul', 'header', 'menu', 'attr-aria', 'css:list-style', 'make-nav', 'role-navigation'],
     kw: '내비게이션 네비게이션 네비 메뉴바 메뉴 바 gnb 탐색 링크 모음',
   },
   {
@@ -207,7 +213,7 @@ export default [
 </main>
 <footer>© 2026 나의 여행 기록</footer>`,
     parent: ['body', 'div'], child: ['h1', 'section', 'article', 'p'], role: 'main',
-    see: ['header', 'footer', 'section', 'article', 'idea-semantic', 'idea-a11y'],
+    see: ['header', 'footer', 'section', 'article', 'idea-semantic', 'idea-a11y', 'make-404', 'make-shop-page'],
     kw: '메인 본문 콘텐츠 핵심 내용 랜드마크 본문 바로가기 skip link',
   },
   {
@@ -225,7 +231,7 @@ export default [
 </section>`,
     attrs: [['aria-labelledby', '이름이 될 제목의 id', 'today'], ['aria-label', '구역의 이름']],
     parent: ['main', 'article', 'body'], child: ['h1', 'p', 'article', 'div'], role: 'region (이름이 붙었을 때만)',
-    see: ['article', 'div', 'h1', 'main', 'idea-semantic', 'attr-aria'],
+    see: ['article', 'div', 'h1', 'main', 'idea-semantic', 'attr-aria', 'vs-section-div', 'make-travel-blog'],
     kw: '섹션 구역 영역 단원 챕터 묶음',
   },
   {
@@ -241,13 +247,13 @@ export default [
   </footer>
 </article>`,
     parent: ['main', 'section', 'article'], child: ['header', 'h1', 'p', 'footer'], role: 'article',
-    see: ['section', 'aside', 'header', 'footer', 'time', 'idea-semantic'],
+    see: ['section', 'aside', 'header', 'footer', 'time', 'idea-semantic', 'vs-article-section', 'make-card'],
     kw: '아티클 게시글 게시물 포스트 기사 블로그 글 카드 댓글',
   },
   {
     id: 'aside', name: '<aside>', ko: '곁들인 내용', cat: 'section', lv: 2, kind: 'el', box: 'block',
     easy: '본문과 관계있지만 빼도 흐름이 끊기지 않는 곁가지 내용이에요. 관련 글 목록, 알아 두기 상자, 광고 같은 것을 넣어요.',
-    pro: '본문 바깥에 두면 사이드바처럼 페이지 전체에 곁들인 내용이 되고, article 안에 두면 그 글에만 딸린 덧붙임이 돼요. body 나 main 에 바로 딸린 aside 는 화면 낭독기에서 보조 랜드마크(complementary)가 돼요. 옆에 놓이는 것은 CSS 가 정하는 일이고, aside 는 자리가 아니라 뜻을 나타내요.',
+    pro: '본문 바깥에 두면 사이드바처럼 페이지 전체에 곁들인 내용이 되고, article 안에 두면 그 글에만 딸린 덧붙임이 돼요. article 이나 section 같은 구역 밖에 둔 aside 는 화면 낭독기에서 보조 랜드마크(complementary)가 돼요. 옆에 놓이는 것은 CSS 가 정하는 일이고, aside 는 자리가 아니라 뜻을 나타내요.',
     tips: ['옆에 두고 싶다는 이유만으로 쓰지 않아요. 자리는 CSS 로 잡아요.', '꼭 읽어야 하는 내용이면 aside 가 아니라 본문에 넣어요.'],
     code: `<main>
   <h1>전주 여행</h1>
@@ -257,7 +263,8 @@ export default [
     <p>걸을 일이 많으니 물병과 모자를 챙겨요.</p>
   </aside>
 </main>`,
-    parent: ['body', 'main', 'article'], child: ['h1', 'p', 'nav', 'ul'], role: 'complementary',
+    parent: ['body', 'main', 'article'], child: ['h1', 'p', 'nav', 'ul'],
+    role: 'complementary (article · aside · nav · section 안에서는 이름이 붙었을 때만)',
     see: ['main', 'article', 'section', 'nav', 'css:float', 'css:grid-template-columns'],
     kw: '어사이드 사이드바 옆 칸 곁다리 부가 정보 관련 글 팁 상자',
   },
@@ -272,7 +279,7 @@ export default [
 </footer>`,
     parent: ['body', 'main', 'article', 'section'], child: ['p', 'address', 'nav', 'small'],
     role: 'contentinfo (article · aside · main · nav · section 밖에 있을 때만)',
-    see: ['header', 'address', 'small', 'main', 'idea-semantic', 'css:idea-sticky-footer'],
+    see: ['header', 'address', 'small', 'main', 'idea-semantic', 'css:idea-sticky-footer', 'make-footer'],
     kw: '푸터 바닥글 하단 꼬리말 저작권 카피라이트 copyright 사업자 정보',
   },
   {
@@ -330,7 +337,7 @@ export default [
   </form>
 </search>`,
     parent: ['header', 'main', 'aside', 'nav'], child: ['form', 'label', 'input', 'button'], role: 'search',
-    see: ['form', 'input-search', 'label', 'header', 'attr-role'],
+    see: ['form', 'input-search', 'label', 'header', 'attr-role', 'make-search-form'],
     kw: '서치 검색 검색창 검색 상자 찾기 칸 필터 거르기 랜드마크',
   },
   {

@@ -1,4 +1,4 @@
-// HTML 수준 알아보기: 1 입문, 2 기초, 3 중급, 4 고급. 단계마다 여덟 문제, pick 의 첫째가 정답이에요.
+// HTML 수준 알아보기: 1 입문, 2 기초, 3 중급, 4 고급. 단계마다 열두 문제, pick 의 첫째가 정답이에요.
 import type { Quiz } from '../../types'
 
 export default [
@@ -67,6 +67,34 @@ export default [
     pick: ['<p>내일은 <strong>비가</strong> 와요</p>', '<p>내일은 <strong>비가</p> 와요</strong>', '<p>내일은 <strong>비가 와요</p>', '</p>내일은 <strong>비가</strong> 와요<p>'],
     why: '나중에 연 태그를 먼저 닫아요. 상자 안에 상자를 넣듯 안쪽 요소는 바깥 요소 안에서 열리고 닫혀야 해요.',
     see: ['idea-nesting', 'idea-tag', 'strong'],
+  },
+  {
+    id: 'html-1-09', lv: 1, topic: 'text',
+    q: '줄마다 1, 2, 3 번호가 저절로 붙는 목록을 만드는 태그는 무엇일까요?',
+    pick: ['<ol>', '<ul>', '<li>', '<dl>'],
+    why: 'ol 은 차례가 있는 목록이라서 줄 앞에 번호가 저절로 붙어요. ul 은 점이 찍히는 목록이고, li 는 목록의 한 줄이에요.',
+    see: ['ol', 'ul', 'li'],
+  },
+  {
+    id: 'html-1-10', lv: 1, topic: 'frame',
+    q: '화면에는 보이지 않는 메모를 HTML 에 남기려면 어떻게 적을까요?',
+    pick: ['<!-- 여기부터 날씨 표 -->', '// 여기부터 날씨 표', '/* 여기부터 날씨 표 */', '<memo>여기부터 날씨 표</memo>'],
+    why: 'HTML 의 주석은 <!-- 로 열고 --> 로 닫아요. // 는 JS 의 주석이고, /* */ 는 CSS 와 JS 의 주석이에요.',
+    see: ['comment', 'idea-tag'],
+  },
+  {
+    id: 'html-1-11', lv: 1, topic: 'form',
+    q: '여행 일기처럼 여러 줄의 글을 적는 칸을 만드는 태그는 무엇일까요?',
+    pick: ['<textarea>', '<input>', '<select>', '<label>'],
+    why: 'textarea 는 줄을 바꿔 가며 길게 적는 칸이에요. input 의 글자 칸은 한 줄만 받고, select 는 목록에서 고르는 칸이에요.',
+    see: ['textarea', 'input-text', 'select'],
+  },
+  {
+    id: 'html-1-12', lv: 1, topic: 'attr',
+    q: 'img 태그에서 그림 파일의 주소를 적는 속성은 무엇일까요?',
+    pick: ['src', 'href', 'alt', 'name'],
+    why: '그림이나 영상처럼 페이지 안에 불러오는 것의 주소는 src 에 적어요. href 는 a 나 link 가 가리키는 곳의 주소예요.',
+    see: ['attr-src', 'attr-href', 'img'],
   },
 
   // ─── 2 기초: 혼자 간단한 페이지를 만드는 수준 ───
@@ -148,6 +176,41 @@ export default [
     pick: ['세 줄', '네 줄', '두 줄', '한 줄'],
     why: 'span 은 글자처럼 옆으로 이어지는 인라인이고, div 는 줄 전체를 차지하는 블록이에요. 그래서 두 span 이 한 줄, div 가 하나에 한 줄씩이에요.',
     see: ['idea-block-inline', 'span', 'div'],
+  },
+  {
+    id: 'html-2-09', lv: 2, topic: 'form',
+    q: '‘도시’ 글자를 눌러도 칸에 커서가 들어가게 하려면 label 에 무엇을 적어야 할까요?',
+    code: `<label>도시</label>
+<input id="city" name="town">`,
+    pick: ['for="city"', 'for="town"', 'id="city"', 'name="town"'],
+    why: 'label 의 for 에 칸의 id 를 적으면 둘이 이어져요. name 은 값을 보낼 때 쓰는 이름이라서 for 에 적어도 이어지지 않아요.',
+    see: ['attr-for', 'label', 'attr-id', 'attr-name'],
+  },
+  {
+    id: 'html-2-10', lv: 2, topic: 'form',
+    q: '‘맑음’ 을 고른 뒤 ‘비’ 를 누르면 어떻게 될까요?',
+    code: `<label><input type="radio" name="sky"> 맑음</label>
+<label><input type="radio" name="weather"> 비</label>`,
+    pick: ['둘 다 고른 채로 남아요', '‘맑음’ 이 풀리고 ‘비’ 만 골라져요', '‘비’ 는 눌러도 골라지지 않아요', '둘 다 풀려요'],
+    why: 'radio 는 name 이 같은 것끼리 한 묶음이 되어 하나만 골라져요. 여기는 name 이 달라서 서로 다른 묶음이고, 둘 다 골라져요.',
+    see: ['input-radio', 'attr-name', 'fieldset'],
+  },
+  {
+    id: 'html-2-11', lv: 2, topic: 'attr',
+    q: '이 링크를 누르면 어떻게 될까요?',
+    code: `<a href="jeju.html" target="_blank">제주 여행 보기</a>`,
+    pick: ['새 탭에 jeju.html 이 열려요', '지금 탭에서 jeju.html 로 옮겨 가요', 'jeju.html 파일을 내려받아요', '새 탭에 빈 페이지가 열려요'],
+    why: 'target="_blank" 는 링크를 새 탭에 열라는 뜻이에요. 안 적으면 지금 탭에서 옮겨 가고, 내려받게 하는 것은 download 속성이에요.',
+    see: ['attr-target', 'a', 'attr-download', 'attr-rel'],
+  },
+  {
+    id: 'html-2-12', lv: 2, topic: 'media',
+    q: '화면에 어떻게 보일까요?',
+    code: `<p>도착을 알리는 소리</p>
+<audio src="beep.wav"></audio>`,
+    pick: ['문단만 보이고 audio 는 보이지 않아요', '문단 아래에 재생 단추만 하나 보여요', '문단 아래에 재생 단추와 소리 조절 막대가 보여요', '문단 아래에 ‘beep.wav’ 라는 글자가 보여요'],
+    why: 'audio 는 controls 를 적어야 재생 단추와 조절 막대가 보여요. controls 가 없으면 화면에 아무것도 그리지 않아요.',
+    see: ['audio', 'attr-controls', 'video'],
   },
 
   // ─── 3 중급: 일로 쓰는 수준 (시맨틱, 폼 검사, 접근성, 미디어) ───
@@ -231,6 +294,45 @@ export default [
     pick: ['키보드로는 초점을 옮기거나 누를 수 없어요', 'div 안의 글자는 화면에 보이지 않아요', 'div 에는 onclick 을 쓸 수 없어요', '마우스로 눌러도 save() 가 불리지 않아요'],
     why: 'div 는 초점을 받지 못하고 Enter 와 Space 에도 답하지 않아요. 화면 낭독기도 단추라고 알려 주지 않지만, button 은 이것을 다 해 줘요.',
     see: ['idea-a11y', 'button', 'attr-tabindex', 'attr-role'],
+  },
+  {
+    id: 'html-3-09', lv: 3, topic: 'form',
+    q: '단추를 누르면 무엇이 보내질까요?',
+    code: `<form>
+  <label>도시 <input name="city" value="제주" disabled></label>
+  <label>기온 <input name="temp" value="18" readonly></label>
+  <button>보내기</button>
+</form>`,
+    pick: ['temp=18 만 보내져요', 'city=제주 만 보내져요', 'city=제주 와 temp=18 이 다 보내져요', '아무것도 보내지지 않아요'],
+    why: 'disabled 인 칸은 고칠 수도 없고 값도 보내지지 않아요. readonly 인 칸은 고칠 수만 없고 값은 그대로 보내져요.',
+    see: ['attr-disabled', 'attr-readonly', 'form', 'attr-name'],
+  },
+  {
+    id: 'html-3-10', lv: 3, topic: 'media',
+    q: 'loading="lazy" 를 적은 그림은 언제 받을까요?',
+    code: `<img src="night.svg" alt="별이 뜬 밤하늘"
+  width="100" height="140" loading="lazy">`,
+    pick: ['스크롤해서 그림 가까이 왔을 때 받아요', '다른 것을 모두 받은 뒤 맨 마지막에 받아요', '사용자가 그림 자리를 눌렀을 때 받아요', '페이지를 두 번째로 열 때부터 받아요'],
+    why: 'lazy 는 그림이 화면 가까이 올 때까지 받기를 미뤄요. 그래서 첫 화면에 보이는 그림에는 쓰지 않고, 아래쪽 그림에 써요.',
+    see: ['attr-loading', 'img', 'attr-width-height', 'attr-fetchpriority'],
+  },
+  {
+    id: 'html-3-11', lv: 3, topic: 'frame',
+    q: '휴대폰에서 열면 PC 화면을 통째로 줄인 것처럼 글자가 아주 작아요. head 에 무엇을 더해야 할까요?',
+    code: `<head>
+  <meta charset="utf-8">
+  <title>나의 여행 기록</title>
+</head>`,
+    pick: ['<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="description" content="도시별 날씨 기록">', '<meta http-equiv="refresh" content="5">', '<link rel="icon" href="favicon.svg">'],
+    why: 'viewport 메타가 없으면 휴대폰은 넓은 가상 화면에 그린 뒤 줄여서 보여 줘요. width=device-width 를 적어야 기기 너비에 맞춰 그려요.',
+    see: ['meta-viewport', 'meta', 'meta-description', 'head'],
+  },
+  {
+    id: 'html-3-12', lv: 3, topic: 'idea',
+    q: '화면에 ‘<p> 는 문단이에요’ 라는 글자가 그대로 보이게 하려면 어떻게 적을까요?',
+    pick: ['&lt;p&gt; 는 문단이에요', '<p> 는 문단이에요', '"<p>" 는 문단이에요', '\\<p\\> 는 문단이에요'],
+    why: '< 를 그대로 적으면 브라우저가 태그의 시작으로 읽어요. 글자로 보이려면 < 는 &lt; 로, > 는 &gt; 로 적어요.',
+    see: ['idea-entity', 'code', 'pre'],
   },
 
   // ─── 4 고급: 동작 원리까지 아는 수준 (파싱 규칙, 콘텐츠 모델, ARIA, 성능) ───
@@ -318,5 +420,43 @@ export default [
     pick: ['div 안', 'div 뒤에 나란히', 'body 밖', '버려져서 어디에도 없어요'],
     why: 'div 같은 HTML 요소에 붙은 끝의 / 는 아무 뜻이 없어서 무시돼요. 그래서 div 가 열린 채로 남고 뒤의 p 가 그 안에 들어가요.',
     see: ['idea-void', 'div', 'br'],
+  },
+  {
+    id: 'html-4-09', lv: 4, topic: 'text',
+    q: '브라우저가 읽고 나면 p 요소는 몇 개일까요?',
+    code: `<p>오늘의 날씨<div>맑음</div></p>`,
+    pick: ['둘', '하나', '셋', '없어요'],
+    why: 'p 안에 div 가 오면 파서가 p 를 먼저 닫아요. 남은 </p> 는 짝이 없어서, 그 자리에 빈 p 가 하나 더 생겨요.',
+    see: ['p', 'idea-optional-tags', 'idea-nesting', 'div'],
+  },
+  {
+    id: 'html-4-10', lv: 4, topic: 'active',
+    q: 'b.js 가 a.js 보다 먼저 받아졌어요. 어느 것이 먼저 실행될까요?',
+    code: `<head>
+  <script src="a.js" defer></script>
+  <script src="b.js" defer></script>
+</head>`,
+    pick: ['a.js 가 먼저 실행돼요', 'b.js 가 먼저 실행돼요', '두 파일이 동시에 실행돼요', '그때그때 달라서 알 수 없어요'],
+    why: 'defer 는 문서를 다 읽은 뒤에 적힌 차례대로 실행해요. 받아진 차례대로 바로 실행하는 것은 async 예요.',
+    see: ['attr-defer', 'attr-async', 'script'],
+  },
+  {
+    id: 'html-4-11', lv: 4, topic: 'form',
+    q: '체크한 채로 폼을 보내면 무엇이 보내질까요?',
+    code: `<form>
+  <label><input type="checkbox" name="remind" checked> 비 소식 알림</label>
+  <button>보내기</button>
+</form>`,
+    pick: ['remind=on', 'remind=true', 'remind=checked', 'remind=1'],
+    why: 'checkbox 는 value 를 안 적으면 값이 on 이에요. 체크하지 않으면 이름과 값이 아예 보내지지 않아요.',
+    see: ['input-checkbox', 'attr-value', 'attr-checked', 'attr-name'],
+  },
+  {
+    id: 'html-4-12', lv: 4, topic: 'idea',
+    q: '이 단추는 누를 수 있을까요?',
+    code: `<button type="button" disabled="false">기록하기</button>`,
+    pick: ['누를 수 없어요', '마우스로도 키보드로도 누를 수 있어요', '키보드로만 누를 수 있어요', '한 번만 누를 수 있어요'],
+    why: 'disabled 는 값 없이 이름만 적는 속성이라서 적혀 있기만 하면 켜져요. 끄려면 false 를 적는 것이 아니라 속성을 아예 빼요.',
+    see: ['idea-boolean-attr', 'attr-disabled', 'button'],
   },
 ] satisfies Quiz[]

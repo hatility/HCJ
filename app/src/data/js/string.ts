@@ -54,7 +54,7 @@ console.log(text.slice(0, 3));
 console.log(text.slice(4));
 console.log(text.slice(-2));
 console.log(text);`,
-    see: ['string-substring', 'string-index', 'string-split', 'array-slice'],
+    see: ['string-substring', 'string-index', 'string-split', 'array-slice', 'vs-substring-slice'],
     kw: '문자열자르기 글자자르기 자르기 부분 문자열 substr 슬라이스',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/slice',
   },
@@ -112,7 +112,7 @@ const city = 'Seoul';
 console.log(city.includes('seoul'));
 console.log(city.toLowerCase().includes('seoul'));`,
     see: ['string-index-of', 'string-starts-with', 'string-to-upper-case', 'regex-test', 'array-includes'],
-    kw: '포함 들어있는지 있는지 찾기 검색 contains 인클루드 인클루즈',
+    kw: '문자열포함 글자포함 포함 들어있는지 있는지 찾기 검색 contains 인클루드 인클루즈',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/includes',
   },
   {
@@ -151,7 +151,7 @@ const answer = ' JEJU ';
 console.log(answer.trim().toLowerCase() === 'jeju');
 
 console.log('서울 trip 2026'.toUpperCase());`,
-    tok: ['toUpperCase', 'toLowerCase'],
+    tok: ['toUpperCase', 'toLowerCase', 'toLocaleUpperCase', 'toLocaleLowerCase'],
     see: ['string-trim', 'string-includes', 'string-locale-compare', 'css:text-transform'],
     kw: '대문자 소문자 대소문자 변환 uppercase lowercase 어퍼케이스 로어케이스',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/toUpperCase',
@@ -381,13 +381,13 @@ console.log(rainbow.codePointAt(0).toString(16));
 console.log(rainbow.charCodeAt(0).toString(16));
 console.log(String.fromCodePoint(0x1f308));`,
     tok: ['codePointAt', 'fromCodePoint', 'charCodeAt'],
-    see: ['string-iterate', 'string-length', 'string-normalize', 'string-escape', 'string-index'],
+    see: ['string-iterate', 'string-length', 'string-normalize', 'string-escape', 'string-index', 'string-from-char-code', 'make-josa'],
     kw: '유니코드 코드포인트 코드 포인트 문자 코드 아스키 ASCII fromCharCode 16진수 이모지 번호',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/codePointAt',
   },
   {
-    id: 'string-convert', name: '문자열로 바꾸기', ko: '값을 글자로 바꾸기', cat: 'string', lv: 2, kind: 'func',
-    easy: '숫자나 true 같은 값을 문자열로 바꿔요. String(값) 을 쓰거나, 값 뒤에 .toString() 을 붙이거나, 템플릿 문자열에 끼워 넣어요.',
+    id: 'string-convert', name: '문자열로 바꾸기', ko: '값을 글자로 바꾸기', cat: 'string', lv: 2, kind: 'func', tok: ['String'],
+    easy: '숫자나 true 같은 값을 문자열로 바꿔요. String(값) 을 쓰거나, 값 뒤에 .toString() 을 붙이거나, 템플릿 리터럴에 끼워 넣어요.',
     pro: "String(x) 는 null 과 undefined 도 'null', 'undefined' 로 바꾸지만, x.toString() 은 TypeError 가 나요. 심볼은 String() 이나 toString() 으로는 바뀌지만, + '' 나 템플릿에 넣으면 TypeError 예요. 배열은 쉼표로 이어지고, 일반 객체는 '[object Object]' 가 돼요. 숫자는 toString(2) 처럼 진법을 줄 수 있어요.",
     tips: ['5.toString() 은 점이 소수점으로 읽혀서 문법 오류예요. (5).toString() 이나 String(5) 로 써요.', '값이 null 이나 undefined 일 수 있으면 toString() 대신 String() 을 써요.', '객체 안의 값까지 글로 보려면 JSON.stringify() 를 써요.'],
     sig: 'String(value) · value.toString(radix)', params: [['value', '문자열로 바꿀 값'], ['radix', '숫자를 바꿀 때 쓰는 진법. 2 에서 36 까지, 안 주면 10']], ret: '바꾼 새 문자열', mut: false,

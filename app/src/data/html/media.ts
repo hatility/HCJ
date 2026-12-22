@@ -15,7 +15,7 @@ export default [
     view: `<img src="${PIC}" alt="해가 뜬 산" width="160" height="100">`,
     attrs: [['src', '그림 주소'], ['alt', '그림을 못 볼 때 대신 읽는 글'], ['width · height', '그림 크기 (픽셀)'], ['loading', '언제 받을지', 'eager · lazy'], ['srcset · sizes', '화면에 맞는 그림 고르기'], ['decoding', '그림을 푸는 때', 'async · sync · auto']],
     parent: ['figure', 'picture', 'a', 'p'], role: 'img',
-    see: ['picture', 'figure', 'attr-alt', 'attr-src', 'attr-loading', 'attr-srcset', 'css:object-fit'],
+    see: ['picture', 'figure', 'attr-alt', 'attr-src', 'attr-loading', 'attr-srcset', 'css:object-fit', 'vs-alt-figcaption'],
     kw: '이미지 사진 그림 넣기',
   },
   {
@@ -35,7 +35,7 @@ export default [
 </picture>
 <p>화면 너비가 400px 이상이면 밤 그림으로 바뀌어요.</p>`,
     parent: ['figure', 'a', 'p', 'div'], child: ['source', 'img'], role: '없음',
-    see: ['source', 'img', 'attr-srcset', 'figure', 'css:mq-width', 'css:object-fit', 'idea-image-formats'],
+    see: ['source', 'img', 'attr-srcset', 'figure', 'css:mq-width', 'css:object-fit', 'idea-image-formats', 'vs-picture-srcset'],
     kw: '픽처 반응형 이미지 아트 디렉션 webp avif 화면 크기별 그림',
   },
   {
@@ -69,7 +69,7 @@ export default [
     attrs: [['src', '영상 파일 주소 (꼴을 여럿 주려면 source)'], ['controls', '재생 단추와 소리 조절 막대를 보여 줘요'], ['poster', '재생하기 전에 보여 줄 그림'], ['autoplay · muted · loop', '저절로, 소리 없이, 되풀이해 재생해요'], ['playsinline', '아이폰에서 전체 화면으로 바꾸지 않고 재생해요'], ['preload', '미리 얼마나 받아 둘지', 'none · metadata · auto']],
     parent: ['figure', 'div', 'section'], child: ['source', 'track'], role: '없음',
     see: ['source', 'track', 'audio', 'attr-controls', 'attr-poster', 'attr-autoplay', 'idea-media-formats', 'css:media-pseudo'],
-    kw: '비디오 동영상 플레이어 mp4 재생 배경 영상 자동 재생',
+    kw: '비디오 동영상 플레이어 mp4 재생 배경 영상 자동 재생 vedio',
   },
   {
     id: 'audio', name: '<audio>', ko: '소리', cat: 'media', lv: 2, kind: 'el', box: 'inline',
@@ -96,7 +96,7 @@ export default [
 </video>`,
     attrs: [['src', '자막 파일 주소', 'jeju-ko.vtt'], ['kind', '트랙의 종류', 'subtitles · captions · chapters · descriptions · metadata'], ['srclang', '자막의 언어', 'ko · en'], ['label', '자막 메뉴에 보일 이름', '한국어'], ['default', '처음부터 켜 둬요']],
     parent: ['video', 'audio'], role: '없음',
-    see: ['video', 'audio', 'source', 'attr-lang', 'idea-a11y', 'attr-srclang'],
+    see: ['video', 'audio', 'source', 'attr-lang', 'idea-a11y', 'attr-srclang', 'make-video-card'],
     kw: '자막 캡션 vtt webvtt subtitle 번역 청각 장애',
   },
   {
@@ -154,7 +154,7 @@ export default [
 </svg>`,
     attrs: [['viewBox', '그림 안의 좌표 범위', '0 0 160 100'], ['width · height', '화면에 그릴 크기'], ['fill', '도형 안을 칠할 색', '#3451c6 · currentColor · none'], ['stroke', '도형의 선 색'], ['role · aria-label', '그림의 이름 (접근성)', 'img']],
     parent: ['button', 'a', 'figure', 'div'], role: 'graphics-document',
-    see: ['img', 'canvas', 'figure', 'math', 'idea-a11y', 'css:fn-url', 'css:idea-svg-css'],
+    see: ['img', 'canvas', 'figure', 'math', 'idea-a11y', 'css:fn-url', 'css:idea-svg-css', 'svg-a'],
     kw: '에스브이지 벡터 아이콘 로고 도형 그리기 일러스트 scalable vector graphics',
     mdn: 'Web/SVG/Element/svg',
   },
@@ -172,7 +172,7 @@ export default [
     css: `canvas { border: 1px solid #9aa5e8; }`,
     attrs: [['width', '그림판의 가로 픽셀 수 (초깃값 300)', '160'], ['height', '그림판의 세로 픽셀 수 (초깃값 150)', '100']],
     parent: ['div', 'figure', 'section'], role: '없음',
-    see: ['js:canvas-2d', 'svg', 'img', 'attr-width-height', 'script'],
+    see: ['js:canvas-2d', 'svg', 'img', 'attr-width-height', 'script', 'vs-svg-canvas', 'js:make-paint', 'js:make-snake'],
     kw: '캔버스 그리기 게임 차트 그래프 픽셀 2d 애니메이션',
   },
   {
@@ -183,12 +183,9 @@ export default [
     code: `<iframe src="mountain.svg" title="산 그림" width="160" height="100"></iframe>
 <iframe srcdoc="<p>서울은 맑고 18도예요.</p>" title="오늘의 날씨"
   width="160" height="100" sandbox loading="lazy"></iframe>`,
-    view: `<iframe src="${PIC}" title="산 그림" width="160" height="100"></iframe>
-<iframe srcdoc="<p>서울은 맑고 18도예요.</p>" title="오늘의 날씨" width="160" height="100"
-  sandbox loading="lazy"></iframe>`,
     attrs: [['src · srcdoc', '넣을 문서의 주소, 또는 주소 대신 바로 적는 HTML'], ['title', '창의 이름 (화면 낭독기가 읽어요)'], ['sandbox', '안의 페이지가 할 수 있는 일을 막아요', 'allow-scripts · allow-forms'], ['allow', '쓰게 해 줄 기능', 'fullscreen · camera'], ['loading', '언제 받을지', 'eager · lazy'], ['referrerpolicy', '어디서 왔는지 얼마나 알릴지', 'no-referrer · origin']],
     parent: ['figure', 'div', 'section'], role: '없음',
-    see: ['attr-loading', 'attr-target', 'embed', 'object', 'video', 'js:window', 'idea-iframe-safety'],
+    see: ['attr-loading', 'attr-target', 'embed', 'object', 'video', 'js:window', 'idea-iframe-safety', 'vs-iframe-embed'],
     kw: '아이프레임 프레임 유튜브 넣기 지도 넣기 임베드 외부 페이지 넣기',
   },
   {
@@ -197,7 +194,6 @@ export default [
     pro: 'src 의 파일을 type 에 맞게 보여 줘요. 플러그인이 사라진 지금은 그림, SVG, PDF 처럼 브라우저가 스스로 보여 줄 수 있는 파일만 보여요. 닫는 태그가 없어서 보여 주지 못할 때 대신 보일 내용을 넣을 수 없어요. 그림은 img, 영상과 소리는 video 와 audio, 다른 문서는 iframe 으로 바꿔 써요.',
     tips: ['플래시는 2020년 말에 지원이 끝났어요. 옛 코드의 embed 는 바꿔야 해요.', 'PDF 는 휴대폰 브라우저에서 안 보일 수 있어요. 내려받기 링크를 함께 둬요.', '대신 보일 내용이 필요하면 object 를 써요.'],
     code: `<embed src="mountain.svg" type="image/svg+xml" width="160" height="100">`,
-    view: `<embed src="${PIC}" type="image/svg+xml" width="160" height="100">`,
     attrs: [['src', '끼울 파일 주소'], ['type', '파일의 꼴 (MIME)', 'image/svg+xml · application/pdf'], ['width · height', '차지할 크기 (픽셀)']],
     parent: ['div', 'figure', 'p'], role: '없음',
     see: ['object', 'iframe', 'img', 'video', 'svg'],
@@ -211,12 +207,9 @@ export default [
     code: `<object data="mountain.svg" type="image/svg+xml" width="160" height="100">
   <p>그림을 보여 줄 수 없어요. <a href="mountain.svg">그림 파일 열기</a></p>
 </object>`,
-    view: `<object data="${PIC}" type="image/svg+xml" width="160" height="100">
-  <p>그림을 보여 줄 수 없어요. <a href="mountain.svg">그림 파일 열기</a></p>
-</object>`,
     attrs: [['data', '넣을 파일 주소'], ['type', '파일의 꼴 (MIME)', 'image/svg+xml · application/pdf'], ['width · height', '차지할 크기 (픽셀)'], ['name', '링크의 target 으로 가리킬 이름']],
     parent: ['div', 'figure', 'p'], child: ['p', 'a', 'img'], role: '없음',
-    see: ['embed', 'iframe', 'img', 'video', 'attr-type'],
+    see: ['embed', 'iframe', 'img', 'video', 'attr-type', 'old-applet'],
     kw: '오브젝트 플러그인 플래시 pdf 넣기 대체 내용 옛날 태그',
   },
   {
@@ -258,7 +251,7 @@ export default [
 </details>`,
     attrs: [['open', '펼친 채로 시작해요'], ['name', '같은 이름끼리는 하나만 펼쳐져요', 'faq']],
     parent: ['main', 'section', 'article', 'div'], child: ['summary', 'p', 'ul'], role: 'group',
-    see: ['summary', 'dialog', 'attr-popover', 'css:marker', 'css:sel-attr', 'attr-details-name', 'css:details-content', 'css:open'],
+    see: ['summary', 'make-accordion', 'make-dropdown', 'attr-details-name', 'attr-popover', 'css:marker', 'css:details-content', 'css:open'],
     kw: '디테일 아코디언 접기 펼치기 토글 FAQ 자주 묻는 질문 더보기 드롭다운 접었다펴기',
   },
   {
@@ -287,7 +280,7 @@ export default [
 </dialog>`,
     attrs: [['open', '열린 채로 보여요 (모달은 아니에요)'], ['method="dialog"', '안의 form 에 적어요. 보내면 상자가 닫혀요']],
     parent: ['body', 'main', 'div'], child: ['form', 'p', 'button', 'h1'], role: 'dialog',
-    see: ['js:dialog-show-modal', 'js:event-dialog-close', 'css:backdrop', 'css:modal', 'attr-closedby', 'attr-command', 'attr-popover', 'form'],
+    see: ['js:dialog-show-modal', 'make-modal', 'vs-dialog-popover', 'js:event-dialog-close', 'css:backdrop', 'css:modal', 'attr-closedby', 'attr-command'],
     kw: '다이얼로그 모달 팝업 레이어 확인 창 알림 창 대화창 modal',
     since: 2022,
   },

@@ -92,3 +92,5 @@ export const PAGES: string[] = ['/', '/play', '/mine', '/about', '/check', ...LA
   ...ALL[l].map((e) => entryHref(l, e.id)),
 ])]
 const PATHS = new Set(PAGES.map((p) => p.split('?')[0]))
+/** 검색 로봇에 알릴 주소 (사이트 지도). 내 기록 · 자가 점검은 찾을 것이 없고, 모두 보기는 목차와 같은 내용이라 빼요 */
+export const SITEMAP: string[] = PAGES.filter((p) => !/^\/(mine|check)$/.test(p) && !p.endsWith('?f=all'))

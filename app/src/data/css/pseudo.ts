@@ -19,14 +19,14 @@ export default [
       pick: 'button:hover',
       decl: TOUCHED,
     },
-    see: ['active', 'focus-visible', 'transition', 'cursor', 'mq-hover', 'js:event-mouseenter'],
+    see: ['active', 'focus-visible', 'transition', 'cursor', 'mq-hover', 'js:event-mouseenter', 'pick-siblings-dim', 'mq-any-hover'],
     kw: '마우스올리면 호버 마우스 오버 마우스오버 올리기 롤오버 가리키기',
     mdn: 'Web/CSS/:hover',
   },
   {
     id: 'active', name: ':active', ko: '누르고 있을 때', cat: 'pseudo', lv: 2, kind: 'sel',
     easy: '마우스 단추를 누르고 있는 동안만 골라요. 단추를 누르는 순간 눌린 느낌을 줄 때 써요.',
-    pro: '마우스의 주 단추(보통 왼쪽)를 누른 때부터 뗄 때까지 맞아요. 누른 요소를 품은 조상도 함께 맞고, label 을 누르면 그 label 과 이어진 입력 칸도 맞아요. 누르는 시간은 아주 짧아서 색을 살짝 바꾸거나 조금 내려앉히는 정도의 꾸밈에 알맞아요.',
+    pro: '마우스의 주 단추(보통 왼쪽)를 누른 때부터 뗄 때까지 맞아요. 누른 요소를 품은 조상도 함께 맞고, label 을 누르면 그 label 과 이어진 입력 칸도 맞아요. 누르는 시간은 아주 짧아서 색을 살짝 바꾸거나 조금 내려앉히는 정도의 꾸밈에 알맞아요. 휴대폰에서 링크나 단추를 누를 때 저절로 번쩍이는 색은 -webkit-tap-highlight-color: transparent 로 꺼요.',
     tips: ['명시도가 같으면 뒤에 적은 것이 이기니, :active 는 :hover 보다 뒤에 적어요.', '누를 때 크기를 바꾸면 옆 요소가 흔들리니 transform 이나 그림자로 눌린 느낌을 줘요.', '켜고 끄는 상태는 :active 가 아니라 :checked 나 [aria-pressed="true"] 로 골라요.'],
     sel: {
       html: `<p>단추를 꾹 누르고 있어 보세요.</p>
@@ -36,15 +36,15 @@ export default [
       pick: 'button:active',
       decl: TOUCHED,
     },
-    see: ['hover', 'focus', 'checked', 'transform', 'html:button'],
-    kw: '액티브 누를 때 클릭 중 눌림 눌린 상태 press mousedown',
+    see: ['hover', 'focus', 'checked', 'transform', 'html:button', '-webkit-tap-highlight-color', 'make-btn-ripple'],
+    kw: '액티브 누를 때 클릭 중 눌림 눌린 상태 press mousedown webkit-tap-highlight-color 터치 번쩍임 파란 배경 없애기',
     mdn: 'Web/CSS/:active',
   },
   {
-    id: 'focus', name: ':focus', ko: '포커스를 받았을 때', cat: 'pseudo', lv: 2, kind: 'sel',
-    easy: '입력 칸을 누르거나 Tab 키로 옮겨 와서, 키보드 입력을 받을 차례가 된 요소를 골라요. 이런 상태를 포커스라고 해요.',
-    pro: '포커스는 한 번에 한 요소만 가져요. 입력 칸, 단추, href 가 있는 링크, tabindex 를 준 요소처럼 포커스를 받을 수 있는 요소만 골라요. 키보드로 옮겼을 때뿐 아니라 마우스로 눌렀을 때도 맞아요.',
-    tips: ['outline: none 으로 포커스 테두리를 지우면 키보드를 쓰는 사람이 지금 어디 있는지 알 수 없어요.', '마우스로 누를 때는 테두리를 숨기고 싶다면 :focus 대신 :focus-visible 을 꾸며요.', '맥의 사파리는 단추를 마우스로 눌러도 포커스를 주지 않아요.'],
+    id: 'focus', name: ':focus', ko: '초점을 받았을 때', cat: 'pseudo', lv: 2, kind: 'sel',
+    easy: '입력 칸을 누르거나 Tab 키로 옮겨 와서, 키보드 입력을 받을 차례가 된 요소를 골라요. 이런 상태를 초점(포커스)이라고 해요.',
+    pro: '초점은 한 번에 한 요소만 가져요. 입력 칸, 단추, href 가 있는 링크, tabindex 를 준 요소처럼 초점을 받을 수 있는 요소만 골라요. 키보드로 옮겼을 때뿐 아니라 마우스로 눌렀을 때도 맞아요.',
+    tips: ['outline: none 으로 초점 테두리를 지우면 키보드를 쓰는 사람이 지금 어디 있는지 알 수 없어요.', '마우스로 누를 때는 테두리를 숨기고 싶다면 :focus 대신 :focus-visible 을 꾸며요.', '맥의 사파리는 단추를 마우스로 눌러도 초점을 주지 않아요.'],
     sel: {
       html: `<p>입력 칸을 눌러 보세요.</p>
 <p><input placeholder="떠날 도시"></p>
@@ -57,10 +57,10 @@ export default [
     mdn: 'Web/CSS/:focus',
   },
   {
-    id: 'focus-visible', name: ':focus-visible', ko: '키보드 포커스 표시', cat: 'pseudo', lv: 2, kind: 'sel',
-    easy: '포커스를 받은 요소 가운데 브라우저가 테두리를 보여 줘야 한다고 본 때만 골라요. Tab 키로 옮겨 오면 맞고, 단추를 마우스로 누르면 보통 맞지 않아요.',
-    pro: '언제 맞을지는 브라우저가 정해요. 단추는 키보드로 옮겨 왔을 때 맞고, 글자를 적는 입력 칸은 마우스로 눌러도 맞아요. 요즘 브라우저는 기본 포커스 테두리를 :focus-visible 로 그려요. 그래서 :focus 에 outline: none 을 적으면 키보드로 옮겼을 때의 테두리까지 지워져요.',
-    tips: ['포커스 꾸밈은 :focus 대신 :focus-visible 에 주면 마우스로 단추를 누를 때는 나타나지 않아요.', '사파리는 처음 설정에서 Tab 키가 단추와 링크를 건너뛰니 Option 키와 함께 눌러 확인해요.'],
+    id: 'focus-visible', name: ':focus-visible', ko: '키보드 초점 표시', cat: 'pseudo', lv: 2, kind: 'sel',
+    easy: '초점을 받은 요소 가운데 브라우저가 테두리를 보여 줘야 한다고 본 때만 골라요. Tab 키로 옮겨 오면 맞고, 단추를 마우스로 누르면 보통 맞지 않아요.',
+    pro: '언제 맞을지는 브라우저가 정해요. 단추는 키보드로 옮겨 왔을 때 맞고, 글자를 적는 입력 칸은 마우스로 눌러도 맞아요. 요즘 브라우저는 기본 초점 테두리를 :focus-visible 로 그려요. 그래서 :focus 에 outline: none 을 적으면 키보드로 옮겼을 때의 테두리까지 지워져요.',
+    tips: ['초점 꾸밈은 :focus 대신 :focus-visible 에 주면 마우스로 단추를 누를 때는 나타나지 않아요.', '사파리는 처음 설정에서 Tab 키가 단추와 링크를 건너뛰니 Option 키와 함께 눌러 확인해요.'],
     sel: {
       html: `<p>마우스로 누를 때와 Tab 키로 옮길 때를 견줘 보세요.</p>
 <button>서울 날씨</button>
@@ -68,15 +68,15 @@ export default [
       pick: ':focus-visible',
       decl: TOUCHED,
     },
-    see: ['focus', 'focus-within', 'outline', 'outline-offset', 'html:attr-tabindex', 'idea-focus-ring'],
+    see: ['focus', 'focus-within', 'outline', 'outline-offset', 'html:attr-tabindex', 'idea-focus-ring', 'vs-focus'],
     kw: '포커스 링 테두리 키보드 탭 이동 접근성 아웃라인 focus ring',
     since: 2022,
     mdn: 'Web/CSS/:focus-visible',
   },
   {
-    id: 'focus-within', name: ':focus-within', ko: '안에 포커스가 있을 때', cat: 'pseudo', lv: 2, kind: 'sel',
-    easy: '자기 자신이나 안에 든 요소가 포커스를 받으면 골라요. 입력 칸을 누르면 그 칸을 감싼 상자 전체를 꾸밀 수 있어요.',
-    pro: ':focus 인 요소 자신과 그 조상을 모두 골라요. 그래서 div:focus-within 처럼 넓게 적으면 바깥의 div 까지 한꺼번에 골라져요. 포커스가 상자 밖으로 나가면 바로 풀려서, 펼친 메뉴를 키보드로 다니는 동안 열어 두는 데도 써요.',
+    id: 'focus-within', name: ':focus-within', ko: '안에 초점이 있을 때', cat: 'pseudo', lv: 2, kind: 'sel',
+    easy: '자기 자신이나 안에 든 요소가 초점을 받으면 골라요. 입력 칸을 누르면 그 칸을 감싼 상자 전체를 꾸밀 수 있어요.',
+    pro: ':focus 인 요소 자신과 그 조상을 모두 골라요. 그래서 div:focus-within 처럼 넓게 적으면 바깥의 div 까지 한꺼번에 골라져요. 초점이 상자 밖으로 나가면 바로 풀려서, 펼친 메뉴를 키보드로 다니는 동안 열어 두는 데도 써요.',
     tips: ['꾸밀 상자에 클래스를 붙여 .search:focus-within 처럼 좁혀 적어요.', '마우스로 누를 때는 빼고 키보드로 옮겼을 때만 꾸미려면 :has(:focus-visible) 을 써요.'],
     sel: {
       html: `<p>칸을 눌러 보세요.</p>
@@ -204,7 +204,7 @@ export default [
 </ul>`,
       pick: 'li:nth-child(odd)',
     },
-    see: ['first-child', 'last-child', 'nth-of-type', 'nth-last-child', 'not', 'fn-sibling-index'],
+    see: ['first-child', 'last-child', 'nth-of-type', 'nth-last-child', 'not', 'fn-sibling-index', 'pick-odd'],
     kw: '짝수 홀수 번째 줄무늬 표 얼룩말 n번째',
     mdn: 'Web/CSS/:nth-child',
   },
@@ -260,7 +260,7 @@ export default [
 <p>지도</p>`,
       pick: 'p:nth-of-type(2)',
     },
-    see: ['nth-child', 'first-of-type', 'nth-last-child', 'sel-type'],
+    see: ['nth-child', 'first-of-type', 'nth-last-child', 'sel-type', 'vs-nth-child-of-type'],
     kw: '같은 종류 몇 번째 타입 짝수 홀수 of-type',
     mdn: 'Web/CSS/:nth-of-type',
   },
@@ -279,7 +279,7 @@ export default [
 </ul>`,
       pick: 'li:not(.done)',
     },
-    see: ['is', 'where', 'has', 'first-child', 'idea-specificity'],
+    see: ['is', 'where', 'has', 'first-child', 'idea-specificity', 'pick-no-class'],
     kw: '아닌 제외 빼기 부정 나머지',
     mdn: 'Web/CSS/:not',
   },
@@ -294,7 +294,7 @@ export default [
 <section><h3>강릉</h3></section>`,
       pick: ':is(.trip, #today) h3',
     },
-    see: ['where', 'not', 'has', 'sel-list', 'nesting', 'idea-specificity'],
+    see: ['where', 'not', 'has', 'sel-list', 'nesting', 'idea-specificity', 'vs-is-where'],
     kw: '묶기 그룹 여러 개 중 하나 줄여 쓰기 matches any',
     since: 2021,
     mdn: 'Web/CSS/:is',
@@ -328,7 +328,7 @@ export default [
       pick: 'label:has(:checked)',
       decl: TOUCHED,
     },
-    see: ['not', 'is', 'checked', 'focus-within', 'sel-next', 'sel-child', 'idea-has-patterns'],
+    see: ['not', 'is', 'checked', 'focus-within', 'sel-next', 'sel-child', 'idea-has-patterns', 'pick-previous'],
     kw: '부모 선택자 부모 고르기 포함 가진 관계',
     since: 2023,
     mdn: 'Web/CSS/:has',
@@ -348,7 +348,7 @@ export default [
 </ul>`,
       pick: 'li:empty',
     },
-    see: ['before', 'only-child', 'has', 'not', 'display'],
+    see: ['before', 'only-child', 'has', 'not', 'display', 'pick-empty-cell'],
     kw: '빈 칸 비어 있는 내용 없음 공백 빈 요소 숨기기',
     mdn: 'Web/CSS/:empty',
   },
@@ -381,15 +381,15 @@ export default [
       pick: 'input:checked',
       decl: 'outline: 3px solid #b3400a; outline-offset: 2px',
     },
-    see: ['has', 'indeterminate', 'disabled', 'sel-sibling', 'accent-color', 'html:input-checkbox', 'idea-toggle-switch'],
+    see: ['has', 'indeterminate', 'disabled', 'sel-sibling', 'accent-color', 'html:input-checkbox', 'idea-toggle-switch', 'pick-checked-label'],
     kw: '체크 체크박스 라디오 선택됨 켜짐 토글 체크 표시',
     mdn: 'Web/CSS/:checked',
   },
   {
-    id: 'disabled', name: ':disabled · :enabled', ko: '쓸 수 없는 폼 요소', cat: 'pseudo', lv: 2, kind: 'sel',
-    easy: ':disabled 는 disabled 를 붙여 쓸 수 없게 만든 단추나 입력 칸을, :enabled 는 쓸 수 있는 것을 골라요.',
+    id: 'disabled', name: ':disabled', ko: '쓸 수 없는 폼 요소', cat: 'pseudo', lv: 2, kind: 'sel',
+    easy: 'disabled 를 붙여 쓸 수 없게 만든 단추와 입력 칸을 골라요. 지금은 누를 수 없다고 흐리게 보여 줄 때 써요.',
     pro: 'button, input, select, textarea, option, optgroup, fieldset 처럼 끌 수 있는 요소에만 맞아요. fieldset 에 disabled 를 주면 안의 폼 요소도 모두 :disabled 가 되는데, 첫째 legend 안에 든 것은 빼요.',
-    tips: ['끈 단추는 눌리지도 않고 포커스도 받지 못하니, 왜 못 쓰는지 옆에 글로 알려 줘요.', '[disabled] 는 속성만 보고 :disabled 는 지금 상태를 봐서, fieldset 때문에 꺼진 칸은 :disabled 로만 골라져요.', 'div 처럼 끌 수 없는 요소는 :enabled 에도 :disabled 에도 맞지 않아요.'],
+    tips: ['끈 단추는 눌리지도 않고 초점도 받지 못하니, 왜 못 쓰는지 옆에 글로 알려 줘요.', '[disabled] 는 속성만 보고 :disabled 는 지금 상태를 봐서, fieldset 때문에 꺼진 칸은 :disabled 로만 골라져요.', 'div 처럼 끌 수 없는 요소는 :enabled 에도 :disabled 에도 맞지 않아요.'],
     sel: {
       html: `<button>예약하기</button>
 <button disabled>예약 마감</button>
@@ -397,8 +397,8 @@ export default [
 <p><input value="제주" disabled></p>`,
       pick: ':disabled',
     },
-    see: ['read-only', 'required', 'sel-attr', 'cursor', 'html:attr-disabled', 'html:fieldset'],
-    kw: '비활성 사용 불가 꺼짐 회색 단추 끄기 활성',
+    see: ['read-only', 'required', 'sel-attr', 'cursor', 'html:attr-disabled', 'html:fieldset', 'enabled'],
+    kw: '비활성 사용 불가 꺼짐 회색 단추 끄기',
     mdn: 'Web/CSS/:disabled',
   },
   {
@@ -428,7 +428,7 @@ export default [
       pick: 'input:invalid',
       decl: TOUCHED,
     },
-    see: ['user-invalid', 'required', 'placeholder-shown', 'has', 'html:attr-pattern', 'html:attr-min-max'],
+    see: ['user-invalid', 'required', 'placeholder-shown', 'has', 'html:attr-pattern', 'html:attr-min-max', 'in-range'],
     kw: '유효성 검사 유효 무효 틀린 값 오류 표시 validation',
     mdn: 'Web/CSS/:valid',
   },
@@ -494,7 +494,7 @@ export default [
       pick: ':indeterminate',
       decl: 'outline: 3px solid #b3400a; outline-offset: 2px',
     },
-    see: ['checked', 'disabled', 'html:input-checkbox', 'html:input-radio', 'html:progress'],
+    see: ['checked', 'disabled', 'html:input-checkbox', 'html:input-radio', 'html:progress', 'default'],
     kw: '중간 상태 미정 반쯤체크 일부 선택 모두 선택 진행 중',
     mdn: 'Web/CSS/:indeterminate',
   },
@@ -510,7 +510,7 @@ export default [
 <p lang="ko">맑음, 18도</p>`,
       pick: ':lang(en)',
     },
-    see: ['sel-attr-value', 'quotes', 'font-family', 'html:attr-lang'],
+    see: ['sel-attr-value', 'quotes', 'font-family', 'html:attr-lang', 'dir'],
     kw: '언어 영어 한국어 다국어 language',
     mdn: 'Web/CSS/:lang',
   },
@@ -534,7 +534,7 @@ export default [
     id: 'popover-open', name: ':popover-open', ko: '열린 팝오버', cat: 'pseudo', lv: 3, kind: 'sel',
     easy: 'popover 속성을 단 요소가 열려 있는 동안 골라요. 단추를 누르면 떠오르는 작은 안내 상자를 꾸밀 때 써요.',
     pro: 'popover 요소는 닫혀 있을 때 보이지 않다가, 열리면 맨 위 층에 올라가면서 :popover-open 에 맞아요. popovertarget 을 단 단추나 JS 의 showPopover() 로 열어요. 무대도 처음에는 닫혀 있어서 칠해지는 것이 없고, 단추를 누르면 열리면서 칠해져요.',
-    tips: ['popover 를 값 없이 쓰면 auto 라서 바깥을 누르거나 Esc 키를 누르면 저절로 닫혀요.', '열고 닫을 때 움직임을 주려면 transition-behavior: allow-discrete 와 @starting-style 을 함께 써요.'],
+    tips: ['popover 를 값 없이 쓰면 auto 라서 바깥을 누르거나 Esc 키를 누르면 저절로 닫혀요.', '서서히 나타나게 하려면 @starting-style 을 써요. 서서히 사라지게도 하려면 transition-behavior: allow-discrete 를 더하는데, 팝오버는 아직 크롬과 엣지에서만 돼요.'],
     sel: {
       html: `<p>단추를 눌러 열고, 바깥을 눌러 닫아 보세요.</p>
 <button popovertarget="tip">날씨 보기</button>
@@ -574,7 +574,7 @@ export default [
       pick: '.pick::before',
       decl: "content: '추천 '; color: #b3400a; font-weight: 700",
     },
-    see: ['content', 'marker', 'first-letter', 'fn-attr', 'fn-counter'],
+    see: ['content', 'marker', 'first-letter', 'fn-attr', 'fn-counter', 'make-line-title', 'vs-before-element'],
     kw: '가상 요소 꾸밈 아이콘 붙이기 pseudo element after',
     mdn: 'Web/CSS/::before',
   },
@@ -591,14 +591,14 @@ export default [
       decl: 'color: #b3400a',
     },
     see: ['placeholder-shown', 'caret-color', 'first-line', 'color', 'html:attr-placeholder'],
-    kw: '플레이스홀더 안내 문구 힌트 글자색 흐린 글씨',
+    kw: '플레이스홀더 안내 문구 힌트 글자색 흐린 글씨 webkit-input-placeholder',
     mdn: 'Web/CSS/::placeholder',
   },
   {
     id: 'selection', name: '::selection', ko: '끌어서 고른 글자', cat: 'pseudo', lv: 2, kind: 'sel',
     easy: '사용자가 마우스로 끌어서 고른 글자 부분을 꾸며요. 고른 곳의 바탕색과 글자색을 바꿀 때 써요.',
     pro: 'color, background-color, text-decoration, text-shadow 처럼 정해진 속성만 먹어요. 크기나 굵기처럼 글자 자리를 바꾸는 속성은 쓸 수 없어요. 요소마다 따로 줄 수 있어서, 고른 범위가 여러 요소에 걸치면 요소마다 제 꾸밈으로 칠해요.',
-    tips: ['바탕만 바꾸면 글자가 잘 안 보일 수 있으니 color 도 함께 정해요.', '바탕은 background-color 로 정하고, 그림이나 그러데이션은 먹지 않아요.', '아이폰과 아이패드의 사파리는 ::selection 을 지원하지 않아서, 고른 글자가 기기의 기본 색으로 칠해져요.'],
+    tips: ['바탕만 바꾸면 글자가 잘 안 보일 수 있으니 color 도 함께 정해요.', '바탕은 background-color 로 정하고, 그림이나 그라디언트는 먹지 않아요.', '아이폰과 아이패드의 사파리는 ::selection 을 지원하지 않아서, 고른 글자가 기기의 기본 색으로 칠해져요.'],
     sel: {
       html: `<p>글자를 끌어서 골라 보세요.</p>
 <p class="memo">내일은 비가 와요. 우산을 챙겨요.</p>
@@ -606,7 +606,7 @@ export default [
       pick: '.memo::selection',
       decl: 'background-color: #ffd65a; color: #16205e',
     },
-    see: ['placeholder', 'user-select', 'color', 'background-color', 'first-line', 'highlight'],
+    see: ['placeholder', 'user-select', 'color', 'background-color', 'first-line', 'highlight', 'search-text'],
     kw: '드래그 선택 영역 블록 지정 하이라이트 고른 글자 색',
     mdn: 'Web/CSS/::selection',
   },
@@ -640,7 +640,7 @@ export default [
       pick: '.memo::first-letter',
       decl: 'font-size: 2em; color: #3451c6',
     },
-    see: ['first-line', 'before', 'float', 'font-size', 'text-transform', 'initial-letter'],
+    see: ['first-line', 'before', 'float', 'font-size', 'text-transform', 'initial-letter', 'make-drop-cap'],
     kw: '첫 글자 드롭 캡 머리글자 크게 첫 문자 drop cap',
     mdn: 'Web/CSS/::first-letter',
   },
@@ -661,7 +661,7 @@ export default [
       pick: 'ol li::marker',
       decl: 'color: #b3400a; font-weight: 700',
     },
-    see: ['list-style-type', 'list-style', 'before', 'counter-reset', 'fn-counter', 'html:li'],
+    see: ['list-style-type', 'list-style', 'before', 'counter-reset', 'fn-counter', 'html:li', 'display-list-item'],
     kw: '목록 번호 글머리 기호 점 불릿 리스트 색 bullet',
     mdn: 'Web/CSS/::marker',
   },
@@ -669,7 +669,7 @@ export default [
     id: 'backdrop', name: '::backdrop', ko: '맨 위 층 뒤의 막', cat: 'pseudo', lv: 3, kind: 'sel', since: 2022,
     easy: '대화 상자나 팝오버가 떠오를 때 그 뒤의 화면 전체를 덮는 막을 꾸며요. 뒤를 어둡게 하거나 흐리게 할 때 써요.',
     pro: 'showModal() 로 연 dialog, 열린 popover, 전체 화면인 요소처럼 맨 위 층에 올라간 요소마다 그 바로 아래에 생겨요. 화면 전체를 덮는 크기로 그려지고, 모달 대화 상자의 막은 기본으로 옅게 어두워요. 무대의 단추를 누르면 팝오버가 열리면서 화면 전체에 파란 막이 덮여요.',
-    tips: ['backdrop-filter: blur(4px) 를 함께 주면 뒤 화면을 흐리게 할 수 있어요.', '열고 닫을 때 서서히 나타나게 하려면 ::backdrop 에도 transition 과 @starting-style 을 줘요.'],
+    tips: ['backdrop-filter: blur(4px) 를 함께 주면 뒤 화면을 흐리게 할 수 있어요.', '막도 서서히 어두워지게 하려면 ::backdrop 에 transition 과 @starting-style 을 따로 줘요. 닫을 때 서서히 걷히는 것은 아직 크롬과 엣지에서만 돼요.'],
     sel: {
       html: `<p>단추를 눌러 열고, 바깥을 눌러 닫아 보세요.</p>
 <button popovertarget="tip">날씨 보기</button>

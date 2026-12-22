@@ -161,7 +161,7 @@ async function main() {
   await load('쿠키 포함:', { credentials: 'include' });
 }
 main();`,
-    see: ['fetch', 'fetch-options', 'fetch-error', 'headers', 'url', 'html:attr-crossorigin'],
+    see: ['msg-cors', 'msg-failed-fetch', 'fetch', 'fetch-options', 'fetch-error', 'headers', 'url', 'html:attr-crossorigin'],
     kw: '코스 cors 크로스 오리진 교차 출처 출처 origin 동일 출처 정책 same-origin preflight 사전 요청 OPTIONS Access-Control-Allow-Origin 막힘 차단 Failed to fetch 프록시 no-cors',
     mdn: 'Web/HTTP/Guides/CORS',
   },
@@ -238,7 +238,7 @@ function saveDraft(text) {
     keepalive: true,
   });
 }`,
-    see: ['event-visibility', 'event-beforeunload', 'fetch-options', 'navigator', 'json-stringify'],
+    see: ['event-visibility', 'event-beforeunload', 'fetch-options', 'navigator', 'json-stringify', 'html:attr-ping'],
     kw: '비콘 로그 보내기 분석 통계 페이지 떠날 때 닫을 때 전송 keepalive 킵얼라이브 unload pagehide 방문 기록',
     mdn: 'Web/API/Navigator/sendBeacon',
   },

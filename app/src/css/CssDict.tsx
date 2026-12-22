@@ -4,20 +4,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import type { CssEntry, Src } from '../types'
-import { cssById, entryHref } from '../data'
+import { CSS, cssById, entryHref } from '../data'
 import { STAGE_ROOT, demoRule, demoSrc } from '../data/stage'
-import { withBase } from '../lib/run'
+import { siteFiles, withBase } from '../lib/run'
 import { openInPlay } from '../lib/route'
 import { noteRecent, refOf } from '../lib/store'
-import { specificity, specText, splitList, validSelector } from '../lib/spec'
-import { Contents, DetailHead, DictHead, DictRows, More, Tips, useDict } from '../ui/dict'
+import { specificity, specText, validSelector } from '../lib/spec'
+import { Contents, DetailHead, DictHead, DictRows, More, Tips, VsTable, useDict } from '../ui/dict'
 import { DocLayout } from '../ui/DocLayout'
 import { Badge, Prose, SeeAlso, useLevel } from '../ui/bits'
-import { Stage, stageLink, validValue } from '../ui/Stage'
+import { SEL_CSS, Stage, selRule, stageLink, validValue } from '../ui/Stage'
 import { Try } from '../ui/Try'
 import { Pre } from '../ui/Pre'
 
-const KIND_NAME = { prop: '속성', sel: '선택자', unit: '단위', fn: '함수 · 값', at: '@규칙', idea: '개념' } as const
+const KIND_NAME: Partial<Record<CssEntry['kind'], string>> = { prop: '속성', val: '값', sel: '선택자', unit: '단위', fn: '함수 · 값', at: '@규칙', idea: '개념', vs: '헷갈리는 짝' }
 
 export function CssDict({ id }: { id: string }) {
   const d = useDict<CssEntry>('css')
@@ -27,7 +27,7 @@ export function CssDict({ id }: { id: string }) {
     <Contents d={d} lang="css" placeholder="속성이나 하고 싶은 일로 찾기"
       cols={[['초깃값', (e) => e.init && <code className="muted">{e.init}</code>], ['물려받기', (e) => e.inh === undefined ? '' : e.inh ? <Badge tone="ok">예</Badge> : <span className="muted">아니요</span>]]} />
   )
-  return <DocLayout label="CSS 목차" open={entry.id} index={<><DictHead d={d} lang="css" placeholder="속성이나 하고 싶은 일로 찾기" /><DictRows d={d} lang="css" current={id} /></>} main={<CssDetail key={entry.id} e={entry} />} />
+  return <DocLayout e={entry} label="CSS 목차" index={<><DictHead d={d} lang="css" placeholder="속성이나 하고 싶은 일로 찾기" /><DictRows d={d} lang="css" current={id} /></>} main={<CssDetail key={entry.id} e={entry} />} />
 }
 
 function CssDetail({ e }: { e: CssEntry }) {
@@ -35,11 +35,12 @@ function CssDetail({ e }: { e: CssEntry }) {
   return (
     <article className="detail" tabIndex={-1} aria-labelledby="dh">
       <DetailHead lang="css" e={e} badges={<>
-        <Badge tone="accent">{KIND_NAME[e.kind]}</Badge>
+        {KIND_NAME[e.kind] && <Badge tone="accent">{KIND_NAME[e.kind]}</Badge>}
         {e.inh !== undefined && <Badge tone={e.inh ? 'ok' : undefined} title="부모에게 정한 값을 자식이 저절로 물려받는지">{e.inh ? '물려받아요' : '물려받지 않아요'}</Badge>}
         {e.anim && <Badge title="값이 바뀔 때 transition 으로 부드럽게 이어져요">부드럽게 바뀌어요</Badge>}
       </>} />
       <p className="lead"><Prose text={e.easy} /></p>
+      <VsTable e={e} />
       <More pro={e.pro} />
       {e.demo ? <DemoStage e={e} /> : e.sel ? <SelStage e={e} /> : e.code ? <CodeStage e={e} /> : null}
       <Facts e={e} />
@@ -54,14 +55,13 @@ function DemoStage({ e }: { e: CssEntry }) {
   const vals = e.demo!.vals
   const [value, setValue] = useState(vals[0][0])
   const [draft, setDraft] = useState('')
-  const [err, setErr] = useState('')
   const prop = e.demo!.prop ?? e.name
-  const tryValue = (v: string) => {
-    setDraft(v)
-    if (!v.trim()) { setErr(''); return }
-    if (validValue(e, v)) { setErr(''); setValue(v.trim()) }
-    else setErr(`‘${v}’ 는 ${prop} 에 쓸 수 없는 값이에요.`)
-  }
+  const tryValue = (v: string) => { setDraft(v); if (v.trim() && validValue(e, v)) setValue(v.trim()) }
+  // 고른 값만 따로 쓴 항목: display 의 무대에서 none 을 고르면 'display: none' 으로 갈 수 있어요
+  const own = CSS.find((x) => x.name === `${prop}: ${value}`)
+  // 브라우저는 '틀린 값'과 '아직 모르는 값'을 나눠 알려 주지 않아요. 옆의 목록에 있는 값은 맞는 값이니 모르는 쪽이에요
+  const now = draft.trim() || value
+  const err = validValue(e, now) ? '' : vals.some(([v]) => v === now) ? `이 브라우저는 아직 ‘${now}’ 값을 몰라서 무대가 바뀌지 않아요.` : `‘${now}’ 값은 ${prop} 에 쓸 수 없거나, 이 브라우저가 아직 몰라요.`
   return (
     <section className="sec">
       <h3>무대 <small>값을 눌러 보세요</small></h3>
@@ -70,21 +70,24 @@ function DemoStage({ e }: { e: CssEntry }) {
         <div className="demo-side">
           <div className="vals" role="group" aria-label={`${prop} 값`}>
             {vals.map(([v, ko]) => (
-              <button key={v} type="button" className="val" aria-pressed={value === v} onClick={() => { setValue(v); setDraft(''); setErr('') }}>
+              <button key={v} type="button" className="val" aria-pressed={value === v} onClick={() => { setValue(v); setDraft('') }}>
                 <code>{v}</code><span><Prose text={ko} /></span>
               </button>
             ))}
           </div>
           <label className="val-in">
             <span>직접 적기</span>
-            <input className="input mono" value={draft} placeholder={vals[1]?.[0] ?? vals[0][0]} onChange={(ev) => tryValue(ev.target.value)} aria-invalid={!!err} spellCheck={false} />
+            <input className="input mono" value={draft} placeholder={vals[1]?.[0] ?? vals[0][0]} onChange={(ev) => tryValue(ev.target.value)} aria-invalid={!!draft && !!err} spellCheck={false} />
           </label>
           {err && <p className="field-err" role="alert">{err}</p>}
           {e.demo!.hover && <p className="note sm">마우스를 무대 위에 올려 보세요.</p>}
         </div>
         <div className="rule">
           <Pre lang="css" code={demoRule(e, value)} label="지금 무대에 적용된 규칙" copy />
-          <button type="button" className="btn sm text" onClick={() => openInPlay(demoSrc(e, value), `CSS 사전의 ${e.name} 무대`, 'css')}>작업대에서 열기 <ExternalLink size={14} aria-hidden /></button>
+          <div className="acts">
+            <button type="button" className="btn sm text" onClick={() => openInPlay(demoSrc(e, value), `CSS 사전의 ${e.name} 무대`, 'css')}>작업대에서 열기 <ExternalLink size={14} aria-hidden /></button>
+            {own && own.id !== e.id && <a className="btn sm text" href={entryHref('css', own.id)}>이 값 자세히</a>}
+          </div>
         </div>
       </div>
     </section>
@@ -107,13 +110,11 @@ function SelStage({ e }: { e: CssEntry }) {
     const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
     // 브라우저는 '틀린 선택자'와 '아직 모르는 선택자'를 나눠 알려 주지 않아요. 처음 적힌 것은 문법이 맞으니 모르는 쪽이에요
     const err = validSelector(sel) ? '' : sel === s.pick ? '이 브라우저는 아직 모르는 선택자예요.' : '문법이 맞지 않거나, 이 브라우저가 아직 모르는 선택자예요.'
-    const decl = s.decl ?? 'outline: 2px solid #3451c6; outline-offset: 1px; background: #dbe1ff; border-radius: 4px'
-    root.innerHTML = `<style>${STAGE_ROOT}\n.stage-root { text-align: left; }\n.stage-root ul, .stage-root ol { margin: 0; padding-left: 22px; }\n.stage-root p { margin: 4px 0; }</style><div class="stage-root">${s.html}</div>`
+    root.innerHTML = `<style>${STAGE_ROOT}\n${SEL_CSS}</style><hcj-page class="stage-root">${siteFiles(s.html, import.meta.env.BASE_URL)}</hcj-page>`
     if (!err && sel.trim()) {
-      // 칠하는 규칙은 무대 안쪽으로만 한정해요 (태그 없이 적은 :last-child 가 무대 바탕까지 칠하지 않게).
       // 사용자가 적은 글이 HTML 로 읽히지 않게 textContent 로 넣어요
       const rule = document.createElement('style')
-      rule.textContent = `${splitList(sel).map((p) => (/^\s*:root\b/.test(p) ? p : `.stage-root ${p}`)).join(', ')} { ${decl} }`
+      rule.textContent = selRule(s, sel)
       root.appendChild(rule)
     }
     const count = () => {
@@ -178,7 +179,7 @@ function Facts({ e }: { e: CssEntry }) {
     <dl className="facts">
       {e.init && <div><dt>초깃값</dt><dd><code>{e.init}</code></dd></div>}
       {e.inh !== undefined && <div><dt>물려받나요</dt><dd>{e.inh ? '예. 부모의 값을 물려받아요.' : '아니요.'}</dd></div>}
-      {e.kind === 'prop' && <div><dt>적용 대상</dt><dd><Prose text={e.applies ?? '모든 요소'} /></dd></div>}
+      {(e.kind === 'prop' || e.applies) && <div><dt>적용 대상</dt><dd><Prose text={e.applies ?? '모든 요소'} /></dd></div>}
       {e.anim !== undefined && <div><dt>부드럽게 바뀌나요</dt><dd>{e.anim ? '예' : '아니요'}</dd></div>}
       {e.syntax && <div className="wide"><dt>문법</dt><dd><code>{e.syntax}</code></dd></div>}
       {e.parts?.length ? <div className="wide"><dt>묶는 세부 속성</dt><dd className="parts">{e.parts.map((p) => { const x = cssById(p); return x ? <a key={p} href={entryHref('css', p)}><code>{p}</code></a> : <code key={p}>{p}</code> })}</dd></div> : null}

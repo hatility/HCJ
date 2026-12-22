@@ -30,7 +30,7 @@ export default [
       vals: [['pointer', '손가락. 누를 수 있다는 뜻'], ['grab', '편 손. 잡아 끌 수 있다는 뜻'], ['text', '세로 막대. 글을 고를 수 있다는 뜻'], ['not-allowed', '금지 표시. 지금은 할 수 없다는 뜻'], ['wait', '기다리라는 뜻'], ['auto', '브라우저가 알아서 (초깃값)']],
     },
     syntax: '[ <url> [ <x> <y> ]? , ]* <cursor-predefined>', init: 'auto', inh: true, anim: false,
-    see: ['hover', 'pointer-events', 'user-select', 'caret-color', 'html:button', 'js:event-mouse'],
+    see: ['hover', 'pointer-events', 'user-select', 'caret-color', 'html:button', 'js:event-mouse', 'cursor-pointer', 'cursor-grab'],
     kw: '커서 마우스 모양 손가락 손 모양 포인터 바꾸기 화살표 클릭 가능 표시 커서 그림 커스텀 커서',
   },
   {
@@ -45,7 +45,7 @@ export default [
       vals: [['none', '판을 지나 아래 상자까지 마우스가 닿아요. 올리면 노랗게 바뀌어요'], ['auto', '판이 마우스를 받아서 아래 상자는 그대로예요 (초깃값)']],
     },
     syntax: 'auto | none | visiblePainted | visibleFill | visibleStroke | visible | painted | fill | stroke | all | bounding-box', init: 'auto', inh: true, anim: false,
-    see: ['cursor', 'z-index', 'hover', 'user-select', 'html:attr-inert', 'html:attr-disabled'],
+    see: ['cursor', 'z-index', 'hover', 'user-select', 'html:attr-inert', 'html:attr-disabled', 'pointer-events-none', 'interactivity'],
     kw: '포인터 이벤트 클릭 통과 클릭 막기 마우스 무시 눌리지 않게 클릭 안 되게 겹친 요소 오버레이',
   },
   {
@@ -59,7 +59,7 @@ export default [
       vals: [['none', '끌어도 파란 줄은 골라지지 않아요'], ['all', '파란 줄은 일부만 고를 수 없고 통째로 골라져요'], ['text', '끌어서 원하는 만큼 골라요'], ['auto', '보통은 text 처럼 (초깃값)']],
     },
     syntax: 'auto | text | none | contain | all', init: 'auto', inh: false, anim: false,
-    see: ['pointer-events', 'cursor', 'selection', 'touch-action', 'html:attr-contenteditable', 'js:event-clipboard'],
+    see: ['pointer-events', 'cursor', 'selection', 'touch-action', 'html:attr-contenteditable', 'js:event-clipboard', 'user-select-none'],
     kw: '드래그 막기 선택 막기 글 복사 막기 텍스트 선택 금지 유저 셀렉트 전체 선택 한 번에 선택',
   },
   {
@@ -75,7 +75,7 @@ export default [
     },
     syntax: 'none | both | horizontal | vertical | block | inline', init: 'none', inh: false, anim: false,
     applies: 'overflow 가 visible 이나 clip 이 아닌 요소 (그림, 영상, iframe 은 브라우저에 따라)',
-    see: ['overflow', 'max-width', 'max-height', 'html:textarea', 'js:resize-observer'],
+    see: ['overflow', 'max-width', 'max-height', 'html:textarea', 'js:resize-observer', 'field-sizing'],
     kw: '리사이즈 크기 조절 늘리기 줄이기 손잡이 텍스트영역크기고정 textarea크기고정',
   },
   {
@@ -89,8 +89,8 @@ export default [
       vals: [['none', '기본 모양을 끄고 CSS 로 그린 모양. 화살표도 사라져요'], ['auto', '운영 체제의 부품 모양 (폼 요소의 기본)']],
     },
     syntax: 'none | auto | base | base-select | <compat-auto> | <compat-special>', init: 'none', inh: false, anim: false,
-    see: ['accent-color', 'checked', 'focus-visible', 'all', 'html:select', 'html:input-checkbox', 'idea-custom-checkbox'],
-    kw: '어피어런스 기본 스타일 없애기 체크박스 꾸미기 셀렉트 화살표 없애기 폼 모양 초기화 webkit-appearance 네이티브',
+    see: ['accent-color', 'checked', 'focus-visible', 'picker-select', 'html:select', 'html:input-checkbox', 'idea-custom-checkbox', 'appearance-none'],
+    kw: '어피어런스 기본 스타일 없애기 체크박스 꾸미기 셀렉트 화살표 없애기 폼 모양 초기화 webkit-appearance 네이티브 base-select picker(select) picker-icon',
   },
   {
     id: 'touch-action', name: 'touch-action', ko: '손가락 동작 허락', cat: 'ui', lv: 3, kind: 'prop',
@@ -124,7 +124,7 @@ export default [
   {
     id: 'scroll-snap-type', name: 'scroll-snap-type', ko: '스크롤 맞춰 멈추기', cat: 'ui', lv: 2, kind: 'prop',
     easy: '스크롤이 멈출 때 안의 카드나 사진이 칸에 딱 맞게 멈추게 해요. 이것을 스냅이라고 해요. 스크롤 상자에 주고, 안의 요소에는 scroll-snap-align 을 줘요.',
-    pro: '첫 값은 맞출 축으로 x, y, block, inline, both 가운데 하나예요. 둘째 값은 세기예요. mandatory 는 스크롤이 끝나면 늘 가장 가까운 맞춤 자리로 옮겨요. proximity 는 맞춤 자리 가까이 멈췄을 때만 끌어당기고, 세기를 빼면 proximity 예요. 링크나 scrollTo() 로 옮긴 스크롤도 맞춤 자리에 맞춰지고, 내용이나 크기가 바뀌면 다시 맞춰요. 맞춤 자리는 자식의 scroll-snap-align 이 정해요.',
+    pro: '첫 값은 맞출 축으로 x, y, block, inline, both 가운데 하나예요. 둘째 값은 세기예요. mandatory 는 스크롤이 끝나면 가장 가까운 맞춤 자리로 옮겨요. 상자보다 큰 카드 안에서는 아무 데나 멈춰요. proximity 는 맞춤 자리 가까이 멈췄을 때만 끌어당기고, 세기를 빼면 이 값이에요. 링크나 scrollTo() 로 옮긴 스크롤도 맞춤 자리에 맞춰지고, 내용이나 크기가 바뀌면 다시 맞춰요. 맞춤 자리는 자식의 scroll-snap-align 이 정해요.',
     tips: ['넘겨 보는 카드는 mandatory, 마음대로 멈춰도 되는 긴 목록은 proximity 가 알맞아요.', '자식에 scroll-snap-align 이 없으면 맞출 자리가 없어서 아무 일도 없어요.', '카드가 상자 가장자리에 붙어 멈추는 것이 답답하면 상자에 scroll-padding 을 줘서 여유를 둬요.'],
     demo: {
       html: '<div class="box"><div class="card"><b>서울</b><small>흐림 12도</small></div><div class="card"><b>부산</b><small>비 15도</small></div><div class="card"><b>제주</b><small>맑음 18도</small></div><div class="card"><b>강릉</b><small>눈 -3도</small></div></div><p class="hint">카드를 옆으로 밀어 보세요</p>',
@@ -132,7 +132,7 @@ export default [
       vals: [['x mandatory', '가로로 밀면 늘 카드 앞쪽에 맞춰 멈춰요'], ['x proximity', '카드 앞쪽 가까이 멈췄을 때만 맞춰요'], ['none', '민 만큼 아무 데나 멈춰요 (초깃값)']],
     },
     syntax: 'none | [ x | y | block | inline | both ] [ mandatory | proximity ]?', init: 'none', inh: false, anim: false,
-    see: ['scroll-snap-align', 'scroll-padding', 'scroll-margin', 'overflow', 'scroll-behavior', 'js:event-scrollend'],
+    see: ['scroll-snap-align', 'scroll-padding', 'scroll-margin', 'overflow', 'scroll-behavior', 'js:event-scrollend', 'scroll-marker'],
     kw: '스크롤 스냅 슬라이드 캐러셀 카드 넘기기 한 장씩 넘기기 페이지 넘김 자석 스크롤 snap mandatory proximity',
     since: 2022,
   },
@@ -147,7 +147,7 @@ export default [
       vals: [['center', '카드 가운데를 상자 가운데에 맞춰요'], ['start', '카드 앞쪽을 상자 앞쪽에 맞춰요'], ['end', '카드 끝쪽을 상자 끝쪽에 맞춰요'], ['none', '맞출 자리가 없어 아무 데나 멈춰요 (초깃값)']],
     },
     syntax: '[ none | start | end | center ]{1,2}', init: 'none', inh: false, anim: false,
-    see: ['scroll-snap-type', 'scroll-margin', 'scroll-padding', 'overflow', 'flex'],
+    see: ['scroll-snap-type', 'scroll-margin', 'scroll-padding', 'overflow', 'flex', 'scroll-snap-stop', 'scroll-initial-target'],
     kw: '스냅 정렬 카드 정렬 가운데 맞춤 슬라이드 캐러셀 snap align start center end',
   },
   {
@@ -198,7 +198,7 @@ export default [
   {
     id: 'scrollbar-width', name: 'scrollbar-width', ko: '스크롤 막대 굵기', cat: 'ui', lv: 3, kind: 'prop',
     easy: '스크롤 막대를 가늘게 하거나 숨겨요. 막대를 숨겨도 휠이나 손가락으로 스크롤은 돼요.',
-    pro: 'auto 는 기본 굵기, thin 은 가는 막대이고 none 은 막대를 그리지 않아요. 픽셀 같은 길이는 쓸 수 없고 실제 굵기는 브라우저와 운영 체제가 정해요. 막대가 내용 위에 잠깐 떠오르는 기기(맥, 휴대폰)에서는 auto 와 thin 의 차이가 작아요. 크롬에서는 auto 가 아닌 값을 주면 같은 요소의 ::-webkit-scrollbar 꾸밈이 무시돼요.',
+    pro: 'auto 는 기본 굵기, thin 은 가는 막대이고 none 은 막대를 그리지 않아요. 픽셀 같은 길이는 쓸 수 없고 실제 굵기는 브라우저와 운영 체제가 정해요. 막대가 내용 위에 잠깐 떠오르는 기기(휴대폰, 트랙패드를 쓰는 맥)에서는 auto 와 thin 의 차이가 작아요. 크롬에서는 auto 가 아닌 값을 주면 같은 요소의 ::-webkit-scrollbar 꾸밈이 무시돼요.',
     tips: ['none 으로 숨기면 더 볼 것이 있다는 표시가 사라지니, 다음 내용이 살짝 잘려 보이게 둬요.', 'none 은 모양만 숨겨서 휠, 손가락, 키보드로는 그대로 굴러가요.', '막대가 생기면서 글이 옆으로 밀리는 것은 scrollbar-gutter 로 막아요.'],
     demo: {
       html: `${SCROLL}<p class="hint">상자 안을 굴리면 막대가 보여요</p>`,
@@ -220,8 +220,8 @@ export default [
       vals: [['#3451c6 #dbe1ff', '파랑 손잡이, 연파랑 길'], ['#b3400a #ffd65a', '주황 손잡이, 노랑 길'], ['#4f7a5a transparent', '초록 손잡이, 길은 투명하게'], ['auto', '브라우저 기본 색 (초깃값)']],
     },
     syntax: 'auto | <color>{2}', init: 'auto', inh: true, anim: true, applies: '스크롤 상자',
-    see: ['scrollbar-width', 'scrollbar-gutter', 'color-scheme', 'accent-color', 'overflow'],
-    kw: '스크롤바 색 스크롤바 색상 스크롤바 꾸미기 스크롤바 커스텀 thumb track webkit-scrollbar',
+    see: ['scrollbar-width', 'scrollbar-gutter', 'color-scheme', 'accent-color', 'overflow', 'webkit-scrollbar'],
+    kw: '스크롤바 색 스크롤바 색상 스크롤바 꾸미기 스크롤바 커스텀 thumb track webkit-scrollbar webkit-scrollbar-thumb webkit-scrollbar-track',
   },
   {
     id: 'scrollbar-gutter', name: 'scrollbar-gutter', ko: '스크롤 막대 자리 맡기', cat: 'ui', lv: 3, kind: 'prop',
@@ -324,7 +324,7 @@ export default [
     },
     syntax: 'visible | auto | hidden', init: 'visible', inh: false, anim: false, since: 2024,
     applies: '크기 가두기(size containment)를 받을 수 있는 요소',
-    see: ['contain', 'visibility', 'display', 'transition-behavior', 'js:intersection-observer'],
+    see: ['contain', 'visibility', 'display', 'transition-behavior', 'js:intersection-observer', 'contain-intrinsic-size'],
     kw: '콘텐트 비저빌리티 렌더링 건너뛰기 지연 렌더링 성능 최적화 긴 페이지 contain-intrinsic-size',
   },
   {

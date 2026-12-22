@@ -93,9 +93,9 @@ export default [
     sel: {
       html: `<p>재생을 눌러 보고, 선택자를 audio:muted 로도 바꿔 보세요.</p>
 <p>제주 안내 방송</p>
-<audio controls loop muted src="ex/beep.wav"></audio>
+<audio controls loop muted src="beep.wav"></audio>
 <p>부산 안내 방송</p>
-<audio controls loop muted src="ex/beep.wav"></audio>`,
+<audio controls loop muted src="beep.wav"></audio>`,
       pick: 'audio:playing',
       decl: 'outline: 3px solid #b3400a; outline-offset: 2px',
     },
@@ -156,7 +156,7 @@ video:picture-in-picture {
     }
   });
 </script>`,
-    see: ['media-pseudo', 'fullscreen', 'has', 'html:video', 'html:canvas', 'js:media-element'],
+    see: ['media-pseudo', 'fullscreen', 'has', 'html:video', 'html:canvas', 'js:media-element', 'js:picture-in-picture'],
     kw: '픽처 인 픽처 화면 속 화면 작은 창 떠 있는 영상 PiP 피아이피 영상 띄우기 미니 플레이어',
     mdn: 'Web/CSS/:picture-in-picture',
   },
@@ -194,7 +194,7 @@ details[open]::details-content {
   <p>바람이 조금 불어서 모자를 챙겨요.</p>
 </details>
 <p>제목을 눌러 펴고 접어 보세요.</p>`,
-    see: ['open', 'html:details', 'html:summary', 'transition-behavior', 'interpolate-size', 'content-visibility'],
+    see: ['open', 'html:details', 'html:summary', 'transition-behavior', 'interpolate-size', 'content-visibility', 'make-slide-in'],
     kw: 'details 애니메이션 아코디언 접기 펴기 펼침 부드럽게 열기 토글 자주 묻는 질문 FAQ accordion',
     mdn: 'Web/CSS/::details-content',
   },
@@ -465,7 +465,7 @@ weather-card {
 <p class="off">@media 조건이 맞지 않아서 두 노을이 같은 색이에요.</p>
 <p class="on">@media 조건이 맞아서 아래 노을이 더 선명해요.</p>
 <p>CSS 의 p3 를 srgb 나 rec2020 으로 바꿔 보세요.</p>`,
-    see: ['fn-color', 'fn-oklch', 'idea-color-space', 'mq-dynamic-range', 'at-media', 'js:match-media'],
+    see: ['fn-color', 'fn-oklch', 'idea-color-space', 'mq-dynamic-range', 'at-media', 'js:match-media', 'dynamic-range-limit'],
     kw: '색 영역 색역 색재현율 광색역 넓은 색 선명한 색 디스플레이 P3 wide gamut display-p3 rec2020 srgb',
     mdn: 'Web/CSS/@media/color-gamut',
   },
@@ -490,7 +490,7 @@ weather-card {
 <p class="off">@media 조건이 맞지 않아요. 보통 영상을 보내면 돼요.</p>
 <p class="on">@media 조건이 맞아요. HDR 영상을 보내도 돼요.</p>
 <p>CSS 의 high 를 standard 로 바꿔 보세요.</p>`,
-    see: ['mq-color-gamut', 'at-media', 'html:source', 'html:video', 'js:match-media'],
+    see: ['mq-color-gamut', 'at-media', 'html:source', 'html:video', 'js:match-media', 'dynamic-range-limit'],
     kw: '에이치디알 HDR SDR 명암비 최대 밝기 고명암 10비트 video-dynamic-range high dynamic range',
     mdn: 'Web/CSS/@media/dynamic-range',
   },
@@ -567,10 +567,10 @@ svg|a {
 a {
   font-size: 20px;
 }`,
-    html: `<p><a href="#jeju">HTML 의 링크: 제주</a></p>
-<svg width="240" height="40">
-  <a href="#busan">
-    <text y="24">SVG 의 링크: 부산</text>
+    html: `<p id="jeju"><a href="#busan">HTML 의 링크: 부산으로</a></p>
+<svg id="busan" width="240" height="40">
+  <a href="#jeju">
+    <text y="24">SVG 의 링크: 제주로</text>
   </a>
 </svg>`,
     see: ['sel-type', 'sel-universal', 'sel-attr', 'at-import', 'html:svg', 'html:math'],

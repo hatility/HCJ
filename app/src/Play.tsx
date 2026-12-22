@@ -14,7 +14,7 @@ import { buildDoc, siteFiles, useRunner } from './lib/run'
 import { decodeSrc, encodeSrc } from './lib/share'
 import type { Word } from './lib/word'
 import { MAX_SAVED, freeName, getPrefs, sameSrc, setPlay, setPrefs, undoPlay, usePrefs, type Saved } from './lib/store'
-import { Code } from './ui/Code'
+import { Code } from './ui/CodeLazy'
 import { Console, RunFrame } from './ui/Run'
 import { tidy } from './lib/prose'
 import { Lines, MOD, copyText, cx, koSpace, say, useMedia } from './ui/bits'
@@ -250,8 +250,7 @@ function WordBar({ word }: { word: Word | null }) {
           <span className="wb-easy">{e.easy}</span>
           <a className="btn sm text" href={entryHref(word!.lang, e.id)}>사전에서 보기</a>
         </>
-      ) : word?.old ? <><BookOpen size={15} aria-hidden /><span className="see-lang">옛 태그</span><code>{`<${word.text}>`}</code><span className="wb-easy">{word.old}</span></>
-        : <span className="muted">{tidy('코드의 낱말에 커서를 두면 사전에서 무엇인지 여기에 알려 줘요.')}</span>}
+      ) : <span className="muted">{tidy('코드의 낱말에 커서를 두면 사전에서 무엇인지 여기에 알려 줘요.')}</span>}
     </div>
   )
 }

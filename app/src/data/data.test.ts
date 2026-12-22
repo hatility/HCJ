@@ -3,6 +3,8 @@
 // 모든 항목을 다 썼는지까지 보려면: HCJ_FULL=1 npm test
 // JS 예시가 실제로 찍는 값을 보려면: HCJ_SHOW=1 npx vitest run src/data -t "js/array"
 import { describe, expect, it } from 'vitest'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import type { CssEntry, Entry, HtmlEntry, JsEntry, Lang, Lesson, Quiz, Src } from '../types'
 import { CAT_OF, CATS, FAMILIES, LANGS, LV1, PLAN } from './plan'
@@ -73,29 +75,57 @@ function common(lang: Lang, e: Entry): string[] {
   }
   for (const text of [e.easy, e.pro ?? '', ...(e.tips ?? [])]) {
     if (/(습니다|입니다|합니다|됩니다)[.!?]?/.test(text)) no(`'~니다' 대신 '~요' 로 써요: ${text.slice(0, 30)}…`)
-    if (text.includes('→')) no(`화살표(→)로 문장을 잇지 않아요: ${text.slice(0, 30)}…`)
+    if (text.includes('→') && !e.id.startsWith('char-arrow')) no(`화살표(→)로 문장을 잇지 않아요: ${text.slice(0, 30)}…`)
   }
   for (const ref of e.see ?? []) {
     const [l, id] = ref.includes(':') ? (ref.split(':') as [Lang, string]) : [lang, ref]
     if (!LANGS.includes(l) || !CAT_OF[l][id]) no(`see 의 '${ref}' 는 plan.ts 에 없어요`)
     if (l === lang && id === e.id) no('see 에 자기 자신이 있어요')
   }
+  if (/["'(]ex\//.test(Object.values(e).map((v) => (typeof v === 'string' ? v : JSON.stringify(v))).join('\n').replace(/\\"/g, '"'))) no('연습 파일은 이름만 적어요. ex/ 를 붙이면 사전의 주소에서 못 찾아요')
   if (e.since !== undefined && (e.since < 2015 || e.since > 2026)) no('since 는 연도 숫자예요')
-  if (e.mdn !== undefined && (!/^[A-Za-z]/.test(e.mdn) || /^https?:/.test(e.mdn))) no("mdn 은 'Web/…' 처럼 경로만 적어요")
+  if (e.mdn && (!/^[A-Za-z]/.test(e.mdn) || /^https?:/.test(e.mdn))) no("mdn 은 'Web/…' 처럼 경로만 적어요")
+  // 헷갈리는 짝: 이름마다 한 칸. 휴대폰에서도 읽히게 칸은 넷까지, 글은 짧게
+  if ((e.id.startsWith('vs-')) !== !!e.vs) no('vs(견주는 표)는 헷갈리는 짝에만, 헷갈리는 짝에는 꼭 적어요')
+  if (e.vs) {
+    const { of, rows } = e.vs
+    if (of.length < 2 || of.length > 4 || !of.every(isStr)) no('vs.of 는 견줄 이름 둘에서 넷이에요')
+    if (rows.length < 3 || rows.length > 7) no(`vs.rows 는 셋에서 일곱 줄이에요 (${rows.length}줄)`)
+    for (const r of rows) {
+      if (r.length !== of.length + 1 || !r.every(isStr)) no(`vs.rows 의 한 줄은 [견줄 것, ${of.join(', ')}] 이에요: ${JSON.stringify(r)}`)
+      if (r[0]?.length > 14) no(`vs 의 줄 이름은 14자까지예요: ${r[0]}`)
+      for (const c of r.slice(1)) if (c?.length > 60) no(`vs 의 칸은 60자까지예요 (${c.length}자): ${c.slice(0, 24)}…`)
+    }
+  }
+  if (e.w !== undefined && (e.w < 280 || e.w > 800)) no('w(카드에서 보여 줄 화면 폭)는 280 에서 800 사이예요')
+  if (e.still !== undefined && (e.still < 0 || e.still > 1)) no('still 은 0 에서 1 사이예요 (움직임의 어디쯤에서 멈춘 모습인지)')
   return bad
 }
 
 function htmlRules(e: HtmlEntry): string[] {
   const bad: string[] = []
   const no = (msg: string) => bad.push(`${e.id}: ${msg}`)
+  const most = e.kind === 'make' ? 40 : 20
   if (!isStr(e.code)) no('code 가 비었어요')
-  else if (lines(e.code) > 20) no(`code 가 너무 길어요 (${lines(e.code)}줄, 20줄까지)`)
+  else if (lines(e.code) > most) no(`code 가 너무 길어요 (${lines(e.code)}줄, ${most}줄까지)`)
+  if (e.css && lines(e.css) > 60) no(`css 가 너무 길어요 (${lines(e.css)}줄, 60줄까지)`)
+  if (e.kind === 'make' && !isStr(e.css)) no('만들기는 css 도 적어요')
+  if (e.kind === 'vs' && !e.vs) no('헷갈리는 짝의 id 는 vs- 로 시작해요')
   if (e.kind === 'el') {
-    if (!e.box) no('요소는 box 를 적어요 (block · inline · hidden · etc)')
-    const tag = e.id
-    if (e.code && !new RegExp(`<${tag}[\\s>/]`, 'i').test(e.code)) no(`code 에 <${tag}> 가 없어요`)
+    if (!e.box) no('요소는 box 를 적어요 (block · inline · hidden · etc · svg · math)')
+    const tag = /<([A-Za-z][\w-]*)>/.exec(e.name)?.[1]
+    if (!tag) no("요소의 name 은 '<태그>' 로 시작해요")
+    // SVG 의 이름은 대소문자까지 같아야 해요 (linearGradient)
+    else if (e.code && !new RegExp(`<${tag}[\\s>/]`, e.box === 'svg' ? '' : 'i').test(e.code)) no(`code 에 <${tag}> 가 없어요`)
     if (e.void && new RegExp(`</${tag}>`, 'i').test(e.code)) no('void 요소인데 닫는 태그가 있어요')
   }
+  if (e.kind === 'attr' && (e.parent || e.child)) no('속성에는 parent · child 를 적지 않아요 (요소의 어디에 넣나요 칸이에요)')
+  // 눈에 보이지 않는 것이라 읽는 말로 보여 줘요
+  const heard = e.kind === 'role' || e.id.startsWith('aria-')
+  if (heard !== !!e.say) no('say(낭독기가 읽는 말)는 aria-* 와 role 에만, 거기에는 꼭 적어요')
+  if (e.say && e.say.length > 60) no(`say 가 너무 길어요 (${e.say.length}자, 60자까지)`)
+  for (const [, name, value] of heard || e.id.startsWith('auto-') ? e.name.matchAll(/([\w-]+)="([\w-]+)"/g) : []) if (!new RegExp(`${name}="[^"]*\\b${value}\\b`).test(e.code)) no(`code 에 ${name}="${value}" 이 없어요`)
+  if (e.kind === 'char' && (!e.attrs?.length || !e.attrs.every(([way]) => way.includes('&')))) no("특수 문자는 attrs 에 ['&nbsp;', 뜻, 번호] 를 적어요")
   if (e.kind === 'input') {
     const type = e.id.replace('input-', '')
     if (!e.code.includes(`type="${type}"`)) no(`code 에 type="${type}" 이 없어요`)
@@ -105,6 +135,8 @@ function htmlRules(e: HtmlEntry): string[] {
   // view 는 code 의 그림 주소를 차례대로 짝지어 바꿔요(HtmlDict 의 viewMap). 수가 다르면 미리보기가 빈 그림이 돼요
   const urls = (s: string) => s.match(/\b(src|poster|srcset|data|href)="/g)?.length ?? 0
   if (e.view && urls(e.view) !== urls(e.code)) no(`view 의 주소 속성 수(${urls(e.view)})가 code(${urls(e.code)})와 달라요`)
+  // 카드는 예시를 사이트에 바로 그려요. 사이트의 보안 규칙(deploy/nginx.conf 의 CSP)은 data: 를 그림과 소리에만 열어 줘서, 창에 적으면 배포한 곳에서만 빈칸이 돼요
+  if (/<(iframe|embed|object)\b[^>]*\b(src|data)="data:/.test(e.view ?? e.code)) no('iframe · embed · object 에는 data: 대신 연습 파일(mountain.svg …)을 적어요')
   look(no, 'code', 'html', e.code)
   look(no, 'css', 'css', e.css)
   return bad
@@ -118,12 +150,23 @@ function cssRules(e: CssEntry): string[] {
     if (!isStr(e.init)) no('속성은 init(초깃값)을 적어요')
     if (typeof e.inh !== 'boolean') no('속성은 inh(상속 여부)를 적어요')
   }
-  if (e.kind === 'sel' && !e.sel) no('선택자는 sel(선택자 무대)을 꼭 적어요')
+  if (e.kind === 'sel' && !e.sel && !e.code) no('선택자는 sel(선택자 무대)을 꼭 적어요. 규칙이 여럿 있어야 보이는 가상 요소만 html 과 code 로 적어요')
+  if (e.kind === 'val' && !e.code) {
+    const at = e.name.indexOf(':'), prop = e.name.slice(0, at), value = e.name.slice(at + 1).trim()
+    if (at < 1) no("값의 name 은 'display: flex' 꼴이에요")
+    else if (e.demo?.prop !== prop || e.demo.vals[0]?.[0] !== value) no(`값은 demo.prop 이 '${prop}', 첫 값이 '${value}' 이거나, code 를 적어요`)
+  }
+  if (e.kind === 'make' && (!isStr(e.code) || e.demo || e.sel)) no('만들기는 html 과 code 만 적어요')
+  if (e.kind === 'vs' && !e.vs) no('헷갈리는 짝의 id 는 vs- 로 시작해요')
   if (!e.demo && !e.sel && !isStr(e.code)) no('demo · sel · code 가운데 하나는 있어야 해요')
   if (e.code !== undefined) {
+    const most = e.kind === 'make' ? 60 : e.id.startsWith('colors-') ? 40 : 28 // 색 이름표는 색마다 한 줄이에요
     if (!isStr(e.code)) no('code 가 비었어요')
-    else if (lines(e.code) > 28) no(`code 가 너무 길어요 (${lines(e.code)}줄, 28줄까지)`)
+    else if (lines(e.code) > most) no(`code 가 너무 길어요 (${lines(e.code)}줄, ${most}줄까지)`)
     if (!isStr(e.html)) no('code 가 있으면 짝이 되는 html 도 적어요')
+    else if (lines(e.html) > 30) no(`html 이 너무 길어요 (${lines(e.html)}줄, 30줄까지)`)
+    // 카드는 작은 상자라서 화면에 붙거나 화면 높이를 쓰는 것은 작은 화면으로 그려요
+    if (e.kind === 'make' && !e.w && /position: fixed|\d(vh|dvh|svh|vw)\b/.test(e.code)) no('화면에 붙거나(fixed) 화면 높이(vh)를 쓰면 w(화면 폭)를 적어요')
   }
   const d = e.demo
   if (d) {
@@ -149,13 +192,21 @@ function jsRules(e: JsEntry): string[] {
   const no = (msg: string) => bad.push(`${e.id}: ${msg}`)
   if (!isStr(e.code)) no('code 가 비었어요')
   else {
-    if (lines(e.code) > 28) no(`code 가 너무 길어요 (${lines(e.code)}줄, 28줄까지)`)
+    const most = e.kind === 'make' ? 50 : 28
+    if (lines(e.code) > most) no(`code 가 너무 길어요 (${lines(e.code)}줄, ${most}줄까지)`)
     if (e.html === undefined && !e.norun && NEEDS_PAGE.test(e.code.replace(/\/\/.*$/gm, '').replace(/(['"`])(?:\\.|(?!\1).)*\1/g, ''))) no("브라우저 기능을 쓰는 예시는 html 을 적어요 (보여 줄 것이 없으면 html: '')")
     if (e.html === undefined && !e.norun && !e.code.includes('console.')) no('console.log 로 결과가 보이게 해요')
   }
   if ((e.kind === 'method' || e.kind === 'func') && !isStr(e.sig)) no('메서드 · 함수는 sig(서명)를 적어요')
   if (e.kind === 'method' && ['array', 'object', 'coll'].includes(e.cat) && typeof e.mut !== 'boolean') no('배열 · 객체 메서드는 mut(원본을 바꾸는지)를 적어요')
-  if (e.kind !== 'idea' && !isStr(e.mdn)) no('mdn 경로를 적어요')
+  if (!/^(idea|vs|make|msg)$/.test(e.kind) && !isStr(e.mdn)) no('mdn 경로를 적어요')
+  if (e.kind === 'vs' && !e.vs) no('헷갈리는 짝의 id 는 vs- 로 시작해요')
+  if ((e.kind === 'msg') !== !!(e.bad && e.says && e.err)) no('오류 글에는 bad(틀린 코드) · says(세 브라우저의 글) · err(알아보는 정규식)를 모두 적어요')
+  if (e.says) {
+    if (e.says.length !== 3 || !e.says.every(isStr)) no('says 는 [크롬, 사파리, 파이어폭스] 예요')
+    try { const re = new RegExp(e.err!, 'iu'); for (const s of e.says) if (!re.test(s)) no(`err 가 이 글을 못 알아봐요: ${s}`) } catch (x) { no(`err 가 정규식이 아니에요: ${x}`) }
+  }
+  look(no, 'bad', 'js', e.bad)
   for (const p of e.params ?? []) if (!Array.isArray(p) || p.length !== 2 || !p.every(isStr)) no(`params 의 한 줄은 [이름, 뜻] 이에요: ${JSON.stringify(p)}`)
   look(no, 'code', 'js', e.code)
   look(no, 'html', 'html', e.html)
@@ -269,6 +320,10 @@ for (const lang of LANGS) {
           if (process.env.HCJ_SHOW === '1') console.info(`── ${e.id}\n${r.logs.join('\n')}`)
           if (r.error) bad.push(`${e.id}: 오류가 나요 — ${r.error.split('\n')[0]}`)
           else if (!r.logs.length) bad.push(`${e.id}: 아무것도 찍히지 않아요`)
+          // 오류 글은 틀린 코드에서 정말 그 오류가 나야 해요
+          const w = e.bad && await runJs(e.bad)
+          if (w && process.env.HCJ_SHOW === '1') console.info(`   틀린 코드: ${w.error}`)
+          if (w && !(w.error && new RegExp(e.err!, 'iu').test(w.error))) bad.push(`${e.id}: 틀린 코드에서 나는 오류가 달라요 — ${w.error ?? '오류가 나지 않아요'}`)
         }
         expect(bad, bad.join('\n')).toEqual([])
       }, 60_000)
@@ -323,6 +378,12 @@ it('처음 만나는 것 · 오늘의 낱말 · 알고 있었나요가 맞아요
   expect(FACTS.filter(([, , check]) => check && vm.runInNewContext(check) !== true), '사실과 달라요').toEqual([])
 })
 
+it('integrity 예시의 지문은 연습 파일(public/ex)의 진짜 지문이에요', () => {
+  const tags = Object.values(FILES.html).flatMap((m) => m.default).flatMap((e) => [...(e.code ?? '').matchAll(/(?:href|src)="([\w.-]+)"\s+integrity="sha256-([^"]+)"/g)])
+  expect(tags.length).toBeGreaterThan(0)
+  for (const [, file, hash] of tags) expect(hash, file).toBe(createHash('sha256').update(readFileSync(`public/ex/${file}`)).digest('base64'))
+})
+
 describe('목록(plan.ts) 자체', () => {
   it('갈래와 묶음이 짝이 맞아요', () => {
     for (const lang of LANGS) {
@@ -330,7 +391,7 @@ describe('목록(plan.ts) 자체', () => {
       expect(new Set(inFamily).size).toBe(inFamily.length)
       expect([...inFamily].sort()).toEqual(Object.keys(PLAN[lang]).sort())
       expect(Object.keys(CATS[lang]).sort()).toEqual(Object.keys(PLAN[lang]).sort())
-      expect(FAMILIES[lang].length).toBeLessThanOrEqual(8)
+      expect(FAMILIES[lang].length).toBeLessThanOrEqual(9)
       const ids = Object.values(PLAN[lang]).flat()
       expect(new Set(ids).size).toBe(ids.length)
       for (const id of LV1[lang]) expect(CAT_OF[lang][id], `LV1 의 ${id}`).toBeTruthy()

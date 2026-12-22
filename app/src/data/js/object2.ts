@@ -332,8 +332,8 @@ console.log(Symbol.iterator === Symbol.for('Symbol.iterator'));`,
   {
     id: 'to-primitive', name: 'Symbol.toPrimitive · valueOf()', ko: '원시값으로 바뀌는 방법', cat: 'object', lv: 3, kind: 'idea',
     easy: '객체를 숫자나 글자가 필요한 자리에 쓰면 자바스크립트가 먼저 원시값으로 바꿔요. 이때 객체의 valueOf, toString, [Symbol.toPrimitive] 메서드가 무슨 값이 될지 정해요.',
-    pro: "바꿀 때는 무엇이 필요한지 힌트가 붙어요. 단항 + 와 빼기, 곱하기, 크고 작음 비교는 number 예요. 템플릿 문자열과 String(), 속성 키는 string, 더하기와 == 는 default 예요. [Symbol.toPrimitive](hint) 가 있으면 그것만 부르고, 객체를 돌려주면 TypeError 예요. 없으면 힌트가 string 일 때는 toString 부터, 아니면 valueOf 부터 불러서 처음 나온 원시값을 써요. 평범한 객체의 valueOf 는 자기 자신을 줘서 '[object Object]' 가 돼요. Date 는 default 도 string 처럼 다뤄요.",
-    tips: ['valueOf 만 적으면 템플릿 문자열에는 [object Object] 가 나와요. 두 경우를 다 정하려면 [Symbol.toPrimitive] 를 써요.', '날짜끼리 빼면 밀리초 차이가 나오지만, 더하면 날짜 글자가 이어 붙어요. 차이는 늘 빼기로 구해요.', 'JSON.stringify 는 객체를 적을 때 [Symbol.toPrimitive] 를 부르지 않아요. JSON 에 적힐 모습은 toJSON 으로 정해요.'],
+    pro: "바꿀 때는 무엇이 필요한지 힌트가 붙어요. 단항 + 와 빼기, 곱하기, 크고 작음 비교는 number 예요. 템플릿 리터럴과 String(), 속성 키는 string, 더하기와 == 는 default 예요. [Symbol.toPrimitive](hint) 가 있으면 그것만 부르고, 객체를 돌려주면 TypeError 예요. 없으면 힌트가 string 일 때는 toString 부터, 아니면 valueOf 부터 불러서 처음 나온 원시값을 써요. 평범한 객체의 valueOf 는 자기 자신을 줘서 '[object Object]' 가 돼요. Date 는 default 도 string 처럼 다뤄요.",
+    tips: ['valueOf 만 적으면 템플릿 리터럴에는 [object Object] 가 나와요. 두 경우를 다 정하려면 [Symbol.toPrimitive] 를 써요.', '날짜끼리 빼면 밀리초 차이가 나오지만, 더하면 날짜 글자가 이어 붙어요. 차이는 늘 빼기로 구해요.', 'JSON.stringify 는 객체를 적을 때 [Symbol.toPrimitive] 를 부르지 않아요. JSON 에 적힐 모습은 toJSON 으로 정해요.'],
     code: `const temp = {
   celsius: 18,
   [Symbol.toPrimitive](hint) {

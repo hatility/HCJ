@@ -26,7 +26,7 @@ export const STAGES: Record<StageKind, Stage> = {
   // 상자 하나. 테두리 · 배경 · 그림자처럼 상자 자체를 꾸미는 속성에 써요
   box: { html: '<div class="box">상자</div>', css: '.box { display: inline-block; padding: 14px 22px; background: #dbe1ff; color: #16205e; font-weight: 600; }' },
   // 두세 줄짜리 문단. 글자 · 줄 속성에 써요
-  text: { html: '<p class="box">웹 페이지의 글자는 CSS 로 크기와 굵기, 색을 정해요. 줄이 바뀌면 줄 사이도 보여요.</p>', css: '.box { margin: 0; width: 230px; text-align: left; }' },
+  text: { html: '<p class="box">웹 페이지의 글자는 CSS 로 크기와 굵기, 색을 정해요. 줄이 바뀌면 줄 사이도 보여요.</p>', css: '.box { margin: 0; width: 230px; text-align: left; word-break: keep-all; }' },
   // 상자 안에 작은 상자 셋. 플렉스 · 그리드처럼 안의 것을 놓는 속성에 써요 (.box 가 바깥 상자)
   row: { html: '<div class="box"><div>하나</div><div>둘</div><div>셋</div></div>', css: '.box { width: 250px; min-height: 100px; background: #eef0ff; outline: 1px dashed #9aa5e8; }\n.box > div { padding: 6px 12px; background: #3451c6; color: #fff; border-radius: 6px; outline: 2px solid #fff; }' },
   // 안쪽 여백이 보이게, 내용에 색을 칠한 상자
@@ -51,7 +51,8 @@ export const STAGES: Record<StageKind, Stage> = {
 
 /** 무대 안 바탕 글꼴. 그림자 DOM 맨 위에 들어가요.
  *  사이트 body 의 줄바꿈 설정(keep-all · anywhere)이 물려 내려오지 않게, 빈 페이지의 처음 값으로 되돌려요 */
-export const STAGE_ROOT = ".stage-root { font: 14px/1.5 system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #1b1d22; text-align: center; max-width: 100%; word-break: normal; overflow-wrap: normal; font-feature-settings: normal; }"
+/** 무대의 바탕 상자. div 가 아니라서, 예시의 div { … } 가 바탕까지 칠하지 않아요 */
+export const STAGE_ROOT = ".stage-root { display: block; font: 14px/1.5 system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #1b1d22; text-align: center; max-width: 100%; word-break: normal; overflow-wrap: normal; font-feature-settings: normal; }"
 
 export function stageOf(d: Demo): Stage & { target: string; base: string } {
   const preset = d.on ? STAGES[d.on] : d.html ? undefined : STAGES.box

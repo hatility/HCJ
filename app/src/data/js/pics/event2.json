@@ -1,0 +1,21 @@
+{
+"": "1llr1ev",
+"event-dblclick": {"do":"photo.addEventListener('dblclick', …)"},
+"event-contextmenu": {"do":"card.addEventListener('contextmenu', …)"},
+"event-beforeinput": {"do":"temp.addEventListener('beforeinput', …)"},
+"event-invalid": {"do":"days.addEventListener('invalid', …)"},
+"event-touch": {"do":"pad.addEventListener('touchstart', …)"},
+"event-wheel": {"do":"map.addEventListener('wheel', …, { passive: false })"},
+"event-dom-content-loaded": {"do":"document.addEventListener('DOMContentLoaded', …)"},
+"event-beforeunload": {"do":"window.addEventListener('beforeunload', warn)"},
+"event-error": {"do":"photo.addEventListener('error', …, { once: true })"},
+"event-hashchange": {"do":"window.addEventListener('hashchange', …)"},
+"event-popstate": {"do":"window.addEventListener('popstate', …)"},
+"event-online": {"do":"window.addEventListener('online', show)"},
+"event-storage": {"do":"window.addEventListener('storage', …)"},
+"event-message": {"do":"window.addEventListener('message', …)"},
+"event-toggle": {"do":"info.addEventListener('toggle', …)"},
+"event-transitionend": {"do":"card.addEventListener('transitionend', …)"},
+"event-animationend": {"do":"badge.addEventListener('animationend', …)"},
+"dispatch-event": {"as":"city","of":["<input id=\"city\" placeholder=\"도시\">"],"do":"city.dispatchEvent(new Event('input', { bubbles: true }))","to":"true"}
+}

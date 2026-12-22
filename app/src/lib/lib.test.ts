@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import vm from 'node:vm'
 import ts from 'typescript'
 import { readFileSync, readdirSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 import { UNGUARD, guard, guardHtml } from './guard'
 import { EX, buildDoc, siteFiles } from './run'
 import { explain, readable } from './explain'
@@ -346,6 +347,11 @@ describe('오류 풀이', () => {
     // 이름 바로 뒤에 조사를 붙이면 "‘n’ 는" 처럼 틀려요
     expect(said).not.toMatch(/’\s?(?:[은는이가을를와과]|로|으로|이?라는)(?=\s|$)/)
   })
+  it('아주 긴 오류 글에도 멈추지 않아요', () => {
+    const t = performance.now()
+    explain("null is not an object (evaluating 'x ".repeat(20000))
+    expect(performance.now() - t).toBeLessThan(300)
+  })
   it('모르는 오류에는 말을 지어내지 않아요', () => {
     for (const msg of ['Error: 내가 던진 오류', 'Error: foo is not defined', 'TypeError: Converting circular structure to JSON', 'InvalidCharacterError: The string contains invalid characters.']) expect(explain(msg), msg).toBeUndefined()
   })
@@ -477,4 +483,8 @@ describe('편집기: 손으로 친 닫는 태그', async () => {
     expect(typeAt('<p>글|', '</p>')).toBe('<p>글</p>|')
     expect(typeAt('<p>글|</div>', '</p>')).toBe('<p>글</p>|</div>')
   })
+})
+// 그림 · 점검 도구는 가끔만 돌려서, 문법이 틀려도 몇 주 동안 모를 수 있어요
+it('scripts 의 도구가 모두 문법에 맞아요', () => {
+  for (const f of readdirSync('scripts')) if (f.endsWith('.mjs')) expect(spawnSync(process.execPath, ['--check', `scripts/${f}`]).stderr.toString(), f).toBe('')
 })

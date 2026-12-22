@@ -1,0 +1,11 @@
+{
+"": "ww7t1f",
+"move-before": {"do":"next.moveBefore(bar, null)"},
+"range-object": {"do":"new Range()"},
+"aria-reflection": {"as":"toggle","of":["<button aria-expanded=\"false\" id=\"toggle\" aria-controls=\"cities\">오늘 날씨</button>"],"do":"toggle.ariaExpanded","to":"'false'"},
+"check-visibility": {"as":"busan","of":["<p hidden=\"\" id=\"busan\" class=\"card\">부산</p>"],"do":"busan.checkVisibility()","to":"false"},
+"show-picker": {"do":"input.showPicker()"},
+"computed-style-map": {"do":"bar.computedStyleMap()"},
+"x-path": {"do":"document.evaluate(path, document, null, type)"},
+"svg-element": {"do":"document.createElementNS(SVG, name)"}
+}

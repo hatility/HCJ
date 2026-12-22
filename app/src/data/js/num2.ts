@@ -49,7 +49,7 @@ console.log(parseInt('ff', 16), parseInt('101', 2));
 console.log((0.5).toString(2));
 console.log((0.1).toString(2));
 console.log((-5 >>> 0).toString(2));`,
-    see: ['parse-int', 'string-pad-start', 'op-bitwise', 'string-convert', 'to-precision', 'css:val-hex'],
+    see: ['parse-int', 'string-pad-start', 'op-bitwise', 'string-convert', 'to-precision', 'css:val-hex', 'make-binary-number'],
     kw: '진법 진수 2진수 이진수 16진수 십육진수 8진수 hex binary radix 색 코드 비트 문자열로 바꾸기 투스트링',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Number/toString',
   },
@@ -317,7 +317,7 @@ for (const deg of [0, 90, 180]) {
 
 console.log(toDeg(Math.atan2(1, 1)), toDeg(Math.atan2(-1, -1)));
 console.log(toDeg(Math.atan(-1 / -1)));`,
-    see: ['math-pi', 'math-hypot', 'math-sqrt', 'canvas-2d', 'css:fn-trig', 'math-hyperbolic'],
+    see: ['math-pi', 'math-hypot', 'math-sqrt', 'canvas-2d', 'css:fn-trig', 'math-hyperbolic', 'make-firework'],
     kw: '삼각함수 사인 코사인 탄젠트 아크탄젠트 라디안 각도 회전 원 방향 radian 도 바꾸기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Math/sin',
   },
@@ -379,7 +379,7 @@ console.log(show(addMonths(new Date(2026, 0, 31), 1)));
 const start = new Date(2026, 11, 20, 9, 30);
 const end = new Date(start.getTime() + 90 * 60 * 1000);
 console.log(\`\${end.getHours()}시 \${end.getMinutes()}분\`);`,
-    see: ['date-set', 'date-diff', 'date-day-of-week', 'date-utc', 'date-new', 'temporal-plain-date'],
+    see: ['date-set', 'date-diff', 'date-day-of-week', 'date-utc', 'date-new', 'temporal-plain-date', 'make-age'],
     kw: '날짜 더하기 날짜 빼기 며칠 뒤 며칠 전 일주일 뒤 한 달 뒤 다음 달 말일 날짜 계산 add days',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Date/setDate',
   },

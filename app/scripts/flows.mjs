@@ -1,21 +1,26 @@
 // 사용 흐름 점검: node scripts/flows.mjs [주소] — 개발 서버가 켜져 있어야 해요.
 // 사람이 하듯 눌러 보고 적어 보며, 기대한 결과가 나오는지 확인해요. 실패하면 사진을 개발/사진/점검/흐름-*.png 로 남겨요.
-import { chromium, webkit } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { fileURLToPath } from 'node:url'
 
 const BASE = process.argv.find((a) => /^https?:/.test(a)) || 'http://localhost:5185/'
 const SHOT = fileURLToPath(new URL('../../사진/점검/', import.meta.url))
 const W = process.argv.includes('--m') ? [390, 844] : [1440, 900]
 const results = []
-// --webkit 이면 사파리 엔진(WebKit)으로 돌려요. 아니면 컴퓨터에 깔린 크롬을 써요 (Playwright 판과 상관없이 늘 돌아요)
-const browser = process.argv.includes('--webkit') ? await webkit.launch() : await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch())
+// --webkit 이면 사파리 엔진(WebKit)으로, --firefox 면 파이어폭스로 돌려요. 아니면 컴퓨터에 깔린 크롬을 써요 (Playwright 판과 상관없이 늘 돌아요)
+const browser = process.argv.includes('--webkit') ? await webkit.launch() : process.argv.includes('--firefox') ? await firefox.launch() : await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch())
 const WEBKIT = process.argv.includes('--webkit')
-// WebKit 은 클립보드 권한 설정을 받지 않아요. 그래서 사파리에서는 복사한 링크를 읽는 단계만 건너뛰어요
-const ctx = await browser.newContext({ viewport: { width: W[0], height: W[1] }, permissions: WEBKIT ? [] : ['clipboard-read', 'clipboard-write'] })
+// WebKit · 파이어폭스는 클립보드 권한 설정을 받지 않아요
+const FIREFOX = process.argv.includes('--firefox'), CHROME = !WEBKIT && !FIREFOX
+const ctx = await browser.newContext({ viewport: { width: W[0], height: W[1] }, permissions: CHROME ? ['clipboard-read', 'clipboard-write'] : [] })
 const errors = []
-// 화면의 글에는 줄이 어색한 데서 끊기지 않게 넣은 '끊지 않는 빈칸'이 있어요 (lib/prose.ts 의 tidy). 글을 견줄 때는 보통 빈칸으로 읽어요
+// 사이트 자체의 오류만 모아요. 예시는 갇힌 창(iframe)에서 돌고, 일부러 오류를 내는 것도 있어요
+let now = ''
+await ctx.exposeFunction('siteError', (m) => errors.push(`${now}: ${m}`))
+await ctx.addInitScript(() => { if (window === top) for (const k of ['error', 'unhandledrejection']) addEventListener(k, (e) => window.siteError(String(e.message ?? e.reason))) })
+// 화면의 글에는 줄이 어색한 데서 끊기지 않게 넣은 '끊지 않는 빈칸'과 보이지 않는 이음 글자가 있어요 (lib/prose.ts 의 tidy). 글을 견줄 때는 보통 글로 읽어요
 {
-  const plain = (v) => (typeof v === 'string' ? v.replace(/\u00a0/g, ' ') : Array.isArray(v) ? v.map(plain) : v)
+  const plain = (v) => (typeof v === 'string' ? v.replace(/\u00a0/g, ' ').replace(/\u2060/g, '') : Array.isArray(v) ? v.map(plain) : v)
   const first = await ctx.newPage(), proto = Object.getPrototypeOf(first.locator('body'))
   for (const name of ['innerText', 'textContent', 'allInnerTexts', 'allTextContents']) { const real = proto[name]; proto[name] = async function (...args) { return plain(await real.apply(this, args)) } }
   await first.close()
@@ -25,13 +30,13 @@ const errors = []
 const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7) ?? ''
 async function flow(name, fn, { noisy = false } = {}) {
   if (!name.includes(ONLY)) return
+  now = name
   const page = await ctx.newPage()
-  // 일부러 오류를 내는 흐름의 오류(실행 창 안의 것)는 빼요
-  page.on('pageerror', (e) => { if (!/is not defined|Can't find variable|반복이 너무 오래/.test(e.message)) errors.push(`${name}: ${e.message}`) })
   // noisy 한 흐름(모든 예시를 돌리는 자가 점검)은 예시가 일부러 적은 없는 파일 · 없는 서버 탓에 콘솔이 시끄러워서 듣지 않아요
-  page.on('console', (m) => { if (!noisy && m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(`${name} (콘솔): ${m.text().slice(0, 160)}`) })
+  page.on('console', (m) => { if (!noisy && m.type() === 'error' && !/favicon|Failed to load resource|downloadable font: download failed/.test(m.text())) errors.push(`${name} (콘솔): ${m.text().slice(0, 160)}`) })
   await page.addInitScript(() => { try { if (!sessionStorage.getItem('hcj-flow')) { localStorage.clear(); sessionStorage.setItem('hcj-flow', '1') } } catch {} })
-  try { await fn(page); results.push(`✓ ${name}`) }
+  // 흐름이 글을 돌려주면 이 브라우저에서는 보지 않은 것이에요. 통과와 섞이지 않게 따로 적어요
+  try { const skip = await fn(page); results.push(skip ? `– ${name} (안 봤어요: ${skip})` : `✓ ${name}`) }
   catch (e) { results.push(`✗ ${name} — ${String(e.message).split('\n')[0]}`); await page.screenshot({ path: `${SHOT}흐름-${name.replace(/[^\w가-힣]+/g, '-')}.png` }).catch(() => {}) }
   await page.close()
 }
@@ -52,7 +57,7 @@ async function typeInEditor(page, editorIndex, text, { replace = true } = {}) {
   const ed = page.locator('.cm-content').nth(editorIndex)
   await ed.click()
   if (replace) { await page.keyboard.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A'); await page.keyboard.press('Backspace') }
-  await page.keyboard.insertText(text)
+  if (text) await page.keyboard.insertText(text) // 파이어폭스는 빈 글자를 넣으라고 하면 오류를 내요
 }
 /** 기록(localStorage 'hcj')을 이 값으로 두고 시작해요. 새로 고쳐도 다시 덮지 않아요 */
 const withPrefs = (page, prefs) => page.addInitScript((v) => { if (window.top === window && !sessionStorage.getItem('hcj-seed')) { localStorage.setItem('hcj', v); sessionStorage.setItem('hcj-seed', '1') } }, JSON.stringify({ v: 1, ...prefs }))
@@ -75,6 +80,34 @@ await flow('찾기 창으로 항목 열기', async (page) => {
   expectTrue(await page.locator('.dh-title code').first().textContent() === 'border-radius', '제목이 border-radius 가 아니에요')
 })
 
+await flow('찾기: 오타가 나도 비슷한 말로 찾아 주고, 맞는 말에는 그 안내가 없어요', async (page) => {
+  await page.goto(BASE + '')
+  await page.waitForTimeout(500)
+  await page.keyboard.press('Meta+k')
+  await page.keyboard.type('boder-radius')
+  await page.waitForTimeout(400)
+  expectTrue(/비슷한 말로 찾았어요: border-radius/.test(await page.locator('.pal-h').textContent()), '무슨 말로 찾았는지 찾기 창이 알려 주지 않아요')
+  expectTrue(await page.locator('.pal-item code').first().textContent() === 'border-radius', 'border-radius 가 첫째가 아니에요')
+  // 이름이 아주 긴 항목(네 모서리)도 같이 나와요: 언어 꼬리표가 눌리거나, 줄 밖으로 나가거나, 이름이 잘리지 않아야 해요
+  const odd = await page.locator('.pal-item').evaluateAll((rows) => rows.filter((r) => r.querySelector('.see-lang').offsetHeight > 26 || [...r.querySelectorAll('*')].some((c) => c.getBoundingClientRect().right > r.getBoundingClientRect().right + 1 || (c.clientWidth && c.scrollWidth > c.clientWidth + 1))).length)
+  expectTrue(await page.locator('.pal-item').count() > 1 && odd === 0, `모양이 깨진 줄이 ${odd}개예요`)
+  await page.locator('.pal input').fill('border-radius')
+  await page.waitForTimeout(400)
+  expectTrue(await page.locator('.pal-h').count() === 0, '맞는 말인데 비슷한 것이라고 해요')
+  // 한영 키를 안 바꾸고 쳐도, 코드 조각을 붙여 넣어도 찾아요
+  for (const [q, want] of [['ㅎ메', 'gap'], ['document.getElementById("box")', 'getElementById()']]) {
+    await page.locator('.pal input').fill(q)
+    await page.waitForTimeout(400)
+    expectTrue(await page.locator('.pal-item code').first().textContent() === want, `'${q}' 로 ${want} 가 첫째가 아니에요`)
+  }
+  await page.goto(BASE + 'css')
+  await page.waitForTimeout(700)
+  await page.locator('.band input').fill('juctify-contnet')
+  await page.waitForTimeout(600)
+  expectTrue(await page.locator('.shelf-h h2').textContent() === '비슷한 것', `목차의 제목이 ${await page.locator('.shelf-h h2').textContent()}`)
+  expectTrue(/justify-content/.test(await page.locator('.cards li').first().textContent()), 'justify-content 가 첫째가 아니에요')
+})
+
 await flow('HTML 예시를 고치면 미리보기가 바뀌어요', async (page) => {
   await page.goto(BASE + 'html/w/button')
   await page.waitForTimeout(1200)
@@ -84,6 +117,16 @@ await flow('HTML 예시를 고치면 미리보기가 바뀌어요', async (page)
   expectTrue(t === '고친 단추', `미리보기의 단추 글자가 ${JSON.stringify(t)}`)
 })
 
+await flow('무대에서 고른 값의 항목으로 가요', async (page) => {
+  await page.goto(BASE + 'css/w/display'); await page.waitForTimeout(900)
+  // 따로 쓴 항목이 있는 값을 고를 때만 단추가 나와요
+  await page.locator('.val', { has: page.locator('code', { hasText: /^none$/ }) }).click()
+  await page.getByRole('link', { name: '이 값 자세히' }).click(); await page.waitForTimeout(500)
+  expectTrue(page.url().endsWith('/css/w/display-none'), '고른 값의 항목으로 가지 않아요: ' + page.url())
+  expectTrue(!(await page.getByRole('link', { name: '이 값 자세히' }).count()), '자기 항목에서도 단추가 나와요')
+  await page.locator('.val-in input').fill('inherit'); await page.waitForTimeout(200)
+  expectTrue(!(await page.getByRole('link', { name: '이 값 자세히' }).count()), '항목이 없는 값에도 단추가 나와요')
+})
 await flow('CSS 값을 누르면 규칙이 바뀌어요', async (page) => {
   await page.goto(BASE + 'css/w/border-radius')
   await page.waitForTimeout(800)
@@ -201,6 +244,8 @@ await flow('수준 알아보기를 끝까지', async (page) => {
 })
 
 await flow('작업대: 시작 틀 · 저장 · 불러오기 · 링크', async (page) => {
+  // 사파리 엔진 · 파이어폭스는 검사 도구가 클립보드를 읽지 못해서, 복사하는 글을 따로 받아 둬요
+  if (!CHROME) await page.addInitScript(() => { if (window.top === window) Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { window.copied = t } } }) })
   await page.goto(BASE + 'play')
   await page.waitForTimeout(800)
   await page.getByRole('button', { name: '새로' }).click()
@@ -218,8 +263,7 @@ await flow('작업대: 시작 틀 · 저장 · 불러오기 · 링크', async (p
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: /링크/ }).click()
   await page.waitForTimeout(500)
-  if (WEBKIT) return
-  const url = await page.evaluate(() => navigator.clipboard.readText())
+  const url = await page.evaluate(() => window.copied ?? navigator.clipboard.readText())
   expectTrue(url.includes('/play#/play/s/'), `복사한 링크가 ${url.slice(0, 60)}`)
   const p2 = await ctx.newPage()
   await p2.goto(url)
@@ -238,6 +282,13 @@ await flow('작업대: 커서 낱말을 사전에서 알려 줘요', async (page
   await page.waitForTimeout(500)
   const t = await page.locator('.wordbar').textContent()
   expectTrue(t.includes('<button>'), `낱말 알림이 ${t.slice(0, 60)}`)
+  // 이름이 아무리 길어도 '사전에서 보기' 는 다 보여요
+  await page.setViewportSize({ width: 320, height: 700 })
+  await typeInEditor(page, 0, '<input autocomplete="one-time-code">')
+  for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowLeft')
+  await page.locator('.wordbar a').waitFor({ timeout: 4000 })
+  const gap = await page.evaluate(() => { const bar = document.querySelector('.wordbar'); return bar.getBoundingClientRect().right - bar.querySelector('a').getBoundingClientRect().right })
+  expectTrue(gap >= 0, `'사전에서 보기' 가 ${-gap}px 잘려요: ${await page.locator('.wordbar').innerText()}`)
 })
 
 await flow('입문 · 전문 바꾸기와 밝기', async (page) => {
@@ -651,7 +702,7 @@ await flow('숨겨 둔 것들: 기둥 파도 · 찾기 창의 낱말 · 없는 �
   await page.goto(BASE + 'play'); await page.waitForTimeout(900)
   await typeInEditor(page, 0, '<marquee>제주</marquee>'); await page.keyboard.press('Home'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(500)
   const bar = await page.locator('.wordbar').innerText()
-  expectTrue(bar.includes('옛 태그') && bar.includes('marquee'), `아래 줄이 ${JSON.stringify(bar)}`)
+  expectTrue(bar.includes('<marquee>') && bar.includes('사전에서 보기'), `아래 줄이 ${JSON.stringify(bar)}`) // 옛 태그도 사전에 있어요
 })
 
 await flow('숨겨 둔 것들: 화면이 통째로 바뀌는 것은 끝나면 흔적을 남기지 않아요', async (page) => {
@@ -724,16 +775,131 @@ await flow('지난번에 끝나지 않은 코드는 저절로 돌지 않고, 실
   await page.reload(); await ran.waitFor({ timeout: 5000 })
 })
 
-await flow('실행 창이 열리지 않으면 까닭을 알리고 멈춰요', async (page) => {
+await flow('실행 창이 열리지 않으면 까닭을 알리고 멈춰요', async () => {
+  // 새 창에서 봐요: 파이어폭스는 앞 흐름이 받아 둔 실행 창(?a · ?b)이 있으면 인터넷이 끊겨도 그냥 돌려요 (좋은 일이라 막지 않아요)
+  const own = await browser.newContext({ viewport: { width: W[0], height: W[1] } }), page = await own.newPage()
   const con = page.locator('.console'), run = () => page.getByRole('button', { name: '실행', exact: true }).click()
   await withPrefs(page, { play: { html: '<p>글</p>', js: "console.log('돌았어요');" } })
   await page.goto(BASE + 'play'); await con.getByText('돌았어요').waitFor({ timeout: 5000 })
+  // 끊긴 인터넷을 먼저 봐요: 파이어폭스는 가로챈 적이 있는 주소를 인터넷이 끊겨도 열어 줘요 (검사 도구의 일이에요)
+  await own.setOffline(true)
+  await run(); await con.getByText('실행 창을 열지 못했어요. 인터넷이').waitFor({ timeout: 6000 })
+  await own.setOffline(false)
+  await run(); await con.getByText('돌았어요').waitFor({ timeout: 5000 })
   await page.route(/run\.html/, (r) => r.fulfill({ status: 502, contentType: 'text/html', body: '<p>502</p>' }))
   await run(); await con.getByText('실행 창을 열지 못했어요. 통신이').waitFor({ timeout: 5000 })
   await page.waitForTimeout(300); expectTrue(page.frames().every((f) => !f.url().includes('run.html')), '오류 쪽이 남아 있어요')
-  await page.unroute(/run\.html/); await ctx.setOffline(true)
-  try { await run(); await con.getByText('실행 창을 열지 못했어요. 인터넷이').waitFor({ timeout: 6000 }) } finally { await ctx.setOffline(false) }
+  await page.unroute(/run\.html/)
   await run(); await con.getByText('돌았어요').waitFor({ timeout: 5000 })
+  await own.close()
+})
+
+await flow('그림을 못 받아도 목록은 그대로 보이고, 다시 받으면 채워져요', async () => {
+  const own = await browser.newContext({ viewport: { width: W[0], height: W[1] } }), page = await own.newPage()
+  const BODY = /\/data\/css\/flex\.ts|\/assets\/flex-[\w-]+\.js/, WORDS = /\/data\/words\.json|\/assets\/words-[\w-]+\.js/
+  const note = page.locator('.snack[role="alert"]'), gap = page.locator('.cards a[href="/css/w/gap"]')
+  let asked = 0
+  await page.route(BODY, (r) => r.abort()); await page.route(WORDS, (r) => { asked++; return r.abort() })
+  await page.goto(BASE + 'css?f=layout'); await note.waitFor({ timeout: 8000 })
+  expectTrue(await page.locator('.cards a').count() > 50 && await gap.count() === 1, '그림을 못 받았더니 목록까지 사라졌어요')
+  // 찾는 말 묶음도 못 받은 때: 이름으로 찾고, 같은 것을 되풀이해 받지 않아요
+  await page.locator('.band input').fill('gap'); await page.waitForTimeout(2000)
+  expectTrue(await gap.count() === 1, '이름으로 찾지 못해요')
+  expectTrue(asked > 0 && asked < 4, `못 받은 묶음을 ${asked}번 받으려 했어요`)
+  // 찾던 말을 지우면 묶음의 그림을 저절로 다시 받아 봐요. 그것도 못 받은 다음에 이어져요
+  await page.locator('.band input').fill(''); await page.waitForTimeout(800)
+  expectTrue(await note.count() === 1, `알림이 ${await note.count()}개예요`)
+  await page.unroute(BODY); await page.unroute(WORDS)
+  await note.getByRole('button').click(); await note.waitFor({ state: 'detached', timeout: 8000 })
+  expectTrue(await page.evaluate(() => document.activeElement?.id === 'main'), '다시 받기를 누른 뒤 초점을 잃어요')
+  await page.waitForFunction(() => document.querySelector('.cards a[href="/css/w/gap"] .card-pic')?.childElementCount, null, { timeout: 8000 })
+  await own.close()
+})
+
+await flow('글이 늦게 와도 쓰던 곳의 초점과 보던 자리를 지켜요', async () => {
+  const own = await browser.newContext({ viewport: { width: W[0], height: W[1] } }), page = await own.newPage()
+  // 목차의 첫 카드들은 글이 먼저 와 있어서 바로 열려요. 그 항목이 든 파일은 2.5초 뒤에 와요
+  const BODY = /\/data\/css\/box\.ts|\/assets\/box-[\w-]+\.js/
+  await page.route(BODY, async (r) => { await new Promise((f) => setTimeout(f, 2500)); await r.continue() })
+  await page.goto(BASE + 'css'); const came = page.waitForResponse(BODY, { timeout: 15000 })
+  await page.locator('.cards a[href="/css/w/padding"]').click()
+  await page.locator('.dh-acts button').first().focus()
+  await came; await page.waitForTimeout(600)
+  expectTrue(await page.evaluate(() => !!document.activeElement?.closest('.dh-acts')), '글이 다 오면서 쓰던 곳의 초점을 뺏었어요')
+  // 글을 기다리는 동안 찾기 창을 열어 적고 있으면 그대로 두고, 가만히 기다렸으면 새 글로 옮겨요
+  for (const typing of [true, false]) {
+    const slow = await own.newPage(); await slow.route(BODY, async (r) => { await new Promise((f) => setTimeout(f, 2500)); await r.continue() })
+    await slow.goto(BASE + 'css'); const late = slow.waitForResponse(BODY, { timeout: 15000 })
+    await open(slow, '/css/w/box-sizing', 200)
+    if (typing) { await slow.keyboard.press('Meta+k'); await slow.keyboard.type('여백') }
+    await late; await slow.locator('.dh-title').waitFor({ timeout: 8000 }); await slow.waitForTimeout(400)
+    const where = () => slow.evaluate(() => document.activeElement?.closest('.pal') ? '찾기 창' : document.activeElement?.matches('article.detail') ? '새 글' : document.activeElement?.tagName)
+    // 컴퓨터가 바쁘면 화면이 그려진 뒤 초점이 조금 늦게 가요. 4초까지 지켜봐요
+    let at = await where(); for (let n = 0; n < 20 && at !== (typing ? '찾기 창' : '새 글'); n++) { await slow.waitForTimeout(200); at = await where() }
+    expectTrue(at === (typing ? '찾기 창' : '새 글'), `글이 늦게 온 뒤 초점이 ${at} 에 있어요 (${typing ? '찾기 창에 적던 중' : '기다리던 중'})`)
+    await slow.close()
+  }
+  // 그림 목록은 카드 크기가 정해져 있어서, 그림이 오기 전에도 보던 자리로 돌아가요
+  // (처음 그려질 때 화면을 맨 위로 맞춰요. 그보다 먼저 굴리면 굴린 것이 되돌려져요)
+  await page.goto(BASE + 'css?f=all'); await page.waitForTimeout(400); await page.evaluate(() => scrollTo(0, 3000)); await page.waitForTimeout(200)
+  await page.reload(); await page.locator('.cards a').first().waitFor({ timeout: 8000 }); await page.waitForTimeout(300)
+  const y = await page.evaluate(() => scrollY)
+  expectTrue(Math.abs(y - 3000) < 4, `새로 고친 뒤 보던 자리가 아니에요 (${y})`)
+  await own.close()
+})
+
+await flow('갈래로 내려가는 단추는 모두 제자리로 가요', async (page) => {
+  let seen = 0
+  for (const l of ['html', 'css', 'js']) {
+    await page.goto(BASE + l); await page.locator('.fams a').first().waitFor({ timeout: 8000 })
+    for (const href of await page.locator('.fams a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))) {
+      await open(page, href, 250)
+      const off = await page.evaluate(() => [...document.querySelectorAll('.jumps button')].map((b) => { b.click(); return document.activeElement?.id.startsWith('cat-') ? '' : b.textContent }))
+      seen += off.length
+      expectTrue(!off.some(Boolean), `${href} 에서 눌러도 그대로인 단추: ${off.filter(Boolean)}`)
+    }
+  }
+  expectTrue(seen > 40, `갈래 단추를 ${seen}개밖에 못 봤어요`)
+})
+
+await flow('사전 본문이나 편집기를 못 받아도 이어서 쓸 수 있어요', async () => {
+  const fresh = async () => (await browser.newContext({ viewport: { width: W[0], height: W[1] } })).newPage()
+  let page = await fresh()
+  const BODY = /\/data\/css\/flex\.ts|\/assets\/flex-[\w-]+\.js/, EDITOR = /\/ui\/Code\.tsx|\/assets\/Code-[\w-]+\.js/
+  const name = page.locator('.dh-title code').first(), again = page.getByRole('button', { name: '다시 받기' })
+  // 잠깐 끊긴 때: 다른 언어의 본문이 그사이 잘 와도 '받는 중' 으로 바뀌어 멈추지 않고, 이어진 뒤 다시 받으면 열려요
+  await page.route(BODY, (r) => r.abort())
+  await page.goto(BASE + 'html/w/nav'); await name.waitFor({ timeout: 8000 }); await page.waitForTimeout(2500)
+  await open(page, '/css/w/gap'); await again.waitFor({ timeout: 8000 })
+  await page.unroute(BODY)
+  await again.click(); await page.waitForFunction(() => document.querySelector('.dh-title code')?.textContent === 'gap', null, { timeout: 8000 })
+  // 새 판이 올라가서 옛 묶음이 서버에 없는 때: 다시 받기가 화면을 새로 열어요
+  await page.route(BODY, (r) => r.fulfill({ status: 404, contentType: 'text/html', body: '' }))
+  await page.goto(BASE + 'css/w/gap'); await again.waitFor({ timeout: 8000 })
+  await page.evaluate(() => { window.oldPage = true })
+  await again.click(); await page.waitForFunction(() => !window.oldPage, null, { timeout: 8000 })
+  await page.context().close()
+  // 목록에서 바로 찾은 때: 찾은 것의 그림을 바로 받고, 못 받으면 알려 줘요
+  page = await fresh()
+  await page.route(BODY, (r) => r.abort())
+  await page.goto(BASE + 'css'); await page.locator('.band .search input').fill('flex-wrap'); const pics = page.locator('.cards li:first-child .card-pic > *'), part = page.locator('.snack[role="alert"]').getByRole('button', { name: '다시 받기' })
+  await part.waitFor({ timeout: 8000 }); expectTrue(await pics.count() === 0, '못 받은 항목에 그림이 있어요')
+  await page.unroute(BODY)
+  await part.click(); await pics.first().waitFor({ timeout: 8000 }); expectTrue(await part.count() === 0, '다시 받은 뒤에도 알림이 남아 있어요')
+  await page.context().close()
+  // 편집기 묶음만 못 받은 때: 글 상자로 대신해서 고치고 실행할 수 있고, 이어지면 다음 화면부터 편집기가 나와요 (받아 둔 묶음을 쓰지 않게 새 창에서 봐요)
+  page = await fresh()
+  await page.route(EDITOR, (r) => r.abort())
+  await page.goto(BASE + 'html/w/nav'); const box = page.locator('.try textarea').first(); await box.waitFor({ timeout: 8000 })
+  await box.fill('<b>글 상자로 고쳤어요</b>'); await page.waitForTimeout(900)
+  expectTrue(/글 상자로 고쳤어요/.test(await frameText(page)), '글 상자에서 고친 것이 실행 화면에 나오지 않아요')
+  // ⌘ + Enter 와 오류의 '몇 번째 줄' 도 글 상자에서 그대로 돼요
+  await page.goto(BASE + 'play'); await page.getByRole('tab', { name: 'JS' }).or(page.locator('[data-tab="js"]')).first().click().catch(() => {}); const js = page.locator('textarea[aria-label="JS 편집기"]'); await js.waitFor({ timeout: 8000 })
+  await js.fill("console.log('하나');\n없는이름();"); await js.press('Control+Enter'); const line = page.getByRole('button', { name: /2번째 줄/ }); await line.waitFor({ timeout: 8000 }); await line.click()
+  expectTrue(await js.evaluate((el) => document.activeElement === el && el.value.slice(el.selectionStart) === '없는이름();'), '오류의 줄로 가지 않아요')
+  await page.unroute(EDITOR)
+  await open(page, '/html/w/button'); await page.locator('.try .cm-editor').first().waitFor({ timeout: 8000 })
+  await page.context().close()
 })
 
 await flow('멈추기: 금방 끝나면 나오지 않고, 오래 걸리면 콘솔 없는 예시에도 나와요', async (page) => {
@@ -751,7 +917,8 @@ await flow('멈추기: 금방 끝나면 나오지 않고, 오래 걸리면 콘�
 })
 
 await flow('지킴이가 못 막는 계산도 실행 · 멈추기 · 다른 화면으로 벗어나요', async (page) => {
-  if (WEBKIT) return // 사파리는 실행 창이 멈추면 사이트도 멈춰요. 그때는 위의 '지난번에 끝나지 않은 코드…' 가 지켜요
+  // 5초짜리 계산을 돌려 재 보면 사이트가 크롬은 0.07초, 사파리 엔진과 파이어폭스는 5초 멈춰요. 그때는 위의 '지난번에 끝나지 않은 코드…' 가 지켜요
+  if (!CHROME) return '이 브라우저는 실행 창이 멈추면 사이트도 같이 멈춰요'
   const btn = (name) => page.getByRole('button', { name, exact: true }), fixed = page.locator('.console').getByText('고쳤어요')
   const stuck = async () => { await typeInEditor(page, 2, "eval('while (true) {}');"); await btn('멈추기').waitFor({ timeout: 5000 }) }
   await withPrefs(page, { tab: 'js', play: { html: '<p>글</p>', js: '' } })
@@ -936,7 +1103,7 @@ await flow('첫 화면: 기둥은 목차로, 찾기 칸은 찾기 창으로, 오
 await flow('목차: 묶음 · 찾기 · 그림과 표 · 없는 말, 뒤로 가면 보던 묶음', async (page) => {
   await page.goto(BASE + 'css'); await page.waitForTimeout(600)
   const n = async () => Number((await page.locator('.shelf-h small').textContent()).replace(/\D/g, ''))
-  expectTrue(await page.locator('.tile').count() === 8, '묶음이 여덟이 아니에요')
+  expectTrue(await page.locator('.tile').count() === 9, '묶음이 아홉이 아니에요')
   await page.locator('.tile', { hasText: '배치' }).click(); await page.waitForTimeout(400)
   const layout = await n()
   expectTrue(page.url().endsWith('?f=layout') && layout > 30 && await page.locator('.tile[aria-current]').count() === 1, '묶음이 안 걸러져요')
@@ -956,6 +1123,28 @@ await flow('목차: 묶음 · 찾기 · 그림과 표 · 없는 말, 뒤로 가�
   expectTrue(page.url().endsWith('?f=layout') && await n() === layout, '뒤로 가도 보던 묶음이 아니에요')
   await page.goto(BASE + 'css?f=all'); await page.waitForTimeout(700)
   expectTrue(await n() > 500, '모두 보기가 모두를 안 보여 줘요')
+})
+await flow('오류 글: 콘솔의 오류에서 사전으로 가고, 틀린 코드와 고친 코드를 바꿔 봐요', async (page) => {
+  await page.goto(BASE + 'js/w/array-map'); await page.waitForTimeout(1200)
+  await typeInEditor(page, 0, '[].reduce((a, b) => a + b);'); await page.keyboard.press('Meta+Enter'); await page.waitForTimeout(1200)
+  expectTrue((await page.locator('.cl-hint').innerText()).includes('처음 값'), '따로 적은 풀이가 없는 오류에 항목의 쉬운 설명이 안 나와요')
+  await typeInEditor(page, 0, 'const trip = undefined;\nconsole.log(trip.city);'); await page.keyboard.press('Meta+Enter'); await page.waitForTimeout(1200)
+  await page.locator('.cl-more').click(); await page.waitForTimeout(1500)
+  expectTrue(page.url().endsWith('/js/w/msg-read-undefined'), `오류에서 간 곳이 ${page.url()}`)
+  expectTrue(await page.locator('.says dd').count() === 3, '세 브라우저의 글이 셋이 아니에요')
+  const red = page.locator('.console .cl[data-kind="error"]')
+  expectTrue(await red.count() === 1 && await page.locator('.cl-more').count() === 0, '틀린 코드의 오류가 안 나오거나, 보고 있는 항목으로 또 가라고 해요')
+  await page.getByRole('button', { name: '고친 코드', exact: true }).click(); await page.waitForTimeout(1500)
+  expectTrue(await red.count() === 0 && (await page.locator('.console').innerText()).includes('아직 없어요'), `고친 코드의 콘솔이 ${JSON.stringify(await page.locator('.console').innerText())}`)
+})
+await flow('만들기: 목차의 칸에서 카드를 열면 결과가 바로 나오고, 찾기 창에서도 찾아요', async (page) => {
+  await page.goto(BASE + 'css'); await page.waitForTimeout(600)
+  await page.locator('.tile', { hasText: '만들기' }).click(); await page.waitForTimeout(400)
+  expectTrue(page.url().endsWith('?f=make'), `만들기 묶음의 주소가 ${page.url()}`)
+  await page.locator('a.card[href$="/css/w/make-triangle"]').click(); await page.waitForTimeout(800)
+  expectTrue((await title(page)).includes('세모') && await frameText(page) !== null, '세모 항목이나 실행 화면이 안 나와요')
+  await page.keyboard.press('Escape'); await page.keyboard.press('/'); await page.keyboard.insertText('주사위 만들기'); await page.waitForTimeout(400); await page.keyboard.press('Enter'); await page.waitForTimeout(900)
+  expectTrue(page.url().endsWith('/js/w/make-dice'), `찾기 창에서 간 곳이 ${page.url()}`)
 })
 await flow('항목 옆 목록: 화살표로 옮기고, Enter 로 열면 초점이 항목으로, 찾은 수를 알려요', async (page) => {
   if (W[0] < 1024) return // 태블릿 · 휴대폰에는 옆 목록이 없어요
@@ -1089,6 +1278,13 @@ await flow('표: 줄의 빈 곳을 눌러도 열리고, 새 탭으로 열거나 
   await page.setViewportSize({ width: 768, height: 1000 }); await open(page, '/js?f=value')
   const cut = await page.locator('.tbl .nm-code').evaluateAll((c) => c.filter((x) => x.textContent.length < 18 && x.getClientRects().length > 1).map((x) => x.textContent))
   expectTrue(cut.length === 0, `갈라진 이름: ${cut.slice(0, 4).join(', ')}`)
+  // 카드와 왼쪽 목록의 긴 이름은 끝이 잘리지 않고 줄을 바꿔요 (nowrap 칸의 <wbr> 은 크롬에서만 먹어서, 세 엔진에서 모두 봐야 해요)
+  await page.getByRole('button', { name: '그림', exact: true }).click()
+  for (const [w, href] of [[390, '/css?f=all'], [1280, '/css?f=all'], [1280, '/js/w/msg-read-undefined']]) {
+    await page.setViewportSize({ width: w, height: 900 }); await open(page, href, 900)
+    const [n, short] = await page.locator('#root :is(.row, .card) :is(.nm-code, .nm-ko)').evaluateAll((all) => [all.length, all.filter((x) => x.scrollWidth > x.clientWidth + 1 && x.clientWidth).map((x) => x.textContent)])
+    expectTrue(n > 900 && short.length === 0, `${w}px ${href}: 이름 ${n}개 가운데 잘린 것 ${short.length}개 (${short.slice(0, 3).join(', ')})`)
+  }
 })
 
 await flow('예시: 고친 코드는 다른 화면에 다녀와도 남고, 처음대로를 누르면 처음 예시예요', async (page) => {
@@ -1136,6 +1332,25 @@ await flow('배우기: 단계를 끝내면 알림에서 다음 단계로 가요'
   await next.waitFor({ timeout: 9000 }); await next.click(); await page.waitForTimeout(500)
   expectTrue(page.url().endsWith('/css/learn/6'), `다음 단계가 ${page.url()}`)
 })
+await flow('배우기 · 수준 알아보기: 도움말은 누르면 바로 나오고, 글이 코드마다 쪼개지지 않아요', async (page) => {
+  // flex · grid 상자에 글과 <code> 를 바로 두면 조각마다 따로 칸이 돼서, 한 문장이 기둥 여러 개로 갈라져요
+  const split = () => page.evaluate(() => [...document.querySelectorAll('#root *')].filter((el) => /flex|grid/.test(getComputedStyle(el).display) && !el.closest('.cm-editor, svg, pre') && [...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && [...el.children].some((c) => c.matches('code'))).map((el) => el.className))
+  for (const l of ['html', 'css', 'js']) {
+    await page.goto(BASE + `${l}/learn/7`); await page.waitForTimeout(800)
+    await page.getByRole('button', { name: /도움말/ }).click()
+    expectTrue(await page.locator('.step-hint').count() > 0, `${l}: 도움말을 눌렀는데 안 나와요`)
+    expectTrue(!(await split()).length, `${l} 배우기에서 쪼개진 글: ${await split()}`)
+    await page.goto(BASE + `${l}/level`); await page.getByRole('button', { name: /시작/ }).click()
+    let code = 0
+    for (let i = 0; i < 20 && !(await page.locator('.lv-card').count()); i++) {
+      await page.locator('.pick').first().click()
+      expectTrue(!(await split()).length, `${l} 풀이에서 쪼개진 글: ${await split()}`)
+      code += await page.locator('.why code').count()
+      await page.locator('.why .btn').click(); await page.waitForTimeout(60)
+    }
+    expectTrue(code > 0, `${l}: 코드가 든 풀이를 하나도 못 봤어요`)
+  }
+})
 await flow('작업대: 메뉴를 Esc 로 닫거나 저장하면 초점이 그 단추로 돌아와요', async (page) => {
   await page.goto(BASE + 'play'); await page.waitForTimeout(900)
   const focus = () => page.evaluate(() => document.activeElement?.textContent.trim() ?? '')
@@ -1162,7 +1377,8 @@ await flow('복사: https 가 아닌 주소에서도 코드와 주소를 복사�
 })
 
 await browser.close()
-console.log(`[${process.argv.includes('--webkit') ? 'WebKit (사파리 엔진)' : '크롬'}]`)
+if (!results.length) { console.log(`--only=${ONLY} 에 맞는 흐름이 하나도 없어요`); process.exit(1) }
+console.log(`[${WEBKIT ? 'WebKit (사파리 엔진)' : FIREFOX ? '파이어폭스' : '크롬'}]`)
 console.log(results.join('\n'))
 if (errors.length) { console.log(`페이지 오류 ${errors.length}개`); for (const e of [...new Set(errors)].slice(0, 20)) console.log('  ' + e) }
 process.exit(results.some((r) => r.startsWith('✗')) || errors.length ? 1 : 0)

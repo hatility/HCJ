@@ -1,0 +1,22 @@
+{
+"": "1qvnbsl",
+"intl-locale": {"do":"ko.language","to":"'ko'"},
+"intl-supported-values": {"do":"Intl.supportedValuesOf('calendar').slice(0, 3)","to":["'buddhist'","'chinese'","'coptic'"]},
+"date-get-utc": {"as":"start","of":"2026-12-20 08:00","do":"start.getUTCHours()","to":"23"},
+"date-set-utc": {"as":"start","of":"2026-12-20 09:30","do":"start.setUTCHours(0, 0, 0, 0)","to":"2026-12-20 09:00","self":1},
+"temporal": {"do":"Temporal.PlainDate.from('2026-12-20')"},
+"temporal-now": {"do":"Temporal.Now.plainDateISO(seoul)"},
+"temporal-plain-date": {"do":"Temporal.PlainDate.from('2026-12-20')"},
+"temporal-plain-time": {"do":"Temporal.PlainTime.from('09:30')"},
+"temporal-plain-date-time": {"do":"Temporal.PlainDateTime.from('2026-12-20T09:30')"},
+"temporal-zoned-date-time": {"do":"Temporal.ZonedDateTime.from('2026-12-20T13…')"},
+"temporal-instant": {"do":"Temporal.Instant.from('2026-12-20T09:30+09:00')"},
+"temporal-duration": {"do":"Temporal.Duration.from({ minutes: 150 })"},
+"temporal-plain-year-month": {"do":"Temporal.PlainYearMonth.from('2026-12')"},
+"intl-duration-format": {"do":"long.format({ minutes: 90 })","to":"'90분'"},
+"regex-dot-all": {"as":"memo","of":"'제목: 제주 여행\n날씨: 맑음\n메모: 우산'","do":"memo.match(/날씨.*/)","to":["'날씨: 맑음'"]},
+"regex-sticky": {"do":"read('제주 18도 맑음')","to":["'제주'","'18'","'도'","'맑음'"]},
+"regex-v-flag": {"as":"memo","of":"'기온 18도, 별점 ⑤'","do":"memo.match(/[\\p{N}&&\\p{ASCII}]/gv)","to":["'1'","'8'"]},
+"regex-modifiers": {"rows":[["/제주.맑음/.test('제주\\n맑음')","false"],["/제주(?s:.)맑음/.test('제주\\n맑음')","true"]]},
+"regex-source-flags": {"rows":[["temp.source","'-?\\d+도'"],["temp.flags","'gi'"]]}
+}

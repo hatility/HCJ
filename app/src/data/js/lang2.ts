@@ -150,7 +150,7 @@ console.log(base);
 
 const toFahrenheit = (celsius) => celsius * 9 / 5 + 32;
 console.log(toFahrenheit(18), toFahrenheit(18));`,
-    see: ['function', 'return', 'object-reference', 'memoize', 'array-to-sorted', 'op-spread'],
+    see: ['function', 'return', 'object-reference', 'memoize', 'array-to-sorted', 'op-spread', 'idea-side-effect', 'idea-immutability'],
     kw: '순수함수 pure function 부작용 side effect 사이드 이펙트 불변 immutable 함수형 프로그래밍 참조 투명성',
   },
   {
@@ -176,7 +176,7 @@ console.log(search('주'));
 console.log(search('부'));
 console.log(search('주'));`,
     tok: ['memoize'],
-    see: ['pure-function', 'closure', 'map', 'higher-order', 'recursion', 'weak-map', 'once'],
+    see: ['pure-function', 'closure', 'map', 'higher-order', 'recursion', 'weak-map', 'once', 'make-fibonacci'],
     kw: '메모이제이션 메모이즈 memoization memoize 캐시 cache 캐싱 결과 저장 다시 계산 안 하기 성능',
     mdn: 'Glossary/Memoization',
   },
@@ -542,7 +542,7 @@ console.log(temp, Object.is(temp, -0));
 const seoul = { city: '서울' };
 console.log(Object.is(seoul, seoul), Object.is(seoul, { city: '서울' }));
 console.log([NaN].includes(NaN), [NaN].indexOf(NaN));`,
-    see: ['op-equality', 'number-is-nan', 'array-includes', 'math-round', 'object-reference', 'set'],
+    see: ['op-equality', 'number-is-nan', 'array-includes', 'math-round', 'object-reference', 'set', 'make-deep-equal'],
     kw: '오브젝트 이즈 Object.is 같은 값 SameValue 엔에이엔 NaN 비교 마이너스 영 -0 음의 영 엄격 비교 차이 같음',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Object/is',
   },
@@ -713,7 +713,7 @@ photo = null;
 // 지금 도는 코드가 끝날 때까지는 deref() 가 객체를 그대로 줘요
 console.log(ref.deref() ? '아직 남아 있어요' : '치워졌어요');`,
     tok: ['WeakRef', 'FinalizationRegistry', 'deref'],
-    see: ['weak-map', 'weak-set', 'object-reference', 'map', 'closure'],
+    see: ['weak-map', 'weak-set', 'object-reference', 'map', 'closure', 'idea-garbage-collection', 'idea-memory-leak'],
     kw: '위크레프 WeakRef 약한 참조 deref FinalizationRegistry 파이널라이제이션 정리 콜백 가비지 컬렉션 메모리 캐시 치우기 register',
     mdn: 'Web/JavaScript/Reference/Global_Objects/WeakRef',
   },
@@ -739,7 +739,7 @@ const days = [
 const bySky = Map.groupBy(days, (day) => day.weather);
 console.log(bySky.get(sunny).map((day) => day.city));
 console.log(bySky.get({ sky: '맑음' }));`,
-    see: ['object-group-by', 'map', 'array-reduce', 'array-filter', 'object-from-entries'],
+    see: ['object-group-by', 'map', 'array-reduce', 'array-filter', 'object-from-entries', 'make-key-by'],
     kw: '맵 그룹바이 Map.groupBy groupBy 묶기 그룹 나누기 분류 무리 구간 숫자 키 객체 키 그룹화 집계',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Map/groupBy',
   },
@@ -772,8 +772,8 @@ console.log(warm.toArray());
 const skies = ['맑음', '비', '눈', '흐림'];
 console.log(typeof skies.take);
 console.log(skies.values().drop(1).take(2).toArray());`,
-    tok: ['take', 'drop', 'toArray', 'Iterator'],
-    see: ['iterator', 'generator', 'array-map', 'symbol-iterator', 'map', 'array-from', 'iterator-zip'],
+    tok: ['Iterator'],
+    see: ['iterator-map', 'iterator-take', 'iterator-from', 'iterator-to-array', 'iterator-zip', 'iterator', 'generator', 'symbol-iterator'],
     kw: '이터레이터 도우미 iterator helpers take drop toArray 게으른 계산 lazy 지연 평가 끝없는 제너레이터 Iterator.from flatMap 이터레이터 map filter',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Iterator#반복자_도우미_메서드',
   },

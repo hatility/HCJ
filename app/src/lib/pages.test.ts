@@ -1,7 +1,7 @@
 // 사이트의 모든 주소: 저마다 제 화면 · 제목 · 설명 · 미리보기 그림이 있는지
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { PAGES, fileOf, lost, metaOf, ogOf, parse, tabTitle } from './pages'
+import { PAGES, SITEMAP, fileOf, lost, metaOf, ogOf, parse, tabTitle } from './pages'
 
 const twice = (list: string[]) => list.filter((x, i) => list.indexOf(x) !== i)
 /** 다른 주소와 같은 화면을 보여 주는 주소 (모두 보기 · 도구 첫 화면) */
@@ -24,6 +24,14 @@ describe('주소', () => {
     expect([...want].filter((f) => !existsSync('public' + f))).toEqual([])
     const have = (readdirSync('public/og', { recursive: true }) as string[]).filter((f) => f.endsWith('.png')).map((f) => '/og/' + f)
     expect(have.filter((f) => !want.has(f))).toEqual([])
+  })
+  it('사이트 지도에는 찾을 것이 있는 주소만 한 번씩 들어가요', () => {
+    expect(SITEMAP).toContain('/css/w/gap'); expect(SITEMAP).toContain('/'); expect(SITEMAP).toContain('/html?f=form')
+    expect(SITEMAP.filter((p) => /^\/(mine|check)/.test(p) || p.endsWith('?f=all'))).toEqual([])
+    expect(twice(SITEMAP)).toEqual([])
+    // nginx 가 주소의 앞부분을 채워요
+    const conf = readFileSync('deploy/nginx.conf', 'utf8')
+    expect(conf).toContain('location = /sitemap.xml'); expect(readFileSync('public/robots.txt', 'utf8')).toContain('Sitemap: __ORIGIN__/sitemap.xml')
   })
   it('없는 주소는 없다고 알려요', () => {
     for (const p of ['/hello', '/css/w/no-such', '/css/learn/99', '/html/nope']) expect(metaOf(parse(p)).title, p).toBe('없는 주소')

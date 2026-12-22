@@ -65,7 +65,7 @@ route.reduceRight((acc, city, i) => {
   console.log(i, city);
   return acc;
 }, '');`,
-    see: ['array-reduce', 'array-to-reversed', 'array-reverse', 'higher-order', 'callback'],
+    see: ['array-reduce', 'array-to-reversed', 'array-reverse', 'higher-order', 'callback', 'msg-reduce-empty'],
     kw: '오른쪽부터 거꾸로 모으기 역순 누적 함수 합성 compose 파이프 리듀스라이트',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/reduceRight',
   },
@@ -169,7 +169,7 @@ console.log(bytes.copyWithin(0, 2));`,
   },
   {
     id: 'typed-array', name: 'Uint8Array · Float64Array', ko: '숫자만 담는 배열', cat: 'array', lv: 3, kind: 'class',
-    tok: ['Uint8Array', 'Uint8ClampedArray', 'Int8Array', 'Uint16Array', 'Int16Array', 'Uint32Array', 'Int32Array', 'Float32Array', 'Float64Array', 'BigInt64Array', 'BigUint64Array', 'ArrayBuffer'],
+    tok: ['Uint8Array', 'Uint8ClampedArray', 'Int8Array', 'Uint16Array', 'Int16Array', 'Uint32Array', 'Int32Array', 'Float32Array', 'Float64Array', 'BigInt64Array', 'BigUint64Array', 'ArrayBuffer', 'subarray', 'byteOffset'],
     easy: '한 가지 종류의 숫자만 정해진 칸 수로 담는 배열이에요. 이것을 형식화 배열이라고 해요. 그림, 소리, 파일 같은 바이트 자료를 빠르게 다룰 때 써요.',
     pro: 'Uint8Array 는 0~255 정수, Int16Array 는 부호 있는 16비트 정수를 담아요. Float64Array 는 보통 숫자와 같은 64비트 실수예요. 길이가 정해져 있어서 push, pop, splice 가 없고, 길이만 주면 모든 칸이 0 으로 시작해요. 범위를 넘는 값은 오류 없이 잘려서 Uint8Array 에서 256 은 0, -1 은 255 가 돼요. Uint8ClampedArray 는 0~255 안으로 눌러 담아요. 속은 ArrayBuffer 라는 바이트 덩어리라서, 여러 형식화 배열이 같은 버퍼를 나눠 볼 수 있어요.',
     tips: ['sort() 를 그냥 불러도 숫자 크기대로 줄 세워요. 문자열로 견주는 보통 배열과 달라요.', 'subarray() 는 같은 버퍼를 함께 보는 조각이고, slice() 는 따로 떼어 낸 사본이에요.', 'Array.isArray() 는 false 예요. 배열 메서드를 다 쓰려면 Array.from() 으로 바꿔요.'],
@@ -287,7 +287,7 @@ console.log(memo.slice(at));`,
   {
     id: 'string-concat', name: 'str.concat()', ko: '문자열 이어 붙이기', cat: 'string', lv: 2, kind: 'method',
     easy: '문자열 뒤에 다른 문자열을 이어 붙인 새 문자열을 돌려줘요. 원래 문자열은 그대로예요.',
-    pro: "넣은 값을 모두 문자열로 바꿔 차례대로 이어요. 배열은 쉼표로 이어진 글자가 되고, null 과 undefined 도 'null', 'undefined' 글자로 붙어요. 대개 + 나 템플릿 문자열과 결과가 같아요. 다만 + 는 객체를 먼저 valueOf() 로 바꿔 보고, concat() 은 toString() 부터 써서 결과가 다를 수 있어요. 읽기 쉬워서 보통은 + 나 템플릿 문자열을 더 많이 써요.",
+    pro: "넣은 값을 모두 문자열로 바꿔 차례대로 이어요. 배열은 쉼표로 이어진 글자가 되고, null 과 undefined 도 'null', 'undefined' 글자로 붙어요. 대개 + 나 템플릿 리터럴과 결과가 같아요. 다만 + 는 객체를 먼저 valueOf() 로 바꿔 보고, concat() 은 toString() 부터 써서 결과가 다를 수 있어요. 읽기 쉬워서 보통은 + 나 템플릿 리터럴을 더 많이 써요.",
     tips: ["''.concat(1, 2) 는 '12' 지만 1 + 2 + '' 는 '3' 이에요. concat() 은 늘 글자로만 이어요.", '배열의 concat() 과 이름만 같아요. 문자열의 concat() 은 늘 문자열을 돌려줘요.', '조각이 많으면 배열에 담아 join() 하는 편이 읽기 쉬워요.'],
     sig: 'str.concat(str1, str2, …)', params: [['str1, str2, …', '이어 붙일 값. 문자열이 아니면 문자열로 바꿔요']], ret: '이어 붙인 새 문자열', mut: false,
     code: `const city = '제주';
@@ -308,8 +308,8 @@ console.log('기온 '.concat(temp));`,
   },
   {
     id: 'string-raw', name: 'String.raw', ko: '역슬래시 그대로 두기', cat: 'string', lv: 3, kind: 'method', tok: ['raw'],
-    easy: '템플릿 문자열 앞에 붙이면 \\n 같은 이스케이프를 풀지 않고 역슬래시를 글자 그대로 둬요. 폴더 경로나 정규식 패턴을 적을 때 편해요.',
-    pro: "String.raw`…` 처럼 템플릿 문자열 앞에 붙여 쓰는 태그 함수예요. \\n, \\t, \\u 같은 이스케이프를 풀지 않고 글자 그대로 두지만, ${ } 자리에는 보통처럼 값을 넣어요. 끝에 역슬래시 하나만 두면 닫는 백틱까지 이스케이프되어 문법 오류가 나요. 함수로 부를 때는 String.raw({ raw: ['a', 'b'] }, 1) 처럼 raw 배열과 사이에 넣을 값을 줘요.",
+    easy: '템플릿 리터럴 앞에 붙이면 \\n 같은 이스케이프를 풀지 않고 역슬래시를 글자 그대로 둬요. 폴더 경로나 정규식 패턴을 적을 때 편해요.',
+    pro: "String.raw`…` 처럼 템플릿 리터럴 앞에 붙여 쓰는 태그 함수예요. \\n, \\t, \\u 같은 이스케이프를 풀지 않고 글자 그대로 두지만, ${ } 자리에는 보통처럼 값을 넣어요. 끝에 역슬래시 하나만 두면 닫는 백틱까지 이스케이프되어 문법 오류가 나요. 함수로 부를 때는 String.raw({ raw: ['a', 'b'] }, 1) 처럼 raw 배열과 사이에 넣을 값을 줘요.",
     tips: ['new RegExp(String.raw`\\d+도`) 처럼 쓰면 역슬래시를 두 번 적지 않아도 돼요.', 'C:\\users 처럼 \\u 뒤에 16진수가 없는 글은 보통 템플릿에서 문법 오류지만, String.raw 에서는 그대로 남아요.', "역슬래시로 끝나는 글은 String.raw 로 쓸 수 없어요. 끝의 '\\\\' 는 따로 이어 붙여요."],
     sig: 'String.raw`템플릿` · String.raw(strings, …values)', params: [['strings', '{ raw: [...] } 꼴의 객체. 태그로 쓰면 저절로 들어가요'], ['…values', '조각 사이에 넣을 값']], ret: '역슬래시를 그대로 둔 새 문자열', mut: false,
     code: `console.log(\`C:\\여행\\new\`);
@@ -345,7 +345,7 @@ console.log(String.fromCharCode(0x1f308) === '🌈');
 console.log(String.fromCharCode(0x1f308).charCodeAt(0).toString(16));
 console.log(String.fromCharCode(0xd83c, 0xdf08));
 console.log(String.fromCodePoint(0x1f308));`,
-    see: ['string-code-point', 'string-char-at', 'string-iterate', 'string-is-well-formed', 'string-escape'],
+    see: ['string-code-point', 'string-char-at', 'string-iterate', 'string-is-well-formed', 'string-escape', 'make-caesar'],
     kw: '문자 코드 아스키 ASCII 숫자를 글자로 유니코드 번호 프롬차코드 차코드앳',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/fromCharCode',
   },
@@ -397,7 +397,7 @@ console.log(list.map((s) => s.segment));
 
 const sentences = new Intl.Segmenter('ko', { granularity: 'sentence' });
 console.log([...sentences.segment(memo)].map((s) => s.segment));`,
-    see: ['string-iterate', 'string-length', 'string-normalize', 'string-split', 'string-is-well-formed', 'intl-collator'],
+    see: ['string-iterate', 'string-length', 'string-normalize', 'string-split', 'string-is-well-formed', 'intl-collator', 'make-shorten'],
     kw: '그래핌 grapheme 글자 수 세기 이모지 글자 수 낱말 나누기 단어 분리 문장 나누기 세그먼터 인틀',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Intl/Segmenter',
   },
@@ -645,7 +645,7 @@ try {
 } catch (e) {
   console.log(e.name);
 }`,
-    see: ['regex-constructor', 'regex-literal', 'string-replace-all', 'regex-classes', 'string-escape'],
+    see: ['regex-constructor', 'regex-literal', 'string-replace-all', 'regex-classes', 'string-escape', 'make-highlight-word'],
     kw: '이스케이프 특수 문자 막기 사용자 입력 정규식 주입 검색어 하이라이트 escapeRegExp 레젝스 이스케이프',
     mdn: 'Web/JavaScript/Reference/Global_Objects/RegExp/escape',
   },

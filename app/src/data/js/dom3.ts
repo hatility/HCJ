@@ -1,4 +1,4 @@
-// 화면 다루기 (셋째): 노드 종류, 자리 골라 넣기, 문서 읽기와 훑기, CSS 를 JS 로 다루기, 폼과 입력 칸, 포커스와 문서 모음
+// 화면 다루기 (셋째): 노드 종류, 자리 골라 넣기, 문서 읽기와 훑기, CSS 를 JS 로 다루기, 폼과 입력 칸, 초점과 문서 모음
 import type { JsEntry } from '../../types'
 
 export default [
@@ -84,7 +84,7 @@ const xml = parser.parseFromString(xmlText, 'application/xml');
 console.log(xml.documentElement.getAttribute('name'));
 console.log(xml.querySelector('temp').textContent);
 console.log(new XMLSerializer().serializeToString(xml));`,
-    see: ['inner-html', 'text-content', 'outer-html', 'template-clone', 'fetch', 'json-parse'],
+    see: ['inner-html', 'text-content', 'outer-html', 'template-clone', 'fetch', 'json-parse', 'sanitizer'],
     kw: '돔파서 HTML 파싱 문자열을 HTML 로 XML 읽기 parseFromString XMLSerializer 직렬화 안전하게 읽기 XSS 새니타이즈 sanitize setHTML',
     mdn: 'Web/API/DOMParser',
   },
@@ -191,7 +191,7 @@ console.log(document.querySelector(\`#\${CSS.escape(id)}\`).textContent);`,
     id: 'css-register-property', name: 'CSS.registerProperty()', ko: 'CSS 변수에 타입 주기', cat: 'dom', lv: 3, kind: 'method', tok: ['registerProperty'],
     easy: 'CSS 변수(--이름)가 색인지 길이인지 타입을 정해서 등록해요. 등록한 변수는 값이 바뀔 때 부드럽게 이어지고, 틀린 값이 오면 초깃값을 써요. inherits 를 true 로 주었다면 부모의 값을 물려받아요.',
     pro: "{ name, syntax, inherits, initialValue } 를 넣어요. name 은 -- 로 시작하고, syntax 는 '<color>', '<length>', '<number>' 같은 타입이에요. inherits 는 꼭 적어야 하고 빠지면 TypeError 예요. syntax 가 '*' 가 아니면 initialValue 도 꼭 적어야 하고, 1em 처럼 다른 값에 기대는 값을 주면 SyntaxError 예요. 같은 이름을 다시 등록하면 InvalidModificationError 예요. 등록한 변수를 getComputedStyle 로 읽으면 rgb(…) 처럼 계산된 값이 나와요.",
-    tips: ['그라데이션은 transition 으로 바뀌지 않지만, 안에 쓴 색을 등록한 변수로 바꾸면 부드럽게 이어져요.', 'CSS 파일만으로 등록할 때는 @property 를 써요. 스크립트를 기다리지 않고 처음부터 적용돼요.', '등록은 문서마다 한 번이에요. 여러 번 불릴 수 있는 코드라면 try...catch 로 감싸요.'],
+    tips: ['그라디언트는 transition 으로 바뀌지 않지만, 안에 쓴 색을 등록한 변수로 바꾸면 부드럽게 이어져요.', 'CSS 파일만으로 등록할 때는 @property 를 써요. 스크립트를 기다리지 않고 처음부터 적용돼요.', '등록은 문서마다 한 번이에요. 여러 번 불릴 수 있는 코드라면 try...catch 로 감싸요.'],
     sig: 'CSS.registerProperty(definition)', params: [['definition', "{ name: '--sky', syntax: '<color>', inherits: false, initialValue: '#7ab8ff' } 꼴의 설정"]], ret: '없음 (undefined)',
     html: `<div id="sky">오늘의 하늘</div>
 <button id="btn">비 오게 하기</button>`,
@@ -303,7 +303,7 @@ input.addEventListener('input', () => {
     id: 'input-selection', name: 'setSelectionRange() · setRangeText()', ko: '입력 칸의 글자 고르기', cat: 'dom', lv: 3, kind: 'method', tok: ['setSelectionRange', 'setRangeText', 'selectionStart', 'selectionEnd', 'selectionDirection', 'select'],
     easy: '입력 칸이나 textarea 에서 몇 번째 글자부터 몇 번째까지 고를지 정하거나, 고른 부분만 다른 글로 바꿔요. 커서가 어디 있는지도 이 숫자로 알아요.',
     pro: "selectionStart 와 selectionEnd 는 고른 범위의 처음과 끝 위치이고, 고른 것이 없으면 둘 다 커서 자리예요. setSelectionRange(처음, 끝) 로 고르고 select() 는 모두 골라요. setRangeText(글, 처음, 끝, 모드) 는 그 범위를 글로 바꾸고, 모드('select', 'start', 'end', 'preserve')로 바꾼 뒤 고를 곳을 정해요. 처음과 끝을 빼면 지금 고른 곳을 바꿔요. text, search, url, tel, password 칸과 textarea 에서만 되고, email 과 number 칸은 selectionStart 가 null 이에요.",
-    tips: ['고르기만 하고 포커스는 옮기지 않아요. 사용자에게 보이려면 focus() 를 함께 불러요.', 'value 에 값을 넣으면 커서가 맨 끝으로 가요. 커서 자리를 지키며 글을 넣으려면 setRangeText 를 써요.', 'email 칸에서 setSelectionRange 를 부르면 InvalidStateError 예요. 그런 칸은 select() 로 모두 고르는 것만 돼요.'],
+    tips: ['고르기만 하고 초점은 옮기지 않아요. 사용자에게 보이려면 focus() 를 함께 불러요.', 'value 에 값을 넣으면 커서가 맨 끝으로 가요. 커서 자리를 지키며 글을 넣으려면 setRangeText 를 써요.', 'email 칸에서 setSelectionRange 를 부르면 InvalidStateError 예요. 그런 칸은 select() 로 모두 고르는 것만 돼요.'],
     sig: 'el.setSelectionRange(start, end, direction)', params: [['start', '고를 첫 글자의 위치 (0 부터)'], ['end', '고를 끝 위치. 이 자리의 글자는 빠져요'], ['direction', "'forward', 'backward', 'none'. 안 줘도 돼요"]], ret: '없음 (undefined)',
     html: `<textarea id="memo" rows="2" cols="30">서울 맑음, 제주 비</textarea>
 <button id="tag">고른 곳을 [ ] 로 감싸기</button>
@@ -371,7 +371,7 @@ document.querySelector('#empty').addEventListener('click', () => {
   {
     id: 'constraint-validation', name: 'validity · checkValidity()', ko: '입력 칸 검사 결과 읽기', cat: 'dom', lv: 2, kind: 'api', tok: ['validity', 'checkValidity', 'reportValidity', 'validationMessage', 'willValidate'],
     easy: 'required, max, type="email" 같은 조건을 입력 칸이 지켰는지 JS 로 물어요. 무엇이 틀렸는지도 하나씩 참 · 거짓으로 알 수 있어요.',
-    pro: "el.validity 에는 조건마다 참 · 거짓이 있어요. valueMissing(required), typeMismatch(email, url), patternMismatch(pattern), rangeOverflow(max), rangeUnderflow(min), stepMismatch(step), tooShort(minlength), badInput(숫자 칸에 글자) 같은 값이고, 모두 false 면 valid 가 true 예요. checkValidity() 는 참 · 거짓만 돌려주고, reportValidity() 는 말풍선도 띄워요. 폼에 부르면 안의 칸을 모두 봐요. disabled 나 readonly 인 칸처럼 검사하지 않는 칸은 willValidate 가 false 예요.",
+    pro: "el.validity 에는 조건마다 참 · 거짓이 있어요. required 인데 비었으면 valueMissing, 이메일이나 주소의 꼴이 틀리면 typeMismatch, pattern 에 안 맞으면 patternMismatch 가 true 예요. max 를 넘으면 rangeOverflow, min 보다 작으면 rangeUnderflow, step 에 안 맞으면 stepMismatch, minlength 보다 짧으면 tooShort 예요. 모두 false 면 valid 가 true 예요. checkValidity() 는 참 · 거짓만 돌려주고, reportValidity() 는 말풍선도 띄워요. 폼에 부르면 안의 칸을 모두 봐요. disabled 나 readonly 인 칸처럼 검사하지 않는 칸은 willValidate 가 false 예요.",
     tips: ['minlength 와 maxlength 는 사용자가 직접 고친 글에만 걸려요. JS 로 value 에 짧은 글을 넣으면 tooShort 는 false 예요.', 'validationMessage 의 문구는 브라우저와 언어마다 달라요. 화면에 쓸 문구는 validity 를 보고 직접 정해요.', 'novalidate 를 붙인 폼에서도 validity 와 checkValidity() 는 그대로 돌아요. 말풍선 대신 내 화면에 알려 줄 때 써요.'],
     html: `<form id="trip" novalidate>
   <label>도시 <input name="city" required></label>
@@ -399,7 +399,7 @@ document.querySelector('#check').addEventListener('click', () => {
   out.textContent = bad ? '메일 주소를 확인해 주세요' : '';
   console.log(form.reportValidity());
 });`,
-    see: ['event-invalid', 'form-request-submit', 'element-internals', 'html:idea-form-validation', 'html:attr-required', 'css:user-invalid'],
+    see: ['event-invalid', 'form-request-submit', 'element-internals', 'html:idea-form-validation', 'html:attr-required', 'css:user-invalid', 'make-validate'],
     kw: '유효성 검사 폼 검증 입력 검사 제약 조건 validity ValidityState valueMissing typeMismatch rangeOverflow tooShort badInput willValidate 틀린 칸 찾기 오류 문구',
     mdn: 'Web/API/ValidityState',
   },
@@ -494,10 +494,10 @@ console.log(memo.offsetParent, memo.offsetTop);`,
     mdn: 'Web/API/HTMLElement/offsetTop',
   },
   {
-    id: 'active-element', name: 'document.activeElement', ko: '지금 포커스 가진 요소', cat: 'dom', lv: 2, kind: 'prop', tok: ['activeElement', 'hasFocus'],
+    id: 'active-element', name: 'document.activeElement', ko: '지금 초점 가진 요소', cat: 'dom', lv: 2, kind: 'prop', tok: ['activeElement', 'hasFocus'],
     easy: '지금 키보드 입력을 받는 요소를 알려 줘요. 입력 칸에 커서가 있으면 그 칸이 나오고, 아무것도 고르지 않았으면 body 가 나와요.',
-    pro: '포커스가 iframe 안에 있으면 그 iframe 요소를, 그림자 DOM 안에 있으면 그 호스트 요소를 돌려줘요. 안쪽 요소는 el.shadowRoot.activeElement 로 알아요. 포커스를 옮기는 동안 도는 focusout 처리 함수 안에서는 아직 다음 요소가 아니라 body 예요. document.hasFocus() 는 이 문서가 지금 키보드 입력을 받는지 참 · 거짓으로 알려 줘요. 다른 창이나 탭을 보고 있으면 false 예요.',
-    tips: ['focusout 에서 다음에 포커스를 받을 요소를 알려면 activeElement 대신 event.relatedTarget 을 봐요.', '직접 만든 메뉴를 열기 전에 activeElement 를 담아 두었다가, 닫을 때 그 요소에 focus() 를 돌려줘요. 키보드로 쓰는 사람이 길을 잃지 않아요.', '맥의 사파리에서는 단추를 눌러도 단추가 포커스를 받지 않아요. 어느 단추를 눌렀는지는 event.currentTarget 으로 알아요.'],
+    pro: '초점이 iframe 안에 있으면 그 iframe 요소를, 그림자 DOM 안에 있으면 그 호스트 요소를 돌려줘요. 안쪽 요소는 el.shadowRoot.activeElement 로 알아요. 초점을 옮기는 동안 도는 focusout 처리 함수 안에서는 아직 다음 요소가 아니라 body 예요. document.hasFocus() 는 이 문서가 지금 키보드 입력을 받는지 참 · 거짓으로 알려 줘요. 다른 창이나 탭을 보고 있으면 false 예요.',
+    tips: ['focusout 에서 다음에 초점을 받을 요소를 알려면 activeElement 대신 event.relatedTarget 을 봐요.', '직접 만든 메뉴를 열기 전에 activeElement 를 담아 두었다가, 닫을 때 그 요소에 focus() 를 돌려줘요. 키보드로 쓰는 사람이 길을 잃지 않아요.', '맥의 사파리에서는 단추를 눌러도 단추가 초점을 받지 않아요. 어느 단추를 눌렀는지는 event.currentTarget 으로 알아요.'],
     html: `<label>도시 <input id="city" value="서울"></label>
 <button id="go">날씨 보기</button>
 <p id="out"></p>`,
@@ -506,7 +506,7 @@ console.log('처음:', document.activeElement);
 
 document.addEventListener('focusin', (event) => {
   const same = document.activeElement === event.target;
-  out.textContent = \`포커스: \${event.target.id}, 같은 요소: \${same}\`;
+  out.textContent = \`초점: \${event.target.id}, 같은 요소: \${same}\`;
 });
 
 document.addEventListener('focusout', (event) => {

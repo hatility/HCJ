@@ -52,7 +52,7 @@ const theme = EditorView.theme({
   // 줄 번호 칸은 편집기 안에서 위에 붙어요. 바탕을 칠해야 아래 글이 비치지 않아요
   '.cm-gutters': { backgroundColor: 'var(--code-bg)', color: 'var(--ink-3)', border: 'none', paddingLeft: '4px' },
   '.cm-lineNumbers .cm-gutterElement': { minWidth: '28px', padding: '0 6px 0 4px', fontVariantNumeric: 'tabular-nums' },
-  '.cm-placeholder': { color: 'var(--ink-3)' },
+  '.cm-placeholder': { color: 'var(--ink-3)', wordBreak: 'keep-all', overflowWrap: 'break-word' },
   // 지금 줄과 괄호 짝은 쓰고 있을 때만 칠해요. 보기만 하는 편집기에 칠해 두면 첫 줄이 중요한 줄로 보여요
   '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'transparent' },
   '&.cm-focused .cm-activeLine': { backgroundColor: 'color-mix(in srgb, var(--ink) 5%, transparent)' },

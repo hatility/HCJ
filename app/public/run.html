@@ -163,7 +163,7 @@
     if (origTable) return origTable.apply(C, arguments)
   }
   C.assert = function (ok) { if (!ok) line('error', ['Assertion failed:'].concat(Array.prototype.slice.call(arguments, 1))) }
-  C.clear = function () { LOGS.length = 0; post({ t: 'clear' }) }
+  C.clear = function () { LOGS.length = 0; groups = 0; post({ t: 'clear' }) }
   C.count = function (l) { l = l === undefined ? 'default' : String(l); counts[l] = (counts[l] || 0) + 1; line('log', [l + ': ' + counts[l]]) }
   C.countReset = function (l) { counts[l === undefined ? 'default' : String(l)] = 0 }
   C.time = function (l) { clocks[l === undefined ? 'default' : String(l)] = performance.now() }
@@ -379,7 +379,10 @@
         })
       } catch (e) {}
     }
+    var waits = 0
     var report = function () {
+      // 휴대폰처럼 이 창이 화면 아래쪽에 있으면, 창의 크기가 정해지기 전에 다 열리기도 해요. 그때 재면 모두 0 이라 조금 뒤에 다시 재요 (끝내 안 보이는 창이면 그만둬요)
+      if (!W.innerWidth && waits++ < 30) { later(report, 100); return }
       afloat('dialog[open]'); afloat(':popover-open')
       post({ t: 'size', h: Math.ceil(Math.max(document.documentElement.getBoundingClientRect().height, need)), bare: bare() })
     }

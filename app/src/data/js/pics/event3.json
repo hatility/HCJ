@@ -1,0 +1,17 @@
+{
+"": "ft3oyn",
+"pointer-capture": {"do":"pin.setPointerCapture(event.pointerId)"},
+"event-pageshow": {"do":"window.addEventListener('pageshow', …)"},
+"event-scrollend": {"do":"strip.addEventListener('scrollend', …)"},
+"event-selectionchange": {"do":"document.addEventListener('selectionchange', …)"},
+"event-focusin": {"do":"trip.addEventListener('focusin', …)"},
+"event-mouseenter": {"do":"list.addEventListener('mouseleave', …)"},
+"event-animation": {"do":"spin.addEventListener('animationstart', …)"},
+"event-beforetoggle": {"do":"weather.addEventListener('beforetoggle', …)"},
+"event-dialog-close": {"do":"memo.addEventListener('cancel', …)"},
+"event-reset": {"do":"trip.addEventListener('reset', …)"},
+"event-formdata": {"do":"trip.addEventListener('formdata', …)"},
+"event-slotchange": {"do":"slot.addEventListener('slotchange', …)"},
+"event-is-trusted": {"do":"event.isTrusted"},
+"event-composed-path": {"do":"event.composedPath()"}
+}

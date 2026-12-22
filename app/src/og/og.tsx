@@ -7,11 +7,12 @@ import { createRoot } from 'react-dom/client'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import '../app.css'
 import './og.css'
-import { ALL, byId } from '../data'
+import { ALL, byId, loadAll } from '../data'
 import { FAMILIES, LANGS, LANG_NAME, LANG_ROLE } from '../data/plan'
 import { TEMPLATES } from '../data/samples'
 import { PAGES, familyOf, isLang, metaOf, ogOf, parse } from '../lib/pages'
 import { Letter, Logo, Picto } from '../ui/Picto'
+import { koSpace } from '../ui/bits'
 import { Thumb } from '../ui/Pic'
 
 /** 긴 이름은 한 줄에 들어갈 때까지 글자를 줄여요 */
@@ -37,7 +38,7 @@ function Card({ path }: { path: string }) {
       <div className="og og-lang" data-l={l}>
         <Logo size={56} />
         <Letter l={l} />
-        <div><b>{LANG_NAME[l]} 사전</b><p>{LANG_ROLE[l]} 정해요</p><ul>{FAMILIES[l].map((x) => <li key={x.id}><Picto l={l} id={x.id} size={72} /></li>)}</ul></div>
+        <div><b>{LANG_NAME[l]} 사전</b><p>{LANG_ROLE[l]} 정해요</p><ul>{FAMILIES[l].map((x) => <li key={x.id}><Picto l={l} id={x.id} size={64} /></li>)}</ul></div>
       </div>
     )
   }
@@ -51,7 +52,8 @@ function Card({ path }: { path: string }) {
       </div>
       <Logo size={56} />
       <div className="og-band">
-        <div>{e ? <><Fit as="b">{e.ko}</Fit><Fit as="code">{e.name}</Fit></> : <><Fit as="b">{name}</Fit><p>{f ? `${where} · ${ALL[l!].filter((x) => f.cats.includes(x.cat)).length}개` : where ?? '눈으로 배우는 HTML · CSS · JS 사전'}</p></>}</div>
+        <div>{e?.kind === 'make' ? <><Fit as="b">{e.name}</Fit><p>{e.ko}</p></> // 만들기의 이름은 '말풍선' 처럼 만드는 것이라 먼저예요 (ui/bits.tsx 의 Names 처럼)
+          : e ? <><Fit as="b">{e.ko}</Fit><Fit as="code">{koSpace(e.name)}</Fit></> : <><Fit as="b">{name}</Fit><p>{f ? `${where} · ${ALL[l!].filter((x) => f.cats.includes(x.cat)).length}개` : where ?? '눈으로 배우는 HTML · CSS · JS 사전'}</p></>}</div>
         {l && <Letter l={l} />}
       </div>
     </div>
@@ -80,6 +82,8 @@ function ink(box: Element) {
     if (['::before', '::after'].some((k) => !/^(none|normal|""|-)/.test(getComputedStyle(el, k).content || 'none'))) for (const q of el.getClientRects()) add(q)
     for (const n of [...el.childNodes, ...(el.shadowRoot?.childNodes ?? [])]) if (n instanceof Text && n.data.trim()) { range.selectNodeContents(n); for (const q of range.getClientRects()) add(q) }
   }
+  // 하트 · 부채꼴처럼 빈 ::before · ::after 만으로 그린 모양은 그것을 품은 요소의 자리로 쳐요
+  if (r < l) for (const el of deep(box)) if (['::before', '::after'].some((k) => getComputedStyle(el, k).content === '""')) add(el.getBoundingClientRect())
   return { l, t, r, b }
 }
 /** 항목의 그림을 빈자리(1000 × 340)에 꽉 차게 키워요. CSS 는 값 셋을 나란히 또는 위아래로, 글씨가 너무 작아지면 둘만 둬요.
@@ -114,6 +118,7 @@ Object.assign(window, {
   pages: PAGES.filter((p) => ogOf(p) === ogOf(p.split('?f=all')[0]) && PAGES.find((q) => ogOf(q) === ogOf(p)) === p).map((p) => [p, ogOf(p)]),
   /** 그 주소의 그림을 그리고, 글꼴 · 그림 · 영상이 다 올 때까지 기다려요. 눈으로 볼 것이 있으면 한마디를 돌려줘요 */
   async show(path: string) {
+    await loadAll() // 그림은 본문(예시 코드 · 무대)으로 그려요
     flushSync(() => root.render(<Card key={path} path={path} />))
     await frame(); await frame()
     // 작은 그림은 화면에 들어온 다음에 그려져요
@@ -131,6 +136,8 @@ Object.assign(window, {
     }
     await within(3000, Promise.all(deep(document).map((el) => el instanceof HTMLImageElement ? el.decode().catch(() => 0)
       : el instanceof HTMLVideoElement && el.readyState < 2 ? new Promise((ok) => { el.onloadeddata = el.onerror = ok }) : 0)))
+    // 크롬은 영상을 다 읽은 뒤에도 불러오는 중 표시(도는 호)를 잠깐 더 보여 줘요
+    if (deep(document).some((el) => el instanceof HTMLVideoElement)) await new Promise((ok) => setTimeout(ok, 1200))
     await document.fonts.ready
     const note = fit()
     await frame(); await frame()

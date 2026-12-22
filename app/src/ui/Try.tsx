@@ -7,7 +7,7 @@ import { LANG_NAME } from '../data/plan'
 import { runOnce, useRunner, type Runner } from '../lib/run'
 import type { Word } from '../lib/word'
 import { openInPlay } from '../lib/route'
-import { Code } from './Code'
+import { Code } from './CodeLazy'
 import { Console, RunFrame } from './Run'
 import { CopyBtn, MOD, cx } from './bits'
 
@@ -100,8 +100,9 @@ export function Try(p: TryProps) {
   const editable = p.edit.includes(tab)
   const fitH = Math.min(440, Math.max(96, r.height + 4))
   const bare = r.bare && !p.fill
-  // 편집기는 내용만큼 자라요 (app.css 의 .try-code, 440px 까지). 칸을 바꿔도 화면이 덜컹이지 않게 가장 긴 칸의 줄 수만큼은 미리 잡아 둬요
-  const lines = Math.max(...langs.map((l) => pick(p.start, l).split('\n').length))
+  // 편집기는 내용만큼 자라요 (app.css 의 .try-code, 440px 까지). 칸을 바꿔도 화면이 덜컹이지 않게 가장 긴 칸의 줄 수만큼은 미리 잡아 둬요.
+  // 다만 열 줄까지만: CSS 만 긴 예시(만들기)에서 짧은 HTML 칸이 휑해 보이지 않게
+  const lines = Math.min(10, Math.max(...langs.map((l) => pick(p.start, l).split('\n').length)))
 
   return (
     <div className={cx('try', p.fill && 'fill', p.className)}>

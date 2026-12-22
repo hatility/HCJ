@@ -23,7 +23,7 @@ export default [
 <hr>
 <p>다음 날에는 기차를 타고 부산으로 갔어요.</p>`,
     parent: ['main', 'section', 'article', 'div'], role: 'separator',
-    see: ['p', 'section', 'idea-void', 'css:border', 'css:border-style'],
+    see: ['p', 'section', 'idea-void', 'css:border', 'css:border-style', 'role-separator'],
     kw: '에이치알 가로줄 가로선 구분선 줄 긋기 horizontal rule 수평선',
   },
   {
@@ -38,7 +38,7 @@ export default [
 </pre>
 <pre><code>&lt;p&gt;오늘의 날씨&lt;/p&gt;</code></pre>`,
     parent: ['main', 'section', 'figure', 'div'], child: ['code', 'samp', 'kbd'], role: '없음',
-    see: ['code', 'samp', 'idea-entity', 'css:white-space', 'css:font-family'],
+    see: ['code', 'samp', 'idea-entity', 'css:white-space', 'css:font-family', 'idea-whitespace'],
     kw: '프리 preformatted 서식 그대로 띄어쓰기 유지 공백 유지 코드 블록 고정폭',
   },
   {
@@ -54,7 +54,7 @@ export default [
 </figure>`,
     attrs: [['cite', '인용한 곳의 주소 (화면에 안 보여요)', 'https://…']],
     parent: ['main', 'article', 'section', 'figure'], child: ['p', 'ul', 'ol'], role: 'blockquote',
-    see: ['q', 'cite', 'figure', 'figcaption', 'css:quotes'],
+    see: ['q', 'cite', 'figure', 'figcaption', 'css:quotes', 'vs-quote', 'css:make-quote-mark', 'make-review'],
     kw: '블록쿼트 인용문 인용구 명언 따온 글 발췌',
   },
   {
@@ -68,7 +68,7 @@ export default [
   <figcaption>그림 1. 구름 조금, 오늘의 날씨</figcaption>
 </figure>`,
     parent: ['main', 'article', 'section'], child: ['img', 'figcaption', 'pre', 'blockquote'], role: 'figure',
-    see: ['figcaption', 'img', 'blockquote', 'pre', 'attr-alt'],
+    see: ['figcaption', 'img', 'blockquote', 'pre', 'attr-alt', 'css:make-polaroid'],
     kw: '피규어 도판 그림 묶기 사진 설명 캡션 삽화',
   },
   {
@@ -95,8 +95,8 @@ export default [
   <li>물병</li>
 </ul>`,
     parent: ['nav', 'main', 'section', 'li'], child: ['li'], role: 'list',
-    see: ['ol', 'li', 'menu', 'dl', 'css:list-style', 'css:list-style-type'],
-    kw: '유엘 불릿 글머리 기호 리스트 점 목록 unordered list',
+    see: ['ol', 'li', 'menu', 'dl', 'css:list-style', 'css:list-style-type', 'vs-ul-ol-dl'],
+    kw: '유엘 불릿 글머리 기호 리스트 점 목록 unordered list 리스트 만들기',
   },
   {
     id: 'ol', name: '<ol>', ko: '번호 목록', cat: 'list', lv: 1, kind: 'el', box: 'block',
@@ -116,7 +116,7 @@ export default [
 </ol>`,
     attrs: [['start', '시작 번호', '3'], ['reversed', '번호를 거꾸로 세요'], ['type', '번호 꼴', '1 · a · A · i · I']],
     parent: ['main', 'section', 'article', 'li'], child: ['li'], role: 'list',
-    see: ['ul', 'li', 'css:list-style-type', 'css:counter-reset', 'css:marker'],
+    see: ['ul', 'li', 'css:list-style-type', 'css:counter-reset', 'css:marker', 'attr-reversed-start', 'make-steps', 'make-recipe'],
     kw: '오엘 번호 매기기 순서 목록 숫자 목록 ordered list 순위 단계',
   },
   {
@@ -150,7 +150,7 @@ export default [
   <dd>구름이 하늘을 많이 덮은 날씨예요.</dd>
 </dl>`,
     parent: ['main', 'section', 'article', 'aside'], child: ['dt', 'dd', 'div'],
-    see: ['dt', 'dd', 'ul', 'div', 'dfn'],
+    see: ['dt', 'dd', 'ul', 'div', 'dfn', 'make-boarding-pass'],
     kw: '디엘 정의 목록 설명 목록 용어집 description list definition list 키 값 짝',
   },
   {
@@ -194,7 +194,7 @@ export default [
   <li><button type="button">지우기</button></li>
 </menu>`,
     parent: ['div', 'header', 'section'], child: ['li'], role: 'list',
-    see: ['ul', 'li', 'button', 'nav', 'attr-role'],
+    see: ['ul', 'li', 'button', 'nav', 'attr-role', 'role-menu', 'role-toolbar'],
     kw: '메뉴 툴바 toolbar 도구 막대 명령 모음 단추 모음',
   },
 ] satisfies HtmlEntry[]

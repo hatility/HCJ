@@ -1,0 +1,9 @@
+{
+"": "1lbbl2l",
+"console-log": {"do":"console.log('안녕하세요')","log":[["log","안녕하세요"]]},
+"console-error": {"do":"console.error('예약하지 못했어요:', err.message)","log":[["error","예약하지 못했어요: 경비가 모자라요"]]},
+"console-table": {"do":"console.table(weather)","log":[["log","(인덱스)\tcity\ttemp\tsky"],["log","0\t'서울'\t18\t'맑음'"],["log","1\t'부산'\t21\t'흐림'"]]},
+"console-time": {"do":"console.time('합계')"},
+"console-group": {"do":"console.group(trip.name + '의 준비물')","log":[["log","봄의 준비물"],["log","우산",1],["log","충전기",1]]},
+"error-object": {"do":"err.name","to":"'Error'"}
+}

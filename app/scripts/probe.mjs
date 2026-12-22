@@ -1,7 +1,7 @@
 // 화면 점검: node scripts/probe.mjs [주소] — 개발 서버가 켜져 있어야 해요.
 // 화면 크기 넷 × 주요 화면마다: 오류, 가로로 넘침, 꽉 채우는 화면인데 페이지가 굴러가는지, 스크롤한 뒤 겹치는 것(위에 붙는 요소가 내용을 가리는지)
 // 스크롤한 모습은 개발/사진/점검/ 에 찍어요.
-import { chromium, webkit } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -12,8 +12,8 @@ const ROUTES = ['', 'html', 'html?f=frame', 'html/w/button', 'html/w/table', 'cs
   'html/learn', 'html/learn/5', 'css/learn/7', 'js/learn/10', 'js/level', 'html/tools/outline', 'css/tools/color', 'css/tools/spec', 'js/tools/regex', 'js/tools/json', 'play', 'mine', 'about', 'check', 'nope']
 const SIZES = [[1440, 900], [1024, 768], [768, 1024], [390, 844]]
 const problems = []
-// --webkit 이면 사파리 엔진(WebKit)으로 돌려요. 아니면 컴퓨터에 깔린 크롬을 써요 (Playwright 판과 상관없이 늘 돌아요)
-const browser = process.argv.includes('--webkit') ? await webkit.launch() : await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch())
+// --webkit 이면 사파리 엔진(WebKit)으로, --firefox 면 파이어폭스로 돌려요. 아니면 컴퓨터에 깔린 크롬을 써요 (Playwright 판과 상관없이 늘 돌아요)
+const browser = process.argv.includes('--webkit') ? await webkit.launch() : process.argv.includes('--firefox') ? await firefox.launch() : await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch())
 for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } })
   for (const route of ROUTES) {

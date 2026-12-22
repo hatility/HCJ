@@ -1,0 +1,7 @@
+{
+"": "1roffu1",
+"key-names": {"do":"event.key"},
+"key-code-vs-key": {"do":"event.code"},
+"key-modifiers": {"do":"event.ctrlKey"},
+"key-hold": {"do":"event.repeat"}
+}

@@ -4,7 +4,7 @@ import type { Lang } from './types'
 import { ALL, LESSONS, QUIZ, resolve } from './data'
 import { LANGS, LANG_NAME } from './data/plan'
 import { devMode, snow } from './eggs'
-import { AUTHOR, HATILITY_HOME, ORG } from './about'
+import { AUTHOR, HATILITY_HOME, ORG, REPO } from './about'
 import { Lines } from './ui/bits'
 import { Letter } from './ui/Picto'
 import { Plate } from './ui/Plate'
@@ -20,7 +20,7 @@ export function About() {
         <div className="band-in">
           <div>
             <h1>글보다 <span onClick={snow}>눈</span>으로<br />배우는 사람을 위해</h1>
-            <p>HCJ 는 HTML · CSS · JS 의 첫 글자예요.</p>
+            <p>HCJ 는 HTML&nbsp;·&nbsp;CSS&nbsp;·&nbsp;JS&nbsp;의 첫 글자예요.</p>
           </div>
           <Letter l="css" />
         </div>
@@ -36,7 +36,7 @@ export function About() {
 
         <section>
           <h2>글로 읽을 때와 그림으로 볼 때</h2>
-          <p>둘은 같은 내용이에요. 이 사전은 그림부터 보여 줘요. <a className="link" href="/css/w/idea-box-model">상자 모델 보기</a></p>
+          <p>둘은 같은 내용이에요. 이 사전은 그림부터 보여&nbsp;줘요. <a className="link" href="/css/w/idea-box-model">상자 모델 보기</a></p>
           <div className="compare">
             <blockquote>margin 은 요소의 테두리 바깥에 두는 여백이고, padding 은 테두리 안쪽에서 내용을 감싸는 여백이다. 배경색은 padding 까지 칠해지고 margin 에는 칠해지지 않는다.</blockquote>
             <div className="bm" role="img" aria-label="바깥부터 margin, 테두리, padding, 내용이 차례로 겹친 상자 그림">
@@ -65,11 +65,11 @@ export function About() {
           <dl className="defs">
             <Row k="담긴 것">항목 {sum(ALL)}개, 배우기 {sum(LESSONS)}단계, 문제 {sum(QUIZ)}개를 담았어요. 지금은 <span onClick={devMode}>{__APP_VERSION__}</span> 개발판이에요.</Row>
             <Row k="입문과 전문">위쪽 단추로 바꿔요. 입문은 쉬운 말부터, 전문은 코드 이름과 문법부터 보여 줘요.</Row>
-            <Row k="내 기록">가입이 없어요. 책갈피와 진도, 쓴 코드는 이 브라우저에만 남아요. <a className="link" href="/mine">내 기록</a>에서 파일로 받거나 지워요.</Row>
-            <Row k="내가 쓴 코드">사이트와 떨어진 창에서 돌아요. 그래서 내 기록을 읽지 못해요.</Row>
+            <Row k="내 기록">가입이 없어요. 책갈피와 진도, 쓴 코드는 이 브라우저에만 남아요. <a className="link" href="/mine">내 기록</a>에서 파일로 받거나&nbsp;지워요.</Row>
+            <Row k="내가 쓴 코드">사이트와 떨어진 창에서 돌아요. 그래서 내 기록을 읽지&nbsp;못해요.</Row>
             <Row k="설명의 바탕">MDN 과 표준 문서를 쉬운 말로 풀어 썼어요. 예시는 모두 <a className="link" href="/check">자동으로 돌려서</a> 확인해요.</Row>
             <Row k="AI">글과 코드의 많은 부분을 AI(Claude)와 함께 썼어요. 방향과 기준은 사람이 정해요.</Row>
-            <Row k="만든 곳"><a className="link" href={HATILITY_HOME} {...ext}>{ORG.name}</a>. 코드는 MIT 라이선스라 누구나 가져다 써도 돼요.</Row>
+            <Row k="만든 곳"><a className="link" href={HATILITY_HOME} {...ext}>{ORG.name}</a>. <a className="link" href={REPO} {...ext}>소스 코드</a>는 MIT 라이선스라 누구나 가져다 써도 돼요.</Row>
           </dl>
         </section>
         <p className="muted hint"><Lines text="몇 가지를 숨겨 뒀어요. 눈으로 배우는 사전에는 눈이 와요. 나머지는 찾기 창에 ‘비밀’ 이라고 적으면 나와요." /></p>

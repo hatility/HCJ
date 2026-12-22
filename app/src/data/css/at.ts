@@ -20,8 +20,8 @@ export default [
   }
 }`,
     html: `<div class="box">미리보기의 너비를 바꿔 보세요.</div>`,
-    see: ['mq-width', 'mq-prefers-color-scheme', 'at-container', 'idea-responsive', 'at-supports'],
-    kw: '미디어쿼리 미디어 쿼리 반응형 모바일 화면 크기 분기점 브레이크포인트 화면크기별',
+    see: ['mq-width', 'mq-prefers-color-scheme', 'at-container', 'idea-responsive', 'at-supports', 'html:attr-media'],
+    kw: '미디어쿼리 미디어 쿼리 반응형 모바일 화면 크기 분기점 브레이크포인트 화면크기별 화면크기에따라 다르게',
     mdn: 'Web/CSS/@media',
   },
   {
@@ -124,7 +124,7 @@ export default [
 }`,
     html: `<p class="portrait">세로로 긴 화면이에요. 높이가 너비보다 크거나 같아요.</p>
 <p class="landscape">가로로 긴 화면이에요. 너비가 높이보다 커요.</p>`,
-    see: ['mq-width', 'at-media', 'aspect-ratio', 'idea-responsive', 'at-container'],
+    see: ['mq-width', 'at-media', 'aspect-ratio', 'idea-responsive', 'at-container', 'js:screen-orientation'],
     kw: '가로모드 세로모드 회전 랜드스케이프 포트레이트 기기 돌리기',
     mdn: 'Web/CSS/@media/orientation',
   },
@@ -153,7 +153,7 @@ export default [
     html: `<button class="btn">날씨 보기</button>
 <p class="mouse">마우스처럼 올려 둘 수 있는 장치예요. 단추 위에 올려 보세요.</p>
 <p class="touch">올려 두기가 안 되는 장치예요. 손가락으로 쓰는 화면일 거예요.</p>`,
-    see: ['hover', 'cursor', 'focus-visible', 'touch-action', 'at-media'],
+    see: ['hover', 'cursor', 'focus-visible', 'touch-action', 'at-media', 'mq-any-hover'],
     kw: '마우스 모바일 손가락 포인터 정밀도 any-hover any-pointer 호버 감지 coarse fine 터치기기',
     mdn: 'Web/CSS/@media/hover',
   },
@@ -175,7 +175,7 @@ export default [
 <p class="screen-only">화면에서만 보이는 줄이에요. 인쇄하면 사라져요.</p>
 <p class="paper-only">인쇄한 종이에만 나오는 줄이에요.</p>
 <button class="screen-only" onclick="print()">인쇄 미리보기</button>`,
-    see: ['at-page', 'at-media', 'print-color-adjust', 'break-inside', 'unit-pt', 'page-pseudo', 'mq-update'],
+    see: ['at-page', 'at-media', 'print-color-adjust', 'break-inside', 'unit-pt', 'page-pseudo', 'mq-update', 'html:make-print-ticket'],
     kw: '프린트 인쇄 출력 종이 PDF저장 인쇄용 프린터 인쇄미리보기 숨기기',
     mdn: 'Web/CSS/CSS_media_queries/Printing',
   },
@@ -274,7 +274,7 @@ export default [
   to { transform: translateX(0); }
 }`,
     html: `<div class="cloud">구름</div>`,
-    see: ['animation', 'animation-name', 'animation-timing-function', 'transition', 'mq-prefers-reduced-motion', 'transform'],
+    see: ['animation', 'animation-name', 'animation-timing-function', 'transition', 'mq-prefers-reduced-motion', 'transform', 'idea-skeleton', 'make-confetti'],
     kw: '키프레임 애니메이션 만들기 반복 장면 from to 퍼센트 keyframe 움직이는효과',
     mdn: 'Web/CSS/@keyframes',
   },
@@ -301,7 +301,7 @@ export default [
     html: `<p class="ok grid">이 브라우저는 display: grid 를 알아요.</p>
 <p class="ok has">:has( ) 선택자도 알아요.</p>
 <p class="ok sunny">display: sunny 같은 값은 몰라요.</p>`,
-    see: ['at-media', 'at-container', 'has', 'idea-vendor-prefix', 'at-import', 'js:css-supports'],
+    see: ['at-media', 'at-container', 'has', 'idea-vendor-prefix', 'at-import', 'js:css-supports', 'html:old-conditional-comment'],
     kw: '기능감지 지원여부 피처쿼리 feature query 브라우저 호환 대체 꾸밈 폴백 fallback CSS.supports',
     mdn: 'Web/CSS/@supports',
   },
@@ -345,7 +345,7 @@ export default [
 </div>
 <p>.wide 와 .narrow 의 width 를 바꿔 보세요.</p>`,
     since: 2023,
-    see: ['container', 'unit-cq', 'at-media', 'idea-responsive', 'mq-width', 'container-type', 'container-name', 'idea-container-query'],
+    see: ['container', 'unit-cq', 'at-media', 'vs-media-container', 'idea-responsive', 'container-type', 'container-name', 'idea-container-query'],
     kw: '컨테이너쿼리 컨테이너 쿼리 container query 부모 너비 카드 반응형 컴포넌트 요소크기',
     mdn: 'Web/CSS/@container',
   },
@@ -406,7 +406,7 @@ export default [
     html: `<div class="sky">등록한 --sky 는 부드럽게 바뀌어요.</div>
 <div class="raw">등록하지 않은 --raw 는 한 번에 바뀌어요.</div>`,
     since: 2024,
-    see: ['idea-custom-property', 'fn-var', 'fn-linear-gradient', 'at-keyframes', 'transition', 'js:css-register-property'],
+    see: ['idea-custom-property', 'fn-var', 'fn-linear-gradient', 'at-keyframes', 'transition', 'js:css-register-property', 'make-number-up'],
     kw: '사용자정의속성 등록 커스텀프로퍼티 타입 그라디언트 애니메이션 registerProperty',
     mdn: 'Web/CSS/@property',
   },
@@ -437,7 +437,7 @@ export default [
   <p>@page 는 화면에서는 보이지 않아요. 인쇄 미리보기에서 첫 쪽의 위쪽 여백이 넓어요.</p>
   <button onclick="print()">인쇄 미리보기</button>
 </div>`,
-    see: ['mq-print', 'break-before', 'break-inside', 'print-color-adjust', 'unit-pt', 'page-pseudo'],
+    see: ['mq-print', 'break-before', 'break-inside', 'print-color-adjust', 'unit-pt', 'page-pseudo', 'js:window-print'],
     kw: '프린트 종이 크기 A4 여백 페이지 가로인쇄 pdf 쪽번호',
     mdn: 'Web/CSS/@page',
   },
@@ -468,7 +468,7 @@ export default [
 <label for="show">내일 날씨 보기</label>
 <p class="note">내일은 비가 와요. 우산을 챙겨요.</p>`,
     since: 2024,
-    see: ['transition', 'transition-behavior', 'display', 'popover-open', 'at-keyframes'],
+    see: ['transition', 'transition-behavior', 'display', 'popover-open', 'at-keyframes', 'make-number-up'],
     kw: '등장 애니메이션 나타나기 페이드인 display none 전환 시작값 진입효과 팝오버',
     mdn: 'Web/CSS/@starting-style',
   },
@@ -495,7 +495,7 @@ export default [
   </div>
 </div>`,
     since: 2026,
-    see: ['nesting', 'idea-specificity', 'idea-cascade', 'sel-descendant', 'at-layer'],
+    see: ['nesting', 'idea-specificity', 'idea-cascade', 'sel-descendant', 'at-layer', 'scope'],
     kw: '스코프 지역 격리 컴포넌트 도넛스코프 :scope 충돌 막기 제한',
     mdn: 'Web/CSS/@scope',
   },

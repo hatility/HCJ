@@ -1,0 +1,17 @@
+{
+"": "impr79",
+"object-is-frozen": {"as":"config","of":{"unit":"'도'","cities":"['서울']"},"do":"Object.isFrozen(config)","to":"true"},
+"has-own-property": {"as":"trip","of":{"city":"'제주'"},"do":"trip.hasOwnProperty('city')","to":"true"},
+"property-enumerable": {"do":"['서울'].propertyIsEnumerable('length')","to":"false"},
+"property-order": {"do":"Object.keys({ b: 1, 2: 1, a: 1, 1: 1 })","to":["'1'","'2'","'b'","'a'"]},
+"object-get-own-property-descriptor": {"do":"Object.getOwnPropertyDescriptor(['서울'], 'length')","to":{"value":"1","writable":"true","enumerable":"false","configurable":"false"}},
+"object-get-own-property-names": {"as":"trip","of":{"city":"'강릉'","days":"2"},"do":"Object.getOwnPropertyNames(trip)","to":["'city'","'days'","'id'"]},
+"to-json": {"as":"trip","of":{"city":"'제주'","toJSON":"ƒ"},"do":"JSON.stringify(trip)","to":"'\"제주 여행\"'"},
+"json-raw-json": {"do":"JSON.rawJSON('18.50')","to":{"rawJSON":"'18.50'"}},
+"symbol-for": {"rows":[["id === Symbol.for('trip.id')","true"],["id === Symbol('trip.id')","false"]]},
+"to-primitive": {"rows":[["+temp","18"],["`오늘 ${temp}`","'오늘 18도'"],["temp + 2","20"]]},
+"map-get-or-insert": {"do":"visits.getOrInsert(city, 0)"},
+"iterator-zip": {"do":"Iterator.zip([cities, temps])"},
+"generator-object": {"do":"plan.next('버려져요')"},
+"disposable-stack": {"do":"new DisposableStack()"}
+}

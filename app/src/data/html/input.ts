@@ -44,12 +44,12 @@ export default [
     attrs: [['multiple', '쉼표로 나눠 여러 주소를 받아요'], ['autocomplete', '자동 완성의 종류', 'email'], ['required', '비워 두면 보낼 수 없어요'], ['pattern', '더 깐깐하게 볼 꼴 (정규식)'], ['placeholder', '비어 있을 때 보이는 도움말', 'name@example.com']],
     parent: ['label', 'form', 'p'], role: 'textbox',
     see: ['input-text', 'input-tel', 'input-url', 'attr-required', 'attr-pattern', 'attr-autocomplete'],
-    kw: '골뱅이 전자 우편 e-mail 지메일 이메일',
+    kw: '이메일 골뱅이 전자 우편 e-mail 지메일',
   },
   {
     id: 'input-number', name: 'type="number"', ko: '숫자 칸', cat: 'input', lv: 2, kind: 'input', box: 'inline', void: true,
     easy: '숫자를 적는 칸이에요. 옆의 작은 화살표나 키보드의 위아래 키로 값을 올리고 내릴 수 있고, 휴대폰에서는 숫자 자판이 떠요.',
-    pro: 'min, max, step 으로 범위와 간격을 정하고, 어긋나면 보낼 때 브라우저가 막아요. step 의 초깃값이 1 이라서 소수를 받으려면 step="0.1" 이나 step="any" 를 적어요. value 는 문자열이고, 숫자로 읽을 수 없는 것이 적혀 있으면 빈 문자열이 돼요. 숫자로 바로 받으려면 JS 의 valueAsNumber 를 써요. 1e3 처럼 지수를 쓴 꼴도 숫자로 쳐요.',
+    pro: 'min, max, step 으로 범위와 간격을 정하고, 어긋나면 보낼 때 브라우저가 막아요. step 의 초깃값이 1 이라서 소수를 받으려면 step="0.1" 이나 step="any" 를 적어요. value 는 문자열이고, 숫자로 읽을 수 없는 것이 적혀 있으면 빈 문자열이 돼요. 숫자로 바로 받으려면 JS 의 valueAsNumber 를 써요. 1e3 처럼 지수를 쓴 꼴도 숫자로 쳐요. 칸 옆의 작은 화살표는 CSS 로 없애요. 크롬과 사파리에서는 ::-webkit-inner-spin-button 에 appearance: none 을, 파이어폭스에서는 input 에 appearance: textfield 를 줘요.',
     tips: ['전화번호나 우편번호처럼 셈하지 않는 숫자에는 쓰지 않아요. text 에 inputmode="numeric" 을 써요.', 'JS 에서 value 는 문자열이에요. 더하기 전에 숫자로 바꿔요.', 'step 을 안 적으면 간격이 1 이라서 1.5 같은 소수는 검사에 걸려요.'],
     code: `<form action="#">
   <label for="days">머무는 날</label>
@@ -58,8 +58,8 @@ export default [
 </form>`,
     attrs: [['min · max', '넣을 수 있는 범위', '1 · 10'], ['step', '올리고 내리는 간격', '1 · 0.1 · any'], ['value', '칸에 든 숫자'], ['placeholder', '비어 있을 때 보이는 도움말']],
     parent: ['label', 'form', 'p'], role: 'spinbutton',
-    see: ['input-range', 'input-tel', 'output', 'attr-min-max', 'attr-inputmode', 'js:number-convert'],
-    kw: '넘버 수량 개수 나이 스피너 증감',
+    see: ['input-range', 'input-tel', 'output', 'attr-min-max', 'attr-inputmode', 'js:number-convert', 'role-spinbutton'],
+    kw: '넘버 수량 개수 나이 스피너 증감 숫자 화살표 없애기 위아래 화살표 webkit-inner-spin-button webkit-outer-spin-button',
   },
   {
     id: 'input-tel', name: 'type="tel"', ko: '전화번호 칸', cat: 'input', lv: 2, kind: 'input', box: 'inline', void: true,
@@ -74,7 +74,7 @@ export default [
 </form>`,
     attrs: [['pattern', '맞아야 하는 꼴 (정규식)', '010-[0-9]{4}-[0-9]{4}'], ['autocomplete', '자동 완성의 종류', 'tel'], ['placeholder', '비어 있을 때 보이는 도움말', '010-0000-0000'], ['maxlength', '적을 수 있는 글자 수', '13'], ['required', '비워 두면 보낼 수 없어요']],
     parent: ['label', 'form', 'p'], role: 'textbox',
-    see: ['input-number', 'input-text', 'input-email', 'attr-pattern', 'attr-autocomplete', 'attr-inputmode'],
+    see: ['input-number', 'input-text', 'input-email', 'attr-pattern', 'attr-autocomplete', 'attr-inputmode', 'meta-format-detection'],
     kw: '핸드폰 연락처 telephone 폰번호 전화번호',
   },
   {
@@ -106,7 +106,7 @@ export default [
     attrs: [['name', '폼으로 보낼 때의 이름', 'q'], ['placeholder', '비어 있을 때 보이는 도움말'], ['list', '추천 검색어를 담은 datalist 의 id'], ['autocomplete', '자동 완성을 쓸지', 'on · off']],
     parent: ['form', 'label', 'search'], role: 'searchbox',
     see: ['search', 'input-text', 'form', 'datalist', 'attr-enterkeyhint', 'attr-placeholder'],
-    kw: '서치 찾기 검색창 지우기 검색',
+    kw: '검색 검색창 서치 찾기 지우기 webkit-search-cancel-button',
   },
   {
     id: 'input-checkbox', name: 'type="checkbox"', ko: '체크 상자', cat: 'input', lv: 1, kind: 'input', box: 'inline', void: true,
@@ -130,7 +130,7 @@ export default [
 </form>`,
     attrs: [['checked', '처음부터 체크해 둬요'], ['value', '체크했을 때 보낼 값 (안 적으면 on)'], ['name', '폼으로 보낼 때의 이름'], ['required', '체크해야 보낼 수 있어요'], ['disabled', '누를 수 없게 막아요']],
     parent: ['label', 'fieldset', 'form'], role: 'checkbox',
-    see: ['input-radio', 'label', 'fieldset', 'attr-checked', 'css:checked', 'css:accent-color'],
+    see: ['input-radio', 'label', 'fieldset', 'attr-checked', 'css:checked', 'css:accent-color', 'make-filter-form'],
     kw: '체크박스 체크 동의 다중 선택 토글 박스',
   },
   {
@@ -148,13 +148,13 @@ export default [
 </form>`,
     attrs: [['name', '묶음의 이름 (같아야 한 묶음)'], ['value', '골랐을 때 보낼 값'], ['checked', '처음부터 골라 둬요'], ['required', '묶음에서 하나는 골라야 해요']],
     parent: ['label', 'fieldset', 'form'], role: 'radio',
-    see: ['input-checkbox', 'fieldset', 'legend', 'select', 'attr-checked', 'css:checked'],
+    see: ['input-checkbox', 'fieldset', 'legend', 'select', 'attr-checked', 'css:checked', 'vs-checkbox-radio'],
     kw: '라디오 버튼 단일 선택 택일 동그라미',
   },
   {
     id: 'input-range', name: 'type="range"', ko: '밀어서 고르기', cat: 'input', lv: 2, kind: 'input', box: 'inline', void: true,
     easy: '손잡이를 좌우로 밀어서 값을 고르는 막대예요. 소리 크기나 밝기처럼 정확한 숫자보다 대략의 정도가 중요할 때 써요.',
-    pro: 'min, max, step 의 초깃값은 0, 100, 1 이에요. value 를 안 적으면 한가운데 값이 되고, 범위를 벗어난 값은 범위 안으로 맞춰져요. 그래서 빈 값이 될 수 없어요. 지금 값이 화면에 보이지 않으니 output 으로 따로 보여 줘요. 끄는 동안에는 input 이벤트가, 손을 떼면 change 이벤트가 일어나요.',
+    pro: 'min, max, step 의 초깃값은 0, 100, 1 이에요. value 를 안 적으면 한가운데 값이 되고, 범위를 벗어난 값은 범위 안으로 맞춰져요. 그래서 빈 값이 될 수 없어요. 지금 값이 화면에 보이지 않으니 output 으로 따로 보여 줘요. 끄는 동안에는 input 이벤트가, 손을 떼면 change 이벤트가 일어나요. 손잡이의 모양까지 바꾸려면 input 에 appearance: none 을 주고, 크롬과 사파리에서는 ::-webkit-slider-thumb 을, 파이어폭스에서는 ::-moz-range-thumb 을 꾸며요.',
     tips: ['지금 값이 몇인지 보이지 않아요. 숫자를 옆에 따로 보여 줘요.', '정확한 숫자를 받아야 하면 number 가 나아요.', '채워진 막대의 색은 CSS 의 accent-color 로 바꿔요. 손잡이까지 물드는 것은 크롬뿐이에요.'],
     code: `<label for="volume">알림 소리 크기</label>
 <input type="range" id="volume" name="volume" min="0" max="10" value="3"
@@ -162,20 +162,20 @@ export default [
 <output for="volume">3</output>`,
     attrs: [['min · max', '고를 수 있는 범위', '0 · 100'], ['step', '움직이는 간격', '1 · 0.1 · any'], ['value', '고른 값'], ['list', '눈금으로 쓸 datalist 의 id']],
     parent: ['label', 'form', 'p'], role: 'slider',
-    see: ['input-number', 'output', 'datalist', 'attr-min-max', 'css:accent-color', 'js:event-input'],
-    kw: '레인지 슬라이더 조절 바 볼륨 드래그',
+    see: ['input-number', 'output', 'datalist', 'attr-min-max', 'css:accent-color', 'js:event-input', 'role-slider'],
+    kw: '레인지 슬라이더 조절 바 볼륨 드래그 슬라이더 꾸미기 손잡이 모양 webkit-slider-thumb webkit-slider-runnable-track moz-range-thumb moz-range-track',
   },
   {
     id: 'input-date', name: 'type="date"', ko: '날짜 고르기', cat: 'input', lv: 2, kind: 'input', box: 'inline', void: true, since: 2021,
     easy: '달력에서 날짜를 고르는 칸이에요. 브라우저가 달력을 띄워 줘요.',
-    pro: '화면에 보이는 꼴은 사용자의 언어 설정을 따르지만 value 는 늘 YYYY-MM-DD 예요. min 과 max 로 고를 수 있는 범위를 정하고, JS 에서는 valueAsDate 로 Date 를 바로 받을 수 있어요.',
+    pro: '화면에 보이는 꼴은 사용자의 언어 설정을 따르지만 value 는 늘 YYYY-MM-DD 예요. min 과 max 로 받을 날짜의 범위를 정하고, 범위를 벗어난 값은 폼을 보낼 때 브라우저가 막아요. 달력에서 범위 밖의 날짜를 아예 못 고르게 하는지는 브라우저마다 달라요. 아이폰 사파리는 고를 수 있게 둬요. JS 에서는 valueAsDate 로 Date 를 바로 받을 수 있어요.',
     tips: ['보이는 꼴은 브라우저마다 달라요. 꼴을 똑같이 맞춰야 하면 직접 만든 달력을 써요.', '값을 읽으면 늘 2026-12-10 같은 꼴이에요.'],
     code: `<label>출발 날짜
   <input type="date" value="2026-12-10" min="2026-12-01" max="2026-12-31">
 </label>`,
     attrs: [['value', '고른 날짜', 'YYYY-MM-DD'], ['min · max', '고를 수 있는 범위'], ['step', '며칠씩 건너뛸지', '7']],
     parent: ['label', 'form'], role: '없음',
-    see: ['input', 'input-time', 'input-datetime-local', 'input-month', 'attr-min-max', 'js:date-new'],
+    see: ['input', 'input-time', 'input-datetime-local', 'input-month', 'attr-min-max', 'js:date-new', 'make-booking-form', 'js:show-picker'],
     kw: '달력 캘린더 날짜 선택 datepicker',
   },
   {
@@ -239,13 +239,13 @@ export default [
 <output for="pen">#ffd65a</output>`,
     attrs: [['value', '고른 색 (소문자 16진수 여섯 자리)', '#ffd65a'], ['list', '추천 색을 담은 datalist 의 id'], ['disabled', '고를 수 없게 막아요']],
     parent: ['label', 'form', 'p'], role: '없음',
-    see: ['input-range', 'output', 'datalist', 'css:accent-color', 'css:val-hex', 'js:event-input'],
+    see: ['input-range', 'output', 'datalist', 'css:accent-color', 'css:val-hex', 'js:event-input', 'js:eye-dropper'],
     kw: '컬러 피커 color picker 색상 선택 팔레트 hex 스포이트',
   },
   {
     id: 'input-file', name: 'type="file"', ko: '파일 올리기', cat: 'input', lv: 2, kind: 'input', box: 'inline', void: true,
     easy: '내 기기에 있는 파일을 골라서 폼과 함께 보내는 칸이에요. 누르면 파일을 고르는 창이 떠요.',
-    pro: '파일의 내용까지 보내려면 form 에 method="post" 와 enctype="multipart/form-data" 를 꼭 적어요. 안 적으면 파일 이름만 가요. accept 는 고르는 창에서 먼저 보여 줄 종류일 뿐이라서 다른 파일도 고를 수 있어요. 보안 때문에 value 는 C:\\fakepath\\ 가 붙은 가짜 경로이고, JS 로는 빈 값으로 지우는 것만 돼요. 고른 파일은 JS 의 files 로 읽어요.',
+    pro: '파일의 내용까지 보내려면 form 에 method="post" 와 enctype="multipart/form-data" 둘 다 꼭 적어요. 안 적으면 파일 이름만 가요. accept 는 고르는 창에서 먼저 보여 줄 종류일 뿐이라서 다른 파일도 고를 수 있어요. 보안 때문에 value 는 C:\\fakepath\\ 가 붙은 가짜 경로이고, JS 로는 빈 값으로 지우는 것만 돼요. 고른 파일은 JS 의 files 로 읽어요. 폴더를 통째로 고르게 하려면 webkitdirectory 를 적어요.',
     tips: ['accept 는 막아 주지 못해요. 파일의 종류와 크기는 서버에서 다시 검사해요.', '휴대폰에서 capture="environment" 를 적으면 뒤쪽 카메라가 바로 열려요.', '단추의 생김새는 CSS 의 ::file-selector-button 으로 꾸며요.'],
     code: `<form action="#" method="post" enctype="multipart/form-data">
   <label for="photo">여행 사진</label>
@@ -254,8 +254,8 @@ export default [
 </form>`,
     attrs: [['accept', '고르는 창에 먼저 보일 파일 종류', 'image/* · .pdf'], ['multiple', '여러 파일을 한 번에 골라요'], ['capture', '휴대폰에서 카메라를 바로 열어요', 'user · environment'], ['required', '파일을 골라야 보낼 수 있어요'], ['name', '폼으로 보낼 때의 이름']],
     parent: ['label', 'form', 'p'], role: '없음',
-    see: ['form', 'label', 'attr-multiple', 'css:file-selector-button', 'js:blob-file', 'js:form-data'],
-    kw: '파일 첨부 업로드 사진 올리기 이미지 업로드 카메라 촬영 file upload 파일선택',
+    see: ['form', 'label', 'attr-multiple', 'css:file-selector-button', 'js:blob-file', 'js:form-data', 'js:show-open-file-picker'],
+    kw: '파일 첨부 업로드 사진 올리기 이미지 업로드 카메라 촬영 file upload 파일선택 폴더 올리기 폴더 업로드 webkitdirectory',
   },
   {
     id: 'input-hidden', name: 'type="hidden"', ko: '숨긴 값', cat: 'input', lv: 2, kind: 'input', box: 'hidden', void: true, nosee: true,
@@ -314,7 +314,7 @@ export default [
   onclick="this.previousElementSibling.stepUp()">`,
     attrs: [['value', '단추에 보일 글자'], ['disabled', '누를 수 없게 막아요'], ['onclick', '누르면 할 일 (JS)']],
     parent: ['form', 'p', 'div'], role: 'button',
-    see: ['button', 'input-submit', 'attr-on', 'js:event-click', 'js:add-event-listener'],
+    see: ['button', 'input-submit', 'attr-on', 'js:event-click', 'js:add-event-listener', 'vs-button-input'],
     kw: '버튼 클릭 단추 input button 인풋 버튼 누름',
   },
   {

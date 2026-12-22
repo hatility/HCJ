@@ -140,7 +140,7 @@ console.log(Number.isInteger(NaN), Number.isInteger(Infinity));
 const budget = 120000;
 console.log(Number.isInteger(budget / 3));
 console.log(Number.isInteger(budget / 7));`,
-    see: ['number-type', 'number-max-safe', 'number-is-nan', 'math-trunc', 'number-convert'],
+    see: ['number-type', 'number-max-safe', 'number-is-nan', 'math-trunc', 'number-convert', 'number-is-finite'],
     kw: '정수 판별 정수인지 확인 소수인지 나누어떨어지는지 인티저 isSafeInteger',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Number/isInteger',
   },
@@ -163,7 +163,7 @@ if (Number.isNaN(Number(input))) {
   console.log('숫자만 적어 주세요');
 }`,
     see: ['infinity', 'number-convert', 'parse-int', 'op-equality', 'array-includes', 'type-conversion'],
-    kw: '숫자 아님 NaN 확인 판별 Not a Number 낫어넘버 isNaN 전역 숫자 검사 숫자인지',
+    kw: 'NaN체크 NaN확인 숫자 아님 NaN 확인 판별 Not a Number 낫어넘버 isNaN 전역 숫자 검사 숫자인지',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Number/isNaN',
   },
   {
@@ -232,7 +232,7 @@ try {
 } catch (e) {
   console.log(e.name);
 }`,
-    see: ['number-max-safe', 'number-type', 'types', 'typeof', 'op-arithmetic', 'json-stringify', 'bigint-as-int-n', 'json-raw-json'],
+    see: ['number-max-safe', 'number-type', 'msg-bigint-json', 'typeof', 'op-arithmetic', 'json-stringify', 'bigint-as-int-n', 'json-raw-json'],
     kw: '큰 수 큰 정수 빅인트 n 접미사 임의 정밀도 64비트 정수 정수 리터럴',
     mdn: 'Web/JavaScript/Reference/Global_Objects/BigInt',
   },
@@ -321,7 +321,7 @@ console.log(\`기온 차이: \${Math.abs(seoul - jeju)}도\`);`,
     easy: '넣은 숫자 가운데 가장 큰 값을 돌려줘요. 배열은 ... 으로 펼쳐서 넣어요. 가장 작은 값은 Math.min() 이에요.',
     pro: '인수를 몇 개든 받고, 하나라도 숫자로 바꿀 수 없으면 NaN 이에요. 값이 둘 이상 든 배열을 그대로 넣으면 NaN 이니 Math.max(...arr) 로 펼쳐요. 인수가 없으면 max 는 -Infinity, min 은 Infinity 를 돌려줘서 빈 배열을 펼치면 이 값이 나와요. 아주 긴 배열을 펼치면 인수가 너무 많아 오류가 날 수 있으니 reduce 로 구해요.',
     tips: ['배열은 꼭 ... 으로 펼쳐요. Math.max(temps) 는 NaN 이에요.', '빈 배열을 펼치면 -Infinity 가 나와요. 먼저 길이를 확인해요.', '값을 범위 안에 가두려면 Math.min(Math.max(x, 최소), 최대) 로 써요.'],
-    sig: 'Math.max(...values) · Math.min(...values)', params: [['...values', '견줄 숫자들. 몇 개든 넣을 수 있어요']], ret: '가장 큰(작은) 숫자. 인수가 없으면 -Infinity(Infinity)',
+    sig: 'Math.max(...values) · Math.min(...values)', params: [['...values', '견줄 숫자들. 몇 개든 넣을 수 있어요']], ret: '가장 큰(작은) 숫자. 인수가 없으면 max 는 -Infinity, min 은 Infinity',
     code: `const temps = [18, 21, 15, 24, 19];
 
 console.log(Math.max(...temps), Math.min(...temps));
@@ -355,7 +355,7 @@ console.log('내일 기온:', randomInt(-3, 18));
 
 const cities = ['서울', '부산', '제주', '강릉', '전주'];
 console.log('여행지:', cities[Math.floor(Math.random() * cities.length)]);`,
-    see: ['math-floor', 'crypto-random-uuid', 'array-index', 'array-sort', 'math-round'],
+    see: ['math-floor', 'crypto-random-uuid', 'array-index', 'array-sort', 'math-round', 'make-shuffle', 'make-random-int', 'make-dice'],
     kw: '랜덤숫자 랜덤 난수 무작위 임의 주사위 뽑기 추첨 섞기 셔플 정수 배열섞기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Math/random',
   },
@@ -477,7 +477,7 @@ console.log(new Date(0).toISOString());`,
     mdn: 'Web/JavaScript/Reference/Global_Objects/Date/now',
   },
   {
-    id: 'date-get', name: 'date.getFullYear() …', ko: '연월일과 시각 꺼내기', cat: 'date', lv: 2, kind: 'method', tok: ['getFullYear', 'getMonth', 'getDate', 'getDay', 'getHours', 'getMinutes', 'getSeconds', 'getTime'],
+    id: 'date-get', name: 'date.getFullYear() …', ko: '연월일과 시각 꺼내기', cat: 'date', lv: 2, kind: 'method', tok: ['getFullYear', 'getMonth', 'getDate', 'getDay', 'getHours', 'getMinutes', 'getSeconds', 'getTime', 'getMilliseconds'],
     easy: '날짜에서 연도, 월, 일, 요일, 시각을 숫자로 하나씩 꺼내요. getMonth() 는 0 부터 세서 12월이 11 이니 1 을 더해 써요.',
     pro: 'getMonth() 는 0~11, getDate() 는 1~31 이고, getDay() 는 요일을 0(일요일)부터 6(토요일)으로 돌려줘요. getHours(), getMinutes(), getSeconds() 로 시각도 꺼내요. 모두 사용자의 시간대로 계산하고, 이름에 UTC 가 붙은 getUTCHours() 같은 메서드는 UTC 로 계산해요. getTime() 은 시간대와 상관없는 밀리초 숫자를 돌려줘요. Invalid Date 에서는 모두 NaN 이에요.',
     tips: ['월은 getMonth() + 1 로 써요. 0 이 1월이에요.', 'getDay() 는 요일이에요. 일은 getDate() 예요. 이름이 헷갈리기 쉬워요.', 'getYear() 는 이제는 쓰지 않아요. 2026 이 아니라 126 을 돌려줘요.'],
@@ -496,12 +496,12 @@ console.log(\`\${month}월 \${trip.getDate()}일 \${days[trip.getDay()]}요일\`
 const mm = String(trip.getMonth() + 1).padStart(2, '0');
 const dd = String(trip.getDate()).padStart(2, '0');
 console.log(\`\${trip.getFullYear()}-\${mm}-\${dd}\`);`,
-    see: ['date-new', 'date-set', 'date-to-locale', 'intl-date-time-format', 'string-pad-start', 'date-get-utc'],
+    see: ['date-new', 'date-set', 'date-to-locale', 'intl-date-time-format', 'string-pad-start', 'date-get-utc', 'make-age'],
     kw: '연도 월 일 요일 시 분 초 꺼내기 날짜 정보 getUTCHours getMilliseconds 몇 월 무슨 요일',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Date/getFullYear',
   },
   {
-    id: 'date-set', name: 'date.setDate() …', ko: '날짜 바꾸기', cat: 'date', lv: 2, kind: 'method', mut: true, tok: ['setDate', 'setMonth', 'setFullYear', 'setHours', 'setMinutes'],
+    id: 'date-set', name: 'date.setDate() …', ko: '날짜 바꾸기', cat: 'date', lv: 2, kind: 'method', mut: true, tok: ['setDate', 'setMonth', 'setFullYear', 'setHours', 'setMinutes', 'setSeconds', 'setMilliseconds', 'setTime'],
     easy: '날짜의 일, 월, 연도, 시각을 다른 값으로 바꿔요. setDate(getDate() + 3) 처럼 쓰면 사흘 뒤가 되고, 달이 넘어가도 알아서 맞춰 줘요.',
     pro: 'setFullYear(), setMonth(), setDate(), setHours(), setMinutes() 가 있어요. 모두 원본 Date 를 바꾸고, 바뀐 뒤의 밀리초 숫자를 돌려줘요. 범위를 넘는 값은 다음 칸으로 넘어가요. 12월 30일에 setDate(33) 을 하면 1월 2일이 되고, setDate(0) 은 앞 달의 마지막 날이에요. 1월 31일에 setMonth(1) 을 하면 2월 31일이 없어서 3월로 넘어가요.',
     tips: ['원본이 바뀌어요. 그대로 두려면 new Date(date) 로 복사한 뒤 바꿔요.', '1월 31일에서 setMonth 로 한 달 뒤를 구하면 3월 3일이 돼요. 그달의 말일을 넘지 않는지 따로 확인해요.', 'const 로 만든 날짜도 set 메서드로 바꿀 수 있어요. const 가 막는 것은 다시 대입하는 일뿐이에요.'],
@@ -599,7 +599,7 @@ console.log(\`\${nights}박 \${nights + 1}일\`);
 
 console.log(trip < back, trip.getTime() === new Date(2026, 11, 20).getTime());
 console.log(trip === new Date(2026, 11, 20));`,
-    see: ['date-new', 'date-get', 'date-set', 'date-now', 'intl-relative-time-format', 'math-round', 'temporal-duration'],
+    see: ['date-new', 'date-get', 'date-set', 'date-now', 'intl-relative-time-format', 'math-round', 'temporal-duration', 'make-dday'],
     kw: '날짜 차이 디데이 D-day 며칠 남았는지 날짜 빼기 기간 계산 몇 박 며칠 경과 일수 getTime',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Date#calculating_elapsed_time',
   },
@@ -658,7 +658,7 @@ const DAY = 1000 * 60 * 60 * 24;
 const today = new Date(2026, 11, 10);
 const trip = new Date(2026, 11, 20);
 console.log('제주 여행:', rtf.format(Math.round((trip - today) / DAY), 'day'));`,
-    see: ['date-diff', 'intl-date-time-format', 'intl-number-format', 'date-now', 'math-round', 'intl-duration-format'],
+    see: ['date-diff', 'intl-date-time-format', 'intl-number-format', 'date-now', 'math-round', 'intl-duration-format', 'make-time-ago'],
     kw: '상대 시간 몇 분 전 며칠 전 어제 내일 모레 방금 몇 시간 후 시간 표시 인틀',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat',
   },

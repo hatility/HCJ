@@ -90,7 +90,7 @@ export default [
 </div>
 <p>scroll-padding-top 을 지우고 부산을 누르면 제목이 머리말에 가려요.</p>`,
     see: ['position', 'top', 'scroll-padding', 'z-index', 'overflow', 'idea-sticky-footer'],
-    kw: '헤더 고정 상단 고정 고정 헤더 sticky header fixed header 따라다니는 메뉴 네비게이션 고정 스크롤해도 고정 메뉴바 앵커 링크 가려짐 제목 가려짐',
+    kw: '헤더고정 상단고정 헤더 고정 상단 고정 고정 헤더 sticky header fixed header 따라다니는 메뉴 네비게이션 고정 스크롤해도 고정 메뉴바 앵커 링크 가려짐 제목 가려짐',
   },
   {
     id: 'idea-full-bleed', name: '풀 블리드', ko: '화면 끝까지 넓히기', cat: 'idea', lv: 3, kind: 'idea',
@@ -221,17 +221,22 @@ export default [
   }
 }
 
+/* 고대비 테마의 파이어폭스에서 글이 사라지지 않게 해요 */
+@media (forced-colors: active) {
+  .title { color: CanvasText; }
+}
+
 .wide { width: auto; }`,
     html: `<h2 class="title">제주 여행</h2>
 <h2 class="title wide">부산 여행</h2>
 <p>아래 제목은 줄 전체에 색이 퍼져서 짧은 글에는 앞쪽 색만 보여요.</p>`,
-    see: ['background-clip', 'fn-linear-gradient', 'at-supports', '-webkit-text-fill-color', 'color', 'idea-vendor-prefix'],
+    see: ['background-clip', 'fn-linear-gradient', 'at-supports', '-webkit-text-fill-color', 'color', 'idea-vendor-prefix', 'make-text-image'],
     kw: '그라데이션 글자 그라디언트 텍스트 gradient text 글자 그라데이션 무지개 글자 색이 번지는 글자 글자 배경 클립 투명글자 제목 꾸미기 텍스트 마스크',
   },
   {
     id: 'idea-focus-ring', name: '포커스 링', ko: '키보드 초점 고리 꾸미기', cat: 'idea', lv: 2, kind: 'idea',
     easy: 'Tab 키로 옮겨 다닐 때 지금 어느 단추나 칸에 있는지 둘레에 그려 주는 고리예요. :focus-visible 에 outline 을 주어 어디서나 잘 보이게 꾸며요.',
-    pro: '키보드로 쓰는 사람에게 이 고리는 마우스 화살표와 같아요. 보기 싫다고 outline: none 으로 지우기만 하지 말고, 지운다면 그만큼 잘 보이는 표시를 다시 그려요. outline 은 자리를 차지하지 않아서 배치가 흔들리지 않고, 요즘 브라우저에서는 border-radius 를 따라 둥글게 그려져요. 밝은 곳과 어두운 곳이 섞인 사이트는 outline 안쪽 틈에 흰 box-shadow 를 깔아 두 겹으로 만들면 어디서나 보여요. 강제 색 모드에서는 box-shadow 가 사라지니 고리의 본체는 outline 으로 그려요.',
+    pro: '키보드로 쓰는 사람에게 이 고리는 마우스 화살표와 같아요. 보기 싫다고 outline: none 으로 지우기만 하지 말고, 지운다면 그만큼 잘 보이는 표시를 다시 그려요. outline 은 자리를 차지하지 않아서 배치가 흔들리지 않고, 요즘 브라우저에서는 border-radius 를 따라 둥글게 그려져요. 밝은 곳과 어두운 곳이 섞인 사이트는 outline 안쪽 틈에 흰 box-shadow 를 깔아 두 겹으로 만들면 어디서나 보여요. 고대비 테마에서는 box-shadow 가 사라지니 고리의 본체는 outline 으로 그려요.',
     tips: ['고리 색은 둘레 바탕과 명암 대비가 3 대 1 이상이 되게 고르고, 두께도 2px 이상으로 줘요.', 'outline-offset 으로 틈을 조금 벌리면 고리가 단추 테두리와 섞이지 않아 또렷해요.', '입력 칸을 감싼 상자째 빛나게 하려면 상자에 :focus-within 을 줘요.'],
     code: `.bar {
   display: flex;
@@ -271,7 +276,7 @@ button {
   {
     id: 'idea-skeleton', name: '스켈레톤', ko: '불러오는 동안 보이는 틀', cat: 'idea', lv: 2, kind: 'idea',
     easy: '내용이 도착하기 전에, 들어올 자리와 같은 크기의 회색 틀을 먼저 보여 주는 방법이에요. 빛이 지나가는 움직임을 더하면 불러오는 중이라는 것이 느껴져요.',
-    pro: '빈 화면보다 덜 답답하고, 틀을 실제 내용과 같은 크기로 잡아 두면 내용이 들어올 때 아래 것들이 밀려나지 않아요. 빛은 ::after 에 그라디언트를 깔고 transform 으로 옆으로 옮겨 만들어요. 움직임 줄이기를 켠 사람에게는 움직이지 않게, 애니메이션은 prefers-reduced-motion: no-preference 일 때만 켜요. 틀에는 읽을 내용이 없으니 aria-hidden="true" 로 화면 읽기 프로그램에서 감추고, 불러오는 중이라는 말은 글로 따로 적어 둬요.',
+    pro: '빈 화면보다 덜 답답하고, 틀을 실제 내용과 같은 크기로 잡아 두면 내용이 들어올 때 아래 것들이 밀려나지 않아요. 빛은 ::after 에 그라디언트를 깔고 transform 으로 옆으로 옮겨 만들어요. 움직임 줄이기를 켠 사람에게는 움직이지 않게, 애니메이션은 prefers-reduced-motion: no-preference 일 때만 켜요. 틀에는 읽을 내용이 없으니 aria-hidden="true" 로 화면 낭독기에서 감추고, 불러오는 중이라는 말은 글로 따로 적어 둬요.',
     tips: ['틀의 높이와 그림 비율이 실제 내용과 다르면 내용이 들어올 때 화면이 덜컹거려요.', '그라디언트의 background-position 을 움직이는 방법은 장면마다 다시 칠해서, 틀이 많으면 버벅일 수 있어요.', '내용이 금방 오면 틀이 번쩍이기만 해요. 조금 기다려도 오지 않을 때만 보여 주는 것도 방법이에요.'],
     code: `.bone {
   position: relative;
@@ -346,7 +351,7 @@ button {
   {
     id: 'idea-tooltip', name: '툴팁', ko: '도움말 말풍선', cat: 'idea', lv: 3, kind: 'idea',
     easy: '단추에 마우스를 올리거나 Tab 으로 초점을 옮기면 짧은 도움말이 뜨는 말풍선이에요. 평소에는 visibility: hidden 으로 감춰 두고, :hover 와 :focus-visible 에서 보여 줘요.',
-    pro: '툴팁은 단추나 링크처럼 초점이 가는 요소에 달고, role="tooltip" 인 글을 aria-describedby 로 이어 화면 읽기 프로그램도 읽게 해요. WCAG 1.4.13 은 이런 말풍선이 마우스를 그 위로 옮겨도 사라지지 않고, 저절로 없어지지 않고, 마우스나 초점을 옮기지 않아도 닫을 수 있어야 한다고 해요. 그래서 사이 틈을 메우고, 닫는 키로 흔히 쓰는 Esc 는 짧은 JS 로 받아요. 2026년부터는 position-area 와 position-try-fallbacks 로 화면 끝에서 자리를 뒤집는 일도 세 브라우저 모두 돼요.',
+    pro: '툴팁은 단추나 링크처럼 초점이 가는 요소에 달고, role="tooltip" 인 글을 aria-describedby 로 이어 화면 낭독기도 읽게 해요. WCAG 1.4.13 은 이런 말풍선이 마우스를 그 위로 옮겨도 사라지지 않고, 저절로 없어지지 않고, 마우스나 초점을 옮기지 않아도 닫을 수 있어야 한다고 해요. 그래서 사이 틈을 메우고, 닫는 키로 흔히 쓰는 Esc 는 짧은 JS 로 받아요. 2026년부터는 position-area 와 position-try-fallbacks 로 화면 끝에서 자리를 뒤집는 일도 세 브라우저 모두 돼요.',
     tips: ['꼭 알아야 하는 내용은 툴팁에 숨기지 않아요. 손가락으로 쓰는 기기는 마우스를 올릴 수 없어서 보기 어려워요.', '툴팁 안에는 링크나 단추를 넣지 않아요. 누를 것이 필요하면 단추를 눌러 여는 popover 로 만들어요.', '조상에 overflow: hidden 이 있으면 말풍선이 잘려요. popover 로 맨 위 층에 올리면 잘리지 않아요.'],
     code: `.tip {
   position: relative;
@@ -397,15 +402,15 @@ button {
   tip.addEventListener('mouseleave', () => { bubble.hidden = false; });
   tip.addEventListener('focusout', () => { bubble.hidden = false; });
 </script>`,
-    see: ['hover', 'focus-visible', 'anchor-name', 'position-try-fallbacks', 'html:attr-popover', 'html:attr-aria'],
+    see: ['hover', 'focus-visible', 'anchor-name', 'position-try-fallbacks', 'html:attr-popover', 'html:attr-aria', 'html:role-tooltip'],
     kw: '툴팁 tooltip 말풍선 도움말 풍선 마우스 올리면 설명 호버 설명 title 속성 대신 aria-describedby 키보드 툴팁 Esc 로 닫기 앵커 포지셔닝 접근성 툴팁 사전 설명',
     mdn: 'Web/Accessibility/ARIA/Reference/Roles/tooltip_role',
   },
   {
     id: 'idea-toggle-switch', name: '토글 스위치', ko: '켜고 끄는 스위치', cat: 'idea', lv: 2, kind: 'idea',
-    easy: '체크 상자를 밀어서 켜고 끄는 스위치 모양으로 바꿔요. 진짜 checkbox 를 그대로 쓰니 마우스, 키보드, 화면 읽기 프로그램으로 모두 쓸 수 있어요.',
-    pro: 'appearance: none 으로 기본 모양을 끄고, 둥근 틀은 input 에, 손잡이는 ::before 에 그려요. 켜지면 :checked 에서 손잡이를 오른쪽으로 옮겨요. role="switch" 를 더하면 화면 읽기 프로그램이 ‘체크됨’ 대신 ‘켜짐’과 ‘꺼짐’으로 알려 줘요. 진짜 checkbox 는 checked 상태가 저절로 전해지니 aria-checked 를 적지 않아요. div 나 button 으로 만들 때만 꼭 적어요. 누르는 순간 바로 적용되는 설정에 쓰고, 저장 단추를 따로 누르는 폼에는 보통 체크 상자가 맞아요.',
-    tips: ['켜짐을 색으로만 나타내지 않아요. 손잡이 자리처럼 모양도 달라져야 색을 구분하기 어려운 사람도 알아봐요.', 'label 로 감싸면 글을 눌러도 켜지고, 화면 읽기 프로그램이 글을 이름으로 읽어요.', '손잡이를 배경색 대신 테두리로 그리면, 배경이 지워지는 강제 색 모드에서도 손잡이가 보여요.'],
+    easy: '체크 상자를 밀어서 켜고 끄는 스위치 모양으로 바꿔요. 진짜 checkbox 를 그대로 쓰니 마우스, 키보드, 화면 낭독기로 모두 쓸 수 있어요.',
+    pro: 'appearance: none 으로 기본 모양을 끄고, 둥근 틀은 input 에, 손잡이는 ::before 에 그려요. 켜지면 :checked 에서 손잡이를 오른쪽으로 옮겨요. role="switch" 를 더하면 화면 낭독기가 ‘체크됨’ 대신 ‘켜짐’과 ‘꺼짐’으로 알려 줘요. 진짜 checkbox 는 checked 상태가 저절로 전해지니 aria-checked 를 적지 않아요. div 나 button 으로 만들 때만 꼭 적어요. 누르는 순간 바로 적용되는 설정에 쓰고, 저장 단추를 따로 누르는 폼에는 보통 체크 상자가 맞아요.',
+    tips: ['켜짐을 색으로만 나타내지 않아요. 손잡이 자리처럼 모양도 달라져야 색을 구분하기 어려운 사람도 알아봐요.', 'label 로 감싸면 글을 눌러도 켜지고, 화면 낭독기가 글을 이름으로 읽어요.', '손잡이를 배경색 대신 테두리로 그리면, 배경이 지워지는 고대비 테마에서도 손잡이가 보여요.'],
     code: `.switch {
   appearance: none;
   position: relative;
@@ -454,7 +459,7 @@ button {
   {
     id: 'idea-custom-checkbox', name: '체크 상자 꾸미기', ko: '내 모양의 체크 상자', cat: 'idea', lv: 2, kind: 'idea',
     easy: '브라우저가 그려 주는 체크 상자 대신 내가 그린 모양을 쓰는 방법이에요. appearance: none 으로 기본 모양을 끄고, 상자와 체크 표시를 CSS 로 그려요.',
-    pro: '색만 바꾸려면 accent-color 한 줄이면 되고, 모양까지 바꿀 때 이 방법을 써요. 진짜 input 을 꾸미는 것이라 누르기, 스페이스바, 폼 보내기, 화면 읽기가 모두 그대로 돼요. 상자는 input 에, 체크 표시는 :checked::before 에 그려요. 체크 표시를 테두리로 그리면 배경이 지워지는 강제 색 모드에서도 보여요. 브라우저가 그려 주는 초점 고리는 지우지 말고, :disabled 와 :indeterminate 일 때의 모습도 챙겨요.',
+    pro: '색만 바꾸려면 accent-color 한 줄이면 되고, 모양까지 바꿀 때 이 방법을 써요. 진짜 input 을 꾸미는 것이라 누르기, 스페이스바, 폼 보내기, 화면 읽기가 모두 그대로 돼요. 상자는 input 에, 체크 표시는 :checked::before 에 그려요. 체크 표시를 테두리로 그리면 배경이 지워지는 고대비 테마에서도 보여요. 브라우저가 그려 주는 초점 고리는 지우지 말고, :disabled 와 :indeterminate 일 때의 모습도 챙겨요.',
     tips: ['진짜 input 을 display: none 으로 숨기고 옆에 상자를 그리면 키보드로 고를 수 없어요. input 자체를 꾸며요.', '라디오 단추도 같은 방법이에요. border-radius: 50% 를 주고, 체크 표시 대신 가운데 점을 그려요.', 'label 로 감싸면 글을 눌러도 켜져요. 누르는 곳이 넓어져서 휴대폰에서도 편해요.'],
     code: `.check {
   appearance: none;
@@ -508,7 +513,7 @@ button {
     id: 'idea-has-patterns', name: ':has() 쓰임새', ko: '안을 보고 바깥 꾸미기', cat: 'idea', lv: 3, kind: 'idea',
     easy: ':has() 로 안에 든 것, 뒤에 오는 것, 다른 곳의 상태를 보고 요소를 꾸미는 방법들이에요. 그림이 든 카드만 모양을 바꾸거나, 상자를 켜서 목록을 거르는 일을 JS 없이 해요.',
     pro: '자주 쓰는 꼴은 넷이에요. .card:has(img) 는 안에 든 것을 보고, li:has(~ [aria-current]) 는 뒤에 오는 형제를 봐서 앞쪽 형제를 골라요. ul:has(> :nth-child(4)) 는 자식이 넷 이상인지 세고, .page:has(#rain:checked) .sunny 는 떨어진 곳의 상태로 다른 곳을 바꿔요. 괄호 안에 브라우저가 모르는 선택자가 하나라도 있으면 규칙 전체가 버려지니, 그럴 걱정이 있으면 :has(:is(…)) 처럼 감싸서 모르는 것만 빠지게 해요.',
-    tips: ['.card:not(:has(img)) 는 그림이 없는 카드이고, .card:has(:not(img)) 는 그림 아닌 요소가 든 카드예요.', ':nth-child 는 display: none 으로 숨긴 요소도 세요. 그래서 걸러서 두 곳만 남아도 두 단 그대로예요.', '이렇게 걸러도 몇 곳이 남았는지 화면 읽기 프로그램이 저절로 읽어 주지는 않아요. 알려야 하면 role="status" 상자에 JS 로 적어요.'],
+    tips: ['.card:not(:has(img)) 는 그림이 없는 카드이고, .card:has(:not(img)) 는 그림 아닌 요소가 든 카드예요.', ':nth-child 는 display: none 으로 숨긴 요소도 세요. 그래서 걸러서 두 곳만 남아도 두 단 그대로예요.', '이렇게 걸러도 몇 곳이 남았는지 화면 낭독기가 저절로 읽어 주지는 않아요. 알려야 하면 role="status" 상자에 JS 로 적어요.'],
     code: `.card {
   margin-bottom: 8px;
   padding: 8px 12px;
@@ -555,7 +560,7 @@ ul:has(> :nth-child(4)) { columns: 2; }`,
   </ul>
 </div>`,
     since: 2023,
-    see: ['has', 'not', 'is', 'nth-child', 'sel-sibling', 'checked'],
+    see: ['has', 'not', 'is', 'nth-child', 'sel-sibling', 'checked', 'pick-has-image'],
     kw: '해즈 패턴 부모 선택자 활용 앞 형제 이전 형제 선택 개수 세기 수량 쿼리 quantity query 필터 거르기 JS 없이 상태 parent selector previous sibling',
     mdn: 'Web/CSS/:has',
   },

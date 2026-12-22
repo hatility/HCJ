@@ -199,7 +199,7 @@ input:invalid { outline: 2px solid #b3400a; }`,
   {
     id: 'attr-rowspan', name: 'rowspan', ko: '아래로 칸 합치기', cat: 'eattr', lv: 2, kind: 'attr',
     easy: '표의 td 와 th 태그에서 한 칸이 아래로 몇 줄을 차지할지 정해요. 같은 값이 여러 줄에 걸칠 때 칸을 하나로 합쳐요.',
-    pro: '합친 칸은 그 칸이 든 묶음(thead, tbody, tfoot) 안에서만 늘어나요. 적은 수가 묶음에 남은 줄보다 많으면 묶음 끝에서 잘려서, 다음 tbody 나 tfoot 으로 넘어가지 않아요. 아래 줄에서는 합친 칸이 차지한 자리만큼 td 를 빼고 적어요. 0 은 그 묶음의 끝까지라는 뜻이지만 브라우저마다 다르게 다뤄 온 값이라, 줄 수를 세어 적는 편이 안전해요. 65534 보다 크면 65534 로 봐요.',
+    pro: '합친 칸은 그 칸이 든 묶음(thead, tbody, tfoot) 안에서만 늘어나요. 적은 수가 묶음에 남은 줄보다 많으면 묶음 끝에서 잘려서, 다음 tbody 나 tfoot 으로 넘어가지 않아요. 아래 줄에서는 합친 칸이 차지한 자리만큼 td 를 빼고 적어요. 0 은 그 묶음의 끝까지라는 뜻이에요. 사파리는 18.4 부터 그렇게 다루고, 그 전에는 1 로 봤어요. 65534 보다 크면 65534 로 봐요.',
     tips: ['묶음을 넘어 합쳐야 하면 두 tbody 를 하나로 합쳐요. rowspan 을 크게 적어도 넘어가지 않아요.', '아래 줄의 td 를 빼지 않으면 칸이 오른쪽으로 밀려 표가 깨져요.', '묶음 전체의 제목 칸이면 th 에 scope="rowgroup" 을 함께 적어요.'],
     code: `<table>
   <tbody>
@@ -220,8 +220,8 @@ th, td {
   border: 1px solid #7b88d9;
   padding: 4px 12px;
 }`,
-    attrs: [['숫자', '아래로 차지할 줄 수 (초깃값 1)', '2 · 3'], ['0', '그 묶음의 끝까지 (브라우저마다 다르게 다뤄 온 값)']],
-    see: ['attr-colspan', 'td', 'th', 'tbody', 'attr-scope', 'idea-table-a11y'],
+    attrs: [['숫자', '아래로 차지할 줄 수 (초깃값 1)', '2 · 3'], ['0', '그 묶음의 끝까지 (사파리는 18.4 부터)']],
+    see: ['attr-colspan', 'td', 'th', 'tbody', 'attr-scope', 'idea-table-a11y', 'make-timetable'],
     kw: '로우스팬 행 병합 세로 병합 셀 병합 세로로 합치기 표 칸 합치기 rowspan 0 tbody 넘기',
     mdn: 'Web/HTML/Element/td#rowspan',
   },
@@ -301,7 +301,7 @@ th, td {
   });
 </script>`,
     attrs: [['formmethod', '이 단추로 보낼 방식', 'get · post · dialog'], ['formenctype', 'post 로 보낼 때 담는 꼴', 'multipart/form-data'], ['formtarget', '결과를 열 곳', '_blank · _self'], ['formnovalidate', '이 단추로 보낼 때는 검사를 건너뛰어요']],
-    see: ['attr-formaction', 'attr-method', 'attr-novalidate', 'dialog', 'button', 'js:event-submit'],
+    see: ['attr-formaction', 'attr-method', 'attr-novalidate', 'dialog', 'button', 'js:event-submit', 'make-modal'],
     kw: '폼메서드 버튼별 전송 방식 단추마다 다르게 보내기 formenctype formtarget formnovalidate 대화 상자 닫기 단추 검사 건너뛰기 submitter returnValue',
     mdn: 'Web/HTML/Element/button#formmethod',
   },

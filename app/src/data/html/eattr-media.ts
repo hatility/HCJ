@@ -5,8 +5,8 @@ import { PIC } from '../stage'
 export default [
   {
     id: 'attr-headers', name: 'headers', ko: '이어진 머리 칸', cat: 'eattr', lv: 3, kind: 'attr',
-    easy: 'td 나 th 태그에 그 칸을 설명하는 머리 칸(th)의 id 를 적어요. 머리 칸이 여러 겹인 복잡한 표를 화면 읽기 프로그램이 바르게 읽게 해요.',
-    pro: 'td 와 th 에 적고, 같은 표에 있는 th 의 id 를 빈칸으로 나눠 적어요. 화면에는 아무것도 바뀌지 않아요. headers 가 있으면 브라우저가 줄과 칸으로 짐작하던 머리 칸 대신 적은 것을 써요. 그래서 위의 묶음 머리 칸까지 함께 적어요. 머리 칸이 두 겹 이상이거나 칸을 합쳐서 줄과 칸으로 짐작하기 어려운 표에 써요. 화면 읽기 프로그램마다 읽어 주는 정도가 달라요.',
+    easy: 'td 나 th 태그에 그 칸을 설명하는 머리 칸(th)의 id 를 적어요. 머리 칸이 여러 겹인 복잡한 표를 화면 낭독기가 바르게 읽게 해요.',
+    pro: 'td 와 th 에 적고, 같은 표에 있는 th 의 id 를 빈칸으로 나눠 적어요. 화면에는 아무것도 바뀌지 않아요. headers 가 있으면 브라우저가 줄과 칸으로 짐작하던 머리 칸 대신 적은 것을 써요. 그래서 위의 묶음 머리 칸까지 함께 적어요. 머리 칸이 두 겹 이상이거나 칸을 합쳐서 줄과 칸으로 짐작하기 어려운 표에 써요. 화면 낭독기마다 읽어 주는 정도가 달라요.',
     tips: ['headers 에는 머리 칸의 글이 아니라 id 를 적어요.', '머리 칸이 한 줄, 한 칸뿐인 단순한 표는 th 의 scope 로 충분해요.', '한 페이지에 표가 여럿이면 id 가 겹치지 않게 표마다 앞말을 붙여요.'],
     code: `<table>
   <tr>
@@ -91,15 +91,16 @@ th { background: #eef1f6; }`,
     easy: 'script 와 link 태그에 받을 파일의 지문(해시)을 적어요. 받은 파일의 지문이 다르면 브라우저가 쓰지 않아서, 남의 서버에 둔 파일이 몰래 바뀌어도 안전해요.',
     pro: '값은 sha256-, sha384-, sha512- 뒤에 파일 내용의 해시를 base64 로 적은 것이에요. 빈칸으로 나눠 여럿을 적으면 가장 강한 방식의 값 가운데 하나만 맞아도 돼요. 맞지 않으면 스크립트는 돌지 않고 CSS 는 쓰이지 않아요. 다른 출처의 파일은 CORS 로 받아야 지문을 볼 수 있어서 crossorigin 을 함께 적어요. script, 그리고 rel 이 stylesheet, preload, modulepreload 인 link 에 써요.',
     tips: ['파일을 고치면 지문도 다시 만들어 적어요. 안 그러면 그 파일을 쓰지 않아요.', '지문은 openssl dgst -sha384 -binary 파일 | openssl base64 -A 로 만들 수 있어요.', '주로 CDN 처럼 남의 서버에서 받는 파일에 적어요.'],
-    code: `<link rel="stylesheet" href="weather.css"
-  integrity="sha256-IUxxZSKGRGd20n9votDPIm+PVwDQVAng2QQCFDZJhU8="
+    code: `<link rel="stylesheet" href="style.css"
+  integrity="sha256-ne2bEh4SLScuE0ehnrBhlBNX6Q46SnRO5+KrjO0Qjco="
   crossorigin="anonymous">
-<script src="weather.js"
-  integrity="sha256-q4ZLvLoLJcXEMAyZtW8dDLOee6LnXJPnxcPYAuFkacM="
-  crossorigin="anonymous"></script>
-<p>파일이 한 글자라도 바뀌면 지문이 달라져서 브라우저가 쓰지 않아요.</p>`,
+<p class="file">지문이 맞으면 이 글이 파랗고 굵어요.</p>
+<p>integrity 의 글자를 하나만 고쳐 보세요. 파일이 막혀서 검은 글이 돼요.</p>`,
+    view: `<link rel="stylesheet" href="style.css">
+<p style="color: #3451c6; font-weight: 700">지문이 맞으면 파란 글</p>
+<p>지문이 다르면 검은 글</p>`,
     attrs: [['sha256-해시', 'SHA-256 으로 만든 지문'], ['sha384-해시', 'SHA-384 로 만든 지문 (CDN 에서 흔히 써요)'], ['sha512-해시', 'SHA-512 로 만든 지문'], ['값 여럿', '빈칸으로 나눠요. 가장 강한 방식의 값 가운데 하나만 맞으면 돼요']],
-    see: ['attr-crossorigin', 'script', 'link', 'attr-referrerpolicy', 'js:crypto-subtle'],
+    see: ['attr-crossorigin', 'script', 'link', 'attr-referrerpolicy', 'js:crypto-subtle', 'attr-nonce'],
     kw: '인테그리티 무결성 SRI 하위 리소스 무결성 해시 CDN 보안 지문 sha384 sha256 파일 변조',
     mdn: 'Web/Security/Subresource_Integrity',
   },
@@ -132,6 +133,9 @@ th { background: #eef1f6; }`,
 <iframe title="스크립트만 푼 창" sandbox="allow-scripts" width="240" height="60"
   srcdoc="<p id='o'>막혔어요</p><script>o.textContent='돌았어요'</script>">
 </iframe>`,
+    // 카드 그림에서는 스크립트가 돌지 않아서, 돌고 난 모습을 적어 둬요
+    view: `<iframe title="막은 창" sandbox width="240" height="60" srcdoc="<p>막혔어요</p>"></iframe>
+<iframe title="스크립트만 푼 창" sandbox width="240" height="60" srcdoc="<p>돌았어요</p>"></iframe>`,
     attrs: [['sandbox', '값 없이 적으면 거의 모두 막아요'], ['allow-scripts', '스크립트를 돌게 해요'], ['allow-forms', '폼을 보낼 수 있게 해요'], ['allow-popups', '새 창을 열 수 있게 해요'], ['allow-modals', 'alert() 같은 창을 띄울 수 있게 해요'], ['allow-same-origin', '원래 출처로 다뤄요 (쿠키와 저장소를 써요)']],
     mdn: 'Web/HTML/Element/iframe#sandbox',
     see: ['iframe', 'attr-srcdoc', 'attr-allow', 'attr-crossorigin', 'js:post-message', 'idea-iframe-safety'],
@@ -241,7 +245,7 @@ meta::after { content: attr(name) " = " attr(content); }`,
 </html>`,
     attrs: [['content-security-policy', '보안 정책 (head 안에 적어요)', 'img-src \'self\''], ['refresh', '몇 초 뒤 새로 고치거나 옮겨요', '5; url=/weather'], ['content-type', '글자 인코딩 (meta charset 과 같아요)', 'text/html; charset=utf-8'], ['default-style', '먼저 쓸 CSS 묶음의 이름', '밝은 화면'], ['x-ua-compatible', '옛 IE 를 위한 것 (이제 안 써요)', 'IE=edge']],
     mdn: 'Web/HTML/Reference/Elements/meta/http-equiv',
-    see: ['meta', 'attr-content', 'meta-charset', 'attr-integrity', 'attr-referrerpolicy', 'attr-sandbox'],
+    see: ['meta', 'attr-content', 'meta-charset', 'attr-integrity', 'attr-referrerpolicy', 'attr-sandbox', 'meta-refresh', 'meta-csp'],
     kw: '에이치티티피 이퀴브 http-equiv 메타 리프레시 자동 새로고침 CSP 콘텐츠 보안 정책 meta refresh 리다이렉트 헤더 흉내',
   },
   {

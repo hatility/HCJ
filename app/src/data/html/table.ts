@@ -27,7 +27,7 @@ export default [
 </table>`,
     css: T,
     parent: ['main', 'section', 'article', 'figure'], child: ['caption', 'thead', 'tbody', 'tr'], role: 'table',
-    see: ['tr', 'th', 'td', 'caption', 'thead', 'css:border-collapse', 'idea-table-a11y'],
+    see: ['tr', 'th', 'td', 'caption', 'thead', 'css:border-collapse', 'idea-table-a11y', 'role-table'],
     kw: '테이블 표 만들기 행 열 데이터 격자',
   },
   {
@@ -114,7 +114,7 @@ tbody tr:nth-child(even) { background: #eef0ff; }`,
     css: T + `
 tfoot { background: #fff3c4; }`,
     parent: ['table'], child: ['tr'], role: 'rowgroup',
-    see: ['thead', 'tbody', 'th', 'td'],
+    see: ['thead', 'tbody', 'th', 'td', 'make-receipt'],
     kw: '테이블 푸터 합계 총계 바닥글 요약 줄 꼬리말',
   },
   {

@@ -156,7 +156,7 @@ console.log(innerWidth, innerHeight, scrollY, devicePixelRatio);
 
 addEventListener('resize', show);
 addEventListener('scroll', show);`,
-    see: ['window', 'event-resize', 'event-scroll', 'scroll-to', 'element-size', 'css:unit-dvh'],
+    see: ['window', 'event-resize', 'event-scroll', 'scroll-to', 'element-size', 'css:unit-dvh', 'virtual-keyboard'],
     kw: '창 크기 화면 크기 뷰포트 크기 스크롤 위치 pageYOffset outerWidth clientWidth 레티나 픽셀 비율 해상도 scrollX',
     mdn: 'Web/API/Window/innerWidth',
   },
@@ -389,7 +389,7 @@ document.querySelector('#pick').addEventListener('change', (event) => {
   });
   reader.readAsDataURL(file);
 });`,
-    see: ['blob-file', 'download-file', 'text-encoder', 'event-load', 'html:input-file', 'html:attr-accept', 'blob-read'],
+    see: ['blob-file', 'download-file', 'text-encoder', 'event-load', 'html:input-file', 'html:attr-accept', 'blob-read', 'show-open-file-picker'],
     kw: '파일 읽기 파일리더 이미지 미리보기 사진 미리 보기 파일 업로드 readAsDataURL readAsText data URL Base64',
     mdn: 'Web/API/FileReader',
   },
@@ -448,7 +448,7 @@ beep.addEventListener('ended', () => {
   out.textContent = '다 들었어요.';
   console.log('길이:', beep.duration.toFixed(2) + '초');
 });`,
-    see: ['web-audio', 'speech-synthesis', 'promise', 'html:audio', 'html:attr-autoplay', 'media-element', 'media-session', 'event-media'],
+    see: ['web-audio', 'speech-synthesis', 'msg-not-allowed-play', 'html:audio', 'html:attr-autoplay', 'media-element', 'media-session', 'event-media'],
     kw: '오디오 소리 재생 효과음 음악 틀기 사운드 Audio 객체 자동 재생 autoplay pause 볼륨 volume',
     mdn: 'Web/API/HTMLMediaElement/play',
   },
@@ -479,14 +479,14 @@ document.querySelector('#play').addEventListener('click', async () => {
   notes.forEach((freq, i) => ring(freq, ctx.currentTime + i * 0.3));
   console.log(ctx.state, ctx.sampleRate + 'Hz');
 });`,
-    see: ['audio-play', 'speech-synthesis', 'canvas-2d', 'request-animation-frame', 'html:audio'],
+    see: ['audio-play', 'speech-synthesis', 'canvas-2d', 'request-animation-frame', 'html:audio', 'make-piano'],
     kw: '웹 오디오 Web Audio API 소리 합성 오실레이터 주파수 음 만들기 신시사이저 GainNode 볼륨 비프음',
     mdn: 'Web/API/AudioContext',
   },
   {
     id: 'speech-synthesis', name: 'speechSynthesis', ko: '글을 소리 내어 읽기', cat: 'web', lv: 3, kind: 'api', tok: ['speechSynthesis', 'SpeechSynthesisUtterance', 'speak', 'getVoices'],
     easy: '글을 컴퓨터 목소리로 소리 내어 읽어 줘요. 화면을 보기 어려울 때나 안내 방송처럼 들려줄 때 써요.',
-    pro: '읽을 글을 new SpeechSynthesisUtterance(글) 로 만들고 speechSynthesis.speak() 로 줄을 세워요. lang, rate(빠르기 0.1~10), pitch(높낮이 0~2), volume(0~1), voice 를 정할 수 있어요. getVoices() 는 처음에 빈 배열일 수 있어서 voiceschanged 이벤트 뒤에 다시 읽어요. 쓸 수 있는 목소리는 운영체제와 브라우저마다 달라요. cancel() 은 줄에 선 것까지 모두 멈춰요. 크롬은 사용자가 페이지를 한 번도 누르지 않았으면 speak 를 막아요.',
+    pro: '읽을 글을 new SpeechSynthesisUtterance(글) 로 만들고 speechSynthesis.speak() 로 줄을 세워요. lang, rate(빠르기 0.1~10), pitch(높낮이 0~2), volume(소리 크기 0~1), voice 를 정할 수 있어요. getVoices() 는 처음에 빈 배열일 수 있어서 voiceschanged 이벤트 뒤에 다시 읽어요. 쓸 수 있는 목소리는 운영체제와 브라우저마다 달라요. cancel() 은 줄에 선 것까지 모두 멈춰요. 크롬은 사용자가 페이지를 한 번도 누르지 않았으면 speak 를 막아요.',
     tips: ['lang 을 주지 않으면 문서의 lang 을 따라요. 맞는 목소리가 없으면 다른 언어 목소리가 읽어 어색해요.', '읽어 주기는 단추를 눌렀을 때 시작해요. 열자마자 읽으면 막히거나 사용자를 놀라게 해요.', '목소리가 하나도 없는 기기도 있어요. 읽어 주기는 덤으로 두고 글도 함께 보여 줘요.'],
     sig: 'speechSynthesis.speak(utterance)', params: [['utterance', '읽을 글과 목소리 설정을 담은 SpeechSynthesisUtterance']], ret: '없음 (undefined). 시작과 끝은 utterance 의 start, end 이벤트로 알아요',
     html: `<p>
@@ -515,7 +515,7 @@ document.querySelector('#say').addEventListener('click', () => {
 document.querySelector('#stop').addEventListener('click', () => {
   speechSynthesis.cancel();
 });`,
-    see: ['audio-play', 'web-audio', 'navigator', 'event-click', 'html:attr-lang'],
+    see: ['audio-play', 'web-audio', 'navigator', 'event-click', 'html:attr-lang', 'speech-recognition'],
     kw: 'TTS 음성 합성 읽어 주기 텍스트 음성 변환 목소리 낭독 말하기 SpeechSynthesisUtterance 음성 출력 스피치',
     mdn: 'Web/API/SpeechSynthesis',
   },
@@ -552,7 +552,7 @@ document.querySelector('#stop').addEventListener('click', () => {
   stream?.getTracks().forEach((track) => track.stop());
   cam.srcObject = null;
 });`,
-    see: ['navigator', 'canvas-2d', 'geolocation', 'html:video', 'html:attr-playsinline', 'media-recorder', 'get-display-media'],
+    see: ['navigator', 'canvas-2d', 'geolocation', 'html:video', 'html:attr-playsinline', 'media-recorder', 'get-display-media', 'webrtc'],
     kw: '카메라 마이크 웹캠 캠 영상 촬영 MediaStream 미디어 스트림 화상 통화 녹화 mediaDevices 사진 찍기',
     mdn: 'Web/API/MediaDevices/getUserMedia',
   },
@@ -625,7 +625,7 @@ self.addEventListener('fetch', (event) => {
   const hit = caches.match(event.request);
   event.respondWith(hit.then((cached) => cached ?? fetch(event.request)));
 });`,
-    see: ['cache-api', 'web-worker', 'notification', 'fetch', 'post-message'],
+    see: ['cache-api', 'web-worker', 'notification', 'fetch', 'post-message', 'push-api'],
     kw: '서비스 워커 서비스워커 오프라인 PWA 캐시 푸시 백그라운드 sw.js 등록 프로그레시브 웹 앱 설치',
     mdn: 'Web/API/Service_Worker_API',
   },
@@ -682,7 +682,7 @@ document.querySelector('#send').addEventListener('click', () => {
   sender.postMessage({ city: '제주', weather: '비' });
 });
 sender.postMessage({ city: '서울', weather: '맑음' });`,
-    see: ['post-message', 'event-storage', 'local-storage', 'web-worker', 'structured-clone'],
+    see: ['post-message', 'event-storage', 'local-storage', 'web-worker', 'structured-clone', 'web-locks'],
     kw: '브로드캐스트 채널 탭 사이 통신 탭 동기화 여러 탭 다른 탭에 알리기 로그아웃 동기화 메시지 채널',
     since: 2022,
     mdn: 'Web/API/BroadcastChannel',

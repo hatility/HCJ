@@ -1,0 +1,10 @@
+{
+"": "19dvg9d",
+"regex-test": {"do":"zip.test('63100')","to":"true"},
+"regex-flags": {"as":"memo","of":"'Seoul 맑음\nseoul 비'","do":"memo.match(/seoul/gi)","to":["'Seoul'","'seoul'"]},
+"regex-classes": {"as":"text","of":"'제주 18도, Busan 21도!'","do":"text.match(/\\d/g)","to":["'1'","'8'","'2'","'1'"]},
+"regex-quantifiers": {"do":"'비비비 와요'.match(/비+/)[0]","to":"'비비비'"},
+"regex-anchors": {"as":"list","of":"'서울 맑음\n부산 비\n제주 비'","do":"list.match(/^\\S+/gm)","to":["'서울'","'부산'","'제주'"]},
+"regex-groups": {"do":"m.groups","to":{"year":"'2026'","month":"'12'","day":"'24'"}},
+"regex-lookaround": {"as":"memo","of":"'버스 1500원, 간식 2000원, 3시 출발'","do":"memo.match(/\\d+(?=원)/g)","to":["'1500'","'2000'"]}
+}

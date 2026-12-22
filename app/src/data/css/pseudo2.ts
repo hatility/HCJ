@@ -313,8 +313,8 @@ weather-card b {
     tips: ['자막의 자리와 줄 맞춤은 CSS 가 아니라 WebVTT 파일의 줄마다 붙이는 설정(line, position, align)으로 정해요.', '자막 바탕은 영상 위에서도 잘 읽히게 반쯤 비치는 어두운 색을 많이 써요. 맥의 크롬은 컴퓨터의 자막 설정이 앞서서 이 바탕이 안 나올 수 있어요.', '말하는 사람을 <v 가람> 으로 적은 자막은 ::cue(v[voice="가람"]) 처럼 사람마다 색을 줘요. 파이어폭스는 괄호를 쓴 ::cue() 를 아직 몰라요.'],
     sel: {
       html: `<p>재생을 눌러 보세요. 자막에 색이 칠해져요.</p>
-<video controls muted width="288" height="180" src="ex/jeju.mp4">
-  <track kind="captions" src="ex/jeju-ko.vtt" srclang="ko" label="한국어"
+<video controls muted width="288" height="180" src="jeju.mp4">
+  <track kind="captions" src="jeju-ko.vtt" srclang="ko" label="한국어"
     default>
 </video>`,
       pick: 'video::cue',

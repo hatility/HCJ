@@ -142,7 +142,7 @@ console.log(broken.toISOString());`,
   },
   {
     id: 'date-to-string', name: 'date.toString()', ko: '영어 꼴 날짜 글자', cat: 'date', lv: 2, kind: 'method', tok: ['toString', 'toDateString', 'toTimeString', 'toUTCString'],
-    easy: "날짜를 'Sun Dec 20 2026 09:30:00 GMT+0900' 같은 영어 글자로 바꿔요. 템플릿 문자열에 날짜를 그대로 넣어도 이 꼴이 돼요.",
+    easy: "날짜를 'Sun Dec 20 2026 09:30:00 GMT+0900' 같은 영어 글자로 바꿔요. 템플릿 리터럴에 날짜를 그대로 넣어도 이 꼴이 돼요.",
     pro: "toString() 은 보는 곳의 시간대로 적고, 끝의 괄호 속 시간대 이름은 브라우저와 언어에 따라 달라요. toDateString() 은 날짜만, toTimeString() 은 시각만 적어요. toUTCString() 은 'Sun, 20 Dec 2026 00:30:00 GMT' 처럼 늘 UTC 로 적어서 쿠키의 expires 와 HTTP 머리글에 써요. Date 는 + 로 더하면 숫자가 아니라 이 글자로 바뀌고, - 로 빼면 밀리초 숫자가 돼요. Invalid Date 는 오류 없이 'Invalid Date' 라는 글자가 돼요.",
     tips: [
       '사용자에게 보여 줄 때는 toLocaleDateString() 이나 Intl.DateTimeFormat 을 써요. toString() 은 괄호 속 시간대 이름만 빼면 늘 영어예요.',
