@@ -1,7 +1,7 @@
 {
   "name": "hcj",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "HTML · CSS · JS 사전 — 찾아보고, 고쳐 보고, 직접 써 보는 곳",
   "author": "이명균 (https://github.com/aodrha03)",
   "license": "MIT",
@@ -23,7 +23,8 @@
     "mdn": "HCJ_MDN=1 vitest run src/data/mdn",
     "flows:safari": "node scripts/flows.mjs --webkit",
     "flows:firefox": "node scripts/flows.mjs --firefox",
-    "probe:safari": "node scripts/probe.mjs --webkit"
+    "probe:safari": "node scripts/probe.mjs --webkit",
+    "sass": "node scripts/sass.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
@@ -47,6 +48,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.7.0",
     "playwright-core": "1.65.2",
+    "sass": "^2.3.0",
     "typescript": "^5.6.3",
     "vite": "^6.4.5",
     "vitest": "^5.1.0"

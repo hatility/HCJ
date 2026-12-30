@@ -4,6 +4,7 @@ import { CornerDownLeft, Search, X } from 'lucide-react'
 import type { AnyEntry, Lang } from '../types'
 import { dataVersion, entryHref, load, resolve } from '../data'
 import { LANG_NAME } from '../data/plan'
+import { findSass, sassHref } from '../data/sass'
 import { search } from '../lib/search'
 import { usePrefs } from '../lib/store'
 import { go } from '../lib/route'
@@ -56,7 +57,10 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
       const recent = seen.map((ref) => resolve(ref, 'html')).filter(Boolean).slice(0, 6)
       return [...recent.map((h) => ({ lang: h!.lang, entry: h!.entry, href: entryHref(h!.lang, h!.entry.id), title: h!.entry.name, sub: h!.entry.ko })), ...QUICK]
     }
-    const found: Item[] = search(q, { limit: 40 }).map((h) => ({ lang: h.lang, entry: h.entry, href: entryHref(h.lang, h.entry.id), title: h.entry.name, sub: h.entry.ko, near: h.near }))
+    const dict: Item[] = search(q, { limit: 40 }).map((h) => ({ lang: h.lang, entry: h.entry, href: entryHref(h.lang, h.entry.id), title: h.entry.name, sub: h.entry.ko, near: h.near }))
+    // Sass 는 사전 항목이 아니라 따로 찾아요. 사전에서 비슷한 말로만 찾았으면 Sass 를 먼저 보여 줘요
+    const { top, rest } = findSass(q), sass = (list: typeof top): Item[] => list.map((x) => ({ lang: 'css', href: sassHref(x.id), title: x.code, sub: `${x.ko} · Sass` }))
+    const found = [...sass(top), ...(dict[0]?.near ? [...sass(rest), ...dict] : [...dict, ...sass(rest)])]
     // '비밀' 이라고 적으면 숨겨 둔 것이 먼저 모두 나와요. 그 밖에는 꼭 맞는 것 하나만 맨 아래에 나와요
     if (ALL_EGGS.test(q.trim())) return [...EGGS.map(([, it]) => it), { href: '/css/w/letter-spacing', title: '제목 눌러 보기', sub: `항목의 제목을 누르면 그 뜻대로 움직여요. ${ACTS.length}개가 숨어 있어요` }, ...found]
     return [...found, ...EGGS.flatMap(([re, it]) => (re.test(q.trim()) ? it : []))]

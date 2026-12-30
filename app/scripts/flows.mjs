@@ -928,7 +928,7 @@ await flow('글이 늦게 와도 쓰던 곳의 초점과 보던 자리를 지켜
   // 글을 기다리는 동안 찾기 창을 열어 적고 있으면 그대로 두고, 가만히 기다렸으면 새 글로 옮겨요
   for (const typing of [true, false]) {
     const slow = await own.newPage(); await slow.route(BODY, async (r) => { await new Promise((f) => setTimeout(f, 2500)); await r.continue() })
-    await slow.goto(BASE + 'css'); const late = slow.waitForResponse(BODY, { timeout: 15000 })
+    await slow.goto(BASE + 'css'); await slow.locator('.cards').first().waitFor(); const late = slow.waitForResponse(BODY, { timeout: 15000 })
     await open(slow, '/css/w/box-sizing', 200)
     if (typing) { await slow.keyboard.press('Meta+k'); await slow.keyboard.type('여백') }
     await late; await slow.locator('.dh-title').waitFor({ timeout: 8000 }); await slow.waitForTimeout(400)
@@ -1302,9 +1302,55 @@ await flow('편집기: Tab 으로 들어오면 나가는 법을 알려 주고, E
   await page.keyboard.press('Escape'); await page.keyboard.press('Tab'); await page.waitForTimeout(100)
   expectTrue(!(await inside()) && await page.locator('.try-code .cm-content').first().innerText() === before, 'Esc 다음 Tab 으로 못 나가요')
 })
+await flow('Sass: 한 줄을 고르면 그 줄이 만든 CSS 가 켜지고, 하나씩과 쭉을 골라 볼 수 있어요', async (page) => {
+  await page.goto(BASE + 'css/sass/mixin'); await page.waitForTimeout(900)
+  const lit = (k) => page.locator(`#mixin [data-${k}].hit, .one [data-${k}].hit`).allInnerTexts()
+  expectTrue((await lit('c'))[0]?.startsWith('.sun') && (await lit('c')).length === 5, `처음 켜진 CSS 가 ${await lit('c')}`)
+  await page.locator('[data-s="8"]').click()
+  expectTrue((await lit('c'))[0]?.startsWith('.rain'), '줄을 눌러도 그 줄의 CSS 가 켜지지 않아요')
+  await page.locator('[data-c="2"]').click()
+  expectTrue((await lit('c')).length === 1 && (await lit('s')).some((l) => l.includes('padding')), `CSS 줄을 눌렀는데 켜진 Sass 가 ${await lit('s')}`)
+  await page.mouse.move(2, 2)
+  await page.locator('pre[aria-label^="Sass 코드"]').focus(); await page.keyboard.press('ArrowDown')
+  expectTrue((await lit('s')).length === 1 && (await lit('s'))[0].includes('border-radius'), `화살표로 옮긴 줄이 ${await lit('s')}`)
+  // 보는 방법을 바꿔도 보던 것 그대로고, 새로 고쳐도 남아요
+  await page.getByRole('button', { name: '쭉', exact: true }).click(); await page.waitForTimeout(500)
+  const near = () => page.locator('#mixin').evaluate((el) => Math.round(el.getBoundingClientRect().top))
+  expectTrue(await page.locator('.sp').count() > 20 && await near() > 0 && await near() < 260, `쭉으로 바꿨더니 믹스인이 ${await near()}px 에 있어요`)
+  await page.reload(); await page.waitForTimeout(900)
+  expectTrue(await page.locator('.sp').count() > 20 && (await prefs(page)).sass === 'all', '새로 고치니 고른 보기가 사라졌어요')
+  expectTrue(await page.locator('.sass-pick select').inputValue() === 'mixin' || W[0] > 1023, '지금 보는 것이 믹스인이 아니에요')
+  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200)
+  await page.getByRole('button', { name: '하나씩', exact: true }).click(); await page.waitForTimeout(500)
+  expectTrue(await page.locator('.sp').count() === 1, '하나씩으로 돌아가지 않아요')
+  await page.goto(BASE + 'css/sass/mixin'); await page.waitForTimeout(700)
+  await page.locator('.sp-step .next').click(); await page.waitForTimeout(500)
+  expectTrue(!page.url().endsWith('/mixin') && await page.locator('.sp h3').innerText() !== '', '다음으로 가지 않아요')
+  await page.goBack(); await page.waitForTimeout(500)
+  expectTrue((await page.locator('.sp h3').innerText()).startsWith('믹스인'), '뒤로 가기로 믹스인에 돌아오지 않아요')
+  // 보는 방법을 바꾼 뒤 뒤로 가도 주소의 그것이 보여요. 쭉에서 옮기면 초점도 따라가요
+  await page.locator('.sp-step .next').click(); await page.waitForTimeout(400)
+  await page.getByRole('button', { name: '쭉', exact: true }).click(); await page.waitForTimeout(500)
+  await page.goBack(); await page.waitForTimeout(700)
+  expectTrue(page.url().endsWith('/mixin') && Math.abs(await near()) < 260, `뒤로 왔는데 믹스인이 ${await near()}px 에 있어요`)
+  await open(page, '/css/sass/each')
+  expectTrue(await page.evaluate(() => document.activeElement?.id) === 'each', '옮긴 곳에 초점이 없어요')
+  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200)
+  await page.getByRole('button', { name: '하나씩', exact: true }).click(); await page.goto(BASE + 'css/sass/mixin'); await page.waitForTimeout(700)
+  await page.getByRole('button', { name: '작업대에서 고쳐 보기' }).click(); await page.waitForTimeout(1200)
+  expectTrue(page.url().includes('/play') && /맑음/.test(await frameText(page) ?? ''), '작업대로 옮겨지지 않아요')
+})
+await flow('Sass: 찾기 창에서 @mixin 을 적으면 Sass 화면으로 가고, 사전 항목에서도 이어져요', async (page) => {
+  await page.goto(BASE + ''); await page.waitForTimeout(500)
+  await page.keyboard.press('Meta+k'); await page.keyboard.type('@mixin'); await page.waitForTimeout(400); await page.keyboard.press('Enter'); await page.waitForTimeout(700)
+  expectTrue(page.url().endsWith('/css/sass/mixin'), `주소가 ${page.url()}`)
+  await open(page, '/css/w/idea-sass', 900)
+  await page.locator('.detail a[href="/css/sass"]').click(); await page.waitForTimeout(600)
+  expectTrue(await page.locator('.sass h2').innerText() === 'Sass', '사전 항목에서 Sass 화면으로 가지 않아요')
+})
 await flow('탭 제목이 화면마다 달라요', async (page) => {
   await page.goto(BASE + ''); await page.waitForTimeout(500)
-  for (const [h, t] of [['/', 'HCJ · 눈으로 배우는'], ['/html', 'HTML 사전 · HCJ'], ['/css?f=layout', '배치 · CSS 사전'], ['/js/w/array-map', 'map'], ['/html/learn', '배우기'], ['/html/learn/2', '제목'], ['/css/level', '수준 알아보기'], ['/js/tools/json', '도구'], ['/play', '작업대'], ['/mine', '내 기록'], ['/about', '이 사이트에 대해'], ['/nope', '없는 주소']]) {
+  for (const [h, t] of [['/', 'HCJ · 눈으로 배우는'], ['/html', 'HTML 사전 · HCJ'], ['/css?f=layout', '배치 · CSS 사전'], ['/js/w/array-map', 'map'], ['/html/learn', '배우기'], ['/html/learn/2', '제목'], ['/css/level', '수준 알아보기'], ['/css/sass', 'Sass · CSS'], ['/css/sass/mixin', '믹스인'], ['/js/tools/json', '도구'], ['/play', '작업대'], ['/mine', '내 기록'], ['/about', '이 사이트에 대해'], ['/nope', '없는 주소']]) {
     await open(page, h, 250)
     expectTrue((await page.title()).includes(t), `${h} 의 제목이 '${await page.title()}' 예요`)
   }

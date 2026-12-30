@@ -4,6 +4,7 @@ import type { Lang } from './types'
 import { ALL, LESSONS, QUIZ, resolve } from './data'
 import { LANGS, LANG_NAME } from './data/plan'
 import { devMode, snow } from './eggs'
+import { SASS_ALL } from './data/sass'
 import { AUTHOR, HATILITY_HOME, ORG, REPO } from './about'
 import { Lines } from './ui/bits'
 import { Letter } from './ui/Picto'
@@ -63,7 +64,7 @@ export function About() {
         <section>
           <h2>알아 둘 것</h2>
           <dl className="defs">
-            <Row k="담긴 것">항목 {sum(ALL)}개, 배우기 {sum(LESSONS)}단계, 문제 {sum(QUIZ)}개를 담았어요. 지금은 <span onClick={devMode}>{__APP_VERSION__}</span> 개발판이에요.</Row>
+            <Row k="담긴 것">항목 {sum(ALL)}개, 배우기 {sum(LESSONS)}단계, 문제 {sum(QUIZ)}개를 담았어요. CSS 안에는 <a className="link" href="/css/sass">Sass</a> {SASS_ALL.length}가지도 있어요. 지금은 <span onClick={devMode}>{__APP_VERSION__}</span> 개발판이에요.</Row>
             <Row k="입문과 전문">위쪽 단추로 바꿔요. 입문은 쉬운 말부터, 전문은 코드 이름과 문법부터 보여 줘요.</Row>
             <Row k="내 기록">가입이 없어요. 책갈피와 진도, 쓴 코드는 이 브라우저에만 남아요. <a className="link" href="/mine">내 기록</a>에서 파일로 받거나&nbsp;지워요.</Row>
             <Row k="내가 쓴 코드">사이트와 떨어진 창에서 돌아요. 그래서 내 기록을 읽지&nbsp;못해요.</Row>

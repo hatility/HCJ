@@ -128,7 +128,7 @@ Object.assign(window, {
       await within(8000, new Promise((ok) => { view.onload = ok }))
       const doc = view.contentDocument!
       const css = doc.createElement('style')
-      css.textContent = '.top, .foot, .snack { display: none !important } html { scrollbar-width: none } * { caret-color: transparent !important; animation: none !important }'
+      css.textContent = '.top, .foot, .snack, .sass-top, .sass-pick { display: none !important } html { scrollbar-width: none } * { caret-color: transparent !important; animation: none !important }'
       doc.head.append(css)
       await new Promise((ok) => setTimeout(ok, 1600))
       ;(doc.activeElement as HTMLElement | null)?.blur()

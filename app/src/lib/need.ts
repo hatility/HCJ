@@ -7,7 +7,7 @@ import { familyOf, isLang, lost, type Route } from './route'
 export function needOf(r: Route): Need[] {
   if (lost(r)) return []
   if (!isLang(r.page)) return r.page === 'home' || r.page === 'about' ? ['seed'] : r.page === 'check' ? ['html', 'css', 'js'] : []
-  if (/^(learn|level|tools)$/.test(r.sub)) return []
+  if (/^(learn|level|tools|sass)$/.test(r.sub)) return []
   const l = r.page, e = r.sub === 'w' ? byId(l, r.arg) : undefined, f = familyOf(l, r.q.get('f'))
   return e ? filesOf(l, [e]) : f ? filesOf(l, ALL[l].filter((x) => f.cats.includes(x.cat))) : r.q.get('f') === 'all' ? [l] : ['seed']
 }

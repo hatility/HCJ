@@ -5,6 +5,7 @@
 //  /html?f=form          묶음 하나만             /html?f=all         모든 항목
 //  /html/learn           배우기 (목록)           /html/learn/3       세 번째 단계
 //  /html/level           수준 알아보기           /html/tools/…       도구
+//  /css/sass             Sass (CSS 에만)         /css/sass/mixin     그 가운데 하나
 //  /play                 작업대                  /play/s/<코드>      나눔 링크로 열기 (주소에는 # 뒤에 적어요. route.ts 를 봐요)
 //  /mine                 내 기록                 /about              이 사이트에 대해
 //  /check                자가 점검 (모든 예시를 돌려 봐요)
@@ -12,9 +13,10 @@
 import type { Lang } from '../types'
 import { ALL, LESSONS, byId, entryHref } from '../data'
 import { FAMILIES, LANGS, LANG_NAME, LANG_ROLE, TOOLS } from '../data/plan'
+import { SASS_ALL, sassById, sassHref } from '../data/sass'
 
 export type Page = 'home' | Lang | 'play' | 'mine' | 'about' | 'check'
-export type Sub = '' | 'w' | 'learn' | 'level' | 'tools' | 's'
+export type Sub = '' | 'w' | 'learn' | 'level' | 'tools' | 'sass' | 's'
 export interface Route {
   page: Page; sub: Sub; arg: string; q: URLSearchParams
   /** '/css/w/gap' · '/html?f=form' */
@@ -26,7 +28,7 @@ export interface Route {
 }
 
 const SCREENS = ['html', 'css', 'js', 'play', 'mine', 'about', 'check']
-const SUBS = ['w', 'learn', 'level', 'tools', 's']
+const SUBS = ['w', 'learn', 'level', 'tools', 'sass', 's']
 const safe = (s: string) => { try { return decodeURIComponent(s) } catch { return s } }
 export const isLang = (p: string): p is Lang => p === 'html' || p === 'css' || p === 'js'
 
@@ -69,6 +71,10 @@ export function metaOf(r: Route): { title: string; desc: string } {
   if (r.sub === 'learn') return { title: `${L} 처음 배우기`, desc: `${LESSONS[l].length}단계예요. 한 단계에 5분쯤 걸려요. 설명을 읽고 편집기에서 직접 고치면 할 일마다 체크가 켜져요.` }
   if (r.sub === 'level') return { title: `${L} 수준 알아보기`, desc: '몇 문제를 풀면 내가 어디쯤인지, 무엇을 더 보면 좋을지 알려 줘요.' }
   if (r.sub === 'tools') { const [, name, line] = TOOLS[l].find(([id]) => id === r.arg) ?? TOOLS[l][0]; return { title: `${name} · ${L} 도구`, desc: line } }
+  if (r.sub === 'sass') {
+    const x = sassById(r.arg)
+    return x ? { title: `${x.ko} ${x.code} · Sass`, desc: x.line } : { title: 'Sass · CSS', desc: `Sass 줄을 가리키면 그 줄이 만든 CSS 가 같이 켜져요. ${SASS_ALL.length}개를 나란히 놓고 봐요.` }
+  }
   if (f) {
     const list = ALL[l].filter((e) => f.cats.includes(e.cat))
     return { title: `${f.ko} · ${L} 사전`, desc: `${[...list].sort((a, b) => a.lv - b.lv).slice(0, 4).map((e) => e.ko).join(', ')} 같은 ${list.length}개를 그림으로 찾아봐요.` }
@@ -93,6 +99,7 @@ export const PAGES: string[] = ['/', '/play', '/mine', '/about', '/check', ...LA
   `/${l}`, `/${l}?f=all`, ...FAMILIES[l].map((f) => `/${l}?f=${f.id}`),
   `/${l}/learn`, ...LESSONS[l].map((_, i) => `/${l}/learn/${i + 1}`), `/${l}/level`,
   `/${l}/tools`, ...TOOLS[l].map(([id]) => `/${l}/tools/${id}`),
+  ...(l === 'css' ? ['/css/sass', ...SASS_ALL.map((x) => sassHref(x.id))] : []),
   ...ALL[l].map((e) => entryHref(l, e.id)),
 ])]
 const PATHS = new Set(PAGES.map((p) => p.split('?')[0]))

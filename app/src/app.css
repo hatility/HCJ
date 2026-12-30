@@ -605,6 +605,34 @@ p.why { display: flex; align-items: center; gap: 8px; }
 .topics li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .topics li:last-child { border-bottom: 0; }
 
+/* ─── Sass (/css/sass): 왼쪽 목록 + Sass · 나온 CSS · 결과 ─── */
+.sass { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 0 var(--s7); align-items: start; width: 100%; max-width: 1368px; margin: 0 auto; padding: var(--s6) var(--s5) var(--s8); }
+.sass-top { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4) var(--s6); margin-bottom: var(--s6); padding-bottom: var(--s5); border-bottom: 1px solid var(--line-2); }
+.sass-top h2 { font-size: var(--fs-2xl); } .sass-top p { max-width: 44em; margin-top: 6px; color: var(--ink-2); font-size: var(--fs-read); }
+.sass-nav { position: sticky; top: calc(var(--top) + var(--s4)); max-height: calc(100dvh - var(--top) - var(--s5)); overflow: auto; overscroll-behavior: contain; margin-left: -10px; background: var(--surface); padding-bottom: var(--s5); }
+.sass-nav section + section { margin-top: var(--s4); } .sass-nav b { padding-left: 10px; color: var(--ink-3); font-size: var(--fs-sm); font-weight: 600; }
+.sass-nav ul { margin: 0; padding: 0; list-style: none; }
+.sass-nav a { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 40px; padding: 7px 10px; border-radius: var(--r-s); font-size: var(--fs-ui); line-height: 1.4; }
+.sass-nav a:hover { background: var(--surface-2); } .sass-nav a[aria-current] { background: var(--a-wash); font-weight: 700; } .sass-nav code { color: var(--ink-3); font-size: var(--fs-xs); font-weight: 400; }
+.sass-pick { display: none; }
+.sp { scroll-margin-top: var(--s2); } .sp + .sp { margin-top: var(--s8); }
+.sp h3 { font-size: var(--fs-xl); } .sp h3 code { margin-left: 6px; color: var(--ink-3); font-size: var(--fs-lg); font-weight: 400; }
+.sp-line { margin: 4px 0 var(--s4); color: var(--ink-2); font-size: var(--fs-read); }
+.sp-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--r-l); }
+.sass.one .sp-box:not(.err) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sp-pane { min-width: 0; background: var(--code-bg); } .sp-pane + .sp-pane { border-left: 1px solid var(--line); }
+.sp-h { display: flex; align-items: center; min-height: 48px; padding: 6px 8px 0 16px; font-size: var(--fs-sm); } .sp-h small { margin-left: 8px; color: var(--ink-3); font-size: var(--fs-xs); } .sp-h > button:first-of-type { margin-left: auto; }
+.sp .pre { padding: 6px 0 14px; } .sp .pre > code { display: block; width: max-content; min-width: 100%; }
+.sp-ln { display: block; height: 24px; padding: 0 16px; line-height: 24px; cursor: default; } .sp-ln.hit { background: var(--a-c); box-shadow: inset 3px 0 var(--a), 0 0.5px var(--a-c); }
+.sp-ln.hit .tok-comment { color: var(--ink-2); }
+.err .sp-ln.hit { background: var(--bad-c); box-shadow: inset 3px 0 var(--bad); }
+.sp-err { display: grid; gap: 2px; padding: 6px 16px 16px; } .sp-err b { color: var(--bad); font: 600 var(--fs-sm)/1.7 var(--mono); } .sp-err span { color: var(--ink-2); font-size: var(--fs-sm); }
+.sp-file { display: grid; gap: 2px; padding: 8px 16px 12px; border-top: 1px solid var(--line); overflow-x: auto; font-size: var(--fs-sm); } .sp-file small { color: var(--ink-3); font: var(--fs-xs) var(--mono); } .sp-file code { white-space: pre; }
+.sp .stage { grid-column: 1 / -1; min-height: 132px; border-top: 1px solid var(--line); border-radius: 0; } .sass.one .sp .stage { grid-column: auto; min-height: 240px; border-top: 0; border-left: 1px solid var(--line); }
+.sp-now { margin-top: var(--s3); color: var(--ink-2); } .sp-now b { margin-right: 4px; color: var(--ink); }
+.sp-step { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.sp-step a { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; } .sp-step a.next { margin-left: auto; text-align: right; } .sp-step a:hover { color: var(--link); } .sp-step span { display: grid; line-height: 1.4; } .sp-step small { color: var(--ink-3); font-size: var(--fs-xs); font-weight: 400; } .sp-step svg { flex: none; color: var(--ink-3); }
+
 /* ─── 도구 ─── */
 .tools { max-width: 1240px; }
 .tool-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-bottom: var(--s5); }
@@ -1008,6 +1036,7 @@ a:hover .beam { animation: lay 0.7s var(--ease); }
   .find { width: 40px; padding: 0; justify-content: center; }
   .find span, .find kbd { display: none; }
   .demo { grid-template: auto / minmax(0, 1fr); } .demo > .demo-side { grid-area: auto; }
+  .sass { gap: 0 var(--s6); } .sass.one .sp-box:not(.err) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sass.one .sp .stage { grid-column: 1 / -1; min-height: 160px; border-top: 1px solid var(--line); border-left: 0; }
 }
 @media (min-width: 760px) and (max-width: 1023px) {
   .fams { gap: 6px; } .tile b { font-size: var(--fs-sm); letter-spacing: -0.02em; } /* 아홉 칸이 한 줄이라 '비동기 · 오류' 가 갈라지지 않게 */
@@ -1027,6 +1056,11 @@ a:hover .beam { animation: lay 0.7s var(--ease); }
   .lesson-page { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
   .lesson-work { position: static; height: 640px; }
   .tool-two { grid-template-columns: minmax(0, 1fr); }
+  /* 옆 목록 대신 고르는 칸이 위에 붙어요 */
+  .sass { grid-template-columns: minmax(0, 1fr); padding-top: var(--s5); } .sass-nav { display: none; } .sass-top { margin-bottom: 0; }
+  .sass-pick { position: sticky; top: var(--top); z-index: 5; display: flex; align-items: center; gap: var(--s3); margin: 0 calc(var(--s5) * -1) var(--s4); padding: 10px var(--s5); background: var(--surface); border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+  .sass-pick .select { flex: 1; min-width: 0; max-width: 420px; height: 44px; font-size: var(--fs-md); } .sass-pick span { white-space: nowrap; }
+  .sp { scroll-margin-top: 72px; }
   .foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foot-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 759px) {
@@ -1080,6 +1114,8 @@ a:hover .beam { animation: lay 0.7s var(--ease); }
   .story { gap: 18px; font-size: var(--fs-read); } .story > :first-child { font-size: 23px; } .about h2 { font-size: 23px; }
   .about .band-in { flex-wrap: nowrap; padding: 36px 16px; } .about .band p { margin-top: 12px; } .about-in { gap: 64px; padding: 44px 16px var(--s7); } .compare blockquote { padding: var(--s5); } .bm { padding: 40px 24px 24px; }
   .flow { padding: var(--s5) var(--s4) var(--s7); }
+  .sass { padding: var(--s5) var(--s4) var(--s7); } .sass-top { display: grid; } .sass-top .seg { justify-self: start; } .sass-pick { margin-inline: calc(var(--s4) * -1); padding-inline: var(--s4); }
+  .sp-box, .sass.one .sp-box:not(.err) { grid-template-columns: minmax(0, 1fr); } .sp-pane + .sp-pane { border-top: 1px solid var(--line); border-left: 0; }
   .lesson-page { padding: var(--s4) var(--s4) var(--s7); }
   .lesson-work { height: 600px; }
   .play { padding: var(--s3) var(--s3) var(--s5); }
@@ -1118,7 +1154,7 @@ a:hover .beam { animation: lay 0.7s var(--ease); }
 /* ─── 종이에 찍을 때: 글과 그림 · 코드만 남겨요 (어두운 색은 위에서 화면에만 줬어요) ─── */
 .boot { padding: 40px 24px; opacity: 0; animation: boot 0s 1s forwards; } @keyframes boot { to { opacity: 1; } }
 @media print {
-  .skip, .top, .index, .foot, .snack, .snow, button, .btn, .icon-btn, .seg, .search, .cm-gutters, .cm-panels, .card .star { display: none !important; }
+  .skip, .top, .index, .sass-nav, .sass-pick, .sp-step, .foot, .snack, .snow, button, .btn, .icon-btn, .seg, .search, .cm-gutters, .cm-panels, .card .star { display: none !important; }
   .doc { display: block !important; } /* 목차를 숨겼으니 칸도 하나예요. 두 칸 그대로면 가로로 찍을 때 글이 목차 자리에 몰려요 */
   .card, .see a { break-inside: avoid; }
   .sig, .js-pic, .pair, .fix, .stage, .compare, .tips li, tr, .cl, .try-ed, .wall, .play-out { break-inside: avoid; } h2, h3 { break-after: avoid; }
@@ -1138,5 +1174,6 @@ a:hover .beam { animation: lay 0.7s var(--ease); }
   :focus-visible, .select:focus-visible { outline: 3px dashed Highlight; outline-offset: 1px; }
   .switch input { width: 20px; height: 20px; appearance: auto; } .switch input::after { content: none; } .pre.marked mark { background: Mark; color: MarkText; }
   .stage, .card-pic, .js-pic, .pair, .sample, .wall a, .band, .plate, .bm, .bug, .egg-plane { forced-color-adjust: none; } .stage, .card-pic, .js-pic, .plate { color: var(--ink); }
+  .sp-ln.hit { outline: 2px solid Highlight; outline-offset: -2px; }
   .bug, .egg-plane { background: CanvasText; }
 }

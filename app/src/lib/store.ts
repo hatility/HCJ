@@ -39,10 +39,12 @@ export interface Prefs {
   tab: Lang
   /** 목차를 보는 모양: 그림 · 표. 안 고르면 입문은 그림, 전문은 표 */
   view: 'grid' | 'list' | null
+  /** Sass 화면을 보는 방법: 하나씩 · 한 쪽에 쭉 */
+  sass: 'one' | 'all'
 }
 
 const KEY = 'hcj'
-const DEFAULTS: Prefs = { v: 1, level: 'easy', theme: 'auto', marks: [], recent: [], done: [], quiz: {}, play: {}, saved: [], auto: true, wide: {}, drafts: {}, playBack: [], playMine: true, playHold: false, tab: 'html', view: null }
+const DEFAULTS: Prefs = { v: 1, level: 'easy', theme: 'auto', marks: [], recent: [], done: [], quiz: {}, play: {}, saved: [], auto: true, wide: {}, drafts: {}, playBack: [], playMine: true, playHold: false, tab: 'html', view: null, sass: 'one' }
 
 type O = Record<string, unknown>
 const isObj = (x: unknown): x is O => !!x && typeof x === 'object' && !Array.isArray(x)
@@ -90,6 +92,7 @@ export function clean(raw: unknown): Prefs {
     playHold: o.playHold === true,
     tab: oneOf(o.tab, ['html', 'css', 'js'] as const, 'html'),
     view: oneOf(o.view, ['grid', 'list', null] as const, null),
+    sass: oneOf(o.sass, ['one', 'all'] as const, 'one'),
   }
 }
 function load(): Prefs {

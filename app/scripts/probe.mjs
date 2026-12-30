@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 const BASE = process.argv.find((a) => /^https?:/.test(a)) || 'http://localhost:5185/'
 const OUT = fileURLToPath(new URL('../../사진/점검/', import.meta.url))
 mkdirSync(OUT, { recursive: true })
-const ROUTES = ['', 'html', 'html?f=frame', 'html/w/button', 'html/w/table', 'css', 'css?f=all', 'css/w/border-radius', 'css/w/nth-child', 'css/w/at-media', 'js', 'js?f=value', 'js/w/array-map', 'js/w/add-event-listener',
+const ROUTES = ['', 'html', 'html?f=frame', 'html/w/button', 'html/w/table', 'css', 'css?f=all', 'css/w/border-radius', 'css/w/nth-child', 'css/w/at-media', 'css/sass', 'css/sass/mixin', 'css/sass/err-scope', 'js', 'js?f=value', 'js/w/array-map', 'js/w/add-event-listener',
   'html/learn', 'html/learn/5', 'css/learn/7', 'js/learn/10', 'js/level', 'html/tools/outline', 'css/tools/color', 'css/tools/spec', 'js/tools/regex', 'js/tools/json', 'play', 'mine', 'about', 'check', 'nope']
 const SIZES = [[1440, 900], [1024, 768], [768, 1024], [390, 844]]
 const problems = []

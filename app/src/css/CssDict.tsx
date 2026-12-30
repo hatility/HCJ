@@ -47,6 +47,7 @@ function CssDetail({ e }: { e: CssEntry }) {
       {e.demo ? <DemoStage e={e} /> : e.sel ? <SelStage e={e} /> : e.code ? <CodeStage e={e} /> : null}
       <Facts e={e} />
       <Tips tips={e.tips} />
+      {/sass/.test(e.id) && <p><a className="link" href="/css/sass">Sass 를 한 줄씩 눌러 보며 익히기</a></p>}
       <Related lang="css" e={e} />
     </article>
   )
