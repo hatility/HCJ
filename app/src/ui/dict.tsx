@@ -86,12 +86,12 @@ export function DictHead<T extends AnyEntry>({ d, lang, placeholder, extra }: { 
 
 export function GroupHead({ lang, cat, n, title }: { lang: Lang; cat: string; n: number; title: string }) {
   return cat
-    ? <div className="group-h"><h2 title={CATS[lang][cat].hint}>{CATS[lang][cat].ko}</h2><small>{n}</small></div>
+    ? <div className="group-h"><h2 title={CATS[lang][cat]?.hint}>{CATS[lang][cat]?.ko ?? cat}</h2><small>{n}</small></div>
     : <div className="group-h"><h2>{title}</h2><small>{n}</small></div>
 }
 
 /** 줄로 된 목록 (항목 화면의 왼쪽) */
-export function DictRows<T extends AnyEntry>({ d, lang, current, row = (e) => <span className="nm"><Names e={e} /></span> }: { d: Dict<T>; lang: Lang; current: string; row?: (e: T) => ReactNode }) {
+export function DictRows<T extends { id: string; name: string; ko: string }>({ d, lang, current, row = (e) => <span className="nm"><Names e={e} /></span>, href = (id) => entryHref(lang, id) }: { d: Pick<Dict<AnyEntry>, 'near'> & { list: T[]; groups: { cat: string; items: T[] }[] }; lang: Lang; current: string; row?: (e: T) => ReactNode; href?: (id: string) => string }) {
   // 고른 줄이 보이게 목록 칸만 굴려요 (scrollIntoView 는 페이지까지 굴려서 쓰지 않아요)
   useEffect(() => {
     const row = document.querySelector<HTMLElement>('.row[aria-current="true"]')
@@ -118,7 +118,7 @@ export function DictRows<T extends AnyEntry>({ d, lang, current, row = (e) => <s
       {d.groups.map((g) => (
         <section key={g.cat || 'found'}>
           <GroupHead lang={lang} cat={g.cat} n={g.items.length} title={found(d)} />
-          {g.items.map((e) => <a key={e.id} className="row" href={entryHref(lang, e.id)} aria-current={e.id === current ? 'true' : undefined} tabIndex={e.id === stop ? 0 : -1} onFocus={() => setAt(e.id)}>{row(e)}</a>)}
+          {g.items.map((e) => <a key={e.id} className="row" href={href(e.id)} aria-current={e.id === current ? 'true' : undefined} tabIndex={e.id === stop ? 0 : -1} onFocus={() => setAt(e.id)}>{row(e)}</a>)}
         </section>
       ))}
       {!d.list.length && <Empty title="찾는 것이 없어요">다른 낱말로 찾아보세요. ‘가운데’, ‘둥글게’처럼 하고 싶은 일로 찾아도 돼요.</Empty>}
@@ -127,7 +127,7 @@ export function DictRows<T extends AnyEntry>({ d, lang, current, row = (e) => <s
 }
 
 /** 줄의 빈 곳을 눌러도 열어요. 링크를 눌렀거나(⌘ · Shift 로 새 탭), 글을 끌어 고르는 중이면 그대로 둬요 */
-const openRow = (ev: MouseEvent, href: string) => { if (!(ev.target as Element).closest('a') && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !getSelection()?.toString()) go(href) }
+export const openRow = (ev: MouseEvent, href: string) => { if (!(ev.target as Element).closest('a') && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !getSelection()?.toString()) go(href) }
 
 /**
  * 언어의 목차: 큰 글자 띠 → 묶음 그림 아홉 → 항목을 그림 카드나 표로 (/html · /html?f=form).

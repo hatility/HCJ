@@ -34,3 +34,13 @@ html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; backgrou
 .og-lang p { margin-top: 4px; font-size: 40px; font-weight: 700; }
 .og-lang ul { display: grid; grid-template-columns: repeat(5, 98px); gap: 14px; margin-top: 36px; }
 .og-lang li { display: grid; place-items: center; height: 98px; border-radius: 20px; background: var(--leaf); }
+/* Sass: 분홍 바탕에 S 리본. 줄이 많으면 띠 아래로 이어지는 것처럼 잘려요 */
+.og[data-sub='sass'] { --leaf: #d2689d; --wall: #a83a73; }
+.og-s { position: absolute; inset: 0; fill: none; stroke: #f8cfe1; stroke-width: 50; stroke-linecap: round; }
+.og-sass > code { position: absolute; left: 56px; top: 38px; box-sizing: border-box; max-width: 980px; overflow: hidden; padding: 0 36px; border-radius: 42px; background: #6d1f48; color: #fff; font-size: 40px; font-weight: 700; line-height: 84px; white-space: pre; }
+.og-sass > pre { position: absolute; inset: 150px auto 0 56px; box-sizing: border-box; display: grid; align-content: center; width: 850px; margin: 0; padding: 0 40px; border-radius: 28px 28px 0 0; background: #fff; color: #15181d; font: 600 42px/1.5 var(--mono); }
+.og-sass > pre > span { display: block; white-space: pre-wrap; } .og-sass > pre[data-n='4'] { align-content: start; padding-top: 22px; font-size: 35px; line-height: 62px; }
+.og-sass > pre[data-n='err'] { background: #2b0d1d; color: #ffb3c9; font-size: 42px; line-height: 1.4; white-space: normal; }
+.og-keys { position: absolute; left: 56px; top: 44px; display: grid; grid-template-columns: repeat(4, 196px); gap: 18px; margin: 0; padding: 0; } .og-keys li { display: grid; place-items: center; height: 158px; border-radius: 28px; background: #fff; color: #a83a73; font: 700 76px var(--mono); }
+.og-keys li:nth-child(3n + 1) { background: #6d1f48; color: #fff; }
+.og-lash { position: absolute; right: 56px; top: 34px; height: 132px; fill: none; stroke: #15181d; stroke-width: 5.5; stroke-linecap: round; } /* 새침한(sassy) 속눈썹 */

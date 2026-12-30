@@ -14,12 +14,26 @@ import { PAGES, familyOf, isLang, metaOf, ogOf, parse } from '../lib/pages'
 import { Letter, Logo, Picto } from '../ui/Picto'
 import { koSpace } from '../ui/bits'
 import { Thumb } from '../ui/Pic'
+import { paint } from '../Sass'
+import { SASS, madeOf, sassById, type SassItem } from '../data/sass'
 
 /** 긴 이름은 한 줄에 들어갈 때까지 글자를 줄여요 */
 function Fit({ as: As, children }: { as: 'b' | 'code'; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null)
   useLayoutEffect(() => { const el = ref.current!; for (let s = parseFloat(getComputedStyle(el).fontSize); el.scrollWidth > el.clientWidth && s > 20; s -= 2) el.style.fontSize = `${s}px` })
   return <As ref={ref}>{children}</As>
+}
+
+/** Sass 는 분홍 바탕에 S 리본이에요 (공식 로고는 쓰지 않아요). 위의 한 줄이 아래의 CSS 가 돼요. 막히는 곳은 오류 글이 나오고, 목차는 묶음의 기호를 놓아요 */
+function Ribbon({ x }: { x?: SassItem }) {
+  if (!x) return <ul className="og-keys">{SASS.map((g) => <li key={g.ko}>{g.ch}</li>)}</ul>
+  const m = madeOf(x.id), css = m.css.split('\n'), some = (m.made[x.on] ?? []).map((n) => css[n - 1]).filter((l) => l.trim()), cut = Math.min(...some.map((l) => l.search(/\S/)))
+  return (
+    <div className="og-sass">
+      <Fit as="code">{x.scss.split('\n')[x.on - 1].trim()}</Fit>
+      <pre data-n={m.err ? 'err' : Math.min(some.length, 4)}>{m.err ? m.err.text : some.map((l, i) => <span key={i}>{paint(l.slice(cut))}</span>)}</pre>
+    </div>
+  )
 }
 
 function Card({ path }: { path: string }) {
@@ -44,9 +58,10 @@ function Card({ path }: { path: string }) {
   }
   const [name, where] = metaOf(r).title.split(' · ')
   return (
-    <div className="og" data-l={l ?? 'none'}>
+    <div className="og" data-l={l ?? 'none'} data-sub={r.sub || undefined}>
       <div className="og-paper">
-        {e ? <div className="daily" data-l={l}><Thumb lang={l!} e={e} big /></div>
+        {r.sub === 'sass' ? <><svg className="og-s" viewBox="0 0 1200 422" aria-hidden><path d="M1136 206 C1120 128 984 112 966 192 C948 270 1138 262 1136 342 C1134 436 960 424 872 348" /></svg><Ribbon x={sassById(r.arg)} /></>
+          : e ? <div className="daily" data-l={l}><Thumb lang={l!} e={e} big /></div>
           : f ? <Picto l={l!} id={f.id} size={300} />
           : <iframe src={path} title="" data-wide={r.page === 'play' || undefined} />}
       </div>
@@ -55,6 +70,7 @@ function Card({ path }: { path: string }) {
         <div>{e?.kind === 'make' || e?.kind === 'why' ? <><Fit as="b">{e.name}</Fit><p>{e.ko}</p></> // 만들기의 이름은 '말풍선' 처럼 만드는 것이라, 왜 안 되지? 의 이름은 눈에 보이는 일이라 먼저예요 (ui/bits.tsx 의 Names 처럼)
           : e ? <><Fit as="b">{e.ko}</Fit><Fit as="code">{koSpace(e.name)}</Fit></> : <><Fit as="b">{name}</Fit><p>{f ? `${where} · ${ALL[l!].filter((x) => f.cats.includes(x.cat)).length}개` : where ?? '눈으로 배우는 HTML · CSS · JS 사전'}</p></>}</div>
         {l && <Letter l={l} />}
+        {r.sub === 'sass' && <svg className="og-lash" viewBox="0 0 120 120" aria-hidden><path d="M45 52Q36 50 31 42M51 45Q45 39 43 29M60 42Q60 34 63 25M69 45Q75 39 82 34" /></svg>}
       </div>
     </div>
   )
@@ -128,7 +144,7 @@ Object.assign(window, {
       await within(8000, new Promise((ok) => { view.onload = ok }))
       const doc = view.contentDocument!
       const css = doc.createElement('style')
-      css.textContent = '.top, .foot, .snack, .sass-top, .sass-pick { display: none !important } html { scrollbar-width: none } * { caret-color: transparent !important; animation: none !important }'
+      css.textContent = '.top, .foot, .snack, .sp-step { display: none !important } html { scrollbar-width: none } * { caret-color: transparent !important; animation: none !important }'
       doc.head.append(css)
       await new Promise((ok) => setTimeout(ok, 1600))
       ;(doc.activeElement as HTMLElement | null)?.blur()

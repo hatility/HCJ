@@ -73,7 +73,7 @@ export function metaOf(r: Route): { title: string; desc: string } {
   if (r.sub === 'tools') { const [, name, line] = TOOLS[l].find(([id]) => id === r.arg) ?? TOOLS[l][0]; return { title: `${name} · ${L} 도구`, desc: line } }
   if (r.sub === 'sass') {
     const x = sassById(r.arg)
-    return x ? { title: `${x.ko} ${x.code} · Sass`, desc: x.line } : { title: 'Sass · CSS', desc: `Sass 줄을 가리키면 그 줄이 만든 CSS 가 같이 켜져요. ${SASS_ALL.length}개를 나란히 놓고 봐요.` }
+    return x ? { title: `${x.ko} ${x.name} · Sass`, desc: x.line } : { title: 'Sass · CSS', desc: `CSS 를 대신 적어 주는 말이에요. ${SASS_ALL.length}개를 한 쪽에 하나씩, 만들어진 CSS 와 나란히 봐요.` }
   }
   if (f) {
     const list = ALL[l].filter((e) => f.cats.includes(e.cat))

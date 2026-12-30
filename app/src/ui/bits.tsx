@@ -99,7 +99,7 @@ export const useView = () => usePrefs((p) => p.view ?? (p.level === 'pro' ? 'lis
 
 /** 코드 이름과 우리말 이름. 입문은 우리말, 전문은 코드가 먼저예요 (보이는 차례와 낭독기가 읽는 차례를 같게). 크기와 색은 CSS 가 정해요.
  *  만들기의 이름은 '말풍선' 처럼 만드는 것이라, 왜 안 되지? 의 이름은 '그림이 안 나와요' 처럼 눈에 보이는 일이라 늘 먼저예요 */
-export function Names({ e }: { e: AnyEntry }) {
+export function Names({ e }: { e: Pick<AnyEntry, 'name' | 'ko'> & { kind?: string } }) {
   const code = <code key="c" className="nm-code">{nameText(e.name)}</code>, ko = <span key="k" className="nm-ko">{e.ko}</span>
   return <>{useLevel() === 'easy' && e.kind !== 'make' && e.kind !== 'why' ? [ko, code] : [code, ko]}</>
 }

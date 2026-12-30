@@ -12,13 +12,15 @@ function blocks(lines: string[]) {
 }
 
 export function build(x: SassItem): SassMade {
+  let told: SassMade['err']
   const file = (u: URL) => u.pathname.slice(1)
   try {
     const { css, sourceMap } = compileString(x.scss, {
       sourceMap: true, charset: false, url: new URL('hcj:/main.scss'),
       importer: { canonicalize: (u) => new URL(u, 'hcj:/'), load: (u) => { const f = x.files?.find(([n]) => n === `_${file(u)}.scss`); return f ? { contents: f[1], syntax: 'scss' } : null } },
-      logger: { warn: (m) => { throw new Error(`${x.id}: 경고가 나요. ${m}`) } },
+      logger: { warn: (m, { span }) => { if (!x.id.startsWith('warn-')) throw new Error(`${x.id}: 경고가 나요. ${m}`); told ??= { text: m.split('\n')[0], line: span!.start.line + 1 } } },
     })
+    if (told) return { css: '', from: [], made: {}, err: told }
     const map = new SourceMap(sourceMap as never), src = x.scss.split('\n'), out = css.split('\n'), ends = blocks(src)
     // CSS 줄마다 그 줄에 걸린 Sass 줄
     const from = out.map((l, i) => uniq([...l].flatMap((c, at) => {
@@ -48,9 +50,13 @@ export function build(x: SassItem): SassMade {
     }
     src.forEach((l, i) => { const list = /^\s*\}?\s*$/.test(l) ? [] : lines(i + 1); if (list.length) made[i + 1] = list })
     kin.forEach(([a, b]) => from.forEach((f, i) => { if (f.includes(b) && !/[{}]/.test(out[i])) from[i] = uniq([...f, a]) }))
+    for (const [n, list] of Object.entries(x.only ?? {})) {
+      if (list.length) made[n] = list; else delete made[n]
+      from.forEach((f, i) => { from[i] = uniq([...f.filter((v) => v !== Number(n)), ...(list.includes(i + 1) && !/[{}]/.test(out[i]) ? [Number(n)] : [])]) })
+    }
     return { css, from: from.map((f, i) => (out[i].trim() ? f : [])), made }
   } catch (e) {
     if (!(e instanceof Exception)) throw e
-    return { css: '', from: [], made: {}, err: { text: e.sassMessage, line: e.span.start.line + 1 } }
+    return { css: '', from: [], made: {}, err: { text: e.sassMessage.split('\n')[0], line: e.span.start.line + 1 } }
   }
 }

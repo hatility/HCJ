@@ -85,7 +85,7 @@ function Site({ r }: { r: Route }) {
     was.current = r
     held.current = null
     if (r === from || left) return
-    const card = r.y !== undefined && from.sub === 'w' && [...document.querySelectorAll<HTMLElement>('#doc a')].find((a) => a.getAttribute('href') === from.path)
+    const card = r.y !== undefined && /^(w|sass)$/.test(from.sub) && [...document.querySelectorAll<HTMLElement>('#doc a')].find((a) => a.getAttribute('href') === from.path)
     ;(card || document.querySelector<HTMLElement>('#doc > article') || document.getElementById('doc') || document.getElementById('main'))?.focus({ preventScroll: true })
   }, [r.page, r.sub, r.arg, shown]) // eslint-disable-line react-hooks/exhaustive-deps
   // 화면이 바뀌면 맨 위로. { } 로 감싸요: 요즘 크롬의 scrollTo 는 프로미스를 돌려줘서, 그대로 돌려주면 리액트가 뒷정리 함수로 알고 불러요
