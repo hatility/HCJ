@@ -19,10 +19,10 @@ const SHOT_CSS = `:host { display: grid; grid-template: minmax(0, 1fr) / minmax(
 .stage-root > :first-child { margin-top: 0; } .stage-root > :last-child { margin-bottom: 0; }
 video, audio { max-width: 100%; } dialog[open] { position: static; margin: 0; }
 *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }`
-/** 만들기의 그림: 조금 더 넓게. w 를 적은 것은 그 너비의 작은 화면(.screen)을 칸에 꽉 채워요 */
+/** 만들기의 그림: 조금 더 넓게. w 를 적은 것은 그 너비의 작은 화면(hcj-screen)을 칸에 꽉 채워요. class 로 가리키면 예시의 .screen 과 겹쳐요 */
 const MAKE_CSS = `.stage-root { max-width: 340px; }
-.screen { display: block; justify-self: start; align-self: start; overflow: hidden; container-type: size; transform-origin: 0 0; }
-:where(.screen) > .stage-root { box-sizing: border-box; width: auto; max-width: none; min-height: 100%; margin: 12px; } .screen dialog[open] { position: fixed; margin: auto; }`
+hcj-screen { display: block; justify-self: start; align-self: start; overflow: hidden; container-type: size; transform-origin: 0 0; }
+:where(hcj-screen) > .stage-root { box-sizing: border-box; width: auto; max-width: none; min-height: 100%; margin: 12px; } :where(hcj-screen) .stage-root dialog[open] { position: fixed; margin: auto; }`
 /** 만들기의 CSS 는 문서 한 장에 쓰는 꼴이에요. 그림에서는 body · html · :root 가 바탕 요소이고, 화면 너비와 높이(vw · vh)는 작은 화면의 것이에요 */
 const inShot = (css: string) => {
   // 뿌리의 글자 크기를 바꾸는 예시: 그림 속의 rem 은 이 사이트의 것이라, 예시가 정한 크기로 셈해 넣어요
@@ -76,7 +76,7 @@ export function Shot({ html, css = '', make, w, still = 0.4, children }: { html:
       const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
       // 영상 · 소리는 첫 장면까지만 받고 저절로 틀지 않아요. 누르면 하는 일(onclick …)과 스크립트 · 다른 파일(<link>)은 그림에 쓸모가 없으니 떼요
       const body = `<hcj-page class="stage-root">${html.replace(/\s(autoplay|autofocus|on[a-z]+=("[^"]*"|'[^']*'))(?=[\s/>])/g, '').replace(/<link\b[^>]*>|<script\b[\s\S]*?<\/script>/g, '').replace(/<(video|audio)\b/g, '<$1 preload="metadata"')}</hcj-page>`
-      const code = make ? `<style>${STAGE_ROOT}\n${SHOT_CSS}\n${MAKE_CSS}\n${inShot(css)}</style>${w ? `<hcj-page class="screen">${body}</hcj-page>` : body}` : vivid(`<style>${STAGE_ROOT}\n${SHOT_CSS}\n${css}</style>${body}`)
+      const code = make ? `<style>${STAGE_ROOT}\n${SHOT_CSS}\n${MAKE_CSS}\n${inShot(css)}</style>${w ? `<hcj-screen>${body}</hcj-screen>` : body}` : vivid(`<style>${STAGE_ROOT}\n${SHOT_CSS}\n${css}</style>${body}`)
       // innerHTML 은 <template shadowrootmode> 를 그리지 않아요. 옛 브라우저에는 setHTMLUnsafe 가 없어요
       if (root.setHTMLUnsafe) root.setHTMLUnsafe(code); else root.innerHTML = code
       const page = root.lastElementChild as HTMLElement
@@ -88,14 +88,18 @@ export function Shot({ html, css = '', make, w, still = 0.4, children }: { html:
         el.style.background = getComputedStyle(page.firstElementChild!).background
         return
       }
-      if (page.offsetHeight < 8) return setBlank(true)
-      // 문서에서는 body 의 바탕색이 화면 전체를 채워요. 그림에서도 칸을 채워요
-      if (make) el.style.background = getComputedStyle(page).background
-      // 작은 것(단추 하나)은 그대로(큰 카드에서는 조금 크게), 큰 것은 반까지 줄여요. 그래도 길면 위쪽부터 보여 줘요.
-      // zoom 으로 줄이면 스크롤바 폭은 안 줄어서 <textarea> 가 칸을 넘어요. 그래서 그린 다음에 줄이는 scale 을 써요
-      const k = Math.max(make ? 0.45 : 0.5, Math.min(Math.max(1, el.clientHeight / 140), (el.clientWidth - 28) / page.scrollWidth, (el.clientHeight - 24) / page.offsetHeight))
-      page.style.scale = String(k)
-      if (page.offsetHeight * k > el.clientHeight - 20) page.style.cssText += '; align-self: start; margin-top: 14px; transform-origin: top'
+      const fit = () => {
+        // <img> 만으로 높이가 생기는 예시는 그림이 와야 잴 수 있어요 (사파리 · 파이어폭스)
+        if (page.offsetHeight < 8) { if ([...root.querySelectorAll('img')].every((i) => i.complete)) setBlank(true); return }
+        // 문서에서는 body 의 바탕색이 화면 전체를 채워요. 그림에서도 칸을 채워요
+        if (make) el.style.background = getComputedStyle(page).background
+        // 작은 것(단추 하나)은 그대로(큰 카드에서는 조금 크게), 큰 것은 반까지 줄여요. 그래도 길면 위쪽부터 보여 줘요.
+        // zoom 으로 줄이면 스크롤바 폭은 안 줄어서 <textarea> 가 칸을 넘어요. 그래서 그린 다음에 줄이는 scale 을 써요
+        const k = Math.max(make ? 0.45 : 0.5, Math.min(Math.max(1, el.clientHeight / 140), (el.clientWidth - 28) / page.scrollWidth, (el.clientHeight - 24) / page.offsetHeight))
+        page.style.cssText = `scale: ${k}${page.offsetHeight * k > el.clientHeight - 20 ? '; align-self: start; margin-top: 14px; transform-origin: top' : ''}`
+      }
+      fit()
+      for (const type of ['load', 'error']) root.addEventListener(type, fit, { capture: true, signal: gone.signal })
     }, { rootMargin: '400px' })
     io.observe(el)
     return () => { io.disconnect(); gone.abort() }
@@ -145,6 +149,10 @@ export function Stage({ entry, value, className, lazy, still }: {
     }
     // 작은 그림은 줄여서 그려요. 나란히 놓인 값끼리 견줄 수 있게 배율은 셋뿐이에요: 칸에 들어가는 것 가운데 가장 큰 것
     if (still) { const page = root.querySelector<HTMLElement>('.stage-root')!; page.style.maxWidth = 'none'; page.style.zoom = String([0.72, 0.44].find((z) => page.scrollWidth * z <= el.clientWidth - 8) ?? 0.32) }
+    // 안에 누를 것이 없는 굴리는 상자는 사파리가 초점을 주지 않아요. 키보드로도 굴릴 수 있게 해요
+    else for (const x of root.querySelectorAll<HTMLElement>('.stage-root *')) {
+      if (/auto|scroll/.test(getComputedStyle(x).overflow) && (x.scrollHeight > x.clientHeight || x.scrollWidth > x.clientWidth) && !x.querySelector('a, button, input, select, textarea, [tabindex]')) x.tabIndex = 0
+    }
   }, [seen, st, prop, value, still, entry])
 
   // 무대 안의 #링크를 누르면 사이트의 주소가 바뀌어 다른 화면으로 가 버려요. 주소는 그대로 두고 무대 안에서 그 자리로 굴려요

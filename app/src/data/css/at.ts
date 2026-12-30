@@ -46,14 +46,14 @@ export default [
     html: `<p class="small">좁은 화면용 줄이에요. 지금 화면이 기준보다 좁아요.</p>
 <p class="big">넓은 화면용 줄이에요. 지금 화면이 기준과 같거나 넓어요.</p>
 <p>CSS 의 500px 두 곳을 모두 300px 또는 800px 로 바꿔 보세요.</p>`,
-    see: ['at-media', 'idea-responsive', 'at-container', 'mq-orientation', 'unit-vw', 'js:match-media'],
+    see: ['at-media', 'idea-responsive', 'at-container', 'mq-orientation', 'unit-vw', 'js:match-media', 'mq-device-width', 'mq-zoom'],
     kw: '미디어쿼리 미디어 쿼리 반응형 분기점 브레이크포인트 화면크기 모바일 태블릿 데스크톱 범위문법 이상 이하',
     mdn: 'Web/CSS/@media/width',
   },
   {
     id: 'mq-prefers-color-scheme', name: 'prefers-color-scheme', ko: '어두운 모드 조건', cat: 'at', lv: 2, kind: 'at',
     easy: '사용자가 기기를 어두운 모드로 쓰는지 알아내요. 어두운 모드라면 어두운 바탕에 밝은 글자처럼 그에 맞는 색으로 바꿀 수 있어요.',
-    pro: '값은 light 와 dark 예요. 운영 체제나 브라우저에서 고른 화면 모드를 따라요. @media 안에서 바꾼 것만 달라져요. 폼 단추와 스크롤바 같은 브라우저 기본 부품까지 어둡게 하려면 color-scheme 을 함께 적어요. 색을 사용자 정의 속성에 모아 두고 조건 안에서 값만 바꾸면 고칠 곳이 줄어요.',
+    pro: '값은 light 와 dark 예요. 운영체제나 브라우저에서 고른 화면 모드를 따라요. @media 안에서 바꾼 것만 달라져요. 폼 단추와 스크롤바 같은 브라우저 기본 부품까지 어둡게 하려면 color-scheme 을 함께 적어요. 색을 사용자 정의 속성에 모아 두고 조건 안에서 값만 바꾸면 고칠 곳이 줄어요.',
     tips: ['개발자 도구에서 어두운 모드를 흉내 내면 기기 설정을 바꾸지 않고도 볼 수 있어요.', 'light-dark( ) 함수와 color-scheme 을 함께 쓰면 @media 없이 두 색을 한 줄에 적을 수 있어요.', "JS 에서는 matchMedia('(prefers-color-scheme: dark)') 로 같은 조건을 읽어요."],
     code: `.dark-only {
   display: none;
@@ -124,7 +124,7 @@ export default [
 }`,
     html: `<p class="portrait">세로로 긴 화면이에요. 높이가 너비보다 크거나 같아요.</p>
 <p class="landscape">가로로 긴 화면이에요. 너비가 높이보다 커요.</p>`,
-    see: ['mq-width', 'at-media', 'aspect-ratio', 'idea-responsive', 'at-container', 'js:screen-orientation'],
+    see: ['mq-width', 'at-media', 'aspect-ratio', 'idea-responsive', 'at-container', 'js:screen-orientation', 'at-container-orientation'],
     kw: '가로모드 세로모드 회전 랜드스케이프 포트레이트 기기 돌리기',
     mdn: 'Web/CSS/@media/orientation',
   },
@@ -182,7 +182,7 @@ export default [
   {
     id: 'mq-prefers-contrast', name: 'prefers-contrast', ko: '대비 높이기 설정', cat: 'at', lv: 3, kind: 'at',
     easy: '사용자가 기기에서 색의 대비를 높여 달라고 해 두었는지 알아내요. 그렇다면 글자와 테두리를 더 진하고 또렷하게 바꿔요.',
-    pro: '값은 no-preference, more, less, custom 이에요. 운영 체제의 대비 높이기 설정을 켜면 more 가 맞아요. 옅은 회색 글, 그림자만으로 나눈 경계, 비치는 바탕처럼 대비가 약한 곳을 more 에서 보강해요. 사용자가 고른 색으로 화면 전체를 바꾸는 고대비 모드는 forced-colors 조건으로 따로 알아내요.',
+    pro: '값은 no-preference, more, less, custom 이에요. 운영체제의 대비 높이기 설정을 켜면 more 가 맞아요. 옅은 회색 글, 그림자만으로 나눈 경계, 비치는 바탕처럼 대비가 약한 곳을 more 에서 보강해요. 사용자가 고른 색으로 화면 전체를 바꾸는 고대비 모드는 forced-colors 조건으로 따로 알아내요.',
     tips: ['이 조건이 없어도 읽기 쉽게, 처음부터 글자와 배경의 대비를 4.5:1 이상으로 맞춰요.', '색만 바꾸지 말고 테두리와 밑줄처럼 모양으로도 구분되게 해요.'],
     code: `.card {
   padding: 12px;
@@ -437,7 +437,7 @@ export default [
   <p>@page 는 화면에서는 보이지 않아요. 인쇄 미리보기에서 첫 쪽의 위쪽 여백이 넓어요.</p>
   <button onclick="print()">인쇄 미리보기</button>
 </div>`,
-    see: ['mq-print', 'break-before', 'break-inside', 'print-color-adjust', 'unit-pt', 'page-pseudo', 'js:window-print'],
+    see: ['mq-print', 'break-before', 'break-inside', 'print-color-adjust', 'unit-pt', 'page-pseudo', 'js:window-print', 'at-page-margin'],
     kw: '프린트 종이 크기 A4 여백 페이지 가로인쇄 pdf 쪽번호',
     mdn: 'Web/CSS/@page',
   },
@@ -495,7 +495,7 @@ export default [
   </div>
 </div>`,
     since: 2026,
-    see: ['nesting', 'idea-specificity', 'idea-cascade', 'sel-descendant', 'at-layer', 'scope'],
+    see: ['nesting', 'idea-specificity', 'idea-cascade', 'sel-descendant', 'at-layer', 'scope', 'at-scope-limit'],
     kw: '스코프 지역 격리 컴포넌트 도넛스코프 :scope 충돌 막기 제한',
     mdn: 'Web/CSS/@scope',
   },

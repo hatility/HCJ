@@ -34,11 +34,11 @@ const VOID = new Set('area base br col embed hr img input link meta source track
 const ATTRS = index(NOW.filter((e) => e.kind === 'attr'), (e) => parts(e.name).filter((s) => /^[a-z][a-z-]*$/.test(s)))
 const TYPES = index(HTML.filter((e) => e.kind === 'input'), (e) => [/type="([a-z-]+)"/.exec(e.name)?.[1] ?? ''])
 // 함수는 'round()' 처럼 괄호째 담아요. 값 낱말 round(stroke-linecap: round)가 round() 함수 뜻을 얻지 않게요
-const CSSI = index(CSS.filter((e) => e.kind !== 'vs' && e.kind !== 'make'), (e) => parts(e.name))
+const CSSI = index(CSS.filter((e) => !/^(vs|make|why)$/.test(e.kind)), (e) => parts(e.name))
 // JS 는 이름이 겹치면(배열의 includes 와 문자열의 includes) 뜻이 틀릴 수 있어서, 하나뿐인 이름만 써요
 const JSI = (() => {
   const seen = new Map<string, Info | null>()
-  for (const e of JS) if (!/^(vs|make|msg)$/.test(e.kind)) for (const p of parts(e.name)) {
+  for (const e of JS) if (!/^(vs|make|msg|why)$/.test(e.kind)) for (const p of parts(e.name)) {
     const k = /([A-Za-z_$][\w$]*)\s*(?:\(\))?\s*$/.exec(p)?.[1]
     if (k) seen.set(k, seen.has(k) && seen.get(k)?.ko !== e.ko ? null : e)
   }

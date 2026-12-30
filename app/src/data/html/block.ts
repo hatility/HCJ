@@ -28,8 +28,8 @@ export default [
   },
   {
     id: 'pre', name: '<pre>', ko: '그대로 보이는 글', cat: 'block', lv: 2, kind: 'el', box: 'block',
-    easy: '적은 그대로 띄어쓰기와 줄 바꿈을 살려서 보여 줘요. 코드나 시처럼 모양이 중요한 글에 써요.',
-    pro: '브라우저 기본 CSS 가 white-space: pre 와 고정폭 글꼴을 줘서 빈칸과 줄 바꿈이 그대로 보여요. 여는 태그 바로 뒤의 줄 바꿈 하나는 빠져요. 안도 HTML 로 읽으므로 < 와 & 는 &lt; 와 &amp; 로 적어요. 긴 줄은 접히지 않고 옆으로 넘치니 white-space: pre-wrap 이나 overflow: auto 를 줘요.',
+    easy: '적은 그대로 띄어쓰기와 줄바꿈을 살려서 보여 줘요. 코드나 시처럼 모양이 중요한 글에 써요.',
+    pro: '브라우저 기본 CSS 가 white-space: pre 와 고정폭 글꼴을 줘서 빈칸과 줄바꿈이 그대로 보여요. 여는 태그 바로 뒤의 줄바꿈 하나는 빠져요. 안도 HTML 로 읽으므로 < 와 & 는 &lt; 와 &amp; 로 적어요. 긴 줄은 접히지 않고 옆으로 넘치니 white-space: pre-wrap 이나 overflow: auto 를 줘요.',
     tips: ['코드를 보여 줄 때는 <pre><code> 로 감싸서 뜻을 더해요.', '< 를 그대로 적으면 태그로 읽혀요. &lt; 로 적어요.', '긴 줄이 넘치면 CSS 로 overflow: auto 를 줘요.'],
     code: `<pre>
 구름이
@@ -38,7 +38,7 @@ export default [
 </pre>
 <pre><code>&lt;p&gt;오늘의 날씨&lt;/p&gt;</code></pre>`,
     parent: ['main', 'section', 'figure', 'div'], child: ['code', 'samp', 'kbd'], role: '없음',
-    see: ['code', 'samp', 'idea-entity', 'css:white-space', 'css:font-family', 'idea-whitespace'],
+    see: ['code', 'samp', 'idea-entity', 'css:white-space', 'css:font-family', 'idea-whitespace', 'css:make-code-block'],
     kw: '프리 preformatted 서식 그대로 띄어쓰기 유지 공백 유지 코드 블록 고정폭',
   },
   {
@@ -95,7 +95,7 @@ export default [
   <li>물병</li>
 </ul>`,
     parent: ['nav', 'main', 'section', 'li'], child: ['li'], role: 'list',
-    see: ['ol', 'li', 'menu', 'dl', 'css:list-style', 'css:list-style-type', 'vs-ul-ol-dl'],
+    see: ['ol', 'li', 'menu', 'dl', 'css:list-style', 'css:list-style-type', 'vs-ul-ol-dl', 'make-class-page'],
     kw: '유엘 불릿 글머리 기호 리스트 점 목록 unordered list 리스트 만들기',
   },
   {
@@ -150,7 +150,7 @@ export default [
   <dd>구름이 하늘을 많이 덮은 날씨예요.</dd>
 </dl>`,
     parent: ['main', 'section', 'article', 'aside'], child: ['dt', 'dd', 'div'],
-    see: ['dt', 'dd', 'ul', 'div', 'dfn', 'make-boarding-pass'],
+    see: ['dt', 'dd', 'ul', 'div', 'dfn', 'make-boarding-pass', 'make-maintenance', 'make-id-card'],
     kw: '디엘 정의 목록 설명 목록 용어집 description list definition list 키 값 짝',
   },
   {

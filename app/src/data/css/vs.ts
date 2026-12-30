@@ -591,7 +591,7 @@ b {
   {
     id: 'vs-px-rem', name: 'px / rem', ko: '굳은 크기, 따라 크는 크기', cat: 'vs', lv: 2, kind: 'vs',
     easy: '글자와 여백은 rem, 얇은 선과 그림자처럼 글자를 따라 커질 까닭이 없는 것은 px 로 적어요. 브라우저 설정에서 글자를 키워 둔 사람에게는 rem 만 커져요.',
-    pro: '브라우저의 기본 글자 크기는 보통 16px 이고, 사용자가 설정에서 바꿀 수 있어요. rem 은 그 크기의 몇 배라 함께 커지고 px 는 그대로예요. 화면 확대(Ctrl 과 +)는 둘 다 커지니 그것만으로는 차이를 몰라요. html 에 font-size: 16px 을 적으면 사용자의 설정을 덮어써서 rem 을 쓰는 뜻이 사라져요. 바꾸려면 % 로 적어요.',
+    pro: '브라우저의 기본 글자 크기는 보통 16px 이고, 사용자가 설정에서 바꿀 수 있어요. rem 은 그 크기의 몇 배라 함께 커지고 px 은 그대로예요. 화면 확대(Ctrl 과 +)는 둘 다 커지니 그것만으로는 차이를 몰라요. html 에 font-size: 16px 을 적으면 사용자의 설정을 덮어써서 rem 을 쓰는 뜻이 사라져요. 바꾸려면 % 로 적어요.',
     tips: ['px 을 16 으로 나누면 rem 이에요. 24px 은 1.5rem 이에요.', '크롬의 설정에서 글꼴 크기를 ‘아주 크게’ 로 바꾸고 내 페이지를 한번 열어 봐요.'],
     html: `<p class="px">16px 로 적은 글</p>
 <p class="rem">1rem 으로 적은 글</p>`,
@@ -781,7 +781,7 @@ img {
       ],
     },
     see: ['object-fit', 'background-size', 'object-position', 'background-position', 'aspect-ratio', 'html:img'],
-    kw: '커버 컨테인 차이 이미지 잘림 찌그러짐 꽉 채우기 비율 유지 썸네일 배경 사진 여백',
+    kw: '커버 컨테인 차이 이미지 잘림 찌그러짐 꽉 채우기 비율 유지 썸네일 배경 사진 여백 사진이잘려요',
   },
   {
     id: 'vs-opacity-alpha', name: 'opacity / rgb( / 0.5)', ko: '글자까지 흐려지는지', cat: 'vs', lv: 2, kind: 'vs',

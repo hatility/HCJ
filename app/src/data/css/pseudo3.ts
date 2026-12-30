@@ -87,7 +87,7 @@ input::-moz-range-thumb {
   {
     id: 'progress-value', name: '::-webkit-progress-value', ko: '진행 막대의 찬 부분', cat: 'pseudo', lv: 3, kind: 'sel',
     easy: 'progress 의 찬 부분과 빈 부분에 저마다 색을 칠해요. 내려받는 중을 알리는 막대를 사이트 색으로 바꿀 때 써요.',
-    pro: '크롬과 사파리에서는 ::-webkit-progress-bar 가 막대 전체, 그 안의 ::-webkit-progress-value 가 찬 부분이에요. 파이어폭스는 progress 자체가 막대 전체이고 ::-moz-progress-bar 가 찬 부분이에요. progress-bar 라는 말이 서로 다른 곳을 가리켜서 헷갈리기 쉬워요. progress 에 appearance: none 을 적어야 운영 체제의 모양이 사라지고 꾸밈이 보여요.',
+    pro: '크롬과 사파리에서는 ::-webkit-progress-bar 가 막대 전체, 그 안의 ::-webkit-progress-value 가 찬 부분이에요. 파이어폭스는 progress 자체가 막대 전체이고 ::-moz-progress-bar 가 찬 부분이에요. progress-bar 라는 말이 서로 다른 곳을 가리켜서 헷갈리기 쉬워요. progress 에 appearance: none 을 적어야 운영체제의 모양이 사라지고 꾸밈이 보여요.',
     tips: ['두 브라우저의 규칙을 쉼표로 묶지 않아요. 크롬과 사파리가 모르는 이름 때문에 규칙을 통째로 버려요.', 'value 를 적지 않은 progress 는 얼마나 걸릴지 모르는 상태예요. progress:indeterminate 로 따로 꾸며요.'],
     code: `progress {
   width: 220px;
@@ -318,7 +318,7 @@ input::-webkit-search-cancel-button {
   {
     id: 'picker-select', name: '::picker(select)', ko: '펼쳐지는 목록 상자', cat: 'pseudo', lv: 3, kind: 'sel',
     easy: '고르는 칸(select)을 눌렀을 때 펼쳐지는 목록 상자를 꾸며요. 둥근 모서리와 그림자, 줄 사이까지 사이트에 맞출 수 있어요.',
-    pro: '크롬 135(2025년 4월)와 사파리 27(2026년 9월)부터 되고 파이어폭스는 아직 몰라요. 먼저 select 와 ::picker(select) 에 모두 appearance: base-select 를 적어요. 그래야 운영 체제가 그리던 목록이 보통 상자로 바뀌어 CSS 가 통해요. 목록은 페이지의 맨 위층에 떠서 부모의 overflow 에 잘리지 않아요. 칸 아래에 자리가 모자라면 위쪽으로 열려요.',
+    pro: '크롬 135(2025년 4월)와 사파리 27(2026년 9월)부터 되고 파이어폭스는 아직 몰라요. 먼저 select 와 ::picker(select) 에 모두 appearance: base-select 를 적어요. 그래야 운영체제가 그리던 목록이 보통 상자로 바뀌어 CSS 가 통해요. 목록은 페이지의 맨 위층에 떠서 부모의 overflow 에 잘리지 않아요. 칸 아래에 자리가 모자라면 위쪽으로 열려요.',
     tips: ['둘 가운데 한쪽에만 base-select 를 적으면 목록이 예전 모양 그대로 열려요.', '모르는 브라우저에서는 평소의 목록이 열려요. 고르는 일에는 문제가 없어요.', '목록이 열려 있는 동안의 칸은 select:open 으로 꾸며요.'],
     code: `select,
 select::picker(select) {
@@ -357,7 +357,7 @@ option:hover {
 </select>
 <p>눌러서 목록을 펼쳐 보세요.</p>`,
     mdn: 'Web/CSS/::picker',
-    see: ['picker-icon', 'appearance', 'html:select', 'html:option', 'open', 'idea-vendor-prefix'],
+    see: ['picker-icon', 'appearance', 'html:select', 'html:option', 'open', 'idea-vendor-prefix', 'base-select'],
     kw: 'select 디자인 드롭다운 꾸미기 셀렉트 박스 커스텀 base-select 옵션 목록 스타일 콤보박스',
   },
   {
@@ -455,7 +455,7 @@ option::checkmark {
   </div>
 </div>`,
     mdn: 'Web/CSS/::scroll-marker',
-    see: ['scroll-marker-group', 'scroll-button', 'scroll-snap-type', 'column-pseudo', 'fn-attr', 'js:make-carousel'],
+    see: ['scroll-marker-group', 'scroll-button', 'scroll-snap-type', 'column-pseudo', 'fn-attr', 'js:make-carousel', 'target-before'],
     kw: '캐러셀 점 탭 인디케이터 지금 위치 표시 슬라이드 점 활성 target-current dots',
   },
   {
@@ -593,9 +593,9 @@ mark {
   <button type="button">예약하기</button>
   <button type="button" disabled>매진</button>
 </p>
-<p><input value="적을 수 있는 칸"></p>
-<p><input value="읽기만 되는 칸" readonly></p>
-<p><input value="못 쓰는 칸" disabled></p>
+<p><label>이름 <input value="적을 수 있는 칸"></label></p>
+<p><label>번호 <input value="읽기만 되는 칸" readonly></label></p>
+<p><label>좌석 <input value="못 쓰는 칸" disabled></label></p>
 <p><a href="#">지도 보기</a></p>`,
       pick: ':enabled',
     },

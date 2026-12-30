@@ -1,5 +1,5 @@
 {
-"": "ft3oyn",
+"": "5n8kce",
 "pointer-capture": {"do":"pin.setPointerCapture(event.pointerId)"},
 "event-pageshow": {"do":"window.addEventListener('pageshow', …)"},
 "event-scrollend": {"do":"strip.addEventListener('scrollend', …)"},

@@ -21,7 +21,7 @@ const pxToRem = {
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
 /**
- * 주소마다 HTML 한 장을 만들어요(1,500장쯤). 내용은 모두 index.html 과 같고 이름표만 그 화면 것이에요.
+ * 주소마다 HTML 한 장을 만들어요(4,500장쯤). 내용은 모두 index.html 과 같고 이름표만 그 화면 것이에요.
  * 카카오톡 · 디스코드 · 검색 로봇은 스크립트를 돌리지 않아서, HTML 에 적혀 있어야 그 화면의 제목과 그림을 보여 줘요.
  * 그림 주소의 앞부분(https://…)은 nginx 가 접속한 주소로 채워요 (deploy/nginx.conf)
  */
@@ -68,8 +68,8 @@ export default defineConfig({
   // 자료가 많아서 느린 서버나 바쁜 기계에서는 시험 하나가 5초를 넘어요. 도커를 만들 때도 돌리니 넉넉히 줘요
   test: { silent: false, setupFiles: ['./src/data/test-setup.ts'], testTimeout: 120_000 },
   build: {
-    // 첫 묶음은 가벼운 색인까지만 실어요(0.9MB, 압축하면 0.25MB). 항목의 본문은 자료 파일마다 따로 받아요 (src/data/index.ts). 1MB 를 넘으면 본문이 첫 묶음에 끌려 들어온 것이에요
-    chunkSizeWarningLimit: 1000,
+    // 첫 묶음은 가벼운 색인까지만 실어요(1.16MB, 압축하면 0.3MB). 항목의 본문은 자료 파일마다 따로 받아요 (src/data/index.ts). 1.3MB 를 넘으면 본문이 첫 묶음에 끌려 들어온 것이에요
+    chunkSizeWarningLimit: 1300,
     // 편집기(@codemirror)는 편집기가 화면에 나올 때 받아요. 문법 읽기(@lezer)는 그림 속 코드의 색에도 쓰여서 따로 떼어 둬요
     rollupOptions: { output: { manualChunks: (id) => (/node_modules\/(@codemirror|style-mod|w3c-keyname|crelt)/.test(id) ? 'editor' : /node_modules\/@lezer/.test(id) ? 'lezer' : /node_modules\/(react|react-dom|scheduler)\//.test(id) ? 'react' : undefined) } },
   },

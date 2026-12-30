@@ -98,7 +98,7 @@ export default [
     id: 'make-ruled-paper', name: '줄 공책', ko: '글줄에 맞춰 그은 선', cat: 'paint', lv: 2, kind: 'make',
     easy: '글이 선 위에 앉는 공책 종이예요. 일기나 쪽지처럼 손으로 쓴 느낌을 낼 때 써요.',
     pro: '줄 높이를 --row 에 담아 line-height 와 background-size 에 같이 적어요. 글도 선도 30px 마다 한 줄이라 글이 길어져도 어긋나지 않아요. 선은 칸 맨 아래의 1px 이고 -3px 로 글자 밑에 바싹 올렸어요. content-box 는 선을 세기 시작하는 자리라 첫 글줄부터 맞아요. 뒤의 border-box 는 칠하는 자리라 선이 종이 끝까지 가요. 붉은 세로선은 너비가 1px 인 겹 하나예요.',
-    tips: ['글자 크기를 섞은 줄은 높이가 늘어나 그 뒤의 선과 모두 어긋나요. 한 가지 크기로 써요.', 'textarea 에 깔 때는 background-attachment: local 을 더해요. 글을 올리면 선도 같이 올라가요.', '파이어폭스 120(2023년 11월)부터는 세 브라우저에서 선의 간격을 1lh 로 적어도 돼요. 변수 없이 line-height 를 따라가요.'],
+    tips: ['글자 크기를 섞은 줄은 높이가 늘어나 그 뒤의 선과 모두 어긋나요. 한 가지 크기로 써요.', 'textarea 에 깔 때는 background-attachment: local 을 더해요. 글을 올리면 선도 같이 올라가는데, 파이어폭스의 textarea 에서는 아직 안 돼요.', '파이어폭스 120(2023년 11월)부터는 세 브라우저에서 선의 간격을 1lh 로 적어도 돼요. 변수 없이 line-height 를 따라가요.'],
     html: `<p class="note">
   12월 24일 목요일, 맑음<br>
   제주 바다를 걸었어요.<br>
@@ -336,7 +336,7 @@ export default [
   .glass { background: rgb(255 255 255 / 0.85); }
 }`,
     see: ['backdrop-filter', 'fn-blur', 'at-supports-not', 'mq-reduced-transparency', 'make-mesh', 'idea-overlay'],
-    kw: '유리 효과 글래스모피즘 반투명 흐린 배경 블러 카드 프로스트 glassmorphism',
+    kw: '글래스모피즘 유리 효과 반투명 흐린 배경 블러 카드 프로스트 glassmorphism 유리처럼 유리효과',
   },
   {
     id: 'make-gradient-border', name: '색이 흐르는 테두리', ko: '배경으로 그린 테두리', cat: 'paint', lv: 3, kind: 'make',

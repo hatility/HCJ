@@ -1,6 +1,6 @@
 # HCJ: 정적 사이트라 nginx 하나면 돼요.
 # 빌드 단계에서 테스트가 실패하면 이미지가 만들어지지 않아요.
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci

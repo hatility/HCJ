@@ -53,10 +53,10 @@ export default [
     tips: ['step 에 맞지 않는 값은 범위 안이라 :in-range 지만 :invalid 예요.', '칸 옆에 범위를 알리는 글을 두고 input:out-of-range + .hint 처럼 그 글을 붉게 바꾸면 무엇이 틀렸는지 알기 쉬워요.', '처음 연 화면부터 칠해지는 것이 싫으면 :user-invalid 로 사용자가 고친 뒤에만 꾸며요.'],
     sel: {
       html: `<p>기온을 고쳐 보세요. (-20도에서 40도까지)</p>
-<p><input type="number" min="-20" max="40" value="18"> 서울</p>
-<p><input type="number" min="-20" max="40" value="52"> 부산</p>
-<p><input type="number" min="-20" max="40"> 제주</p>
-<p><input type="number" value="52"> 강릉 (범위 없음)</p>`,
+<p><label><input type="number" min="-20" max="40" value="18"> 서울</label></p>
+<p><label><input type="number" min="-20" max="40" value="52"> 부산</label></p>
+<p><label><input type="number" min="-20" max="40"> 제주</label></p>
+<p><label><input type="number" value="52"> 강릉 (범위 없음)</label></p>`,
       pick: 'input:out-of-range',
       decl: TOUCHED,
     },
@@ -76,7 +76,7 @@ export default [
 <label><input type="checkbox" checked> 우산</label>
 <label><input type="checkbox"> 모자</label>
 <p>
-  <select size="3">
+  <select size="3" aria-label="도시">
     <option>서울</option>
     <option selected>부산</option>
     <option>제주</option>
@@ -128,8 +128,8 @@ export default [
   {
     id: 'scope', name: ':scope', ko: '기준이 되는 요소', cat: 'pseudo', lv: 3, kind: 'idea',
     easy: '지금 기준이 되는 요소를 가리켜요. @scope 안에서는 범위의 뿌리 요소이고, 그 밖의 CSS 에서는 html 요소예요.',
-    pro: '쓰는 곳에 따라 가리키는 요소가 달라요. @scope 규칙 안에서는 범위를 정한 뿌리 요소이고, 스타일 시트의 맨 바깥에서는 :root 와 같아요. JS 의 querySelectorAll() 에 적으면 메서드를 부른 요소 자신이라, :scope > li 처럼 바로 아래 자식만 고를 수 있어요. 명시도는 다른 가상 클래스처럼 (0, 1, 0)이에요.',
-    tips: [':scope > p 처럼 쓰면 범위 안에서도 뿌리 바로 아래 것만 골라서 안쪽 깊은 곳까지 번지지 않아요.', 'JS 의 querySelector() 에는 > li 처럼 결합자로 시작하는 선택자를 넣을 수 없어서 :scope > li 로 적어요.', '스타일 시트 맨 바깥의 :scope 는 :root 와 같아서 따로 쓸 일이 드물어요.'],
+    pro: '쓰는 곳에 따라 가리키는 요소가 달라요. @scope 규칙 안에서는 범위를 정한 뿌리 요소이고, 스타일시트의 맨 바깥에서는 :root 와 같아요. JS 의 querySelectorAll() 에 적으면 메서드를 부른 요소 자신이라, :scope > li 처럼 바로 아래 자식만 고를 수 있어요. 명시도는 다른 가상 클래스처럼 (0, 1, 0)이에요.',
+    tips: [':scope > p 처럼 쓰면 범위 안에서도 뿌리 바로 아래 것만 골라서 안쪽 깊은 곳까지 번지지 않아요.', 'JS 의 querySelector() 에는 > li 처럼 결합자로 시작하는 선택자를 넣을 수 없어서 :scope > li 로 적어요.', '스타일시트 맨 바깥의 :scope 는 :root 와 같아서 따로 쓸 일이 드물어요.'],
     code: `@scope (.card) {
   :scope {
     padding: 8px 12px;
@@ -246,7 +246,7 @@ weather-card {
     id: 'slotted', name: '::slotted()', ko: '슬롯에 넣은 요소', cat: 'pseudo', lv: 3, kind: 'idea',
     easy: '웹 컴포넌트의 그림자 DOM 안에서, 바깥에서 slot 자리에 넣어 준 요소를 골라 꾸며요.',
     pro: '그림자 DOM 안에 둔 style 에서만 써요. 괄호 안에는 p.warn 처럼 붙여 쓴 선택자 하나만 적을 수 있고, slot 에 바로 들어간 요소만 골라요. 그 요소의 안쪽 자식이나 글자는 고르지 못해요. 넣은 요소는 바깥 문서에 있어서 바깥 CSS 로도 꾸며지고, 둘이 부딪히면 바깥 문서의 보통 선언이 이겨요. 명시도는 가상 요소 하나에 괄호 안 선택자의 명시도를 더한 값이에요.',
-    tips: ['::slotted(p span) 처럼 띄어 쓴 선택자는 틀린 값이라 그 규칙이 통째로 무시돼요.', '넣은 요소의 안쪽까지 꾸미려면 바깥 문서의 CSS 에 적어요.', '넣은 요소는 slot 에게서 물려받으니, 글자색이나 글꼴은 slot 을 감싼 요소에 줘도 돼요.'],
+    tips: ['::slotted(p span) 처럼 띄어쓴 선택자는 틀린 값이라 그 규칙이 통째로 무시돼요.', '넣은 요소의 안쪽까지 꾸미려면 바깥 문서의 CSS 에 적어요.', '넣은 요소는 slot 에게서 물려받으니, 글자색이나 글꼴은 slot 을 감싼 요소에 줘도 돼요.'],
     code: `/* 넣은 요소는 바깥 문서에 있어서 이 규칙도 들어요 */
 weather-card p {
   margin: 4px 0;
@@ -274,7 +274,7 @@ weather-card p {
     mdn: 'Web/CSS/::slotted',
   },
   {
-    id: 'part', name: '::part()', ko: '바깥에 열어 둔 부품', cat: 'pseudo', lv: 3, kind: 'idea',
+    id: 'part', name: '::part()', ko: '바깥에 열어 둔 부품', cat: 'pseudo', lv: 3, since: 2020, kind: 'idea',
     easy: '웹 컴포넌트가 part 속성으로 이름을 붙여 열어 둔 안쪽 요소를, 바깥 문서의 CSS 에서 골라 꾸며요.',
     pro: '그림자 DOM 안의 요소는 바깥 선택자로 고를 수 없지만, part="city" 처럼 이름을 붙이면 weather-card::part(city) 로 꾸밀 수 있어요. 컴포넌트가 꾸며도 되는 부품만 골라 여는 셈이에요. 뒤에 :hover 같은 상태는 붙일 수 있지만, :first-child 같은 자리 선택자나 자손 선택자는 이을 수 없어요. 바깥에서 준 보통 선언이 그림자 DOM 안의 꾸밈을 이겨요.',
     tips: ['part 속성에는 part="sky temp" 처럼 이름을 여럿 적을 수 있어요.', '안쪽 컴포넌트의 부품을 한 번 더 바깥으로 보이려면 exportparts 속성으로 넘겨줘요.', 'part 가 없는 안쪽 요소에는 물려받는 속성과 사용자 정의 속성만 스며들어요.'],
@@ -320,7 +320,7 @@ weather-card b {
       pick: 'video::cue',
       decl: 'font-size: 18px; color: #ffd65a; background: rgb(22 32 94 / 80%)',
     },
-    see: ['html:track', 'html:video', 'html:attr-kind', 'text-shadow', 'selection'],
+    see: ['html:track', 'html:video', 'html:attr-kind', 'text-shadow', 'selection', 'past-future'],
     kw: '자막 캡션 서브타이틀 WebVTT vtt 비디오 자막 색 cue 큐',
     mdn: 'Web/CSS/::cue',
   },

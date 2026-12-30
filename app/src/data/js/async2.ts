@@ -149,7 +149,7 @@ async function countdown() {
 
 countdown();
 console.log('기다리는 동안에도 이 줄은 바로 돌아요');`,
-    see: ['set-timeout', 'await', 'async-function', 'promise', 'abort-signal-timeout'],
+    see: ['set-timeout', 'await', 'async-function', 'promise', 'abort-signal-timeout', 'make-wait-for'],
     kw: '슬립 wait delay 딜레이 잠깐 멈추기 기다리기 대기 지연 몇 초 뒤 쉬기 pause',
     mdn: 'Web/JavaScript/Guide/Using_promises#오래된_콜백_api를_사용하여_promise만들기',
   },
@@ -422,7 +422,7 @@ try {
 } catch (err) {
   console.log(err.stack.includes('throwMade'));
 }`,
-    see: ['error-object', 'console-trace', 'throw', 'try-catch', 'global-error', 'debugger'],
+    see: ['error-object', 'console-trace', 'throw', 'try-catch', 'global-error', 'debugger', 'error-capture-stack-trace'],
     kw: '스택 트레이스 stack trace 호출 스택 콜스택 오류 위치 몇 번째 줄 소스맵 source map stackTraceLimit',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Error/stack',
   },

@@ -577,7 +577,7 @@ load();`,
   {
     id: 'msg-cors', name: 'blocked by CORS policy', ko: '다른 사이트 자료 막힘', cat: 'msg', lv: 2, kind: 'msg',
     easy: '다른 사이트의 자료를 읽으려 했는데, 그 서버가 내 사이트에 허락을 주지 않았어요. 고칠 곳은 내 코드가 아니라 그 서버예요.',
-    pro: 'fetch at 뒤가 읽으려던 주소이고 from origin 뒤가 내 사이트예요. 서버가 답에 Access-Control-Allow-Origin 이라는 머리글을 붙여 내 사이트를 적어 줘야 해요. 서버는 벌써 답을 보냈지만 브라우저가 스크립트에 안 보여 주는 거예요. 그래서 주소창에 바로 넣으면 잘 보여요. preflight 가 보이면, 본 요청을 보내기 전에 허락을 묻는 OPTIONS 요청에서 막힌 거예요.',
+    pro: 'fetch at 뒤가 읽으려던 주소이고 from origin 뒤가 내 사이트예요. 서버가 답에 Access-Control-Allow-Origin 이라는 헤더를 붙여 내 사이트를 적어 줘야 해요. 서버는 벌써 답을 보냈지만 브라우저가 스크립트에 안 보여 주는 거예요. 그래서 주소창에 바로 넣으면 잘 보여요. preflight 가 보이면, 본 요청을 보내기 전에 허락을 묻는 OPTIONS 요청에서 막힌 거예요.',
     tips: ["mode: 'no-cors' 로는 풀리지 않아요. 오류만 사라지고 속이 빈 답이 와요.", '고칠 수 없는 남의 서버라면 내 서버가 대신 받아서 넘겨주게 해요. 서버끼리는 막히지 않아요.', 'localhost:3000 과 localhost:8080 처럼 번호만 달라도 다른 출처(origin)로 쳐요.'],
     norun: true,
     bad: `// 날씨를 주는 서버 (weather.example.com)
@@ -683,7 +683,7 @@ import { show } from './map.js';`,
     id: 'msg-uncaught-promise', name: 'Uncaught (in promise)', ko: '받지 않은 프로미스 오류', cat: 'msg', lv: 2, kind: 'msg',
     easy: '프로미스나 async 함수에서 난 오류를 아무도 받지 않았어요. 뒤에 붙은 글이 진짜 까닭이고, 이 말은 catch 가 없다는 뜻이에요.',
     pro: '먼저 뒤에 붙은 글을 읽고 그 오류부터 고쳐요. async 함수는 오류를 밖으로 던지지 않고 거부된 프로미스를 돌려줘요. 그래서 await 없이 load() 라고만 부르면 바깥의 try 로는 잡지 못해요. 부르는 자리에 catch() 를 달거나 await 로 기다리면서 try 로 감싸요. 안 받으면 화면은 불러오는 중인 채로 남아요. 사용자에게 무슨 일인지 알려 줄 자리가 바로 catch 예요.',
-    tips: ['catch 안을 비워 두지 않아요. 빨간 글만 사라지고 왜 안 되는지 알 수 없게 돼요.', 'forEach() 에 async 함수를 넣으면 밖에서 기다려 주지 않아요. for...of 로 바꿔야 try 로 잡혀요.'],
+    tips: ['catch 안을 비워 두지 않아요. 빨간 글만 사라지고 왜 안 되는지 알 수 없게 돼요.', 'forEach() 에 async 함수를 넣으면 밖에서 기다려 주지 않아요. for...of 로 바꿔야 try 로 잡혀요.', '여기 콘솔은 뒤에 붙은 글만 보여 줘요. 개발자 도구에서는 앞에 Uncaught (in promise) 가 붙어 나와요.'],
     html: `<p id="weather">날씨를 불러오는 중…</p>`,
     bad: `const weather = document.querySelector('#weather');
 

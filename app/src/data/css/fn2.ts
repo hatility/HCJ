@@ -77,7 +77,7 @@ export default [
   {
     id: 'fn-round', name: 'round() · mod()', ko: '배수로 맞추기와 나머지', cat: 'fn', lv: 3, kind: 'fn',
     easy: 'round() 는 값을 정한 크기의 배수로 맞추고, mod() 와 rem() 은 나누고 남은 나머지를 줘요. 너비를 50픽셀 단위로 맞출 때처럼 써요.',
-    pro: 'round(방식, A, B) 는 A 를 B 의 배수 가운데 하나로 맞춰요. 방식은 nearest(가까운 쪽, 기본), up, down, to-zero 이고, 딱 가운데면 nearest 는 큰 쪽으로 가요. mod(A, B) 와 rem(A, B) 는 A 를 B 로 나눈 나머지예요. 나머지의 부호는 mod() 가 B 를, rem() 이 A 를 따라서 mod(-18px, 5px) 는 2px, rem(-18px, 5px) 는 -3px 예요. A 와 B 는 같은 종류의 값이어야 해요. B 는 round() 에 숫자를 넣을 때만 빼서 1 로 셀 수 있어요.',
+    pro: 'round(방식, A, B) 는 A 를 B 의 배수 가운데 하나로 맞춰요. 방식은 nearest(가까운 쪽, 기본), up, down, to-zero 이고, 딱 가운데면 nearest 는 큰 쪽으로 가요. mod(A, B) 와 rem(A, B) 는 A 를 B 로 나눈 나머지예요. 나머지의 부호는 mod() 가 B 를, rem() 이 A 를 따라서 mod(-18px, 5px) 는 2px, rem(-18px, 5px) 는 -3px 이에요. A 와 B 는 같은 종류의 값이어야 해요. B 는 round() 에 숫자를 넣을 때만 빼서 1 로 셀 수 있어요.',
     tips: ['길이를 맞출 때 B 를 빼면 틀린 값이에요. round(100%, 1px) 처럼 꼭 적어요.', 'JS 의 % 처럼 부호가 앞 값을 따르는 것은 rem() 이고, mod() 는 늘 뒤 값의 부호를 따라요.', 'rem() 함수와 길이 단위 rem 은 이름만 같고 서로 다른 것이에요.'],
     demo: { html: RULER, css: RULER_CSS, prop: 'width', vals: [['round(down, 100%, 50px)', '울타리 너비를 50픽셀 배수로 내림. 240 은 200, 140 은 100'], ['round(up, 50%, 50px)', '절반을 50픽셀 배수로 올림. 120 은 150, 70 은 100'], ['round(50%, 50px)', '가까운 배수로. 120 은 100, 70 은 50'], ['mod(100%, 90px)', '90픽셀씩 덜고 남은 나머지. 240 은 60, 140 은 50'], ['100%', '견주기: 울타리 너비 그대로']] },
     since: 2024,
@@ -87,7 +87,7 @@ export default [
   },
   {
     id: 'fn-trig', name: 'sin() · cos() · tan() · atan2()', ko: '각도로 셈하는 삼각 함수', cat: 'fn', lv: 3, kind: 'fn',
-    easy: 'sin() 과 cos() 는 각도를 넣으면 -1 에서 1 사이의 숫자를 돌려줘요. 원 둘레에 요소를 늘어놓을 때처럼 각도로 자리를 셈하는 데 써요.',
+    easy: 'sin() 과 cos() 은 각도를 넣으면 -1 에서 1 사이의 숫자를 돌려줘요. 원 둘레에 요소를 늘어놓을 때처럼 각도로 자리를 셈하는 데 써요.',
     pro: 'sin(), cos(), tan() 은 각도를 받아 단위 없는 숫자를 돌려줘요. 단위 없이 숫자만 넣으면 라디안으로 셈해요. asin(), acos(), atan() 은 숫자를, atan2(y, x) 는 같은 종류의 두 값을 받아 각도를 돌려줘요. 돌려받은 숫자에 길이를 곱해야 길이가 되니 calc(cos(30deg) * 80px) 처럼 써요. 셈 안에서 pi 와 e 같은 상수도 쓸 수 있어요.',
     tips: ['sin(30) 은 30도가 아니라 30라디안이에요. 도로 셈하려면 30deg 처럼 단위를 붙여요.', 'CSS 는 아래쪽이 + 라서, sin() 이 + 인 각도는 원의 아래쪽 자리예요.', '여러 요소를 원 둘레에 놓을 때는 요소마다 --i 같은 변수로 각도를 나눠 주고 같은 식으로 셈해요.'],
     demo: { html: ORBIT, css: ORBIT_CSS, base: 'translate: calc(cos(var(--a)) * 60px) calc(sin(var(--a)) * 60px)', prop: '--a', vals: [['-45deg', '-45도 자리. 오른쪽 위'], ['0deg', '0도 자리. 오른쪽 끝'], ['90deg', '90도 자리. 아래쪽 끝'], ['210deg', '210도 자리. 왼쪽 위'], ['3.14', '단위 없는 숫자는 라디안. 약 180도라 왼쪽 끝']] },
@@ -137,10 +137,10 @@ export default [
   {
     id: 'fn-basic-shape', name: 'circle() · ellipse() · inset() · polygon() · path()', ko: '모양을 적는 도형 함수', cat: 'fn', lv: 3, kind: 'fn',
     easy: 'clip-path 같은 속성에 원, 타원, 사각형, 다각형 모양을 적는 함수예요. circle(40%) 는 반지름이 40% 인 원이에요.',
-    pro: 'circle(반지름 at 자리), ellipse(가로 반지름 세로 반지름 at 자리), inset(위 오른쪽 아래 왼쪽 round 둥글기), polygon(x y, x y, …), path("SVG 경로") 꼴이에요. 반지름을 빼면 closest-side, 자리를 빼면 가운데예요. % 는 기준 상자의 크기를 따르고, circle() 반지름의 % 는 대각선 길이를 √2 로 나눈 값이 기준이에요. path() 는 픽셀 좌표만 써요. 이 함수들은 clip-path, shape-outside, offset-path 에 써요. 다만 shape-outside 의 path() 는 파이어폭스에서 안 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
-    tips: ['polygon() 은 한 점의 x 와 y 를 띄어 쓰고, 점과 점 사이를 쉼표로 나눠요.', 'inset() 의 네 값은 margin 처럼 위, 오른쪽, 아래, 왼쪽 차례이고 round 뒤에 모서리 둥글기를 적어요.', 'shape-outside 에 쓰면 float 한 요소 둘레로 글이 그 모양을 따라 흘러요.'],
+    pro: 'circle(반지름 at 자리), ellipse(가로 반지름 세로 반지름 at 자리), inset(위 오른쪽 아래 왼쪽 round 둥글기), polygon(x y, x y, …), path("SVG 경로") 꼴이에요. 반지름을 빼면 closest-side, 자리를 빼면 가운데예요. % 는 기준 상자의 크기를 따르고, circle() 반지름의 % 는 대각선 길이를 √2 로 나눈 값이 기준이에요. path() 는 픽셀 좌표만 써요. 이 함수들은 clip-path, shape-outside, offset-path 에 써요. 다만 shape-outside 의 path() 는 파이어폭스에서 안 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
+    tips: ['polygon() 은 한 점의 x 와 y 를 띄어쓰고, 점과 점 사이를 쉼표로 나눠요.', 'inset() 의 네 값은 margin 처럼 위, 오른쪽, 아래, 왼쪽 차례이고 round 뒤에 모서리 둥글기를 적어요.', 'shape-outside 에 쓰면 float 한 요소 둘레로 글이 그 모양을 따라 흘러요.'],
     demo: { html: SHAPE, css: SHAPE_CSS, prop: 'clip-path', vals: [['polygon(50% 0, 100% 50%, 50% 100%, 0 50%)', '네 변의 가운데 점을 이은 마름모'], ['circle(30% at 70% 30%)', '반지름 30% 인 원을 오른쪽 위에'], ['ellipse(50% 25%)', '가로 반지름 50%, 세로 반지름 25% 인 타원'], ['inset(15% 5% round 24px 0)', '위아래 15%, 양옆 5% 깎고 두 모서리만 둥글게'], ["path('M 75 10 L 140 140 L 10 140 Z')", 'SVG 경로로 그린 세모. 픽셀 좌표예요']] },
-    see: ['clip-path', 'shape-outside', 'offset-path', 'border-radius', 'html:svg', 'fn-shape', 'fn-ray'],
+    see: ['clip-path', 'shape-outside', 'offset-path', 'border-radius', 'html:svg', 'fn-shape', 'fn-ray', 'make-octagon'],
     kw: '도형 원 타원 사각형 다각형 마름모 별 모양 자르기 클립 basic-shape rect xywh 셰이프',
     mdn: 'Web/CSS/basic-shape',
   },

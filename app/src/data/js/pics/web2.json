@@ -1,5 +1,5 @@
 {
-"": "11509yw",
+"": "pqi7rv",
 "indexed-db": {"do":"indexedDB.open('trip', 1)"},
 "cache-api": {"do":"caches.open('weather-v1')"},
 "window-open": {"do":"window.open('', 'weather', 'width=320,height=200')"},

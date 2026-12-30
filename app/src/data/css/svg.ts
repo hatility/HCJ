@@ -46,7 +46,7 @@ export default [
   {
     id: 'stroke-width', name: 'stroke-width', ko: '선 굵기', cat: 'svg', lv: 2, kind: 'prop',
     easy: 'SVG 도형의 선 굵기를 정해요. 단위 없이 적은 숫자는 그림 좌표(viewBox)의 한 칸이에요.',
-    pro: '값은 길이, 퍼센트, 단위 없는 숫자예요. 숫자와 px 는 SVG 안의 좌표 단위라서, viewBox 로 그림이 커지면 선도 같은 비율로 굵어져요. 퍼센트는 SVG 뷰포트의 대각선을 √2 로 나눈 길이가 기준이에요. 선은 윤곽선에 걸쳐 그려져 굵기의 절반씩 안팎으로 퍼지고, 0 이면 선을 그리지 않아요. 물려받는 속성이에요.',
+    pro: '값은 길이, 퍼센트, 단위 없는 숫자예요. 숫자와 px 은 SVG 안의 좌표 단위라서, viewBox 로 그림이 커지면 선도 같은 비율로 굵어져요. 퍼센트는 SVG 뷰포트의 대각선을 √2 로 나눈 길이가 기준이에요. 선은 윤곽선에 걸쳐 그려져 굵기의 절반씩 안팎으로 퍼지고, 0 이면 선을 그리지 않아요. 물려받는 속성이에요.',
     tips: ['그림을 키워도 선 굵기는 그대로 두려면 vector-effect: non-scaling-stroke 를 같이 줘요.', '아이콘 묶음은 svg 나 g 에 stroke-width 를 한 번 주면 안의 선이 모두 같은 굵기가 돼요.', '굵은 선은 절반이 도형 밖으로 나가서 viewBox 가장자리에서 잘리기 쉬워요.'],
     demo: {
       html: svg('<polyline class="box" points="16,96 64,36 112,84 160,32"/><circle class="box" cx="200" cy="72" r="24"/>'),
@@ -143,7 +143,7 @@ export default [
       vals: [['non-scaling-stroke', '그림은 열 배로 커져도 선은 2픽셀'], ['none', '그림을 따라 선도 열 배, 20픽셀 (초깃값)']],
     },
     syntax: 'none | non-scaling-stroke | non-scaling-size | non-rotation | fixed-position', init: 'none', inh: false, applies: 'SVG 그래픽 요소와 use', anim: false,
-    see: ['stroke-width', 'transform', 'shape-rendering', 'html:svg'],
+    see: ['stroke-width', 'transform', 'shape-rendering', 'html:svg', 'make-stat-card'],
     kw: '벡터 이펙트 선 굵기 유지 선 두께 고정 확대해도 얇게 스케일 non-scaling-stroke 늘려도',
   },
   {
@@ -164,7 +164,7 @@ export default [
   {
     id: 'svg-geometry', name: 'cx · cy · r · rx · ry · x · y', ko: '도형 자리와 크기', cat: 'svg', lv: 3, kind: 'prop',
     easy: 'SVG 도형의 자리와 크기를 CSS 로 정해요. 원의 가운데(cx, cy)와 반지름(r), 사각형의 자리(x, y)와 모서리 둥글기(rx, ry)를 바꿔요.',
-    pro: 'SVG 2 에서 도형의 몇몇 속성이 CSS 속성이 됐어요. cx 와 cy 는 circle 과 ellipse, r 은 circle, rx 와 ry 는 ellipse 와 rect, x 와 y 는 rect, image, svg, foreignObject 에 들어요. CSS 에서는 r: 20px 처럼 단위를 붙이고, px 는 viewBox 의 한 칸이에요. 퍼센트는 SVG 뷰포트가 기준이라 r 은 대각선을 √2 로 나눈 길이, cx 와 x 는 너비, cy 와 y 는 높이를 따라요. CSS 값은 도형에 적은 같은 이름의 속성보다 이기고, transition 으로 부드럽게 바뀌어요.',
+    pro: 'SVG 2 에서 도형의 몇몇 속성이 CSS 속성이 됐어요. cx 와 cy 는 circle 과 ellipse, r 은 circle, rx 와 ry 는 ellipse 와 rect, x 와 y 는 rect, image, svg, foreignObject 에 들어요. CSS 에서는 r: 20px 처럼 단위를 붙이고, px 은 viewBox 의 한 칸이에요. 퍼센트는 SVG 뷰포트가 기준이라 r 은 대각선을 √2 로 나눈 길이, cx 와 x 는 너비, cy 와 y 는 높이를 따라요. CSS 값은 도형에 적은 같은 이름의 속성보다 이기고, transition 으로 부드럽게 바뀌어요.',
     tips: ['CSS 에서 r: 20 처럼 단위를 빼면 사파리와 파이어폭스가 그 선언을 버리니 r: 20px 로 적어요.', 'rect 의 rx, ry 를 CSS 로 바꾸는 것은 사파리 17.4(2024년)부터 돼요.', 'text 의 x, y 는 글자마다 자리를 주는 목록이라 CSS 로 바꿀 수 없어요.'],
     demo: {
       html: svg(`<rect width="240" height="120" fill="#bfd7ff"/><circle class="box" cx="170" cy="44" r="20" fill="#ffd65a"/>${HILLS}`),

@@ -111,7 +111,7 @@ for (const [sky, count, color] of days) {
   console.log(sky, \`\${count}일\`, \`\${Math.round(degree)}도\`);
   start = end;
 }`,
-    see: ['canvas-path', 'canvas-curve', 'math-pi', 'canvas-2d', 'html:svg-circle', 'css:fn-conic-gradient', 'make-snow'],
+    see: ['canvas-path', 'canvas-curve', 'math-pi', 'canvas-2d', 'html:svg-circle', 'css:fn-conic-gradient', 'make-snow', 'canvas-ellipse'],
     kw: '캔버스 원 그리기 동그라미 반원 호 원그래프 파이차트 부채꼴 라디안 각도 타원 ellipse',
     mdn: 'Web/API/CanvasRenderingContext2D/arc',
   },
@@ -269,7 +269,7 @@ try {
 } catch (err) {
   console.log(err.name);
 }`,
-    see: ['canvas-style', 'canvas-2d', 'canvas-rect', 'css:fn-linear-gradient', 'css:fn-radial-gradient', 'html:svg-lineargradient'],
+    see: ['canvas-style', 'canvas-2d', 'canvas-rect', 'css:fn-linear-gradient', 'css:fn-radial-gradient', 'html:svg-lineargradient', 'canvas-conic'],
     kw: '캔버스 그라데이션 그라디언트 색 번짐 노을 하늘 방사형 원형 빛 번지는 색',
     mdn: 'Web/API/CanvasRenderingContext2D/createLinearGradient',
   },
@@ -390,7 +390,7 @@ function draw() {
 
 on.addEventListener('change', draw);
 draw();`,
-    see: ['canvas-transform', 'canvas-style', 'canvas-2d', 'try-catch', 'html:svg-clippath'],
+    see: ['canvas-transform', 'canvas-style', 'canvas-2d', 'try-catch', 'html:svg-clippath', 'canvas-clip'],
     kw: '캔버스 저장 되돌리기 상태 원래대로 설정 초기화 오리기 클리핑 clip 동그랗게 자르기',
     mdn: 'Web/API/CanvasRenderingContext2D/save',
   },
@@ -437,7 +437,7 @@ glass.addEventListener('pointermove', (event) => {
   ctx.lineTo(event.offsetX, event.offsetY);
   ctx.stroke();
 });`,
-    see: ['canvas-rect', 'canvas-save', 'canvas-2d', 'event-pointer', 'css:mix-blend-mode', 'css:mask-image'],
+    see: ['canvas-rect', 'canvas-save', 'canvas-2d', 'event-pointer', 'css:mix-blend-mode', 'css:mask-image', 'canvas-alpha'],
     kw: '캔버스 지우개 지우기 긁기 복권 스크래치 합성 블렌드 겹치기 뒤에 그리기 색 섞기',
     mdn: 'Web/API/CanvasRenderingContext2D/globalCompositeOperation',
   },

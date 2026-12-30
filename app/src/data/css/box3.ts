@@ -188,7 +188,7 @@ export default [
     id: 'row-gap', name: 'row-gap · column-gap', ko: '줄 사이와 칸 사이', cat: 'flex', lv: 2, kind: 'prop',
     easy: '위아래로 쌓인 줄 사이의 틈(row-gap)과 옆으로 놓인 칸 사이의 틈(column-gap)을 따로 정해요. 카드 목록에서 위아래 틈만 넓히는 일처럼 한 방향만 바꿀 때 써요.',
     pro: 'gap 이 묶는 두 세부 속성이에요. 그리드에서는 row-gap 이 줄(행) 사이, column-gap 이 열 사이를 띄워요. 플렉스에서는 아이템이 옆으로 놓이면 column-gap 이 아이템 사이, row-gap 이 줄바꿈된 줄 사이를 띄우고, flex-direction: column 이면 둘의 몫이 바뀌어요. 값은 0 이상의 길이와 퍼센트예요. 초깃값 normal 은 플렉스와 그리드에서 0, 다단에서 1em 이에요. 옛 이름 grid-row-gap, grid-column-gap 도 아직 읽어요.',
-    tips: ['gap: 24px 8px 은 row-gap: 24px 와 column-gap: 8px 를 함께 준 것과 같아요.', '줄바꿈이 없는 한 줄 플렉스에는 줄 사이가 없어서 row-gap 이 아무 일도 하지 않아요.', '다단(column-count)의 단 사이는 column-gap 으로 띄우고, column-rule 로 그 사이에 선도 그어요.'],
+    tips: ['gap: 24px 8px 은 row-gap: 24px 과 column-gap: 8px 을 함께 준 것과 같아요.', '줄바꿈이 없는 한 줄 플렉스에는 줄 사이가 없어서 row-gap 이 아무 일도 하지 않아요.', '다단(column-count)의 단 사이는 column-gap 으로 띄우고, column-rule 로 그 사이에 선도 그어요.'],
     demo: {
       on: 'row',
       html: '<div class="box"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>',
@@ -224,12 +224,12 @@ export default [
     pro: '초깃값 fixed 는 칸의 크기를 내용과 상관없이 정해 둬요. input 은 size 속성(기본 20글자), textarea 는 rows 와 cols 로 크기를 정하는 식이에요. content 를 주면 적은 글에 맞춰 크기가 바뀌고, 빈 칸은 placeholder 의 길이를 따라요. textarea 에 width 를 정해 두면 너비는 그대로이고 높이만 줄 수를 따라와요. select 에 주면 가장 긴 항목이 아니라 고른 항목의 길이에 맞춰요.',
     tips: ['글이 늘 때마다 JS 로 scrollHeight 를 재서 높이를 맞추던 일을 이 속성 하나로 끝내요.', '빈 칸이 너무 좁아지지 않게 min-width 를, 끝없이 늘지 않게 max-width 나 max-height 를 함께 줘요.', '지원하지 않는 브라우저에서는 정해진 크기로 보일 뿐이라, 넣어 두어도 탈이 없어요.'],
     demo: {
-      html: '<div class="wrap"><input class="box" value="제주"><textarea class="box" rows="1">내일은 비가 와요.\n모레는 맑아요.</textarea></div>',
+      html: '<div class="wrap"><input class="box" value="제주" aria-label="도시"><textarea class="box" rows="1" aria-label="날씨 메모">내일은 비가 와요.\n모레는 맑아요.</textarea></div>',
       css: '.wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 240px; margin: 0 auto; }\n.box { max-width: 230px; padding: 4px 8px; font: inherit; }',
       vals: [['content', '적은 글만큼 칸이 줄고, 글 상자는 두 줄로 늘어요. 글을 더 적어 보세요'], ['fixed', '글 길이와 상관없이 정해진 크기 (초깃값)']],
     },
     syntax: 'fixed | content', init: 'fixed', inh: false, applies: '입력 칸, 글 상자, 선택 상자처럼 기본 크기가 있는 폼 요소', anim: false, since: 2026,
-    see: ['resize', 'min-width', 'max-width', 'html:textarea', 'html:input', 'width'],
+    see: ['resize', 'min-width', 'max-width', 'html:textarea', 'html:input', 'width', 'html:contenteditable-plaintext'],
     kw: '필드 사이징 자동 높이 늘어나는 글 상자 자동 크기 입력 칸 크기 textarea 자동 늘이기 오토 사이즈 autosize 글자 수만큼',
   },
   // ─── 함수 · @규칙 ───
@@ -243,7 +243,7 @@ export default [
       css: `${FRAME}\n.wrap { box-sizing: border-box; padding: 30px 0 0 30px; text-align: left; }\n${CITY}\n.city { display: inline-block; }\n${TIP}`,
       base: 'position: absolute; position-anchor: --city; left: anchor(right)',
       prop: 'top',
-      vals: [['anchor(bottom)', '제주의 아래 가장자리에 위를 맞춰요'], ['anchor(top)', '제주의 위 가장자리와 나란히'], ['anchor(center)', '제주의 세로 가운데에 위를 맞춰요'], ['calc(anchor(bottom) + 10px)', '아래 가장자리에서 10픽셀 더 내려요'], ['anchor(--rain bottom, 4px)', '--rain 이라는 기준이 없어 대신 값 4px 를 써요']],
+      vals: [['anchor(bottom)', '제주의 아래 가장자리에 위를 맞춰요'], ['anchor(top)', '제주의 위 가장자리와 나란히'], ['anchor(center)', '제주의 세로 가운데에 위를 맞춰요'], ['calc(anchor(bottom) + 10px)', '아래 가장자리에서 10픽셀 더 내려요'], ['anchor(--rain bottom, 4px)', '--rain 이라는 기준이 없어 대신 값 4px 을 써요']],
     },
     since: 2026,
     see: ['anchor-name', 'fn-anchor-size', 'position-try-fallbacks', 'inset', 'top', 'fn-calc'],
@@ -305,7 +305,7 @@ export default [
 </div>
 <p>.frame 의 padding-top 을 60px 로 바꿔 보세요.</p>`,
     since: 2026,
-    see: ['position-try-fallbacks', 'anchor-name', 'fn-anchor', 'fn-anchor-size', 'position-visibility'],
+    see: ['position-try-fallbacks', 'anchor-name', 'fn-anchor', 'fn-anchor-size', 'position-visibility', 'at-container-anchored'],
     kw: '포지션 트라이 자리 후보 앵커 포지셔닝 넘칠 때 툴팁 자리 바꾸기 폴백 fallback 말풍선 옆으로',
     mdn: 'Web/CSS/@position-try',
   },

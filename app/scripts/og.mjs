@@ -2,7 +2,7 @@
 //  주소마다 src/og 의 그림(1200 × 630)을 그려 public/og/ 에 둬요. 글자를 적으면 그 글자가 든 주소만, --new 면 아직 없는 그림만 찍어요.
 //  카카오톡은 webp 를 못 읽는 판이 있어서 PNG 로 둬요. 대신 색을 256개로 줄여 담아 한 장이 15KB 안팎이에요
 import { chromium } from 'playwright-core'
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { crc32, deflateSync, inflateSync } from 'node:zlib'
@@ -51,8 +51,13 @@ function small(png) {
   head.writeUInt32BE(w); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 3
   return Buffer.concat([png.subarray(0, 8), chunk('IHDR', head), chunk('PLTE', Buffer.from(pal.flatMap((c) => [c >> 16, (c >> 8) & 255, c & 255]))), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))])
 }
+/** 점이 그대로면 옛 파일을 둬요. Node 판이 바뀌면 같은 그림도 압축한 바이트가 달라져서, 그대로인 그림 수천 장이 바뀐 파일로 잡혀요 */
+const dots = (png) => { const i = png.indexOf('IDAT'); return Buffer.concat([png.subarray(0, i - 4), inflateSync(png.subarray(i + 4, -16))]) }
+const save = (file, png) => { let old; try { old = dots(readFileSync(file)) } catch { /* 없거나 깨졌으면 새로 써요 */ } if (!old?.equals(dots(png))) writeFileSync(file, png) }
 
-const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch())
+// 도구로 띄운 크롬은 스크롤 막대를 숨겨요. 막대를 꾸미는 항목(::-webkit-scrollbar)이 빈 상자로 찍히지 않게 켜 둬요
+const show = { ignoreDefaultArgs: ['--hide-scrollbars'] }
+const browser = await chromium.launch({ channel: 'chrome', ...show }).catch(() => chromium.launch(show))
 const open = async () => {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', locale: 'ko-KR' })
   page.on('pageerror', (e) => console.log('오류', e.message))
@@ -72,7 +77,7 @@ await Promise.all([first, ...await Promise.all(Array.from({ length: Math.min(3, 
     if (note) console.log(`눈으로 보기 ${path}: ${note}`)
     const png = small(await page.screenshot())
     mkdirSync(dirname(join(OUT, file)), { recursive: true })
-    writeFileSync(join(OUT, file), png)
+    save(join(OUT, file), png)
     bytes += png.length
     if (++done % 200 === 0) console.log(`${done}장`)
   }
@@ -81,7 +86,7 @@ await Promise.all([first, ...await Promise.all(Array.from({ length: Math.min(3, 
 if (!words.length) {
   await first.setViewportSize({ width: 180, height: 180 })
   await first.setContent('<style>body { margin: 0; background: #15181d }</style><img src="/favicon.svg" width="180" height="180">'); await first.waitForTimeout(300)
-  writeFileSync(join(OUT, 'apple-touch-icon.png'), small(await first.screenshot()))
+  save(join(OUT, 'apple-touch-icon.png'), small(await first.screenshot()))
   // 이름이 바뀌거나 없어진 화면의 그림은 지워요
   const keep = new Set(all.map(([, file]) => file.slice(1)))
   for (const f of readdirSync(join(OUT, 'og'), { recursive: true })) if (f.endsWith('.png') && !keep.has(join('og', f))) { rmSync(join(OUT, 'og', f)); console.log('지움', f) }

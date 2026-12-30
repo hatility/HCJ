@@ -23,7 +23,7 @@ console.log(trip);
 
 const key = 'temp';
 console.log({ [key]: 18 });`,
-    see: ['property-access', 'property-shorthand', 'method', 'object-keys', 'destructuring-object', 'object-reference', 'map-vs-object'],
+    see: ['property-access', 'property-shorthand', 'method', 'object-keys', 'destructuring-object', 'object-reference', 'map-vs-object', 'msg-shorthand-init'],
     kw: '오브젝트 객체 리터럴 중괄호 키 값 속성 만들기 프로퍼티 딕셔너리 계산된 속성',
     mdn: 'Web/JavaScript/Reference/Operators/Object_initializer',
   },
@@ -184,7 +184,7 @@ console.log(Object.fromEntries(skies));
 
 const query = new URLSearchParams('city=제주&days=3');
 console.log(Object.fromEntries(query));`,
-    see: ['object-entries', 'map', 'url-search-params', 'array-map', 'form-data'],
+    see: ['object-entries', 'map', 'url-search-params', 'array-map', 'form-data', 'msg-entry-object'],
     kw: '짝 배열 객체로 변환 엔트리 되돌리기 fromEntries Map 을 객체로 쿼리 문자열',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Object/fromEntries',
   },
@@ -390,7 +390,7 @@ try {
     id: 'json-stringify', name: 'JSON.stringify()', ko: 'JSON 문자열 만들기', cat: 'object', lv: 2, kind: 'func',
     easy: '객체나 배열을 JSON 문자열로 바꿔요. JSON 은 값을 글자로 적는 약속이라, 저장하거나 서버에 보낼 때 써요.',
     pro: '키는 큰따옴표로 감싸고, 열거할 수 있는 자기 문자열 키만 적어요. 객체 속의 undefined, 함수, 심볼 값은 빠지고, 배열 속이면 null 이 돼요. NaN 과 Infinity 는 null, Date 는 toJSON 으로 ISO 문자열이 돼요. 둘째 인수로 적을 키의 배열이나 바꾸는 함수를, 셋째 인수로 들여쓰기 칸 수를 줘요. 순환 참조와 BigInt 는 TypeError 예요.',
-    tips: ['Map 과 Set 은 {} 로 적혀요. Object.fromEntries(map) 이나 [...set] 으로 바꿔서 넣어요.', '셋째 인수에 2 를 주면 두 칸씩 들여 써서 사람이 읽기 좋아요.', 'localStorage 에 객체를 그냥 넣으면 [object Object] 가 돼요. 꼭 이것으로 바꿔서 넣어요.'],
+    tips: ['Map 과 Set 은 {} 로 적혀요. Object.fromEntries(map) 이나 [...set] 으로 바꿔서 넣어요.', '셋째 인수에 2 를 주면 두 칸씩 들여써서 사람이 읽기 좋아요.', 'localStorage 에 객체를 그냥 넣으면 [object Object] 가 돼요. 꼭 이것으로 바꿔서 넣어요.'],
     sig: 'JSON.stringify(value, replacer, space)', params: [['value', 'JSON 으로 바꿀 값'], ['replacer', '적을 키의 배열이나 값을 바꾸는 함수. 안 줘도 돼요'], ['space', '들여쓰기 칸 수(10까지)나 들여쓸 글자. 안 줘도 돼요']], ret: 'JSON 문자열 (undefined 나 함수만 넣으면 undefined)',
     code: `const trip = {
   city: '제주',
@@ -517,7 +517,7 @@ for (const city of visited) {
   console.log(city);
 }`,
     tok: ['Set'],
-    see: ['set-operations', 'map', 'array-includes', 'array-from', 'weak-map', 'op-spread', 'set-add'],
+    see: ['set-operations', 'map', 'array-includes', 'array-from', 'weak-map', 'op-spread', 'set-add', 'make-pack-progress'],
     kw: '셋 집합 중복 제거 겹친 값 빼기 유일 unique 중복 없이 add has size',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Set',
   },

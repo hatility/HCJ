@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import type { CssEntry, Entry, HtmlEntry, JsEntry, Lang, Lesson, Quiz, Src } from '../types'
 import { CAT_OF, CATS, FAMILIES, LANGS, LV1, PLAN } from './plan'
-import { DAILY, FACTS, FIRST } from './home'
+import { DAILY, DAYS, FACTS, FIRST, dayOf } from './home'
 import { TEMPLATES } from './samples'
 import { STAGES, demoSrc } from './stage'
 
@@ -97,7 +97,19 @@ function common(lang: Lang, e: Entry): string[] {
       for (const c of r.slice(1)) if (c?.length > 60) no(`vs 의 칸은 60자까지예요 (${c.length}자): ${c.slice(0, 24)}…`)
     }
   }
-  if (e.w !== undefined && (e.w < 280 || e.w > 800)) no('w(카드에서 보여 줄 화면 폭)는 280 에서 800 사이예요')
+  // 왜 안 되지?: 안 되는 코드와 고친 코드가 짝이에요
+  const w = e as Entry & { kind: string; bad?: string; code?: string; views?: unknown }
+  if (e.id.startsWith('why-') !== (w.kind === 'why')) no("왜 안 되지? 는 id 를 why- 로 시작하고 kind 를 'why' 로 적어요")
+  if (w.kind === 'why') {
+    if (!isStr(w.bad) || !isStr(w.code)) no('왜 안 되지? 에는 bad(안 되는 코드)와 code(고친 코드)를 모두 적어요')
+    else if (w.bad === w.code) no('bad 와 code 가 똑같아요')
+    if (e.name.length > 22 || !/요$/.test(e.name)) no(`왜 안 되지? 의 name 은 눈에 보이는 일을 '~요' 로, 22자까지예요: ${e.name}`)
+    if (/요$/.test(e.ko)) no(`왜 안 되지? 의 ko 는 까닭을 명사로 끝내요: ${e.ko}`)
+    if (!e.kw || !e.see?.length) no('왜 안 되지? 에는 kw(찾는 말)와 see(함께 보기)를 꼭 적어요')
+  } else if (w.views) no('views 는 왜 안 되지? 에만 적어요')
+  // 왜 안 되지? 는 카드 반쪽에 그려서 더 좁은 화면이 잘 보여요
+  const least = w.kind === 'why' ? 180 : 280
+  if (e.w !== undefined && (e.w < least || e.w > 800)) no(`w(카드에서 보여 줄 화면 폭)는 ${least} 에서 800 사이예요`)
   if (e.still !== undefined && (e.still < 0 || e.still > 1)) no('still 은 0 에서 1 사이예요 (움직임의 어디쯤에서 멈춘 모습인지)')
   return bad
 }
@@ -108,8 +120,10 @@ function htmlRules(e: HtmlEntry): string[] {
   const most = e.kind === 'make' ? 40 : 20
   if (!isStr(e.code)) no('code 가 비었어요')
   else if (lines(e.code) > most) no(`code 가 너무 길어요 (${lines(e.code)}줄, ${most}줄까지)`)
+  if (e.bad && lines(e.bad) > most) no(`bad 가 너무 길어요 (${lines(e.bad)}줄, ${most}줄까지)`)
   if (e.css && lines(e.css) > 60) no(`css 가 너무 길어요 (${lines(e.css)}줄, 60줄까지)`)
-  if (e.kind === 'make' && !isStr(e.css)) no('만들기는 css 도 적어요')
+  // SVG 그림과 수식은 태그만으로 다 그려져서 css 가 없어도 돼요
+  if (e.kind === 'make' && !isStr(e.css) && !/^make-(svg|math)-/.test(e.id)) no('만들기는 css 도 적어요')
   if (e.kind === 'vs' && !e.vs) no('헷갈리는 짝의 id 는 vs- 로 시작해요')
   if (e.kind === 'el') {
     if (!e.box) no('요소는 box 를 적어요 (block · inline · hidden · etc · svg · math)')
@@ -138,6 +152,7 @@ function htmlRules(e: HtmlEntry): string[] {
   // 카드는 예시를 사이트에 바로 그려요. 사이트의 보안 규칙(deploy/nginx.conf 의 CSP)은 data: 를 그림과 소리에만 열어 줘서, 창에 적으면 배포한 곳에서만 빈칸이 돼요
   if (/<(iframe|embed|object)\b[^>]*\b(src|data)="data:/.test(e.view ?? e.code)) no('iframe · embed · object 에는 data: 대신 연습 파일(mountain.svg …)을 적어요')
   look(no, 'code', 'html', e.code)
+  look(no, 'bad', 'html', e.bad)
   look(no, 'css', 'css', e.css)
   return bad
 }
@@ -180,7 +195,9 @@ function cssRules(e: CssEntry): string[] {
     if (!isStr(e.sel.html) || !isStr(e.sel.pick)) no('sel 은 html 과 pick 을 적어요')
     else if (lines(e.sel.html) > 12) no('sel.html 은 열두 줄까지예요')
   }
+  if (e.bad && lines(e.bad) > 28) no(`bad 가 너무 길어요 (${lines(e.bad)}줄, 28줄까지)`)
   look(no, 'code', 'css', e.code)
+  look(no, 'bad', 'css', e.bad)
   look(no, 'html', 'html', e.html)
   look(no, 'sel.html', 'html', e.sel?.html)
   return bad
@@ -199,9 +216,31 @@ function jsRules(e: JsEntry): string[] {
   }
   if ((e.kind === 'method' || e.kind === 'func') && !isStr(e.sig)) no('메서드 · 함수는 sig(서명)를 적어요')
   if (e.kind === 'method' && ['array', 'object', 'coll'].includes(e.cat) && typeof e.mut !== 'boolean') no('배열 · 객체 메서드는 mut(원본을 바꾸는지)를 적어요')
-  if (!/^(idea|vs|make|msg)$/.test(e.kind) && !isStr(e.mdn)) no('mdn 경로를 적어요')
+  if (!/^(idea|vs|make|msg|why)$/.test(e.kind) && !isStr(e.mdn)) no('mdn 경로를 적어요')
   if (e.kind === 'vs' && !e.vs) no('헷갈리는 짝의 id 는 vs- 로 시작해요')
-  if ((e.kind === 'msg') !== !!(e.bad && e.says && e.err)) no('오류 글에는 bad(틀린 코드) · says(세 브라우저의 글) · err(알아보는 정규식)를 모두 적어요')
+  if ((e.kind === 'msg') !== !!(e.says && e.err) || (e.kind === 'msg' && !e.bad) || (e.bad && !/^(msg|why)$/.test(e.kind))) no('오류 글에는 bad(틀린 코드) · says(세 브라우저의 글) · err(알아보는 정규식)를 모두 적어요')
+  // 정규식 모음은 찾은 곳을 칠해서, 응답 번호 · 헤더는 주고받는 말로 보여 줘요
+  if ((e.cat === 'find') !== !!e.hit) no('hit([정규식, 글])은 정규식 모음에만, 거기에는 꼭 적어요')
+  if (e.hit) {
+    const [re, text] = e.hit, m = re.match(/^\/([^]+)\/(\w*)$/)
+    if (!m) no("hit 의 첫 칸은 '/정규식/깃발' 꼴이에요")
+    else {
+      const found = text.match(new RegExp(m[1], m[2]))
+      if (!e.code.includes(re)) no('hit 의 정규식이 code 에 없어요. 글자까지 같게 적어요')
+      if (!found?.[0]) no('hit 의 글에서 찾은 것이 없어요')
+      else if (found.length === 1 && found[0] === text) no('hit 의 글이 통째로 칠해져요. 안 맞는 글도 섞어 적어요')
+    }
+    if (text.length > 80) no(`hit 의 글이 너무 길어요 (${text.length}자, 80자까지)`)
+    if (!e.params?.length) no('정규식 모음에는 params 에 [조각, 뜻] 을 적어요')
+  }
+  if ((e.cat === 'http') !== !!e.talk) no('talk(주고받는 말)는 응답 번호 · 헤더에만, 거기에는 꼭 적어요')
+  if (e.talk) {
+    if (e.talk.length < 2 || e.talk.length > 4) no('talk 는 둘에서 네 줄이에요')
+    for (const [who, line] of e.talk) if (!/^(브라우저|서버)$/.test(who) || !isStr(line) || line.length > 52) no(`talk 의 한 줄은 ['브라우저' 나 '서버', 보낸 글(52자까지)] 이에요: ${line}`)
+    if (!isStr(e.mdn)) no('응답 번호 · 헤더에는 mdn 경로를 적어요')
+    const want = e.id.startsWith('http-') ? e.id.slice(5) : e.name.split(' · ')[0]
+    if (!e.talk.some(([, line]) => line.includes(want))) no(`talk 에 ${want} 가 나와야 해요`)
+  }
   if (e.says) {
     if (e.says.length !== 3 || !e.says.every(isStr)) no('says 는 [크롬, 사파리, 파이어폭스] 예요')
     try { const re = new RegExp(e.err!, 'iu'); for (const s of e.says) if (!re.test(s)) no(`err 가 이 글을 못 알아봐요: ${s}`) } catch (x) { no(`err 가 정규식이 아니에요: ${x}`) }
@@ -320,10 +359,11 @@ for (const lang of LANGS) {
           if (process.env.HCJ_SHOW === '1') console.info(`── ${e.id}\n${r.logs.join('\n')}`)
           if (r.error) bad.push(`${e.id}: 오류가 나요 — ${r.error.split('\n')[0]}`)
           else if (!r.logs.length) bad.push(`${e.id}: 아무것도 찍히지 않아요`)
-          // 오류 글은 틀린 코드에서 정말 그 오류가 나야 해요
+          // 오류 글은 틀린 코드에서 정말 그 오류가 나야 하고, 왜 안 되지? 는 고치기 앞뒤로 찍히는 것이 달라야 해요
           const w = e.bad && await runJs(e.bad)
-          if (w && process.env.HCJ_SHOW === '1') console.info(`   틀린 코드: ${w.error}`)
-          if (w && !(w.error && new RegExp(e.err!, 'iu').test(w.error))) bad.push(`${e.id}: 틀린 코드에서 나는 오류가 달라요 — ${w.error ?? '오류가 나지 않아요'}`)
+          if (w && process.env.HCJ_SHOW === '1') console.info(`   틀린 코드: ${[...(e.kind === 'why' ? w.logs : []), w.error ?? ''].join('\n   ')}`)
+          if (w && e.kind === 'why') { if (w.error) bad.push(`${e.id}: 안 되는 코드에서 오류가 나요 (오류 글은 msg 로 써요) — ${w.error}`); else if (!w.logs.length || w.logs.join('\n') === r.logs.join('\n')) bad.push(`${e.id}: 안 되는 코드와 고친 코드가 찍는 것이 같아요`) }
+          else if (w && !(w.error && new RegExp(e.err!, 'iu').test(w.error))) bad.push(`${e.id}: 틀린 코드에서 나는 오류가 달라요 — ${w.error ?? '오류가 나지 않아요'}`)
         }
         expect(bad, bad.join('\n')).toEqual([])
       }, 60_000)
@@ -367,15 +407,23 @@ it('작업대 시작 틀의 코드도 읽기 좋아요', () => {
   expect(bad, bad.join('\n')).toEqual([])
 })
 
-it('처음 만나는 것 · 오늘의 낱말 · 알고 있었나요가 맞아요', () => {
+it('처음 만나는 것 · 오늘의 낱말 · 알고 있었나요 · 기념일이 맞아요', () => {
   for (const l of LANGS) for (const ids of [FIRST[l], DAILY[l]]) {
     expect(ids.filter((id) => !CAT_OF[l][id]), `${l} 에 없는 항목`).toEqual([])
     expect(new Set(ids).size, `${l} 에 겹친 항목이 있어요`).toBe(ids.length)
   }
   const css = Object.values(FILES.css).flatMap((m) => m.default)
   expect(DAILY.css.filter((id) => (css.find((e) => e.id === id)?.demo?.vals.length ?? 0) < 3), '값이 셋 이상인 무대가 있어야 해요').toEqual([])
-  expect(FACTS.filter(([, ref]) => { const [l, id] = ref.split(':') as [Lang, string]; return !CAT_OF[l]?.[id] }), '없는 항목을 가리켜요').toEqual([])
-  expect(FACTS.filter(([, , check]) => check && vm.runInNewContext(check) !== true), '사실과 달라요').toEqual([])
+  const facts = [...FACTS, ...Object.values(DAYS)]
+  expect(facts.filter(([, ref]) => { const [l, id] = ref.split(':') as [Lang, string]; return !CAT_OF[l]?.[id] }), '없는 항목을 가리켜요').toEqual([])
+  expect(facts.filter(([, , check]) => check && vm.runInNewContext(check) !== true), '사실과 달라요').toEqual([])
+  // 제목 놀이(eggs.ts 의 TITLE)는 브라우저에서만 도는 파일이라 글로 읽어요
+  const acts = [...readFileSync('src/eggs.ts', 'utf8').matchAll(/'(html|css|js):([\w-]+)':/g)]
+  expect(acts.length).toBeGreaterThan(50)
+  expect(acts.filter(([, l, id]) => !CAT_OF[l as Lang][id]).map(([ref]) => ref), '제목 놀이가 없는 항목을 가리켜요').toEqual([])
+  // 프로그래머의 날(한 해의 256번째 날)은 윤년에 하루 빨라요
+  expect([new Date(2027, 8, 13), new Date(2028, 8, 12), new Date(2028, 11, 25)].map((d) => dayOf(d))).toEqual([DAYS[256], DAYS[256], DAYS['12-25']])
+  expect([new Date(2027, 8, 12), new Date(2028, 8, 13)].map((d) => dayOf(d))).toEqual([undefined, undefined])
 })
 
 it('integrity 예시의 지문은 연습 파일(public/ex)의 진짜 지문이에요', () => {

@@ -6,6 +6,7 @@ import { LESSONS } from './data'
 import { LANG_NAME } from './data/plan'
 import { go } from './lib/route'
 import { getPrefs, markDone, saveDraft, usePrefs } from './lib/store'
+import { cheer } from './eggs'
 import { Empty, Prose, Rich, SeeAlso, cx, say, useMedia } from './ui/bits'
 import { Try } from './ui/Try'
 import { Pre } from './ui/Pre'
@@ -70,7 +71,13 @@ function LessonView({ lang, lesson, i, total }: { lang: Lang; lesson: Lesson; i:
   useEffect(() => {
     if (!res) return
     // '다음 단계' 단추는 왼쪽 글의 맨 아래라 안 보일 때가 많아요. 그래서 알림에도 붙여요
-    if (allOk && !done) { markDone(lesson.id); say(`${i + 1}단계를 끝냈어요.`, i + 1 < total ? ['다음 단계', () => go(`/${lang}/learn/${i + 2}`)] : ['수준 알아보기', () => go(`/${lang}/level`)]) }
+    if (allOk && !done) {
+      markDone(lesson.id)
+      // 숨겨 둔 것: 마지막 남은 단계까지 끝내면 그 언어의 기호가 내려요
+      const all = LESSONS[lang].every((l) => getPrefs().done.includes(l.id))
+      if (all) cheer(lang)
+      say(all ? `${LANG_NAME[lang]} 배우기를 모두 끝냈어요.` : `${i + 1}단계를 끝냈어요.`, !all && i + 1 < total ? ['다음 단계', () => go(`/${lang}/learn/${i + 2}`)] : ['수준 알아보기', () => go(`/${lang}/level`)])
+    }
     if (res.some((x) => !x) && tried.current) setHint(true)
   }, [res]) // eslint-disable-line react-hooks/exhaustive-deps
   // 쓰던 코드는 0.5초씩 묶어 저장해요. 다른 화면으로 가거나 탭을 닫을 때는 기다리지 않고 바로 저장해요

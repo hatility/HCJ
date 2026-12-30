@@ -125,7 +125,7 @@ msg.textContent = '<b>비</b>로 바뀌었어요';
 console.log(msg.textContent);
 console.log(msg.children.length);`,
     see: ['inner-html', 'input-value', 'query-selector', 'create-element', 'string-trim'],
-    kw: '글자바꾸기 글자 텍스트 내용 바꾸기 문구 innerText 텍스트콘텐트 글자넣기',
+    kw: '글자바꾸기 글자 텍스트 내용 바꾸기 문구 innerText 텍스트콘텐트 글자넣기 버튼누르면글자바뀌게',
     mdn: 'Web/API/Node/textContent',
   },
   {
@@ -146,7 +146,7 @@ const note = document.querySelector('#note');
 note.textContent = '<b>제주</b>';
 console.log(note.innerHTML);`,
     see: ['text-content', 'outer-html', 'insert-adjacent-html', 'sanitizer', 'template-clone', 'create-element', 'dom-parser', 'idea-xss'],
-    kw: 'HTML 넣기 바꾸기 outerHTML 이너에이치티엠엘 XSS 보안',
+    kw: 'HTML 넣기 바꾸기 outerHTML 이너에이치티엠엘 XSS 보안 이너html',
     mdn: 'Web/API/Element/innerHTML',
   },
   {
@@ -181,7 +181,7 @@ document.querySelector('#btn').addEventListener('click', () => {
     tips: ["setAttribute('disabled', false) 를 해도 꺼지지 않아요. 속성이 있기만 하면 켜지니 removeAttribute 로 지워요.", 'id 처럼 자주 쓰는 속성은 el.id 로 바로 읽어도 돼요. href 와 value 는 el.href 가 완전한 주소, el.value 가 지금 값이라 다를 수 있어요.', 'data-* 속성은 dataset 으로 다루면 더 편해요.'],
     sig: 'el.getAttribute(name)', params: [['name', "속성 이름. 'href', 'title', 'data-id'"], ['value', 'setAttribute(name, value) 로 넣을 값. 문자열로 바뀌어요']], ret: 'getAttribute 는 적힌 문자열 또는 null, setAttribute 는 없음',
     html: `<a id="link" href="#seoul">서울 날씨</a>
-<input id="temp" value="18">
+<label>기온 <input id="temp" value="18"></label>
 <button id="btn">저장</button>
 <p id="seoul">서울은 18도예요.</p>
 <p id="busan">부산은 21도예요.</p>`,
@@ -232,7 +232,7 @@ console.log('sky' in city.dataset);`,
     id: 'class-list', name: 'classList', ko: 'class 넣고 빼기', cat: 'dom', lv: 1, kind: 'prop', tok: ['classList', 'add', 'toggle', 'contains', 'className'],
     easy: '요소의 class 를 넣고, 빼고, 켰다 껐다 해요. 꾸밈은 CSS 에 적어 두고 JS 는 class 만 바꾸는 방식이 깔끔해요.',
     pro: 'DOMTokenList 를 돌려줘요. add 와 remove 는 이름을 여럿 받고, 이미 있거나 없는 이름은 조용히 넘어가요. toggle(이름) 은 없으면 넣고 있으면 빼며, 끝난 뒤 그 class 가 있으면 true 를 돌려줘요. toggle(이름, 조건) 처럼 둘째 인수를 주면 참일 때 넣기만, 거짓일 때 빼기만 해요. contains 로 있는지 보고 replace(옛것, 새것) 으로 바꿔요.',
-    tips: ["add('on off') 처럼 한 문자열에 띄어 쓰면 오류가 나요. add('on', 'off') 로 나눠 넣어요.", "className = 'on' 은 다른 class 를 모두 지워요. 하나만 바꿀 때는 classList 를 써요.", 'toggle 의 둘째 인수로 조건을 주면 if 문 없이 한 줄로 켜고 꺼요.'],
+    tips: ["add('on off') 처럼 한 문자열에 띄어쓰면 오류가 나요. add('on', 'off') 로 나눠 넣어요.", "className = 'on' 은 다른 class 를 모두 지워요. 하나만 바꿀 때는 classList 를 써요.", 'toggle 의 둘째 인수로 조건을 주면 if 문 없이 한 줄로 켜고 꺼요.'],
     sig: 'el.classList.toggle(name, force)', params: [['name', 'class 이름. add 와 remove 는 여러 개를 받아요'], ['force', 'true 면 넣기만, false 면 빼기만 해요. 안 줘도 돼요']], ret: 'toggle 과 contains 는 참 · 거짓, add 와 remove 는 없음',
     html: `<p id="item" class="card">우산</p>
 <button id="btn">챙김 표시</button>`,
@@ -243,7 +243,7 @@ console.log('sky' in city.dataset);`,
 }
 .must { background: #ffd65a; }
 .packed {
-  color: #888;
+  color: #555;
   text-decoration: line-through;
 }`,
     code: `const item = document.querySelector('#item');
@@ -463,7 +463,7 @@ list.append(copy);
 
 console.log(copy.outerHTML);
 console.log(document.querySelectorAll('.card').length);`,
-    see: ['template-clone', 'append', 'create-element', 'document-fragment', 'structured-clone', 'make-memory-cards'],
+    see: ['template-clone', 'append', 'create-element', 'document-fragment', 'structured-clone', 'make-memory-cards', 'import-node'],
     kw: '복사 복제 클론 똑같이 만들기 깊은 복사 얕은 복사',
     mdn: 'Web/API/Node/cloneNode',
   },
@@ -494,7 +494,7 @@ console.log(document.body.firstElementChild);`,
   {
     id: 'template-clone', name: 'template 복사', ko: '틀을 복사해 찍어 내기', cat: 'dom', lv: 3, kind: 'idea', tok: ['content', 'importNode'],
     easy: 'template 태그 안에 적어 둔 HTML 틀을 복사해서 여러 번 찍어 내요. template 안의 내용은 화면에 보이지 않아요.',
-    pro: 'template 의 content 는 DocumentFragment 예요. 그 안의 요소는 아직 문서에 속하지 않아서 그려지지 않고, 그 안의 script 와 img 도 돌거나 받아지지 않아요. content.cloneNode(true) 로 깊게 복사한 뒤 글자를 채워 append 해요. 넣고 나면 복사본은 비고 안의 자식만 옮겨 가니, 바꿀 것은 넣기 전에 바꿔요.',
+    pro: 'template 의 content 는 DocumentFragment 예요. 그 안의 요소는 아직 문서에 속하지 않아서 그려지지 않고, 그 안의 script 도 돌지 않아요. content.cloneNode(true) 로 깊게 복사한 뒤 글자를 채워 append 해요. 넣고 나면 복사본은 비고 안의 자식만 옮겨 가니, 바꿀 것은 넣기 전에 바꿔요.',
     tips: ['template.content 를 복사하지 않고 바로 넣으면 한 번 넣은 뒤 틀이 비어 버려요.', '글자는 textContent 로 채우면 사용자 글이 섞여도 안전해요.', 'document.importNode(tpl.content, true) 로 복사하는 방법도 있어요.'],
     html: `<template id="row">
   <li><b class="city"></b> <span class="temp"></span>도</li>
@@ -782,7 +782,7 @@ btn.addEventListener('click', () => {
     mdn: 'Web/API/HTMLElement/hidden',
   },
   {
-    id: 'element-animate', name: 'el.animate()', ko: 'JS 로 움직임 주기', cat: 'dom', lv: 3, kind: 'method', tok: ['animate'],
+    id: 'element-animate', name: 'el.animate()', ko: 'JS 로 움직임 주기', cat: 'dom', lv: 3, since: 2020, kind: 'method', tok: ['animate'],
     easy: 'CSS 의 @keyframes 처럼 움직임을 JS 에서 바로 만들어요. 어떻게 바뀔지와 얼마 동안 할지를 넣어요.',
     pro: "첫 인수는 바뀔 모습을 차례로 적은 배열(키프레임)이고, 둘째는 { duration, iterations, easing, fill } 같은 설정이에요. 돌려받은 Animation 객체로 pause, play, reverse, cancel 을 부르고, finished 프로미스로 끝난 때를 알아요. 끝나면 원래 스타일로 돌아가니, 마지막 모습을 남기려면 fill: 'forwards' 를 주거나 끝난 뒤 스타일을 직접 넣어요.",
     tips: ["duration 은 밀리초 숫자예요. CSS 처럼 '1s' 를 적으면 오류가 나요.", '움직임을 줄여 달라고 설정한 사용자를 위해 prefers-reduced-motion 을 확인해요.', 'transform 과 opacity 를 움직이면 가장 부드러워요.'],
@@ -812,7 +812,7 @@ btn.addEventListener('click', async () => {
   await anim.finished;
   console.log('좋아요:', badge.textContent, anim.playState);
 });`,
-    see: ['style', 'request-animation-frame', 'css:at-keyframes', 'css:animation', 'css:transition', 'css:mq-prefers-reduced-motion'],
+    see: ['style', 'request-animation-frame', 'css:at-keyframes', 'css:animation', 'css:transition', 'css:mq-prefers-reduced-motion', 'animation-control', 'animation-finished'],
     kw: '애니메이션 움직임 Web Animations API 키프레임 효과 애니메이트',
     mdn: 'Web/API/Element/animate',
   },
@@ -823,7 +823,7 @@ btn.addEventListener('click', async () => {
     tips: ['form method="dialog" 안의 단추를 누르면 JS 없이 닫히고, 그 단추의 value 가 returnValue 에 남아요.', 'Esc 로 닫으면 브라우저에 따라 전에 남은 returnValue 가 그대로일 수 있어요. 열기 전에 빈 문자열로 비워 둬요.', 'open 속성을 직접 붙이면 뒤가 막히지 않는 그냥 창이 돼요. 모달은 showModal 로 열어요.'],
     sig: 'dialog.showModal()', ret: '없음 (undefined)',
     html: `<button id="open">여행 기록 지우기</button>
-<dialog id="box">
+<dialog id="box" aria-label="여행 기록 지우기">
   <p>제주 여행 기록을 지울까요?</p>
   <form method="dialog">
     <button value="no">취소</button>
@@ -849,7 +849,7 @@ box.addEventListener('close', () => {
   out.textContent = box.returnValue === 'yes' ? '지웠어요' : '지우지 않았어요';
   console.log('닫힘:', box.returnValue || '값 없음');
 });`,
-    see: ['alert', 'element-hidden', 'focus', 'html:dialog', 'html:attr-inert', 'css:backdrop', 'event-dialog-close'],
+    see: ['alert', 'element-hidden', 'focus', 'html:dialog', 'html:attr-inert', 'css:backdrop', 'event-dialog-close', 'msg-dialog-open'],
     kw: '모달 팝업 대화 상자 다이얼로그 창 띄우기 닫기 returnValue',
     since: 2022,
     mdn: 'Web/API/HTMLDialogElement/showModal',

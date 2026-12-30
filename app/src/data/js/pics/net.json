@@ -1,5 +1,5 @@
 {
-"": "1lpiuz6",
+"": "znjreq",
 "idea-http": {"as":"request","of":"'GET /jeju HTTP/1.1'","do":"server(request)","to":"'HTTP/1.1 200 OK\n\n제주는 맑음, 12도'"},
 "idea-http-methods": {"as":"methods","of":["'GET'","'POST'","'PUT'","'DELETE'"],"do":"methods.map(meanOf)","to":["'가져오기'","'만들기'","'바꾸기'","'지우기'"]},
 "idea-http-status": {"as":"codes","of":["200","301","404","500"],"do":"codes.map(kindOf)","to":["'성공'","'다른 곳으로'","'요청 쪽 잘못'","'서버 쪽 잘못'"]},

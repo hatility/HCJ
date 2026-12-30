@@ -40,7 +40,7 @@ export default [
   color: #b3400a;
   font-size: 32px;
 }`,
-    attrs: [['color', '글자 색', '#b3400a'], ['size', '1 부터 7 까지의 크기. 안 적으면 3', '6 · +2'], ['face', '글꼴 이름', 'serif']],
+    attrs: [['color', '글자색', '#b3400a'], ['size', '1 부터 7 까지의 크기. 안 적으면 3', '6 · +2'], ['face', '글꼴 이름', 'serif']],
     see: ['idea-old-tags', 'old-big', 'old-center', 'css:color', 'css:font-size', 'css:font-family'],
     kw: '폰트 글자색 글자크기 글씨체 서체 꾸미기 face 옛날코드',
   },

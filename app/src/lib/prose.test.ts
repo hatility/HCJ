@@ -53,6 +53,11 @@ it('설명 글에서 코드 낱말을 골라요', () => {
     ['(n) => (console.log(n), n * 2) 처럼 써요. 돌려주는 값은 없음 (undefined)', ['(n) => (console.log(n), n * 2)', 'undefined']],
     ['String(값) 을 쓰고 identifier(이름)예요. f(x) 는 NaN(Not a Number)이에요.', ['String(값)', 'identifier', 'f(x)', 'NaN']],
     ['역슬래시(\\)를 적고 Ctrl + / (맥은 Cmd + /)를 눌러요.', []],
+    // 쌍점까지가 이름이에요. 뒤에 풀이가 오면 쌍점은 글의 것이에요
+    // 우리말로 적은 값, 주소의 물음표 뒤, 대문자로 시작하는 이름=값, CSS 의 글자 번호도 한 덩어리예요
+    ["insertAdjacentHTML('beforeend', 글) 이나 new File([file], 이름) 이나 :global(.이름) 으로", ["insertAdjacentHTML('beforeend', 글)", 'new File([file], 이름)', ':global(.이름)']],
+    ['/find?q=바다&rain=on 과 SameSite=None, --env-file=.env 와 \\FE0E 를', ['/find?q=바다&rain=on', 'SameSite=None', '--env-file=.env', '\\FE0E']],
+    ['tel: 로 시작하는 주소와 blob:, data: 주소만 돼요. width: 너비예요.', ['tel:', 'blob:', 'data:', 'width']],
   ]
   for (const [text, want] of t) expect(codes(text), text).toEqual(want)
 })

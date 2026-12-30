@@ -7,7 +7,7 @@
 //  { do, log }     console 을 쓰는 항목: 우리 콘솔에 찍힌 첫 줄들 [종류, 글, 들여 쓴 단계]
 //  { do }          비동기 · 이벤트처럼 값을 그릴 수 없는 것: 쓰는 모습 한 줄
 //  { snap }        만들기(화면이 있는 것): 예시를 돌린 뒤의 화면을 HTML 로 옮긴 것. act 가 있으면 그 일까지 한 뒤예요
-//  헷갈리는 짝은 예시가 찍는 식 셋과 결과, 오류 글은 틀린 코드에서 오류가 난 줄과 그 글이에요
+//  헷갈리는 짝은 예시가 찍는 식 셋과 결과, 오류 글은 틀린 코드에서 오류가 난 줄과 그 글, 왜 안 되지? 는 안 되는 줄과 고친 줄에 저마다 찍힌 것이에요
 //  적지 않은 항목은 코드의 앞부분을 보여 줘요
 // --only=make-todo,msg-cors 면 그 항목만 다시 만들어 끼워 넣어요 (쓰는 중에 볼 때. 다 쓴 뒤에는 통째로 한 번 돌려요)
 import { existsSync, readFileSync } from 'node:fs'
@@ -232,7 +232,7 @@ function usage(e, sf, only) {
 const b = await chromium.launch({ channel: 'chrome' })
 const p = await b.newPage({ locale: 'ko-KR', timezoneId: 'Asia/Seoul' }) // 날짜 그림이 이 컴퓨터의 시간대를 따라가지 않게
 await p.goto(BASE)
-const entries = await p.evaluate(async () => { const data = await import('/src/data/index.ts'); await data.load('js'); return data.JS.map(({ id, file, name, code, kind, mut, tok, html, css, sig, ret, bad, says, act, w, manual, norun, module, async: a }) => ({ id, file, name, code, kind, mut, tok, html, css, sig, ret, bad, says, act, w, module, stuck: manual || norun, blind: manual || norun || module || a || kind === 'event' })) })
+const entries = await p.evaluate(async () => { const data = await import('/src/data/index.ts'); await data.load('js'); return data.JS.map(({ id, file, name, code, kind, mut, tok, html, css, sig, ret, bad, says, act, w, manual, norun, module, async: a, hit, talk }) => ({ drawn: !!(hit || talk), id, file, name, code, kind, mut, tok, html, css, sig, ret, bad, says, act, w, module, stuck: manual || norun, blind: manual || norun || module || a || kind === 'event' })) })
 await p.goto('about:blank')
 await p.addScriptTag({ content: `
 // 값을 칸에 적을 글로 바꿔요: 배열은 글의 배열, 객체는 이름과 글의 짝, 나머지는 글 하나. 칸에 적을 수 없는 것은 null
@@ -262,6 +262,7 @@ const val = (v) => {
 }
 const quiet = new Proxy({}, { get: () => () => {} }), sheet = document.head.appendChild(document.createElement('style'))
 window.go = (code, html = '', css = '') => {
+  for (const k of Object.getOwnPropertyNames(window)) if (!had.has(k)) delete window[k] // 앞 항목이 남긴 전역 값
   let hit, s = 1234567
   // 무작위도 늘 같은 차례로: 그림이 만들 때마다 달라지지 않아요
   Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647
@@ -277,7 +278,8 @@ window.go = (code, html = '', css = '') => {
   }
   try { new Function('console', '__see', code)(quiet, see) } catch (e) { if (!hit) return { err: String(e) } }
   return hit ?? { err: '닿지 않음' }
-}` })
+}
+const had = new Set(Object.getOwnPropertyNames(window))` })
 
 // 만들기와 오류 글은 사이트의 실행 창처럼 문서 한 장으로 돌려요. 시각(2026-12-24 10:00)과 무작위는 늘 같게 해서, 다시 만들어도 그림이 그대로예요
 const ctx = await b.newContext({ locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
@@ -304,18 +306,26 @@ const snap = async (e) => {
   if (wrong) throw new Error(`${e.id}: 그림을 찍다가 오류가 났어요 — ${wrong[0]}`)
   const html = await page.evaluate(() => {
     const all = (q) => document.body.querySelectorAll(q)
+    // 보이는 크기의 두 배가 넘는 캔버스는 줄여서 적어요 (사진 한 장이 80KB 였어요)
+    const small = (x) => {
+      const k = (x.clientWidth * 2) / x.width
+      if (k >= 1) return x
+      const c = Object.assign(document.createElement('canvas'), { width: x.width * k, height: x.height * k })
+      c.getContext('2d').drawImage(x, 0, 0, c.width, c.height)
+      return c
+    }
     all('script').forEach((x) => x.remove())
     // 스크립트 없이도 같은 모습이게: 적은 값은 속성으로, 캔버스의 그림은 바탕 그림으로
     all('input').forEach((x) => (/checkbox|radio/.test(x.type) ? x.toggleAttribute('checked', x.checked) : x.type !== 'file' && x.setAttribute('value', x.value)))
     all('textarea').forEach((x) => (x.textContent = x.value))
     all('option').forEach((x) => x.toggleAttribute('selected', x.selected))
-    all('canvas').forEach((x) => { const s = getComputedStyle(x), own = s.backgroundImage === 'none' ? '' : `${s.backgroundImage} ${s.backgroundPosition} / ${s.backgroundSize} ${s.backgroundRepeat}`; x.style.background = `url(${x.toDataURL('image/webp', 0.8)}) 0 0 / 100% 100%, ${own} ${s.backgroundColor}` })
+    all('canvas').forEach((x) => { const s = getComputedStyle(x), own = s.backgroundImage === 'none' ? '' : `${s.backgroundImage} ${s.backgroundPosition} / ${s.backgroundSize} ${s.backgroundRepeat}`; x.style.background = `url(${small(x).toDataURL('image/webp', 0.8)}) 0 0 / 100% 100%, ${own} ${s.backgroundColor}` })
     all('[popover]').forEach((x) => (x.matches(':popover-open') ? x.removeAttribute('popover') : x.remove()))
     return document.body.innerHTML.trim().replace(/\n\s+/g, '\n')
   })
   await page.close()
   // 캔버스의 바탕 그림은 셈한 값이라 이 개발 서버의 주소가 붙어 있어요. 연습 파일의 이름만 남기면 카드가 제 주소를 붙여요 (lib/run.ts 의 siteFiles)
-  return html.replace(new RegExp(`&quot;${BASE}ex/([\\w.-]+)&quot;`, 'g'), '$1')
+  return html.replace(new RegExp(`&quot;${BASE}ex/([\\w.-]+)&quot;`, 'g'), '$1').replaceAll(BASE + 'ex/', '')
 }
 /** 틀린 코드에서 오류가 난 줄. 여기서 돌릴 수 없는 것은 마지막 줄이에요 */
 const wrongLine = async (e) => {
@@ -323,6 +333,24 @@ const wrongLine = async (e) => {
   await page?.close()
   const all = e.bad.split('\n'), clean = (l = '') => l.replace(/\s*\/\/.*$/, '').trim().replace(/;$/, '')
   return clean(all[at?.[1] - 1]) || all.map(clean).filter((l) => /\w/.test(l)).at(-1)
+}
+/** 왜 안 되지?: [안 되는 줄, 찍힌 것] · [고친 줄, 찍힌 것]. 사이트의 실행 창에서 돌려서 콘솔에 보이는 꼴 그대로, 둘이 처음 갈라지는 줄을 골라요 */
+let site
+const both = async (e) => {
+  if (!site) { site = await ctx.newPage(); await site.clock.setFixedTime(new Date('2026-12-24T10:00:00+09:00')); await site.goto(BASE + 'terms') }
+  const [lines, bad, good] = await site.evaluate(async ({ html = '', css = '', module, bad, code }) => {
+    const [{ diff }, { runOnce }] = await Promise.all([import('/src/lib/diff.ts'), import('/src/lib/run.ts')])
+    const logs = async (js) => (await runOnce({ html, css, js, ...(module && { module }) }, { timeout: 6000 })).lines.filter((l) => l.kind !== 'note').map((l) => (l.rows ? l.rows.map((r) => r.join(' ')).join(' / ') : l.text))
+    return [diff(bad, code), await logs(bad), await logs(code)]
+  }, e)
+  const clean = (l = '') => l.replace(/\s+\/\/.*$/, '').trim().replace(/;$/, '')
+  // 줄을 더하거나 빼기만 했으면, 없는 쪽에는 그 줄을 품은 줄을 적어요
+  const line = (mark) => { const i = lines.findIndex(([m]) => m === mark); return clean(lines[i < 0 ? Math.max(0, lines.findIndex(([m]) => m !== ' ') - 1) : i][1]) }
+  const at = [...Array(Math.max(bad.length, good.length)).keys()].find((i) => bad[i] !== good[i])
+  if (at === undefined) throw new Error(`${e.id}: 안 되는 코드와 고친 코드가 찍는 것이 같아요 — ${bad.join(' / ')}`)
+  // 한쪽이 먼저 끝났으면 거기까지 찍힌 것을 이어 적어요 (앞줄은 찍혔는데 ‘아무것도’ 라고 하지 않게)
+  const said = (logs) => at === Math.min(bad.length, good.length) ? logs.slice(0, at + 1).join(' / ') || '아무것도 안 찍혀요' : logs[at]
+  return [[line('-'), said(bad)], [line('+'), said(good)]]
 }
 /** 칸에 적을 값을 한 줄로 */
 const flat = (v) => typeof v === 'string' ? v : Array.isArray(v) ? `[${v.join(', ')}]` : `{ ${Object.entries(v).map(([k, x]) => `${k}: ${x}`).join(', ')} }`
@@ -348,9 +376,11 @@ for (const e of entries) {
     const was = !PICK[e.id]?.bare && r.was !== undefined && r.was !== null && r.of !== r.text && JSON.stringify(r.was).length <= (r.self ? 220 : 130) ? r.was : undefined
     return { ...(was === undefined ? {} : { as: r.of, of: was }), do: r.text, to, ...(self ? { self: 1 } : {}), ...(r.set ? { set: 1 } : {}) }
   }
-  if (pick === 0) { left.코드.push(e.id); continue }
+  // 정규식 모음과 응답 번호는 항목에 적은 것(hit · talk)으로 그려요
+  if (pick === 0 || e.drawn) { left.코드.push(e.id); continue }
   // 만들기와 캔버스는 식보다 그린 모습이 그 항목이에요
   if ((e.kind === 'make' || e.id.startsWith('canvas-')) && e.html && !pick) { pics[e.id] = { snap: await snap(e) }; left.화면.push(e.id); continue }
+  if (e.kind === 'why') { pics[e.id] = { rows: await both(e) }; left.여러줄.push(e.id); continue }
   if (e.kind === 'msg') { pics[e.id] = { do: await wrongLine(e), log: [['error', e.says[0]]] }; left.오류.push(e.id); continue }
   if (e.kind === 'vs' && !pick && !e.blind) {
     const rows = []

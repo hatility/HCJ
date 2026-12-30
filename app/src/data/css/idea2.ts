@@ -3,7 +3,7 @@ import type { CssEntry } from '../../types'
 
 export default [
   {
-    id: 'idea-center', name: '가운데 놓기', ko: '가로 세로 가운데 맞추기', cat: 'idea', lv: 2, kind: 'idea',
+    id: 'idea-center', name: '가운데 정렬', ko: '가로 세로 가운데 맞추기', cat: 'idea', lv: 2, kind: 'idea',
     easy: '무엇을 가운데에 둘지에 따라 방법이 달라요. 글자는 text-align: center, 너비가 있는 상자는 margin-inline: auto, 가로와 세로를 한꺼번에 맞출 때는 부모에 display: grid 와 place-items: center 를 줘요.',
     pro: '글자와 인라인 요소의 가로 자리는 부모의 text-align 이 정해요. 블록 요소는 너비가 부모보다 좁을 때 margin-inline: auto 가 남는 공간을 양쪽에 똑같이 나눠요. 세로 가운데는 플렉스나 그리드에서 align-items 로 맞추고, 2024년부터는 보통 블록에서도 align-content: center 가 먹어요. 겹쳐 띄우는 상자는 position: absolute 에 inset: 0 과 margin: auto 를 주는데, 이때 상자의 너비와 높이가 정해져 있어야 해요.',
     tips: ['보통 흐름에서는 위아래 margin 의 auto 가 0 이 되어서, margin: auto 만으로는 세로 가운데가 되지 않아요.', 'line-height 를 상자 높이와 같게 주는 방법은 글이 한 줄일 때만 맞아요. 두 줄이 되면 상자를 넘쳐요.', 'top: 50% 와 left: 50% 만 주면 상자의 왼쪽 위 모서리가 가운데에 와요. translate: -50% -50% 를 더해 되돌려요.'],
@@ -32,7 +32,7 @@ export default [
 </div>
 <p>.sky 의 place-items 를 start 나 end 로 바꿔 보세요.</p>`,
     see: ['text-align', 'margin-inline', 'place-items', 'align-items', 'justify-content', 'inset'],
-    kw: '가운데정렬 센터 수직정렬 세로가운데정렬 중앙 정렬 가운데 정렬 center 수직 가운데 세로 가운데 수평 가운데 정중앙 div 가운데로 위아래가운데',
+    kw: '가운데정렬 센터 수직정렬 세로가운데정렬 중앙 정렬 가운데 정렬 center 수직 가운데 세로 가운데 수평 가운데 정중앙 div 가운데로 위아래가운데 이미지가운데정렬 사진을가운데로',
     mdn: 'Web/CSS/Layout_cookbook/Center_an_element',
   },
   {
@@ -365,7 +365,7 @@ body {
     id: 'idea-devtools', name: '개발자 도구', ko: 'CSS 살펴보고 고치는 도구', cat: 'idea', lv: 2, kind: 'idea',
     easy: '브라우저에 들어 있는 도구예요. 요소를 골라 어떤 CSS 가 들었는지 보고, 값을 바로 고쳐 볼 수 있어요. 윈도우는 F12, 맥은 ⌥ + ⌘ + I 를 누르거나, 요소에서 오른쪽 단추를 눌러 ‘검사’를 골라요.',
     pro: 'Elements(요소) 패널의 Styles 칸은 고른 요소에 맞는 규칙을 이기는 차례대로 보여 줘요. 다른 규칙에 진 선언에는 줄이 그어지고, 알아듣지 못한 값에는 노란 세모가 붙어요. Computed 칸에서는 마지막에 쓰인 값과 상자 모형 그림을 보고, :hov 단추로 :hover 나 :focus 를 켠 채 살펴볼 수 있어요. 그리드와 플렉스 옆의 작은 단추를 누르면 칸과 틈이 화면에 그려져요. 고친 값은 새로 고침하면 사라지니, 맞는 값을 찾으면 파일에 옮겨 적어요.',
-    tips: ['요소 패널에서 ⌘ + F (윈도우는 Ctrl + F) 를 누르면 선택자로 요소를 찾을 수 있어요.', '숫자 값에 커서를 두고 ↑ ↓ 키를 누르면 1씩, Shift 와 함께 누르면 10씩 바뀌어요.', '색 견본을 누르면 색 고르는 창이 열리고, 글자 색이면 바탕과의 대비 비율도 보여 줘요.'],
+    tips: ['요소 패널에서 ⌘ + F (윈도우는 Ctrl + F) 를 누르면 선택자로 요소를 찾을 수 있어요.', '숫자 값에 커서를 두고 ↑ ↓ 키를 누르면 1씩, Shift 와 함께 누르면 10씩 바뀌어요.', '색 견본을 누르면 색 고르는 창이 열리고, 글자색이면 바탕과의 대비 비율도 보여 줘요.'],
     code: `#today h2 {
   color: #3451c6;
 }

@@ -503,7 +503,7 @@ footer {
     steps: [
       { text: '그림을 figure 로 감싸요.', check: "$('figure img') !== null", hint: 'img 위에 <figure> 를, 아래에 </figure> 를 적어요.' },
       { text: '설명 문단을 figure 안으로 옮기고 figcaption 으로 바꿔요.', check: "text('figure > figcaption') !== ''", hint: '<figcaption>숙소 창밖으로 본 아침 산이에요.</figcaption> 을 img 아래, </figure> 위에 둬요.' },
-      { text: 'img 에 width="160" 과 height="100" 을 적어요.', check: "$$('img').some((img) => Number(img.getAttribute('width')) > 0 && Number(img.getAttribute('height')) > 0)", hint: 'alt 뒤에 한 칸 띄우고 width="160" height="100" 을 적어요. px 는 붙이지 않아요.' },
+      { text: 'img 에 width="160" 과 height="100" 을 적어요.', check: "$$('img').some((img) => Number(img.getAttribute('width')) > 0 && Number(img.getAttribute('height')) > 0)", hint: 'alt 뒤에 한 칸 띄우고 width="160" height="100" 을 적어요. px 은 붙이지 않아요.' },
     ],
     answer: { html: `<h2>제주 여행 첫째 날</h2>
 <figure>

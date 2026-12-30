@@ -35,13 +35,13 @@ console.log('동기 코드 끝');`,
     mdn: 'Web/JavaScript/Reference/Global_Objects/Promise/try',
   },
   {
-    id: 'headers', name: 'Headers', ko: '요청과 응답의 머리글', cat: 'async', lv: 3, kind: 'class', tok: ['Headers', 'getSetCookie'],
-    easy: '요청이나 응답에 붙는 머리글(헤더)을 담는 객체예요. 머리글은 본문 앞에 붙는 이름과 값의 짝으로, 자료의 형식이나 길이 같은 정보를 알려 줘요.',
+    id: 'headers', name: 'Headers', ko: '요청과 응답의 헤더', cat: 'async', lv: 3, kind: 'class', tok: ['Headers', 'getSetCookie'],
+    easy: '요청이나 응답에 붙는 헤더를 담는 객체예요. 헤더는 본문 앞에 붙는 이름과 값의 짝으로, 자료의 형식이나 길이 같은 정보를 알려 줘요.',
     pro: "get(), set(), append(), has(), delete() 로 다뤄요. for...of 로 돌면 [이름, 값] 짝이 나와요. 이름은 대소문자를 가리지 않고, 돌 때는 소문자로 바뀌어 이름 차례로 나와요. append() 로 같은 이름에 값을 더하면 get() 은 쉼표와 빈칸(', ')으로 이은 글자를 줘요. 값은 ISO-8859-1 글자만 받아서 한글을 넣으면 TypeError 예요. 다른 출처의 응답은 Content-Type 같은 몇 가지만 읽혀요. 나머지는 서버가 Access-Control-Expose-Headers 로 열어 줘야 해요.",
     tips: [
       "이름은 대소문자를 가리지 않아요. get('content-type') 도 Content-Type 의 값을 줘요.",
-      '머리글 값에 한글을 넣으려면 encodeURIComponent 로 바꿔 넣고, 받는 쪽에서 풀어요.',
-      'Cookie 나 Host 처럼 브라우저가 정하는 머리글은 적어도 보내지지 않아요.',
+      '헤더 값에 한글을 넣으려면 encodeURIComponent 로 바꿔 넣고, 받는 쪽에서 풀어요.',
+      'Cookie 나 Host 처럼 브라우저가 정하는 헤더는 적어도 보내지지 않아요.',
     ],
     sig: 'new Headers(init)', params: [['init', "{ 'Content-Type': 'application/json' } 같은 객체나 [이름, 값] 짝의 배열. 안 줘도 돼요"]], ret: 'Headers 객체',
     code: `const headers = new Headers({ 'Content-Type': 'application/json' });
@@ -62,13 +62,13 @@ async function main() {
   console.log('받은 형식:', response.headers.get('Content-Type'));
 }
 main();`,
-    see: ['fetch-options', 'fetch', 'request-object', 'response-object', 'fetch-cors', 'encode-uri-component'],
+    see: ['fetch-options', 'fetch', 'request-object', 'response-object', 'fetch-cors', 'encode-uri-component', 'msg-header-name'],
     kw: '헤더 머리글 HTTP 헤더 Content-Type 콘텐츠 타입 Accept Authorization 인증 토큰 append 대소문자 Expose-Headers',
     mdn: 'Web/API/Headers',
   },
   {
     id: 'request-object', name: 'Request', ko: '보낼 요청 객체', cat: 'async', lv: 3, kind: 'class', tok: ['Request', 'bodyUsed'],
-    easy: 'fetch 로 보낼 요청을 미리 객체로 만들어 둬요. 주소, 방식, 머리글, 본문을 한데 담아 두었다가 fetch 에 그대로 넘겨요.',
+    easy: 'fetch 로 보낼 요청을 미리 객체로 만들어 둬요. 주소, 방식, 헤더, 본문을 한데 담아 두었다가 fetch 에 그대로 넘겨요.',
     pro: 'new Request(url, options) 는 fetch 와 같은 칸을 받아요. 담은 값은 url, method, headers, mode 같은 속성으로 다시 읽어요. fetch(request, options) 처럼 둘째 칸을 주면 그 칸만 바꾼 요청을 보내요. 본문이 있는 요청은 한 번 보내면 bodyUsed 가 true 가 돼요. 그 뒤에 다시 보내거나 clone() 하면 TypeError 예요. 같은 요청을 또 보낼 일이 있으면 보내기 전에 clone() 해 둬요.',
     tips: [
       "method 는 get, post 같은 몇 가지만 대문자로 고쳐 줘요. 'patch' 는 그대로 가니 늘 대문자로 적어요.",
@@ -129,7 +129,7 @@ main();`,
   console.log(made.headers.get('Content-Type'), await made.json());
 }
 main();`,
-    see: ['fetch', 'response-json', 'fetch-error', 'headers', 'request-object', 'fetch-stream-read'],
+    see: ['fetch', 'response-json', 'fetch-error', 'headers', 'request-object', 'fetch-stream-read', 'msg-body-used'],
     kw: '리스폰스 응답 상태 코드 status ok statusText 본문 읽기 text blob arrayBuffer bytes clone Response.json 가짜 응답 200 404',
     mdn: 'Web/API/Response',
   },
@@ -168,7 +168,7 @@ main();`,
   {
     id: 'fetch-stream-read', name: 'response.body', ko: '받으면서 조금씩 읽기', cat: 'async', lv: 3, kind: 'prop', tok: ['getReader'],
     easy: '응답을 끝까지 다 받을 때까지 기다리지 않고, 도착한 조각부터 차례로 읽어요. 큰 파일을 받을 때 얼마나 받았는지 보여 줄 수 있어요.',
-    pro: 'response.body 는 바이트 조각(Uint8Array)이 차례로 나오는 ReadableStream 이에요. getReader() 로 리더를 얻어 read() 를 되풀이하면 { value, done } 이 와요. done 이 true 면 끝이에요. 조각의 크기와 수는 네트워크와 브라우저가 정해서, 작은 파일은 한 조각으로 오기도 해요. 전체 크기는 Content-Length 머리글로 알지만 없을 수도 있어요. 이렇게 읽은 본문은 json() 으로 다시 읽을 수 없어서 조각을 모아 직접 풀어요.',
+    pro: 'response.body 는 바이트 조각(Uint8Array)이 차례로 나오는 ReadableStream 이에요. getReader() 로 리더를 얻어 read() 를 되풀이하면 { value, done } 이 와요. done 이 true 면 끝이에요. 조각의 크기와 수는 네트워크와 브라우저가 정해서, 작은 파일은 한 조각으로 오기도 해요. 전체 크기는 Content-Length 헤더로 알지만 없을 수도 있어요. 이렇게 읽은 본문은 json() 으로 다시 읽을 수 없어서 조각을 모아 직접 풀어요.',
     tips: [
       'Content-Length 가 없으면 전체 크기를 몰라요. 그때는 받은 바이트 수만 보여 줘요.',
       '서버가 압축해 보내면 Content-Length 는 압축된 크기예요. 받은 바이트가 더 커져 100% 를 넘기도 해요.',
@@ -209,7 +209,7 @@ download('cities.json').then((text) => {
   {
     id: 'send-beacon', name: 'navigator.sendBeacon()', ko: '떠날 때 보내기', cat: 'async', lv: 3, kind: 'method', norun: true, tok: ['sendBeacon', 'keepalive'],
     easy: '페이지를 닫거나 떠나는 순간에도 작은 자료를 서버로 보내요. 브라우저가 맡아서 보내 주니 페이지가 닫혀도 요청이 끊기지 않아요.',
-    pro: 'sendBeacon(url, data) 은 data 를 POST 로 보내요. 보낼 줄에 올리면 true, 못 올리면 false 를 돌려주고, 응답은 받을 수 없어요. data 는 문자열, Blob, FormData, URLSearchParams, ArrayBuffer 를 받아요. 방식이나 머리글을 정하거나 응답이 필요하면 fetch 에 keepalive: true 를 줘요. 둘 다 페이지가 닫힌 뒤에도 요청을 이어 가지만, 보내는 중인 본문을 모두 합쳐 64KB 까지예요. 이 크기를 넘길 때 sendBeacon 이 false 를 주는 것은 크롬과 사파리이고, 파이어폭스는 true 를 줘요.',
+    pro: 'sendBeacon(url, data) 은 data 를 POST 로 보내요. 보낼 줄에 올리면 true, 못 올리면 false 를 돌려주고, 응답은 받을 수 없어요. data 는 문자열, Blob, FormData, URLSearchParams, ArrayBuffer 를 받아요. 방식이나 헤더를 정하거나 응답이 필요하면 fetch 에 keepalive: true 를 줘요. 둘 다 페이지가 닫힌 뒤에도 요청을 이어 가지만, 보내는 중인 본문을 모두 합쳐 64KB 까지예요. 이 크기를 넘길 때 sendBeacon 이 false 를 주는 것은 크롬과 사파리이고, 파이어폭스는 true 를 줘요.',
     tips: [
       '떠날 때 보내는 일은 unload 말고 visibilitychange 에서 hidden 일 때 해요. 휴대폰에서도 가장 잘 불려요.',
       'true 는 보낼 줄에 올렸다는 뜻이지, 서버가 받았다는 뜻은 아니에요.',
@@ -229,7 +229,7 @@ document.addEventListener('visibilitychange', () => {
   console.log('보낼 줄에 올렸나요?', queued);
 });
 
-// 방식이나 머리글을 정하려면 fetch 에 keepalive 를 줘요
+// 방식이나 헤더를 정하려면 fetch 에 keepalive 를 줘요
 function saveDraft(text) {
   return fetch('/api/draft', {
     method: 'PUT',
@@ -245,10 +245,10 @@ function saveDraft(text) {
   {
     id: 'event-source', name: 'EventSource', ko: '서버가 보내는 알림 받기', cat: 'async', lv: 3, kind: 'class', norun: true,
     easy: '서버와 연결을 하나 열어 두고, 서버가 보내 주는 메시지를 차례로 받아요. 받기만 하면 되는 실시간 알림이나 진행 상황에 알맞아요.',
-    pro: "서버가 Content-Type: text/event-stream 으로 'data: 내용' 줄과 빈 줄을 보내면 메시지 하나가 와요. 이름 없는 것은 message 이벤트로, 'event: 이름' 을 붙인 것은 그 이름의 이벤트로 와요. 내용은 event.data 에 문자열로 있어요. 끊기면 브라우저가 저절로 다시 붙으며 마지막으로 받은 id 를 Last-Event-ID 머리글로 알려요. 그만 받으려면 close() 를 불러요. 서버 쪽으로는 보낼 수 없어서 그때는 fetch 를 써요.",
+    pro: "서버가 Content-Type: text/event-stream 으로 'data: 내용' 줄과 빈 줄을 보내면 메시지 하나가 와요. 이름 없는 것은 message 이벤트로, 'event: 이름' 을 붙인 것은 그 이름의 이벤트로 와요. 내용은 event.data 에 문자열로 있어요. 끊기면 브라우저가 저절로 다시 붙으며 마지막으로 받은 id 를 Last-Event-ID 헤더로 알려요. 그만 받으려면 close() 를 불러요. 서버 쪽으로는 보낼 수 없어서 그때는 fetch 를 써요.",
     tips: [
       'HTTP/1.1 에서는 한 사이트에 동시에 여는 연결이 여섯 개쯤이라, 탭을 여럿 열면 다른 요청이 막힐 수 있어요.',
-      '요청 머리글을 정할 수 없어요. 다른 출처에 쿠키를 보내려면 { withCredentials: true } 를 줘요.',
+      '요청 헤더를 정할 수 없어요. 다른 출처에 쿠키를 보내려면 { withCredentials: true } 를 줘요.',
       '서버가 200 이 아닌 상태로 답하면 다시 붙지 않아요. 그만 보내라고 할 때 서버는 204 를 써요.',
     ],
     sig: 'new EventSource(url, options)', params: [['url', '이벤트를 보내 주는 서버 주소'], ['options', '{ withCredentials: true } 처럼 다른 출처에 쿠키를 보낼지. 안 줘도 돼요']], ret: 'EventSource 객체',
@@ -467,7 +467,7 @@ show();`,
   {
     id: 'fetch-retry', name: 'fetch 다시 시도', ko: '실패하면 다시 요청', cat: 'async', lv: 3, kind: 'idea',
     easy: '요청이 실패하면 조금 기다렸다가 다시 보내요. 기다리는 시간을 0.5초, 1초, 2초처럼 늘려 가면 서버가 숨 돌릴 틈이 생겨요.',
-    pro: '네트워크 오류나 429, 503 처럼 조금 뒤에 나아질 수 있는 실패만 다시 하고, 400 이나 404 는 바로 포기해요. 기다리는 시간을 두 배씩 늘리는 것을 지수 백오프라고 해요. 무작위 시간(지터)을 조금 더하면 여러 사용자가 한꺼번에 다시 보내는 일을 막아요. 횟수에는 끝을 두고, 서버가 Retry-After 머리글을 보내면 그 시간을 따라요. 사용자가 취소한 AbortError 는 다시 하지 않아요.',
+    pro: '네트워크 오류나 429, 503 처럼 조금 뒤에 나아질 수 있는 실패만 다시 하고, 400 이나 404 는 바로 포기해요. 기다리는 시간을 두 배씩 늘리는 것을 지수 백오프라고 해요. 무작위 시간(지터)을 조금 더하면 여러 사용자가 한꺼번에 다시 보내는 일을 막아요. 횟수에는 끝을 두고, 서버가 Retry-After 헤더를 보내면 그 시간을 따라요. 사용자가 취소한 AbortError 는 다시 하지 않아요.',
     tips: [
       'POST 를 다시 보내면 주문 같은 일이 두 번 처리될 수 있어요. 두 번 보내도 괜찮은 요청에만 써요.',
       '다시 시도하는 동안 화면에 알려 줘요. 말없이 오래 기다리게 하지 않아요.',

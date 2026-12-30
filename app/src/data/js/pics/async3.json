@@ -1,5 +1,5 @@
 {
-"": "ixl6cl",
+"": "2wcsup",
 "promise-try": {"do":"Promise.try(getTemp, '서울')"},
 "headers": {"do":"headers.get('content-type')","to":"'application/json'"},
 "request-object": {"do":"request.bodyUsed","to":"false"},

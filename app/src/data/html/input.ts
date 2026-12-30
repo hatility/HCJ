@@ -6,7 +6,7 @@ export default [
   {
     id: 'input-text', name: 'type="text"', ko: '한 줄 글자 칸', cat: 'input', lv: 1, kind: 'input', box: 'inline', void: true,
     easy: '한 줄짜리 글자를 적는 칸이에요. 이름이나 제목처럼 짧은 글을 받을 때 써요. type 을 안 적어도 이 칸이 돼요.',
-    pro: 'type 의 초깃값이라서 type 을 빼거나 모르는 값을 적으면 text 가 돼요. 값에 줄 바꿈은 들어가지 않아요. maxlength 와 minlength 로 길이를, pattern 으로 꼴을 검사해요. 휴대폰에서 뜨는 자판은 inputmode 로, 자동 완성은 autocomplete 로 따로 정해요.',
+    pro: 'type 의 초깃값이라서 type 을 빼거나 모르는 값을 적으면 text 가 돼요. 값에 줄바꿈은 들어가지 않아요. maxlength 와 minlength 로 길이를, pattern 으로 꼴을 검사해요. 휴대폰에서 뜨는 자판은 inputmode 로, 자동 완성은 autocomplete 로 따로 정해요.',
     tips: ['placeholder 는 label 을 대신하지 못해요. 적기 시작하면 사라져요.', '이메일, 전화번호, 숫자는 알맞은 type 을 쓰면 휴대폰 자판이 그에 맞게 떠요.', '여러 줄을 받으려면 textarea 를 써요.'],
     code: `<label for="nick">별명</label>
 <input type="text" id="nick" name="nick" maxlength="10" placeholder="예: 하늘">`,
@@ -29,7 +29,7 @@ export default [
     attrs: [['autocomplete', '자동 완성의 종류', 'current-password · new-password'], ['minlength · maxlength', '글자 수의 범위', '8'], ['required', '비워 두면 보낼 수 없어요'], ['pattern', '맞아야 하는 꼴 (정규식)']],
     parent: ['label', 'form', 'p'], role: '없음',
     see: ['input-text', 'form', 'attr-autocomplete', 'attr-maxlength', 'attr-required'],
-    kw: '패스워드 비번 별표 마스킹 pw 비밀번호',
+    kw: '비밀번호 패스워드 비번 별표 마스킹 pw',
   },
   {
     id: 'input-email', name: 'type="email"', ko: '이메일 칸', cat: 'input', lv: 2, kind: 'input', box: 'inline', void: true,
@@ -59,7 +59,7 @@ export default [
     attrs: [['min · max', '넣을 수 있는 범위', '1 · 10'], ['step', '올리고 내리는 간격', '1 · 0.1 · any'], ['value', '칸에 든 숫자'], ['placeholder', '비어 있을 때 보이는 도움말']],
     parent: ['label', 'form', 'p'], role: 'spinbutton',
     see: ['input-range', 'input-tel', 'output', 'attr-min-max', 'attr-inputmode', 'js:number-convert', 'role-spinbutton'],
-    kw: '넘버 수량 개수 나이 스피너 증감 숫자 화살표 없애기 위아래 화살표 webkit-inner-spin-button webkit-outer-spin-button',
+    kw: '숫자만 입력 넘버 수량 개수 나이 스피너 증감 숫자 화살표 없애기 위아래 화살표 webkit-inner-spin-button webkit-outer-spin-button',
   },
   {
     id: 'input-tel', name: 'type="tel"', ko: '전화번호 칸', cat: 'input', lv: 2, kind: 'input', box: 'inline', void: true,
@@ -90,7 +90,7 @@ export default [
 </form>`,
     attrs: [['placeholder', '비어 있을 때 보이는 도움말', 'https://example.com'], ['pattern', '더 깐깐하게 볼 꼴 (정규식)', 'https://.*'], ['autocomplete', '자동 완성의 종류', 'url'], ['required', '비워 두면 보낼 수 없어요']],
     parent: ['label', 'form', 'p'], role: 'textbox',
-    see: ['input-text', 'input-email', 'a', 'attr-pattern', 'attr-placeholder', 'js:url'],
+    see: ['input-text', 'input-email', 'a', 'attr-pattern', 'attr-placeholder', 'js:url', 'auto-url'],
     kw: '유알엘 링크 사이트 http 인터넷',
   },
   {
@@ -130,7 +130,7 @@ export default [
 </form>`,
     attrs: [['checked', '처음부터 체크해 둬요'], ['value', '체크했을 때 보낼 값 (안 적으면 on)'], ['name', '폼으로 보낼 때의 이름'], ['required', '체크해야 보낼 수 있어요'], ['disabled', '누를 수 없게 막아요']],
     parent: ['label', 'fieldset', 'form'], role: 'checkbox',
-    see: ['input-radio', 'label', 'fieldset', 'attr-checked', 'css:checked', 'css:accent-color', 'make-filter-form'],
+    see: ['input-radio', 'label', 'fieldset', 'attr-checked', 'css:checked', 'css:accent-color', 'make-filter-form', 'make-multi-check'],
     kw: '체크박스 체크 동의 다중 선택 토글 박스',
   },
   {
@@ -148,7 +148,7 @@ export default [
 </form>`,
     attrs: [['name', '묶음의 이름 (같아야 한 묶음)'], ['value', '골랐을 때 보낼 값'], ['checked', '처음부터 골라 둬요'], ['required', '묶음에서 하나는 골라야 해요']],
     parent: ['label', 'fieldset', 'form'], role: 'radio',
-    see: ['input-checkbox', 'fieldset', 'legend', 'select', 'attr-checked', 'css:checked', 'vs-checkbox-radio'],
+    see: ['input-checkbox', 'fieldset', 'legend', 'select', 'attr-checked', 'css:checked', 'vs-checkbox-radio', 'make-seat-form'],
     kw: '라디오 버튼 단일 선택 택일 동그라미',
   },
   {
@@ -239,7 +239,7 @@ export default [
 <output for="pen">#ffd65a</output>`,
     attrs: [['value', '고른 색 (소문자 16진수 여섯 자리)', '#ffd65a'], ['list', '추천 색을 담은 datalist 의 id'], ['disabled', '고를 수 없게 막아요']],
     parent: ['label', 'form', 'p'], role: '없음',
-    see: ['input-range', 'output', 'datalist', 'css:accent-color', 'css:val-hex', 'js:event-input', 'js:eye-dropper'],
+    see: ['input-range', 'output', 'datalist', 'css:accent-color', 'css:val-hex', 'js:event-input', 'js:eye-dropper', 'attr-alpha'],
     kw: '컬러 피커 color picker 색상 선택 팔레트 hex 스포이트',
   },
   {
@@ -254,14 +254,14 @@ export default [
 </form>`,
     attrs: [['accept', '고르는 창에 먼저 보일 파일 종류', 'image/* · .pdf'], ['multiple', '여러 파일을 한 번에 골라요'], ['capture', '휴대폰에서 카메라를 바로 열어요', 'user · environment'], ['required', '파일을 골라야 보낼 수 있어요'], ['name', '폼으로 보낼 때의 이름']],
     parent: ['label', 'form', 'p'], role: '없음',
-    see: ['form', 'label', 'attr-multiple', 'css:file-selector-button', 'js:blob-file', 'js:form-data', 'js:show-open-file-picker'],
+    see: ['form', 'label', 'attr-multiple', 'css:file-selector-button', 'js:blob-file', 'js:form-data', 'js:show-open-file-picker', 'attr-webkitdirectory'],
     kw: '파일 첨부 업로드 사진 올리기 이미지 업로드 카메라 촬영 file upload 파일선택 폴더 올리기 폴더 업로드 webkitdirectory',
   },
   {
     id: 'input-hidden', name: 'type="hidden"', ko: '숨긴 값', cat: 'input', lv: 2, kind: 'input', box: 'hidden', void: true, nosee: true,
     easy: '화면에는 보이지 않지만 폼을 보낼 때 같이 가는 값이에요. 사용자가 고칠 필요가 없는 값을 실어 보내요.',
     pro: '그려지지 않으니 label 이 필요 없고, required 같은 브라우저의 검사도 받지 않아요. 숨겼을 뿐 비밀은 아니에요. 페이지 소스와 개발자 도구에서 누구나 보고 고쳐서 보낼 수 있어요. 그래서 가격이나 권한처럼 중요한 값은 서버에서 다시 확인해요. name 이 _charset_ 이면 보낼 때 쓰는 글자 인코딩의 이름(UTF-8 등)이 값으로 들어가요.',
-    tips: ['비밀번호나 개인 정보를 넣어 두지 않아요. 소스 보기로 다 보여요.', '숨긴 값도 name 이 없으면 보내지지 않아요.'],
+    tips: ['비밀번호나 개인정보를 넣어 두지 않아요. 소스 보기로 다 보여요.', '숨긴 값도 name 이 없으면 보내지지 않아요.'],
     code: `<form action="#" method="get">
   <input type="hidden" name="city" value="jeju">
   <button type="submit">제주 날씨 보기</button>

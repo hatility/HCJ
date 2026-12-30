@@ -20,7 +20,7 @@ function inOrder(lang: Lang): AnyEntry[] {
 export const FULL: Record<Lang, AnyEntry[]> = { html: inOrder('html'), css: inOrder('css'), js: inOrder('js') }
 
 /** 항목을 열어야 쓰는 칸. 나머지(이름 · 묶음 · 수준 …)는 목록과 제목에 쓰여서 색인에 남겨요 */
-export const BODY = ['pro', 'tips', 'code', 'html', 'css', 'demo', 'sel', 'attrs', 'params', 'view', 'see', 'sig', 'ret', 'syntax', 'init', 'inh', 'anim', 'applies', 'parts', 'parent', 'child', 'role', 'mdn', 'vs', 'w', 'still', 'say', 'bad', 'says', 'act', 'pic']
+export const BODY = ['pro', 'tips', 'code', 'html', 'css', 'demo', 'sel', 'attrs', 'params', 'view', 'see', 'sig', 'ret', 'syntax', 'init', 'inh', 'anim', 'applies', 'parts', 'parent', 'child', 'role', 'mdn', 'vs', 'w', 'still', 'say', 'bad', 'says', 'act', 'pic', 'views', 'hit', 'talk']
 /** 찾을 때 쓰는 칸(쉬운 설명 · 찾는 말). 색인의 절반이 넘어서, 첫 화면이 그려진 다음에 따로 받아요 */
 const WORDS = ['easy', 'kw']
 /** 첫 화면 · 소개 화면 · 목차의 첫 카드가 그림으로 보여 주는 항목. 이것들의 본문은 작은 묶음(seed.json)으로 따로 받아요 */

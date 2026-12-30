@@ -43,7 +43,7 @@ document.querySelector('#btn').addEventListener('click', () => {
   <li>지도</li>
 </ul>`,
     css: `.done {
-  color: #888;
+  color: #666;
   text-decoration: line-through;
 }`,
     code: `const todo = document.getElementsByClassName('todo');
@@ -211,7 +211,7 @@ form.addEventListener('submit', (event) => {
   out.textContent = \`\${city.value}에서 \${days.value}일, \${sky.value}\`;
   console.log([...fields].map((el) => el.type));
 });`,
-    see: ['form-data', 'event-submit', 'input-value', 'element-checked', 'select-options', 'html:form', 'event-reset'],
+    see: ['form-data', 'event-submit', 'input-value', 'element-checked', 'select-options', 'html:form', 'event-reset', 'input-labels'],
     kw: '폼 요소 입력 칸 모음 이름으로 찾기 RadioNodeList namedItem HTMLFormControlsCollection 폼 컨트롤',
     mdn: 'Web/API/HTMLFormElement/elements',
   },
@@ -327,7 +327,7 @@ document.querySelector('#swap').addEventListener('click', () => {
   now.replaceWith(next);
   console.log(today.textContent);
 });`,
-    see: ['before-after', 'remove', 'outer-html', 'insert-before', 'clone-node'],
+    see: ['before-after', 'remove', 'outer-html', 'insert-before', 'clone-node', 'make-table-edit'],
     kw: '바꾸기 교체 갈아 끼우기 replaceChild replaceChildren 요소 교체 리플레이스위드',
     mdn: 'Web/API/Element/replaceWith',
   },
@@ -400,7 +400,7 @@ document.addEventListener('click', (event) => {
   console.log('메뉴 안을 눌렀나요?', inside);
   if (!inside) list.hidden = true;
 });`,
-    see: ['closest', 'event-target', 'event-delegation', 'class-list', 'element-hidden', 'shadow-dom', 'event-composed-path'],
+    see: ['closest', 'event-target', 'event-delegation', 'class-list', 'element-hidden', 'shadow-dom', 'event-composed-path', 'root-node'],
     kw: '포함 안에 있는지 자손인지 바깥 클릭 바깥 누르면 닫기 isConnected compareDocumentPosition 컨테인스',
     mdn: 'Web/API/Node/contains',
   },
@@ -694,7 +694,7 @@ document.querySelector('#hot').addEventListener('click', () => {
   const temp = Number(seoul.getAttribute('temp'));
   seoul.setAttribute('temp', temp + 1);
 });`,
-    see: ['shadow-dom', 'class', 'extends', 'template-clone', 'html:idea-web-components', 'css:defined'],
+    see: ['shadow-dom', 'class', 'extends', 'template-clone', 'html:idea-web-components', 'css:defined', 'html:attr-is'],
     kw: '커스텀 엘리먼트 사용자 정의 요소 웹 컴포넌트 나만의 태그 컴포넌트 만들기 connectedCallback attributeChangedCallback whenDefined',
     mdn: 'Web/API/CustomElementRegistry/define',
   },

@@ -50,8 +50,8 @@ week.findLastIndex((sky, i) => {
   {
     id: 'array-reduce-right', name: 'arr.reduceRight()', ko: '뒤에서부터 모으기', cat: 'array', lv: 3, kind: 'method',
     easy: 'reduce() 처럼 배열의 값을 모아 하나로 만들지만, 마지막 값부터 앞쪽으로 거꾸로 모아요.',
-    pro: '콜백은 (모은 값, 지금 값, 인덱스, 배열)을 받고, 인덱스는 length - 1 부터 0 까지 줄어요. 처음값을 안 주면 마지막 값을 처음값으로 쓰고 그 앞 값부터 돌아요. 그래서 처음값 없이 빈 배열에 쓰면 TypeError 가 나요. 빈 칸은 건너뛰어요. 함수 여럿을 오른쪽부터 차례로 겹쳐 부르는 함수 합성처럼, 차례가 결과를 바꾸는 일에 써요.',
-    tips: ['더하기처럼 차례와 상관없는 일은 reduce() 와 결과가 같아요. 차례가 중요할 때만 써요.', 'toReversed().reduce() 와 모으는 차례는 같지만, 콜백이 받는 인덱스는 원래 자리예요.', '처음값을 꼭 적어요. 빈 배열에서도 오류가 나지 않아요.'],
+    pro: '콜백은 (모은 값, 지금 값, 인덱스, 배열)을 받고, 인덱스는 length - 1 부터 0 까지 줄어요. 처음 값을 안 주면 마지막 값을 처음 값으로 쓰고 그 앞 값부터 돌아요. 그래서 처음 값 없이 빈 배열에 쓰면 TypeError 가 나요. 빈 칸은 건너뛰어요. 함수 여럿을 오른쪽부터 차례로 겹쳐 부르는 함수 합성처럼, 차례가 결과를 바꾸는 일에 써요.',
+    tips: ['더하기처럼 차례와 상관없는 일은 reduce() 와 결과가 같아요. 차례가 중요할 때만 써요.', 'toReversed().reduce() 와 모으는 차례는 같지만, 콜백이 받는 인덱스는 원래 자리예요.', '처음 값을 꼭 적어요. 빈 배열에서도 오류가 나지 않아요.'],
     sig: 'arr.reduceRight(fn, initialValue)', params: [['fn(모은 값, 지금 값, 인덱스, 배열)', '뒤에서부터 값마다 불리는 함수. 돌려준 값이 다음 회차의 모은 값이 돼요'], ['initialValue', '처음 모은 값. 꼭 주는 것이 좋아요']], ret: '다 모은 마지막 값', mut: false,
     code: `const route = ['서울', '부산', '제주'];
 
@@ -530,7 +530,7 @@ try {
     mdn: 'Web/JavaScript/Reference/Global_Objects/RegExp/RegExp',
   },
   {
-    id: 'regex-unicode', name: '\\p{…} · u · v', ko: '유니코드로 글자 찾기', cat: 'regex', lv: 3, kind: 'syntax', tok: ['unicode', 'unicodeSets'],
+    id: 'regex-unicode', name: '\\p{…} · u · v', ko: '유니코드로 글자 찾기', cat: 'regex', lv: 3, since: 2020, kind: 'syntax', tok: ['unicode', 'unicodeSets'],
     easy: '정규식 끝에 u 나 v 를 붙이면 🌈 처럼 두 칸을 쓰는 글자를 한 글자로 봐요. \\p{Script=Hangul} 처럼 문자의 종류로 글자를 고를 수도 있어요.',
     pro: 'u 가 없으면 정규식은 UTF-16 칸 단위라서 . 이 이모지의 반쪽에 맞아요. u 를 붙이면 코드 포인트 단위로 보고, \\u{1F308} 표기와 \\p{…} 를 쓸 수 있어요. \\p{L} 은 모든 언어의 글자, \\p{N} 은 숫자, \\p{Script=Hangul} 은 한글이고, \\P{…} 는 그 반대예요. v 는 u 를 넓힌 것이에요. [\\p{L}--[a-z]] 같은 빼기와 && 겹치기, \\p{RGI_Emoji} 같은 여러 코드 포인트짜리 속성을 더해요. 두 모드는 엄격해서 /\\a/u 처럼 뜻 없는 이스케이프는 문법 오류예요.',
     tips: ['\\p{…} 는 u 나 v 플래그가 있어야 해요. 없으면 글자 p{L} 을 찾는 엉뚱한 정규식이 돼요.', '[가-힣] 은 ㅠ 같은 낱자를 빼요. 낱자까지 고르려면 \\p{Script=Hangul} 을 써요.', 'v 는 u 와 같이 붙일 수 없어요. 2023년부터 주요 브라우저가 모두 지원해요.'],

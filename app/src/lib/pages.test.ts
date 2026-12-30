@@ -39,6 +39,10 @@ describe('주소', () => {
     for (const p of ['/css/learn/03', '/css/w/gap/extra', '/css/tools/nope', '/css/level/nope', '/play/s', '/play/w', '/mine/w', '/index', '/css/w/gap.html']) expect(lost(parse(p)), p).toBe(true)
     for (const p of ['/play/s/jabc', '/css/', '/css/w', '/css/w/', '/check?auto', '/css/w/gap?x=1']) expect(lost(parse(p)), p).toBe(false)
   })
+  it('응답 번호만 적은 주소는 그 번호의 항목을 열어요. 404 와 418 은 숨겨 둔 화면이에요', () => {
+    expect(parse('/503').path).toBe('/js/w/http-503')
+    for (const p of ['/404', '/418', '/999', '/5033']) expect(lost(parse(p)), p).toBe(true)
+  })
   it('묶음 주소의 파일 이름이 nginx 의 규칙과 같아요', () => {
     expect(fileOf('/html?f=form')).toBe('html-form')
     expect(readFileSync('deploy/nginx.conf', 'utf8')).toContain('-$arg_f')

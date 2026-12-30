@@ -89,7 +89,7 @@ export default [
   font-weight: 700;
   text-decoration: none;
 }`,
-    see: ['nav', 'ol', 'aria-current', 'make-nav', 'make-pagination', 'css:before'],
+    see: ['nav', 'ol', 'aria-current', 'make-nav', 'make-pagination', 'css:before', 'json-breadcrumb'],
     kw: '브레드크럼 빵부스러기 breadcrumb 경로 위치 표시 현재 위치 네비게이션',
   },
   {
@@ -249,7 +249,7 @@ h1 {
   font-size: 22px;
 }`,
     see: ['details', 'attr-details-name', 'attr-popover', 'css:anchor-name', 'make-nav', 'css:make-dropdown', 'js:make-dropdown'],
-    kw: '드롭다운 메뉴 펼침 메뉴 서브메뉴 하위 메뉴 2단 메뉴 풀다운 dropdown',
+    kw: '드롭다운 메뉴 펼침 메뉴 서브메뉴 하위 메뉴 2단 메뉴 풀다운 dropdown 드롭다운메뉴',
   },
   {
     id: 'make-accordion', name: '여닫는 질문', ko: '하나만 펼치는 목록', cat: 'mpart', lv: 2, kind: 'make', since: 2024,
@@ -397,7 +397,7 @@ h1 {
     id: 'make-modal', name: '떠 있는 창', ko: '취소해도 되는지 묻기', cat: 'mpart', lv: 2, kind: 'make', since: 2025,
     easy: '단추를 누르면 화면 가운데에 창이 떠서 다시 한번 물어요. 답할 때까지 뒤쪽은 어두워지고 눌리지 않아요.',
     pro: 'commandfor 와 command="show-modal" 이 JS 없이 창을 띄워요. 폼이 method="dialog" 라서 ‘그대로 둘래요’ 는 창만 닫아요. 진짜로 취소하는 단추에는 formmethod="post" 를 적었어요. 이 단추만 서버로 보내니, 물어보고 처리하는 일까지 HTML 로 끝나요. Esc 로 닫는 것과, 닫은 뒤 키보드의 초점을 있던 자리로 돌려놓는 것은 브라우저가 해 줘요.',
-    tips: ['autofocus 는 눌러도 잃을 것이 없는 단추에 둬요. 창이 뜨자마자 Enter 를 눌러도 괜찮아요.', '단추에는 ‘예’ 대신 ‘취소할게요’ 처럼 할 일을 적어요. ‘취소할까요?’ 에 ‘취소’ 라고 답하면 어느 쪽인지 헷갈려요.', '바깥을 눌러 닫히게 하는 closedby="any" 는 사파리가 아직 지원하지 않아요(27.3 베타부터).'],
+    tips: ['autofocus 는 눌러도 잃을 것이 없는 단추에 둬요. 창이 뜨자마자 Enter 를 눌러도 괜찮아요.', '단추에는 ‘예’ 대신 ‘취소할게요’ 처럼 할 일을 적어요. ‘취소할까요?’ 에 ‘취소’ 라고 답하면 어느 쪽인지 헷갈려요.', '바깥을 눌러 닫히게 하려면 closedby="any" 를 적어요. 사파리는 27.3(2026년 12월)부터 돼요.'],
     code: `<h1>제주행 배, 두 자리</h1>
 <p>12월 24일 목요일 09:00 에 떠나요.</p>
 <button type="button" commandfor="ask" command="show-modal">
@@ -734,11 +734,11 @@ dialog [formmethod] {
   <figcaption>
     <strong>제주 바다 해돋이</strong>
     6초, 한국어 자막
+    <details>
+      <summary>영상 속 말을 글로 보기</summary>
+      <p>제주 바다 위로 해가 떠요. 오늘은 맑고 18도예요.</p>
+    </details>
   </figcaption>
-  <details>
-    <summary>영상 속 말을 글로 보기</summary>
-    <p>제주 바다 위로 해가 떠요. 오늘은 맑고 18도예요.</p>
-  </details>
 </figure>`,
     css: `.clip {
   width: 290px;
@@ -756,9 +756,10 @@ dialog [formmethod] {
 }
 .clip figcaption {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  padding: 10px 16px 0;
+  padding: 10px 16px 12px;
   color: #c3c8d4;
   font-size: 13px;
 }
@@ -766,19 +767,21 @@ dialog [formmethod] {
   color: #fff;
   font-size: 18px;
 }
+.clip details {
+  width: 100%;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 15px;
+}
 .clip summary {
-  padding: 8px 16px 12px;
   color: #ffd65a;
   cursor: pointer;
 }
 .clip summary:focus-visible {
   outline: 3px solid #ffd65a;
-  outline-offset: -4px;
+  outline-offset: 2px;
 }
-.clip p {
-  margin: 0;
-  padding: 0 16px 16px;
-}`,
+.clip p { margin: 10px 0 4px; }`,
     see: ['video', 'track', 'attr-poster', 'attr-preload', 'attr-kind', 'figcaption', 'css:cue'],
     kw: '동영상 넣기 비디오 플레이어 유튜브처럼 썸네일 자막 달기 영상 설명 video',
   },
@@ -918,7 +921,7 @@ dialog [formmethod] {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }`,
-    see: ['time', 'attr-datetime', 'ol', 'section', 'make-timetable', 'css:make-timeline'],
+    see: ['time', 'attr-datetime', 'ol', 'section', 'make-timetable', 'css:make-timeline', 'make-travel-guide', 'make-schedule-list'],
     kw: '여행 계획표 스케줄 일정 짜기 타임라인 시간 순서 코스 짜기 여행 코스 itinerary',
   },
   {
@@ -1040,7 +1043,7 @@ dialog [formmethod] {
   padding: 0;
 }
 .month :is(th, td):first-child:not([colspan]),
-.off { color: #c2203a; }
+.off { color: #a81a30; }
 .month [aria-current] {
   background: radial-gradient(circle, #16205e 15px, #0000 16px);
   color: #fff;
@@ -1051,7 +1054,7 @@ dialog [formmethod] {
   box-shadow: inset 0 3px #fff, inset 0 -3px #fff;
   font-weight: 700;
 }`,
-    see: ['table', 'aria-current', 'attr-colspan', 'input-date', 'make-timetable', 'js:make-calendar'],
+    see: ['table', 'aria-current', 'attr-colspan', 'input-date', 'make-timetable', 'js:make-calendar', 'make-svg-calendar'],
     kw: '캘린더 만들기 월간 달력 날짜 표 일정 달력 이번 달 오늘 표시 calendar',
   },
   {
@@ -1646,8 +1649,8 @@ dialog [formmethod] {
   },
   {
     id: 'make-review', name: '후기', ko: '옮겨 온 말과 별점', cat: 'mpart', lv: 2, kind: 'make',
-    easy: '다녀온 사람의 말과 별점을 함께 보여 주는 후기예요. 큰 따옴표를 붙여서 사이트가 하는 말이 아니라 옮겨 온 말임을 알려요.',
-    pro: '옮겨 온 말만 blockquote 안에 두고, 누가 언제 한 말인지는 밖의 figcaption 에 적어요. blockquote 안의 글은 모두 그 사람이 한 말로 읽히기 때문이에요. 별 다섯 개는 그냥 두면 화면 낭독기가 별 이름을 다섯 번 읽어요. 그래서 role="img" 로 그림 하나처럼 묶고 aria-label 에 점수를 말로 적었어요. 큰 따옴표는 ::before 에 있어서 글을 복사해도 따라오지 않아요.',
+    easy: '다녀온 사람의 말과 별점을 함께 보여 주는 후기예요. 큰따옴표를 붙여서 사이트가 하는 말이 아니라 옮겨 온 말임을 알려요.',
+    pro: '옮겨 온 말만 blockquote 안에 두고, 누가 언제 한 말인지는 밖의 figcaption 에 적어요. blockquote 안의 글은 모두 그 사람이 한 말로 읽히기 때문이에요. 별 다섯 개는 그냥 두면 화면 낭독기가 별 이름을 다섯 번 읽어요. 그래서 role="img" 로 그림 하나처럼 묶고 aria-label 에 점수를 말로 적었어요. 큰따옴표는 ::before 에 있어서 글을 복사해도 따라오지 않아요.',
     tips: ['빈 별은 색만 흐리게 하지 않고 ☆ 처럼 속이 빈 모양을 써요. 흑백으로 찍어도, 햇빛 아래에서도 구별돼요.', '길어서 줄일 때는 뺀 자리에 말줄임표를 적어요. 말을 고쳐 놓고 따옴표를 붙이면 안 돼요.', '몇 사람이 매긴 점수인지도 같이 적어요. 한 사람의 5점과 천 사람의 4.5점은 달라요.'],
     code: `<figure class="review">
   <p class="stars" role="img" aria-label="별 다섯 개 가운데 네 개">★★★★☆</p>

@@ -53,7 +53,7 @@ export default [
     syntax: "<'top'>{1,4}", init: 'auto', inh: false, applies: '위치가 잡힌 요소 (position 이 static 이 아닌 요소)', anim: true,
     parts: ['top', 'right', 'bottom', 'left'],
     since: 2021,
-    see: ['top', 'position', 'margin', 'idea-logical', 'idea-shorthand', 'inset-logical', 'idea-overlay'],
+    see: ['top', 'position', 'margin', 'idea-logical', 'idea-shorthand', 'inset-logical', 'idea-overlay', 'make-drawer'],
     kw: '인셋 꽉 채우기 위치 한 번에 top right bottom left 덮개 오버레이',
   },
   {
@@ -63,8 +63,8 @@ export default [
     tips: ['z-index 가 안 먹으면 position 이 있는지, 부모가 쌓임 맥락을 만들어 가두고 있지 않은지 봐요.', 'opacity 나 transform 이 있는 부모도 쌓임 맥락을 만들어요.', '9999 같은 큰 수로 겨루기보다 층마다 쓸 수를 정해 두면 관리하기 쉬워요.'],
     demo: { on: 'stack', vals: [['1', '나를 맨 위로'], ['-1', '나를 맨 아래로'], ['auto', 'HTML 차례대로 (초깃값)']] },
     syntax: 'auto | <integer>', init: 'auto', inh: false, applies: '위치가 잡힌 요소, 플렉스 아이템, 그리드 아이템', anim: true,
-    see: ['position', 'idea-stacking-context', 'isolation', 'opacity', 'transform'],
-    kw: '겹치기 위에올리기 제트 인덱스 쌓임 순서 앞으로 뒤로 겹침 맨 위로 레이어 층',
+    see: ['position', 'idea-stacking-context', 'isolation', 'opacity', 'transform', 'idea-z-index-scale'],
+    kw: '겹치기 위에올리기 맨앞으로 제트 인덱스 쌓임 순서 앞으로 뒤로 겹침 맨 위로 레이어 층',
   },
   {
     id: 'float', name: 'float', ko: '띄워서 글이 감싸기', cat: 'layout', lv: 2, kind: 'prop',
@@ -93,7 +93,7 @@ export default [
     tips: ['자리까지 없애려면 display: none 을 써요.', '숨긴 부모 안에서도 자식에 visibility: visible 을 주면 그 자식은 보여요. display: none 은 이렇게 되살릴 수 없어요.', 'opacity 와 visibility 에 함께 transition 을 주면 서서히 사라진 뒤에 숨겨져요.'],
     demo: { html: '<div class="row"><div>서울</div><div class="box">부산</div><div>제주</div></div>', css: '.row { display: flex; gap: 6px; }\n.row div { padding: 6px 12px; background: #3451c6; color: #fff; border-radius: 6px; }', vals: [['hidden', '안 보이지만 자리는 그대로'], ['visible', '보이기 (초깃값)']] },
     syntax: 'visible | hidden | collapse', init: 'visible', inh: true, anim: false,
-    see: ['display', 'opacity', 'content-visibility', 'transition', 'html:attr-hidden', 'idea-hide', 'visibility-hidden'],
+    see: ['display', 'opacity', 'content-visibility', 'transition', 'html:attr-hidden', 'idea-hide', 'visibility-hidden', 'visibility-collapse'],
     kw: '숨기기 감추기 안 보이게 자리 유지 보이기 hidden 비저빌리티',
   },
   {

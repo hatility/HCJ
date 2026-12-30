@@ -32,6 +32,8 @@ export interface TryProps {
   checks?: string[]
   /** 코드가 바뀔 때마다 알려 줘요 (배우기의 쓰던 코드 저장) */
   onSrc?: (src: Src) => void
+  /** 첫 칸의 코드를 고칠 때마다 알려 줘요 (왜 안 되지?: 직접 고쳤는지). opened 는 고친 것이 아니라 고치던 코드를 다시 연 것 */
+  onEdit?: (now: string, opened?: boolean) => void
   /** 커서 낱말 */
   onWord?: (w: Word | null) => void
   /** 할 일 검사 결과 (돌릴 때마다) */
@@ -79,7 +81,7 @@ export function Try(p: TryProps) {
   // 처음 코드가 바뀌면(다른 항목을 열면) 새로 시작해요
   useEffect(() => {
     const first = drafts.get(key) ?? p.start
-    setSrc(first); setTab(p.edit[0])
+    setSrc(first); setTab(p.edit[0]); live.current.onEdit?.(pick(first, p.edit[0]), true)
     if (p.runOnOpen !== false) go(first, true)
     else { clearTimeout(timer.current); r.stop(); r.clear() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -92,9 +94,10 @@ export function Try(p: TryProps) {
     setSrc(next)
     if (key) drafts.set(key, next)
     live.current.onSrc?.(next)
+    if (l === p.edit[0]) live.current.onEdit?.(v)
     if (live.current.auto !== false) { clearTimeout(timer.current); timer.current = window.setTimeout(() => go(next, true), l === 'js' ? 900 : 450) }
   }
-  const reset = () => { drafts.delete(key); setSrc(p.start); live.current.onSrc?.(p.start); go(p.start) }
+  const reset = () => { drafts.delete(key); setSrc(p.start); live.current.onSrc?.(p.start); live.current.onEdit?.(pick(p.start, p.edit[0])); go(p.start) }
   const changed = langs.some((l) => pick(src, l) !== pick(p.start, l))
   const showPreview = p.preview !== false
   const editable = p.edit.includes(tab)

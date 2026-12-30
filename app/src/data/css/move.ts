@@ -32,7 +32,7 @@ export default [
   .spinner { animation-duration: 3s; }
 }`,
     see: ['animation', 'at-keyframes', 'make-ring-progress', 'make-btn-loading', 'rotate', 'html:progress'],
-    kw: '로딩 스피너 로딩바 로더 빙글빙글 불러오는 중 기다림 loading spinner',
+    kw: '로딩 스피너 로딩바 로더 빙글빙글 불러오는 중 기다림 loading spinner 로딩애니메이션 로딩스피너 로딩뱅글뱅글 뱅글뱅글',
   },
   {
     id: 'make-dots-loading', name: '통통 튀는 점 셋', ko: '적고 있다는 표시', cat: 'move', lv: 2, kind: 'make', still: 0.24,
@@ -738,7 +738,7 @@ input:is(:user-invalid, [aria-invalid='true']) {
   .flip span { transition: none; }
 }`,
     see: ['backface-visibility', 'perspective', 'transform-style', 'rotate', 'html:input-checkbox', 'js:make-memory-cards'],
-    kw: '플립 카드 카드 뒤집기 앞뒤 낱말 카드 단어 카드 3D 회전 뒷면 보기 flip card',
+    kw: '카드뒤집기 플립카드 플립 카드 카드 뒤집기 앞뒤 낱말 카드 단어 카드 3D 회전 뒷면 보기 flip card 카드뒤집는효과',
   },
   {
     id: 'make-zoom-photo', name: '올리면 커지는 사진', ko: '틀 안에서 커지는 사진', cat: 'move', lv: 2, kind: 'make',
@@ -858,7 +858,7 @@ input:is(:user-invalid, [aria-invalid='true']) {
   .lane [aria-hidden] { display: none; }
 }`,
     see: ['translate', 'animation-play-state', 'html:aria-hidden', 'html:old-marquee', 'has', 'make-scroll-row'],
-    kw: '마퀴 전광판 흐르는 글씨 흘러가는 텍스트 무한 롤링 로고 슬라이드 자막 뉴스 띠 ticker marquee',
+    kw: '마퀴 전광판 흐르는 글씨 흘러가는 텍스트 무한 롤링 로고 슬라이드 자막 뉴스 띠 ticker marquee 글자흐르게 흐르는글자',
   },
   {
     id: 'make-number-up', name: '올라가는 숫자', ko: '고르면 세어 올리는 숫자', cat: 'move', lv: 3, kind: 'make', since: 2024,

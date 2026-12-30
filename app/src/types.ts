@@ -47,8 +47,12 @@ export interface Entry {
 /** [속성 이름, 뜻, 값 예] */
 export type Attr = [name: string, ko: string, vals?: string]
 export interface HtmlEntry extends Entry {
-  /** el 요소 · input 입력 칸 종류 · attr 속성 · idea 개념 · char 특수 문자 · role 역할 · vs 헷갈리는 짝 · make 만들기 */
-  kind: 'el' | 'input' | 'attr' | 'idea' | 'char' | 'role' | 'vs' | 'make'
+  /** el 요소 · input 입력 칸 종류 · attr 속성 · idea 개념 · char 특수 문자 · role 역할 · why 왜 안 되지 · vs 헷갈리는 짝 · make 만들기 */
+  kind: 'el' | 'input' | 'attr' | 'idea' | 'char' | 'role' | 'why' | 'vs' | 'make'
+  /** 왜 안 되지?(kind: 'why'): 안 되는 HTML. code 에는 고친 HTML 을 적어요 */
+  bad?: string
+  /** 왜 안 되지?: 코드를 그려서는 볼 수 없는 것(깨진 글자 · 서버가 받은 값 · 휴대폰 화면)을 흉내 낸 그림 [안 될 때, 고친 뒤] */
+  views?: [bad: string, good: string]
   /** 요소가 기본으로 놓이는 꼴. block 줄 전체 · inline 글자처럼 · hidden 화면에 없음 · etc 그 밖(표 칸 · 목록 줄 · 뜨는 창) · svg <svg> 안 · math <math> 안 */
   box?: 'block' | 'inline' | 'hidden' | 'etc' | 'svg' | 'math'
   /** 닫는 태그가 없는 요소 */
@@ -67,7 +71,7 @@ export interface HtmlEntry extends Entry {
   child?: string[]
   /** 접근성 역할 (암묵적 ARIA role): 'button' · 'navigation' · '없음' */
   role?: string
-  /** 화면에 보이지 않는 요소 (미리보기 대신 안내를 보여 줘요) */
+  /** 화면에 보이지 않는 요소, 실행 화면에서는 고친 표가 안 나는 왜 안 되지? (미리보기 대신 안내를 보여 줘요) */
   nosee?: boolean
   /** 화면 낭독기가 예시를 읽는 말: '닫기, 단추'. 눈에 보이지 않는 것(aria-* · role)을 그림으로 보여 줄 때 써요 */
   say?: string
@@ -105,8 +109,12 @@ export interface SelDemo {
   decl?: string
 }
 export interface CssEntry extends Entry {
-  /** prop 속성 · val 속성의 값 하나 · sel 선택자 · unit 단위 · fn 함수와 값 · at @규칙 · idea 개념 · vs 헷갈리는 짝 · make 만들기 */
-  kind: 'prop' | 'val' | 'sel' | 'unit' | 'fn' | 'at' | 'idea' | 'vs' | 'make'
+  /** prop 속성 · val 속성의 값 하나 · sel 선택자 · unit 단위 · fn 함수와 값 · at @규칙 · idea 개념 · why 왜 안 되지 · vs 헷갈리는 짝 · make 만들기 */
+  kind: 'prop' | 'val' | 'sel' | 'unit' | 'fn' | 'at' | 'idea' | 'why' | 'vs' | 'make'
+  /** 왜 안 되지?(kind: 'why'): 안 되는 CSS. code 에는 고친 CSS 를 적어요. html 은 둘이 같이 써요 */
+  bad?: string
+  /** 왜 안 되지?: 코드를 그려서는 볼 수 없는 것(화면 폭에 따라 바뀌는 것 …)을 흉내 낸 그림 [안 될 때, 고친 뒤] */
+  views?: [bad: string, good: string]
   /** 속성 무대: 값을 바꾸면 바로 달라져요 (prop 은 꼭, 단위 · 함수도 되도록) */
   demo?: Demo
   /** 선택자 무대: 선택자를 고치면 고른 요소가 칠해져요 (sel 은 꼭) */
@@ -143,7 +151,7 @@ export interface JsPicData {
   self?: 1
   /** Set 이 들어 있어요: 번호로 꺼낼 수 없으니 칸 밑에 자리 번호를 적지 않아요 */
   set?: 1
-  /** 식과 결과 여러 줄 */
+  /** 식과 결과 여러 줄. 왜 안 되지?(why)는 [안 되는 줄, 찍힌 것], [고친 줄, 찍힌 것] 두 줄이에요 */
   rows?: [string, string][]
   /** 콘솔에 찍힌 줄: 종류(log · warn · error), 글, 들여 쓴 단계 */
   log?: [string, string, number?][]
@@ -151,8 +159,8 @@ export interface JsPicData {
   snap?: string
 }
 export interface JsEntry extends Entry {
-  /** syntax 문법 · method 메서드 · prop 속성 · func 함수 · class 클래스 · api 브라우저 기능 · event 이벤트 · idea 개념 · msg 오류 글 · vs 헷갈리는 짝 · make 만들기 */
-  kind: 'syntax' | 'method' | 'prop' | 'func' | 'class' | 'api' | 'event' | 'idea' | 'msg' | 'vs' | 'make'
+  /** syntax 문법 · method 메서드 · prop 속성 · func 함수 · class 클래스 · api 브라우저 기능 · event 이벤트 · idea 개념 · msg 오류 글 · why 왜 안 되지 · vs 헷갈리는 짝 · make 만들기 */
+  kind: 'syntax' | 'method' | 'prop' | 'func' | 'class' | 'api' | 'event' | 'idea' | 'msg' | 'why' | 'vs' | 'make'
   /** 서명: 'arr.map(fn)' · 'str.slice(start, end)' */
   sig?: string
   /** [넣는 값 이름, 뜻] */
@@ -176,12 +184,16 @@ export interface JsEntry extends Entry {
   module?: boolean
   /** 편집기에서 이 낱말에 커서를 두면 이 항목을 보여 줘요. 안 적으면 name 에서 뽑아요 */
   tok?: string[]
-  /** 오류 글(kind: 'msg'): 그 오류가 나는 코드. code 에는 고친 코드를 적어요 */
+  /** 오류 글(kind: 'msg'): 그 오류가 나는 코드. 왜 안 되지?(kind: 'why'): 오류는 없는데 뜻대로 안 되는 코드. code 에는 고친 코드를 적어요 */
   bad?: string
   /** 오류 글: 같은 오류를 브라우저마다 어떻게 말하는지 [크롬 · 엣지, 사파리, 파이어폭스] */
   says?: [chrome: string, safari: string, firefox: string]
   /** 오류 글: 그 글을 알아보는 정규식. 콘솔의 오류를 이 항목으로 잇고, 오류 글을 붙여 넣어 찾을 때 써요. says 셋에 모두 맞아야 해요 */
   err?: string
+  /** 정규식 모음(cat: 'find'): [정규식, 글]. 글에서 찾은 곳을 칠해서 보여 줘요. 정규식은 code 에 적은 것과 글자까지 같아야 해요 */
+  hit?: [re: string, text: string]
+  /** 응답 번호 · 헤더(cat: 'http'): 브라우저와 서버가 차례로 보내는 줄. 둘에서 넷 */
+  talk?: [who: '브라우저' | '서버', line: string][]
   /** 만들기: 목록 그림을 찍기 전에 할 일 ('document.querySelector("#open").click()'). 눌러야 보이는 것만 적어요 */
   act?: string
   /** 목록과 항목 화면의 그림. 손으로 적지 않아요 (npm run pics 가 만들어요) */

@@ -67,7 +67,7 @@ export default [
   <title>제주 여행 - 나의 여행 기록</title>
 </head>`,
     parent: ['head'],
-    see: ['head', 'h1', 'meta', 'js:document', 'js:document-title'],
+    see: ['head', 'h1', 'meta', 'js:document', 'js:document-title', 'make-about-page'],
     kw: '타이틀 탭 이름 페이지 이름 문서 제목 검색결과제목',
   },
   {
@@ -115,7 +115,7 @@ export default [
 </body>`,
     attrs: [['media', '이 조건일 때만 적용해요', 'print · (max-width: 600px)'], ['nonce', '보안 정책(CSP)이 허락한 표시']],
     parent: ['head'],
-    see: ['link', 'attr-style', 'head', 'css:idea-ways', 'css:idea-cascade'],
+    see: ['link', 'attr-style', 'head', 'css:idea-ways', 'css:idea-cascade', 'svg-style'],
     kw: '스타일 태그 내부 스타일시트 css 넣기 임베디드 css',
   },
   {
@@ -144,7 +144,7 @@ export default [
   {
     id: 'body', name: '<body>', ko: '문서 본문', cat: 'doc', lv: 1, kind: 'el', box: 'block',
     easy: '화면에 보이는 내용을 모두 담는 곳이에요. 제목, 글, 그림, 단추는 다 body 안에 적어요.',
-    pro: '문서에 하나만 있어요. 브라우저 기본 CSS 가 margin: 8px 를 줘서 내용이 화면 가장자리에서 조금 떨어져요. 여는 태그와 닫는 태그를 빼도 브라우저가 만들어 줘요. onload 처럼 body 에 적는 몇몇 이벤트 속성은 실제로는 window 의 이벤트예요. JS 에서는 document.body 로 바로 닿아요.',
+    pro: '문서에 하나만 있어요. 브라우저 기본 CSS 가 margin: 8px 을 줘서 내용이 화면 가장자리에서 조금 떨어져요. 여는 태그와 닫는 태그를 빼도 브라우저가 만들어 줘요. onload 처럼 body 에 적는 몇몇 이벤트 속성은 실제로는 window 의 이벤트예요. JS 에서는 document.body 로 바로 닿아요.',
     tips: ['화면 가장자리의 빈틈은 body 의 기본 margin 이에요. CSS 로 margin: 0 을 주면 없어져요.', 'bgcolor 같은 꾸밈 속성은 이제 쓰지 않아요. CSS 로 꾸며요.'],
     code: `<body>
   <h1>나의 여행 기록</h1>
@@ -265,7 +265,7 @@ export default [
 </main>`,
     parent: ['body', 'main', 'article'], child: ['h1', 'p', 'nav', 'ul'],
     role: 'complementary (article · aside · nav · section 안에서는 이름이 붙었을 때만)',
-    see: ['main', 'article', 'section', 'nav', 'css:float', 'css:grid-template-columns'],
+    see: ['main', 'article', 'section', 'nav', 'css:float', 'css:grid-template-columns', 'make-cookie-banner'],
     kw: '어사이드 사이드바 옆 칸 곁다리 부가 정보 관련 글 팁 상자',
   },
   {
@@ -279,7 +279,7 @@ export default [
 </footer>`,
     parent: ['body', 'main', 'article', 'section'], child: ['p', 'address', 'nav', 'small'],
     role: 'contentinfo (article · aside · main · nav · section 밖에 있을 때만)',
-    see: ['header', 'address', 'small', 'main', 'idea-semantic', 'css:idea-sticky-footer', 'make-footer'],
+    see: ['header', 'address', 'small', 'main', 'idea-semantic', 'css:idea-sticky-footer', 'make-footer', 'rel-privacy-policy'],
     kw: '푸터 바닥글 하단 꼬리말 저작권 카피라이트 copyright 사업자 정보',
   },
   {
@@ -292,7 +292,7 @@ export default [
 <h3>첫째 날</h3>
 <p>비가 와서 우산을 샀어요.</p>`,
     parent: ['header', 'main', 'section', 'article'], child: ['span', 'a', 'em'], role: 'heading',
-    see: ['hgroup', 'p', 'section', 'idea-semantic', 'css:font-size'],
+    see: ['hgroup', 'p', 'section', 'idea-semantic', 'css:font-size', 'attr-headingoffset', 'make-club-page'],
     kw: '헤딩 머리글 큰 글씨 heading h2 h3 h4 h5 h6 소제목',
   },
   {
@@ -321,7 +321,7 @@ export default [
   </address>
 </footer>`,
     parent: ['footer', 'article', 'body'], child: ['a', 'br', 'p'], role: 'group',
-    see: ['footer', 'a', 'br', 'article', 'css:font-style'],
+    see: ['footer', 'a', 'br', 'article', 'css:font-style', 'make-author-box'],
     kw: '어드레스 주소 이메일 전화번호 저자 정보 사업자 정보',
   },
   {
@@ -337,7 +337,7 @@ export default [
   </form>
 </search>`,
     parent: ['header', 'main', 'aside', 'nav'], child: ['form', 'label', 'input', 'button'], role: 'search',
-    see: ['form', 'input-search', 'label', 'header', 'attr-role', 'make-search-form'],
+    see: ['form', 'input-search', 'label', 'header', 'attr-role', 'make-search-form', 'rel-search', 'make-search-page'],
     kw: '서치 검색 검색창 검색 상자 찾기 칸 필터 거르기 랜드마크',
   },
   {

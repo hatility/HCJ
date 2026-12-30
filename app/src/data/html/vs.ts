@@ -95,7 +95,7 @@ s::after {
   {
     id: 'vs-section-div', name: 'section / div', ko: '주제 구역과 뜻 없는 상자', cat: 'vs', lv: 2, kind: 'vs',
     easy: '화면에는 똑같이 보여요. 제목을 달 만한 한 주제면 section, 배경이나 배치 때문에 감싸는 것이면 div 를 써요.',
-    pro: 'section 은 문서의 목차에 한 줄로 올릴 만한 덩어리예요. aria-labelledby 로 제목과 이으면 역할이 region 이 돼요. 그러면 화면 낭독기가 영역으로 알려 주고 바로 찾아갈 수 있어요. 이름이 없으면 div 처럼 아무것도 알리지 않아요. section 안에 넣는다고 제목의 단계가 내려가지는 않으니 h2 와 h3 은 직접 골라요.',
+    pro: 'section 은 문서의 목차에 한 줄로 올릴 만한 덩어리예요. aria-labelledby 로 제목과 이으면 역할이 region 이 돼요. 그러면 화면 낭독기가 영역으로 알려 주고 바로 찾아갈 수 있어요. 이름이 없으면 div 처럼 아무것도 알리지 않아요. section 안에 넣는다고 제목의 단계가 내려가지는 않으니 h2 와 h3 는 직접 골라요.',
     tips: ['class 를 걸 자리가 필요해서 감쌌다면 div 예요. 제목을 붙일 말이 안 떠오를 때도 그래요.', '영역의 이름은 큰 덩어리 몇 곳에만 붙여요. 모두 영역이 되면 골라서 찾아가는 뜻이 없어져요.'],
     code: `<section>
   <h2>오늘의 날씨</h2>
@@ -228,10 +228,10 @@ h3::after {
     kw: '스팬 디브 차이 인라인 블록 width 안먹힘 글자 일부만 묶기',
   },
   {
-    id: 'vs-br-p', name: 'br / p', ko: '줄 바꿈과 문단 나누기', cat: 'vs', lv: 2, kind: 'vs',
+    id: 'vs-br-p', name: 'br / p', ko: '줄바꿈과 문단 나누기', cat: 'vs', lv: 2, kind: 'vs',
     easy: '주소나 시처럼 한 덩어리 안에서 줄만 바꾸면 br, 이야기가 바뀌어 글을 나누면 p 를 써요.',
     pro: 'p 는 글을 감싸는 상자라서 여백, 정렬, 배경을 CSS 로 줄 수 있어요. br 은 줄이 바뀌는 자리일 뿐이라 간격을 조절할 수 없어요. br 을 두 번 써서 띄우면 눈에는 문단 같아도 CSS 와 화면 낭독기에는 여전히 한 문단이에요. 문단 사이의 간격은 p 의 margin 으로 정해요.',
-    tips: ['제목을 두 줄로 예쁘게 나누려고 br 을 넣으면 좁은 화면에서 엉뚱한 데가 끊겨요. text-wrap: balance 를 써 봐요.', '좁은 화면에서만 줄 바꿈을 빼고 싶으면 그 br 에 display: none 을 줘요.'],
+    tips: ['제목을 두 줄로 예쁘게 나누려고 br 을 넣으면 좁은 화면에서 엉뚱한 데가 끊겨요. text-wrap: balance 를 써 봐요.', '좁은 화면에서만 줄바꿈을 빼고 싶으면 그 br 에 display: none 을 줘요.'],
     code: `<p>제주시 바람길 12<br>
 바다 숙소 2층</p>
 <p>첫날은 비가 왔어요.</p>
@@ -361,7 +361,7 @@ blockquote p { margin: 0; }`,
       of: ['id', 'class'],
       rows: [
         ['붙이는 곳', '문서에 한 곳', '몇 곳이든'],
-        ['한 요소에', '하나만', '띄어 써서 여러 개'],
+        ['한 요소에', '하나만', '띄어써서 여러 개'],
         ['CSS 선택자', '#here', '.city'],
         ['둘이 다투면', 'class 가 여럿이어도 이겨요', 'id 하나에도 져요'],
         ['그 밖의 쓰임', '#here 링크, label 의 for', 'JS 로 한꺼번에 고르기'],
@@ -570,11 +570,11 @@ figcaption { color: #b3400a; }`,
   <figcaption>iframe: 페이지</figcaption>
 </figure>
 <figure>
-  <embed src="weather.svg" type="image/svg+xml">
+  <embed src="weather.svg" type="image/svg+xml" title="날씨 그림">
   <figcaption>embed: 파일</figcaption>
 </figure>
 <figure>
-  <object data="weather.svg" type="image/svg+xml">
+  <object data="weather.svg" type="image/svg+xml" aria-label="날씨 그림">
     <a href="weather.svg">날씨 그림 열기</a>
   </object>
   <figcaption>object: 파일</figcaption>
@@ -661,7 +661,7 @@ input {
     id: 'vs-input-textarea', name: 'input / textarea', ko: '한 줄 칸과 여러 줄 칸', cat: 'vs', lv: 2, kind: 'vs',
     easy: '한 줄로 끝나는 이름이나 제목이면 input, 줄을 바꿔 가며 길게 쓰는 후기면 textarea 를 써요. Enter 를 눌렀을 때 하는 일이 달라요.',
     pro: '처음 값을 적는 자리가 달라요. input 은 value 속성에, textarea 는 태그 사이에 적어요. JS 로 읽고 바꿀 때는 둘 다 value 를 써요. 폼 안의 input 에서 Enter 를 누르면 폼이 보내지고, textarea 에서는 줄이 바뀌어요. required 와 maxlength 는 둘 다 되지만 type 과 pattern 은 input 에만 있어요.',
-    tips: ['서버에서 글자 수를 셀 때 조심해요. 폼은 줄 바꿈 하나를 \\r\\n 두 글자로 보내서, 화면에서 센 수보다 많아져요.', '적는 만큼 칸이 자라게 하려면 textarea 에 CSS 로 field-sizing: content 를 줘요.'],
+    tips: ['서버에서 글자 수를 셀 때 조심해요. 폼은 줄바꿈 하나를 \\r\\n 두 글자로 보내서, 화면에서 센 수보다 많아져요.', '적는 만큼 칸이 자라게 하려면 textarea 에 CSS 로 field-sizing: content 를 줘요.'],
     code: `<label>
   제목 (input)
   <input name="title" value="비 오는 제주">
@@ -1009,9 +1009,9 @@ meter {
     id: 'vs-dialog-popover', name: 'dialog / popover', ko: '막는 창과 가벼운 창', cat: 'vs', lv: 2, kind: 'vs',
     easy: '답을 받을 때까지 뒤를 막아야 하면 dialog 를 써요. 메뉴나 도움말처럼 바깥을 누르면 닫혀도 되는 것은 popover 로 띄워요.',
     pro: 'dialog 는 태그이고 popover 는 아무 태그에나 붙이는 속성이에요. 표의 dialog 는 showModal() 이나 command="show-modal" 로 열었을 때예요. 그때만 뒤가 막히고 초점이 창 안으로 옮겨 가요. popover 를 열면 초점은 누른 단추에 그대로 있고 뒤쪽도 계속 쓸 수 있어요. 둘 다 맨 위층에 떠서 z-index 를 다투지 않아요.',
-    tips: ['지우기나 결제처럼 되돌리기 어려운 물음은 popover 로 띄우지 않아요. 바깥을 잘못 누르면 그냥 닫혀요.', 'dialog 도 closedby="any" 를 적으면 바깥을 눌러 닫혀요. 사파리는 27.3(2026년 12월에는 베타)부터 돼요.'],
+    tips: ['지우기나 결제처럼 되돌리기 어려운 물음은 popover 로 띄우지 않아요. 바깥을 잘못 누르면 그냥 닫혀요.', 'dialog 도 closedby="any" 를 적으면 바깥을 눌러 닫혀요. 사파리는 27.3(2026년 12월)부터 돼요.'],
     code: `<button type="button" commandfor="ask" command="show-modal">기록 지우기</button>
-<dialog id="ask">
+<dialog id="ask" aria-label="기록 지우기">
   <p>정말 지울까요?</p>
   <form method="dialog">
     <button value="yes">지우기</button>

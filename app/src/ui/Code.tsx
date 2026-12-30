@@ -47,7 +47,7 @@ const theme = EditorView.theme({
   '&': { backgroundColor: 'var(--code-bg)', color: 'var(--ink)', fontSize: 'var(--fs-sm)', height: '100%' },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { fontFamily: 'var(--mono)', lineHeight: '1.65', overflow: 'auto' },
-  '.cm-content': { padding: '10px 0', caretColor: 'var(--ink)' },
+  '.cm-content': { padding: '10px 0', caretColor: 'var(--ink)', wordBreak: 'keep-all' }, // 편집기의 처음 값(break-word)은 한글 낱말을 반으로 갈라요
   '.cm-line': { padding: '0 14px 0 6px' },
   // 줄 번호 칸은 편집기 안에서 위에 붙어요. 바탕을 칠해야 아래 글이 비치지 않아요
   '.cm-gutters': { backgroundColor: 'var(--code-bg)', color: 'var(--ink-3)', border: 'none', paddingLeft: '4px' },

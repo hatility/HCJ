@@ -20,7 +20,7 @@ export default [
     syntax: 'auto | <length-percentage [0,∞]> | min-content | max-content | fit-content', init: 'auto', inh: false,
     applies: '대체 요소가 아닌 인라인 요소, 표의 줄과 줄 묶음을 뺀 모든 요소', anim: true,
     see: ['height', 'max-width', 'min-width', 'box-sizing', 'inline-size', 'unit-percent'],
-    kw: '너비 가로 폭 넓이 크기 가로 길이 위드스',
+    kw: '너비 가로 폭 넓이 크기 가로 길이 위드스 이미지크기조절',
   },
   {
     id: 'height', name: 'height', ko: '높이', cat: 'box', lv: 1, kind: 'prop',
@@ -63,7 +63,7 @@ export default [
     demo: { html: PAIR, css: PAIR_CSS, vals: [['60px', '적어도 60픽셀, 글이 많으면 늘어나요'], ['110px', '둘 다 110픽셀'], ['auto', '내용만큼 (초깃값)']] },
     syntax: 'auto | <length-percentage [0,∞]> | min-content | max-content | fit-content', init: 'auto', inh: false,
     applies: '대체 요소가 아닌 인라인 요소, 표의 열과 열 묶음을 뺀 모든 요소', anim: true,
-    see: ['height', 'max-height', 'min-width', 'unit-dvh', 'overflow', 'idea-sticky-footer'],
+    see: ['height', 'max-height', 'min-width', 'unit-dvh', 'overflow', 'idea-sticky-footer', 'min-height-screen'],
     kw: '최소 높이 바닥 늘어나는 높이 민하이트',
   },
   {
@@ -100,7 +100,7 @@ export default [
     demo: { on: 'pad', vals: [['20px', '네 쪽 모두 20픽셀'], ['4px', '네 쪽 모두 조금만'], ['8px 32px', '위아래 8, 좌우 32'], ['0 0 24px', '아래쪽만 24'], ['0', '여백 없음']] },
     syntax: '<length-percentage>{1,4}', init: '0', inh: false, applies: '표의 줄, 열과 그 묶음을 뺀 모든 요소', anim: true,
     parts: ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'],
-    see: ['margin', 'box-sizing', 'padding-inline', 'idea-box-model', 'gap', 'padding-sides', 'vs-margin-padding'],
+    see: ['margin', 'box-sizing', 'padding-inline', 'idea-box-model', 'gap', 'padding-sides', 'vs-margin-padding', 'margin-negative'],
     kw: '패딩 안 여백 띄우기 간격',
   },
   {
@@ -181,7 +181,7 @@ export default [
     demo: { on: 'box', vals: [['4px solid #3451c6', '굵기, 모양, 색을 한 번에'], ['2px dashed #b3400a', '주황 끊긴 선'], ['6px double #4f7a5a', '초록 두 겹 선'], ['solid', '모양만 적으면 3픽셀 글자색 선'], ['none', '테두리 없음 (초깃값)']] },
     syntax: '<line-width> || <line-style> || <color>', init: 'medium none currentcolor', inh: false, anim: true,
     parts: ['border-width', 'border-style', 'border-color'],
-    see: ['border-width', 'border-style', 'border-color', 'border-radius', 'outline', 'box-sizing'],
+    see: ['border-width', 'border-style', 'border-color', 'border-radius', 'outline', 'box-sizing', 'make-mug'],
     kw: '보더 테두리선 외곽선 선 두르기 테두리 색',
   },
   {
@@ -225,7 +225,7 @@ export default [
     demo: { on: 'box', vals: [['16px', '모서리를 16픽셀만큼 둥글게'], ['4px', '살짝만 둥글게'], ['999px', '알약 모양'], ['24px 4px', '왼쪽 위와 오른쪽 아래만 크게'], ['0', '둥글리지 않음']] },
     syntax: '<length-percentage>{1,4} [ / <length-percentage>{1,4} ]?', init: '0', inh: false, anim: true,
     parts: ['border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'],
-    see: ['border', 'overflow', 'clip-path', 'unit-percent', 'border-radius-corners', 'make-btn-pill', 'make-magnifier'],
+    see: ['border', 'overflow', 'clip-path', 'unit-percent', 'border-radius-corners', 'make-btn-pill', 'make-magnifier', 'make-contour'],
     kw: '둥글게 동그랗게 사진동그랗게 모서리둥글게 라운드 둥근 모서리 원 동그라미 알약 radius',
   },
   {
@@ -272,7 +272,7 @@ export default [
     tips: ['진한 그림자 하나보다 옅은 그림자 두세 개를 겹치면 더 자연스러워요.', 'overflow: hidden 인 부모 안에서는 자식의 그림자가 잘려요.', '흐림 없이 퍼짐만 주면 자리를 차지하지 않는 테두리처럼 쓸 수 있어요.'],
     demo: { on: 'card', vals: [['0 8px 20px rgb(0 0 0 / 0.18)', '아래로 부드러운 그림자'], ['4px 4px 0 #3451c6', '흐림 없이 또렷하게'], ['inset 0 0 0 3px #3451c6', '안쪽에 테두리처럼'], ['0 1px 2px rgb(0 0 0 / 0.2), 0 12px 24px -8px rgb(52 81 198 / 0.5)', '그림자 둘 겹치기'], ['none', '없음 (초깃값)']] },
     syntax: 'none | <shadow>#', init: 'none', inh: false, anim: true,
-    see: ['text-shadow', 'filter', 'fn-filter', 'border-radius', 'outline', 'fn-drop-shadow', 'vs-box-drop-shadow'],
-    kw: '그림자 드롭 섀도 섀도우 쉐도우 입체 띄우기 안쪽 그림자',
+    see: ['text-shadow', 'filter', 'fn-filter', 'border-radius', 'outline', 'fn-drop-shadow', 'vs-box-drop-shadow', 'make-day-night'],
+    kw: '그림자 드롭 섀도 섀도우 쉐도우 입체 띄우기 안쪽 그림자 박스쉐도우 박스섀도우',
   },
 ] satisfies CssEntry[]

@@ -23,7 +23,9 @@ const RULES: [RegExp, Say][] = [
   [/(?:Cannot access|can't access lexical declaration) '([^']+)' before initialization|Cannot access uninitialized variable/, (m) => `${m[1] ? q(m[1]) + ' ' : ''}이름을 만드는 줄(let · const · class)보다 먼저 썼어요. 만드는 줄을 위로 올려요.`],
   [/Identifier '([^']+)' has already been declared|redeclaration of (?:formal parameter|\w+) ([\p{ID_Continue}$]+)|Cannot declare an? .+: '([^']+)'/u, (m) => `${q(m[1] || m[2] || m[3])} 이름을 두 번 만들었어요. 둘 가운데 하나의 이름을 바꾸거나, 다시 만드는 줄에서 let 이나 const 를 빼요.`],
   [/Missing initializer in const|missing = in const|const declared variable .* must have an initializer/, () => 'const 로 만들 때는 값을 바로 넣어야 해요. 값을 나중에 넣을 거면 let 으로 만들어요.'],
-  [/Assignment to constant variable|invalid assignment to const|Attempted to assign to readonly property/, () => 'const 로 만든 이름에는 값을 다시 넣을 수 없어요. 바뀌는 값이면 let 으로 만들어요.'],
+  [/Assignment to constant variable|invalid assignment to const/, () => 'const 로 만든 이름에는 값을 다시 넣을 수 없어요. 바뀌는 값이면 let 으로 만들어요.'],
+  // 사파리는 얼린 객체를 고칠 때도 이 글을 써요
+  [/Attempted to assign to readonly property/, () => '바꿀 수 없는 것에 값을 넣으려 했어요. const 로 만든 이름이면 let 으로 만들어요. Object.freeze( ) 로 얼린 객체라면 새 객체로 베껴서 고쳐요.'],
   [/Cannot destructure (?:property '([^']+)')?/, take],
   // 파이어폭스: 'null has no properties' · '손님 is undefined' · '(destructured parameter) is undefined'
   [/^TypeError: (?:(?:null|undefined) has no properties|(?!can't ).+ is (?:null|undefined))$/s, take],
@@ -38,6 +40,8 @@ const RULES: [RegExp, Say][] = [
   [/Cannot (read|set) propert(?:y|ies) of (null|undefined)(?: \(\w+ '(.+)'\))?/, (m) => empty(m[2], m[3], m[1] === 'set')],
   [/can't access property Symbol\.iterator(?: of (.+)|, (.+) is (?:null|undefined))$/s, (m) => iter(m[1] ?? m[2])],
   [/can't access property "?([^",]+?)"?(?:, .* is| of) (null|undefined)$/s, (m) => empty(m[2], m[1])],
+  [/^(?:TypeError: )?Promise (?:resolver|constructor)/, () => 'new Promise( ) 안에는 함수를 넣어야 해요. new Promise((resolve) => { … }) 처럼 써요.'],
+  [/^(?:TypeError: )?(?:Class extends value|class heritage|The superclass is not)/, () => 'extends 뒤에 온 것이 클래스가 아니에요. 이름의 철자가 맞는지, 그 클래스를 더 위에서 만들었는지 봐 주세요.'],
   [/^(?:TypeError: )?(.+?) is not a function/s, (m) => `${q(m[1])} 부분은 함수가 아니라서 ( ) 로 부를 수 없어요. 이름의 철자와 대소문자를 봐 주세요.`],
   [/^(?:TypeError: )?(.+?) is not iterable/s, (m) => iter(m[1])],
   [/Spread syntax requires/, () => iter()],
@@ -51,7 +55,7 @@ const RULES: [RegExp, Say][] = [
   [/import statement outside a module|import call expects|Unexpected (?:token|keyword) 'export'|import\.meta.* modules?|may only appear .*module/, () => 'import 와 export 는 모듈에서만 쓸 수 있어요. HTML 칸에 <script type="module"> 을 적고 그 안에 써요.'],
   [/Unexpected end of (?:input|script)|missing \} |expected expression, got end of script/, () => '코드가 끝나기 전에 닫아야 할 것이 남았어요. 괄호 ( ) 와 중괄호 { }, 따옴표의 짝을 세어 봐요.'],
   [/missing [)\]] (?:after|in) |Unexpected token '?\)'?|expected '\)'/i, () => '괄호의 짝이 맞지 않아요. 여는 괄호와 닫는 괄호의 수를 세어 봐요.'],
-  [/Invalid or unexpected token|unterminated string|literal not terminated|unescaped line break|Unexpected EOF|illegal character|Invalid character|after numeric literal/, () => '따옴표를 닫지 않았거나 쓸 수 없는 글자가 있어요. 문자열의 앞뒤 따옴표가 같은 종류인지, “ ” 같은 굽은 따옴표가 아닌지 봐 주세요. 100px 처럼 숫자에 글자가 붙은 값도 따옴표로 감싸요.'],
+  [/Invalid or unexpected token|unterminated string|literal not terminated|unescaped line break|Unexpected EOF|illegal character|Invalid character|after numeric literal/, () => '따옴표나 /* 주석을 닫지 않았거나, 쓸 수 없는 글자가 있어요. 문자열의 앞뒤 따옴표가 같은 종류인지, “ ” 같은 굽은 따옴표가 아닌지 봐 주세요. 100px 처럼 숫자에 글자가 붙은 값도 따옴표로 감싸요.'],
   // 사파리는 async 밖의 await 를 이름으로 읽어서 그 다음 낱말이 뜻밖이라고만 하고, 크롬은 모듈 안에서 'reserved word' 라고만 해요
   [/Unexpected (?:identifier|token|string|number|keyword|reserved word)(?: '([^']+)')?|unexpected token|^SyntaxError: (?:missing|expected expression)/, (m, code) => code.includes('await ' + (m[1] ?? '')) && (m[1] || /reserved/.test(m[0])) ? AWAIT : '문법이 맞지 않는 곳이 있어요. 그 줄과 바로 윗줄에서 쉼표, 괄호, 따옴표가 빠지지 않았는지 봐 주세요.'],
   [/Failed to fetch|NetworkError|Load failed/, () => '주소에서 받아 오지 못했어요. 주소가 맞는지, 그 사이트가 다른 곳에서 읽는 것을 허락하는지(CORS) 봐 주세요.'],

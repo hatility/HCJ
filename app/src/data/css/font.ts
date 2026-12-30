@@ -6,8 +6,8 @@ import { PIC } from '../stage'
 const MIX = '<p class="box">나의 여행 기록<br>My Travel Log 2026</p>'
 const MIX_CSS = '.box { margin: 0; font-size: 22px; }'
 // 숫자의 모양이 보이게 자릿수가 같은 두 값과 분수를 넣은 세 줄
-const NUMS = '<p class="box">1,110,111원<br>8,080,808원<br>남은 일정 1/2</p>'
-const NUMS_CSS = '.box { margin: 0; font-size: 24px; line-height: 1.4; text-align: left; }'
+const NUMS = '<p class="box">1,110,111원<br>8,080,808원<br>남은 일정 1/2<br><span class="no">좌석 20B</span></p>'
+const NUMS_CSS = '.box { margin: 0; font-size: 24px; line-height: 1.4; text-align: left; }\n.no { font-family: "Hiragino Sans", "Cascadia Mono", "Noto Sans", sans-serif; }' // 맥의 기본 글꼴에는 빗금 0 이 없어요
 // 여러 칸 띄어쓰기와 줄바꿈 글자가 든 문단. 둘째 줄은 상자보다 길어요
 const WS = '<p class="box">서울     18도   맑음\n제주   21도   비가 오다가 오후에는 그쳐요.</p>'
 // 띄어쓰기 없이 긴 파일 이름과 한글 문장이 섞인 문단
@@ -43,7 +43,7 @@ export default [
     tips: ['본문 크기는 rem 으로 적어요. 사용자가 브라우저에서 키워 둔 기본 글자 크기를 따라가요.', 'em 은 겹칠수록 곱해져요. 목록 안의 목록처럼 겹치는 곳에서는 rem 이 편해요.', '아이폰 사파리는 입력 칸의 글자가 16픽셀보다 작으면 누를 때 화면을 확대해요.'],
     demo: { on: 'text', html: '<p class="box">내일은 비가 와요.</p>', vals: [['28px', '28픽셀로 못 박기'], ['1.25rem', '바탕 글자 크기의 1.25배'], ['0.8em', '부모 글자 크기의 0.8배'], ['x-large', '크기 이름으로. medium 의 1.5배'], ['medium', '브라우저의 기본 크기 (초깃값)']] },
     syntax: '<absolute-size> | <relative-size> | <length-percentage [0,∞]> | math', init: 'medium', inh: true, anim: true,
-    see: ['unit-rem', 'unit-em', 'unit-px', 'line-height', 'fn-clamp', 'font', 'text-size-adjust'],
+    see: ['unit-rem', 'unit-em', 'unit-px', 'line-height', 'fn-clamp', 'font', 'text-size-adjust', 'js:make-font-size'],
     kw: '폰트 사이즈 글씨 크기 크게 작게 글자 키우기',
   },
   {
@@ -54,7 +54,7 @@ export default [
     demo: { on: 'text', vals: [['700', '굵게. bold 와 같아요'], ['900', '가장 굵게'], ['300', '가늘게'], ['normal', '보통. 400 과 같아요 (초깃값)']] },
     syntax: 'normal | bold | bolder | lighter | <number [1,1000]>', init: 'normal', inh: true, anim: true,
     see: ['font-family', 'font-style', 'font', 'at-font-face', 'font-variation-settings', 'html:strong'],
-    kw: '볼드 굵게 두껍게 얇게 가늘게 폰트 웨이트 bold 굵기',
+    kw: '굵게 볼드 두껍게 얇게 가늘게 폰트 웨이트 bold 굵기',
   },
   {
     id: 'font-style', name: 'font-style', ko: '글자 기울이기', cat: 'font', lv: 2, kind: 'prop',
@@ -100,10 +100,10 @@ export default [
   },
   {
     id: 'word-spacing', name: 'word-spacing', ko: '낱말 사이', cat: 'font', lv: 3, kind: 'prop',
-    easy: '낱말과 낱말 사이, 곧 띄어 쓴 자리를 더 벌리거나 좁혀요.',
-    pro: '공백 글자의 너비에 적은 길이만큼 더해요. 음수를 주면 좁아져요. 띄어 쓴 자리에만 작동해서, 띄어쓰기가 없는 글에서는 달라지지 않아요. 글자 사이를 고치는 letter-spacing 과 같이 쓰면 공백에는 두 값이 모두 더해져요. normal 은 0 과 같아요.',
-    tips: ['글자 사이를 벌리려면 letter-spacing 을 써요. 이 속성은 띄어 쓴 자리만 바꿔요.', '요소와 요소 사이를 띄우려는 것이면 margin 이나 gap 이 맞아요.'],
-    demo: { on: 'text', vals: [['1em', '띄어 쓴 자리를 한 글자만큼 더 벌리기'], ['6px', '6픽셀씩 더 벌리기'], ['-3px', '조금 좁히기'], ['normal', '글꼴이 정한 그대로 (초깃값)']] },
+    easy: '낱말과 낱말 사이, 곧 띄어쓴 자리를 더 벌리거나 좁혀요.',
+    pro: '공백 글자의 너비에 적은 길이만큼 더해요. 음수를 주면 좁아져요. 띄어쓴 자리에만 작동해서, 띄어쓰기가 없는 글에서는 달라지지 않아요. 글자 사이를 고치는 letter-spacing 과 같이 쓰면 공백에는 두 값이 모두 더해져요. normal 은 0 과 같아요.',
+    tips: ['글자 사이를 벌리려면 letter-spacing 을 써요. 이 속성은 띄어쓴 자리만 바꿔요.', '요소와 요소 사이를 띄우려는 것이면 margin 이나 gap 이 맞아요.'],
+    demo: { on: 'text', vals: [['1em', '띄어쓴 자리를 한 글자만큼 더 벌리기'], ['6px', '6픽셀씩 더 벌리기'], ['-3px', '조금 좁히기'], ['normal', '글꼴이 정한 그대로 (초깃값)']] },
     syntax: 'normal | <length-percentage>', init: 'normal', inh: true, anim: true,
     see: ['letter-spacing', 'white-space', 'text-align', 'line-height', 'gap'],
     kw: '어간 단어 간격 띄어쓰기 너비 워드 스페이싱 공백 넓히기',
@@ -115,7 +115,7 @@ export default [
     tips: ['시계, 가격표, 표의 숫자 칸처럼 값이 바뀌거나 줄을 맞춰야 하는 곳에는 tabular-nums 를 줘요. 숫자가 바뀌어도 너비가 흔들리지 않아요.', '글꼴에 그 꼴이 들어 있어야 달라져요. 눌러도 그대로라면 지금 글꼴에 그 기능이 없는 거예요.'],
     demo: { html: NUMS, css: NUMS_CSS, vals: [['tabular-nums', '숫자 너비를 모두 같게'], ['slashed-zero', '0 에 빗금을 그어 영어 O 와 가르기'], ['diagonal-fractions', '1/2 를 분수 꼴로. 다른 숫자까지 작아지니 분수에만 줘요'], ['tabular-nums slashed-zero', '두 가지를 함께'], ['normal', '글꼴이 정한 그대로 (초깃값)']] },
     syntax: 'normal | [ <numeric-figure-values> || <numeric-spacing-values> || <numeric-fraction-values> || ordinal || slashed-zero ]', init: 'normal', inh: true, anim: false,
-    see: ['font-feature-settings', 'font-family', 'text-align', 'font-variation-settings', 'html:table', 'html:time'],
+    see: ['font-feature-settings', 'font-family', 'text-align', 'font-variation-settings', 'html:table', 'html:time', 'nums-oldstyle', 'nums-fractions'],
     kw: '숫자 고정폭 등폭 숫자 줄 맞춤 타뷸러 분수 tnum 오픈타입',
   },
   {
@@ -159,7 +159,7 @@ export default [
     syntax: "<'text-decoration-line'> || <'text-decoration-style'> || <'text-decoration-color'> || <'text-decoration-thickness'>",
     init: 'none solid currentcolor auto', inh: false, anim: true,
     parts: ['text-decoration-line', 'text-decoration-style', 'text-decoration-color', 'text-decoration-thickness'],
-    see: ['text-decoration-thickness', 'text-underline-offset', 'color', 'link', 'html:a', 'html:del'],
+    see: ['text-decoration-thickness', 'text-underline-offset', 'color', 'link', 'html:a', 'html:del', 'decoration-none', 'decoration-line-through'],
     kw: '밑줄 취소선 가운데줄 윗줄 언더라인 밑줄 없애기 물결 밑줄 링크 밑줄',
   },
   {
@@ -191,14 +191,14 @@ export default [
     tips: ['대문자로 보여 줄 글도 HTML 에는 보통 꼴로 적어요. 다만 ADD 처럼 짧은 낱말은 CSS 로 바꿔도 화면 낭독기가 한 글자씩 읽기도 해요.', 'capitalize 는 첫 글자만 올리고 나머지는 그대로 둬요. JEJU 는 Jeju 가 되지 않아요.', '대문자만 쓴 긴 글은 읽기 힘들어요. 짧은 제목이나 단추 글자에만 써요.'],
     demo: { html: '<p class="box">나의 여행 기록 travel log<br>Seoul to JEJU by air</p>', css: '.box { margin: 0; font-size: 18px; }', vals: [['uppercase', '모두 대문자로'], ['capitalize', '낱말마다 첫 글자만 대문자로'], ['lowercase', '모두 소문자로'], ['none', '적힌 그대로 (초깃값)']] },
     syntax: 'none | [ capitalize | uppercase | lowercase ] || full-width || full-size-kana', init: 'none', inh: true, anim: false,
-    see: ['letter-spacing', 'first-letter', 'font-variant-numeric', 'font-style', 'html:attr-lang'],
+    see: ['letter-spacing', 'first-letter', 'font-variant-numeric', 'font-style', 'html:attr-lang', 'full-width'],
     kw: '대문자 소문자 첫 글자 대문자 영어 대문자로 대소문자 변환 uppercase capitalize 텍스트 트랜스폼',
   },
   {
     id: 'text-indent', name: 'text-indent', ko: '첫 줄 들여쓰기', cat: 'text', lv: 2, kind: 'prop',
-    easy: '문단의 첫 줄을 안으로 들여 써요. 음수를 주면 첫 줄이 밖으로 나와요.',
-    pro: '블록의 첫 줄 앞에 빈 자리를 둬요. 둘째 줄부터와 br 로 바꾼 줄은 들이지 않아요. 들인 만큼은 줄의 시작 쪽 여백처럼 다뤄져서, text-align: center 인 첫 줄은 그 절반만큼 치우쳐요. 물려받는 속성이라 안에 든 inline-block 상자도 첫 줄이 들여 써져요.',
-    tips: ['한국어 문단은 1em 쯤 들이면 알맞아요. em 으로 적으면 글자 크기가 바뀌어도 한 글자만큼 들여 써요.', '음수로 첫 줄을 내밀 때는 같은 만큼 padding-left 를 줘야 글자가 상자 밖으로 나가지 않아요.', '안에 든 inline-block 단추의 첫 줄까지 들여 써지면 그 단추에 text-indent: 0 을 줘요.'],
+    easy: '문단의 첫 줄을 안으로 들여써요. 음수를 주면 첫 줄이 밖으로 나와요.',
+    pro: '블록의 첫 줄 앞에 빈 자리를 둬요. 둘째 줄부터와 br 로 바꾼 줄은 들이지 않아요. 들인 만큼은 줄의 시작 쪽 여백처럼 다뤄져서, text-align: center 인 첫 줄은 그 절반만큼 치우쳐요. 물려받는 속성이라 안에 든 inline-block 상자도 첫 줄이 들여써져요.',
+    tips: ['한국어 문단은 1em 쯤 들이면 알맞아요. em 으로 적으면 글자 크기가 바뀌어도 한 글자만큼 들여써요.', '음수로 첫 줄을 내밀 때는 같은 만큼 padding-left 를 줘야 글자가 상자 밖으로 나가지 않아요.', '안에 든 inline-block 단추의 첫 줄까지 들여써지면 그 단추에 text-indent: 0 을 줘요.'],
     demo: { on: 'text', vals: [['2em', '두 글자만큼 들이기'], ['60px', '60픽셀 들이기'], ['-1em', '첫 줄을 한 글자만큼 내밀기'], ['0', '들이지 않음 (초깃값)']] },
     syntax: '<length-percentage> && hanging? && each-line?', init: '0', inh: true, applies: '블록 컨테이너', anim: true,
     see: ['text-align', 'padding', 'unit-em', 'first-line', 'html:p', 'hanging-punctuation'],
@@ -238,9 +238,9 @@ export default [
   {
     id: 'word-break', name: 'word-break', ko: '줄 끝에서 낱말 끊기', cat: 'text', lv: 2, kind: 'prop',
     easy: '줄 끝에서 낱말 가운데를 끊어도 되는지 정해요. 한글 낱말이 줄 끝에서 쪼개지지 않게 할 때 keep-all 을 써요.',
-    pro: 'normal 은 영어 낱말은 통째로 다음 줄로 넘기지만, 한글과 한자, 가나는 글자 사이 어디서나 끊어요. keep-all 은 한글도 띄어 쓴 자리에서만 끊어서 낱말이 두 줄로 갈라지지 않아요. break-all 은 영어 낱말도 글자 사이에서 끊어서 넘치지 않게 해요. break-word 는 이제는 쓰지 않는 값이고, normal 에 overflow-wrap: anywhere 를 더한 것처럼 작동해요.',
+    pro: 'normal 은 영어 낱말은 통째로 다음 줄로 넘기지만, 한글과 한자, 가나는 글자 사이 어디서나 끊어요. keep-all 은 한글도 띄어쓴 자리에서만 끊어서 낱말이 두 줄로 갈라지지 않아요. break-all 은 영어 낱말도 글자 사이에서 끊어서 넘치지 않게 해요. break-word 는 이제는 쓰지 않는 값이고, normal 에 overflow-wrap: anywhere 를 더한 것처럼 작동해요.',
     tips: ['한글 본문에 keep-all 을 주면 낱말이 줄 끝에서 쪼개지지 않아 읽기 좋아요.', 'keep-all 에서는 띄어쓰기 없이 긴 글이 상자 밖으로 나갈 수 있어요. overflow-wrap: anywhere 를 같이 줘요.', 'break-all 은 넘치지 않아도 낱말을 끊어요. 넘칠 때만 끊으려면 overflow-wrap 을 써요.'],
-    demo: { html: LONG, css: BOXED, vals: [['keep-all', '한글도 띄어 쓴 자리에서만 끊기'], ['break-all', '영어 낱말도 아무 데서나 끊기'], ['normal', '한글은 글자 사이, 영어는 낱말 사이에서 (초깃값)']] },
+    demo: { html: LONG, css: BOXED, vals: [['keep-all', '한글도 띄어쓴 자리에서만 끊기'], ['break-all', '영어 낱말도 아무 데서나 끊기'], ['normal', '한글은 글자 사이, 영어는 낱말 사이에서 (초깃값)']] },
     syntax: 'normal | break-all | keep-all | break-word', init: 'normal', inh: true, anim: false,
     see: ['overflow-wrap', 'white-space', 'hyphens', 'text-wrap', 'html:wbr', 'break-keep-all'],
     kw: '한글 줄바꿈 단어 끊기 낱말 단위 줄바꿈 단어 잘림 keep-all break-all 워드 브레이크',
@@ -311,7 +311,7 @@ export default [
     id: 'tab-size', name: 'tab-size', ko: '탭 너비', cat: 'text', lv: 3, kind: 'prop', since: 2021,
     easy: '탭 글자 하나가 얼마나 넓게 띄울지 정해요. 코드를 보여 줄 때 들여쓰기 폭을 맞추는 데 써요.',
     pro: '숫자는 공백 글자 몇 개의 너비인지이고, 길이로 적을 수도 있어요. 탭은 늘 같은 폭을 띄우는 것이 아니라, 그 폭의 배수에 있는 다음 탭 자리까지 건너뛰어요. 그래서 앞의 글이 길면 덜 띄워져요. 탭이 접히지 않고 남아 있어야 하므로 pre 나 white-space: pre-wrap 처럼 공백을 살리는 곳에서만 보여요.',
-    tips: ['코드를 보여 주는 곳은 tab-size: 2 나 4 를 많이 써요. 초깃값 8 은 꽤 넓어요.', 'white-space 가 normal 이면 탭이 공백 하나로 접혀서 달라지지 않아요.', '탭 대신 공백으로 들여 쓴 코드는 이 속성과 상관없어요.'],
+    tips: ['코드를 보여 주는 곳은 tab-size: 2 나 4 를 많이 써요. 초깃값 8 은 꽤 넓어요.', 'white-space 가 normal 이면 탭이 공백 하나로 접혀서 달라지지 않아요.', '탭 대신 공백으로 들여쓴 코드는 이 속성과 상관없어요.'],
     demo: { html: '<pre class="box">날씨\t맑음\n기온\t18도\n준비물\t우산, 모자</pre>', css: '.box { margin: 0; padding: 8px 10px; background: #eef0ff; font-size: 14px; text-align: left; }', vals: [['4', '공백 네 칸 너비'], ['2', '공백 두 칸 너비'], ['40px', '40픽셀마다 탭 자리'], ['8', '공백 여덟 칸 너비 (초깃값)']] },
     syntax: '<number [0,∞]> | <length [0,∞]>', init: '8', inh: true, anim: true,
     see: ['white-space', 'html:pre', 'html:code', 'unit-ch', 'font-family'],
@@ -378,12 +378,12 @@ export default [
     demo: { on: 'table', vals: [['collapse', '맞닿은 테두리를 하나로'], ['separate', '칸마다 따로 그리기 (초깃값)']] },
     syntax: 'collapse | separate', init: 'separate', inh: true, applies: '표 (display: table, inline-table)', anim: false,
     see: ['border-spacing', 'empty-cells', 'border', 'table-layout', 'html:table', 'html:td'],
-    kw: '표 테두리 합치기 두 줄 테두리 표 선 하나로 테이블 보더 셀 테두리 겹침',
+    kw: '표 테두리 합치기 두 줄 테두리 표 선 하나로 테이블 보더 셀 테두리 겹침 표에줄이두겹이에요 두겹',
   },
   {
     id: 'border-spacing', name: 'border-spacing', ko: '표 칸 사이 틈', cat: 'listtable', lv: 3, kind: 'prop',
     easy: '표의 칸과 칸 사이를 얼마나 띄울지 정해요. 테두리를 칸마다 따로 그리는 표(separate)에서만 작동해요.',
-    pro: '값이 하나면 가로세로 모두, 둘이면 앞이 가로, 뒤가 세로 틈이에요. 칸 사이뿐 아니라 바깥 칸과 표 테두리 사이도 띄워요. 음수는 쓸 수 없어요. 초깃값은 0 이지만 브라우저가 table 에 2px 를 미리 주어서 보통 2픽셀 틈이 보여요. 표 칸에는 margin 이 먹지 않아서 칸 사이는 이 속성으로 띄워요.',
+    pro: '값이 하나면 가로세로 모두, 둘이면 앞이 가로, 뒤가 세로 틈이에요. 칸 사이뿐 아니라 바깥 칸과 표 테두리 사이도 띄워요. 음수는 쓸 수 없어요. 초깃값은 0 이지만 브라우저가 table 에 2px 을 미리 주어서 보통 2픽셀 틈이 보여요. 표 칸에는 margin 이 먹지 않아서 칸 사이는 이 속성으로 띄워요.',
     tips: ['border-collapse: collapse 인 표에서는 아무 일도 없어요.', '칸 사이 틈을 아예 없애려면 border-spacing: 0 을 줘요.'],
     demo: { on: 'table', base: 'border-collapse: separate', vals: [['8px', '가로세로 8픽셀'], ['16px 4px', '가로 16, 세로 4'], ['0', '틈 없이'], ['2px', '브라우저가 표에 미리 주는 값']] },
     syntax: '<length [0,∞]>{1,2}', init: '0', inh: true, applies: '표 (display: table, inline-table)', anim: true,
@@ -407,7 +407,7 @@ export default [
     tips: ['제목을 아래에 보여 줄 때도 HTML 에서는 caption 을 table 의 첫 자식으로 적어요.', '제목을 가운데가 아닌 왼쪽에 붙이려면 caption 에 text-align 을 줘요.'],
     demo: { on: 'table', vals: [['bottom', '제목을 표 아래에'], ['top', '제목을 표 위에 (초깃값)']] },
     syntax: 'top | bottom', init: 'top', inh: true, applies: '표 제목 (display: table-caption)', anim: false,
-    see: ['html:caption', 'html:table', 'text-align', 'border-collapse'],
+    see: ['html:caption', 'html:table', 'text-align', 'border-collapse', 'caption-bottom'],
     kw: '표 제목 위치 캡션 아래 테이블 제목 caption 위치',
   },
   {

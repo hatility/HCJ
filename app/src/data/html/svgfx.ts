@@ -50,7 +50,7 @@ export default [
 </svg>`,
     attrs: [['type', '어떤 변환인지. 안 적으면 translate', 'rotate'], ['from · to', 'rotate 는 각도, 축의 x, 축의 y', '0 120 60'], ['additive', '원래 transform 에 더하려면 sum', 'sum'], ['dur', '한 번에 걸리는 시간', '5s'], ['repeatCount', '되풀이할 횟수', 'indefinite']],
     parent: ['svg-g', 'svg-path', 'svg-use'],
-    see: ['svg-transform', 'svg-animate', 'svg-animatemotion', 'css:transform-origin', 'css:make-spinner'],
+    see: ['svg-transform', 'svg-animate', 'svg-animatemotion', 'css:transform-origin', 'css:make-spinner', 'make-svg-spinner'],
     kw: '회전 돌리기 빙글빙글 바람개비 풍차 확대 축소 SMIL 애니메이트트랜스폼 축이이상함',
   },
   {
@@ -75,7 +75,7 @@ export default [
 </svg>`,
     attrs: [['path', '길을 바로 적어요. mpath 가 있으면 그쪽을 따라요', 'M30 92 H206'], ['rotate', '길이 굽는 쪽으로 머리를 돌려요', 'auto'], ['dur', '끝까지 가는 시간', '4s'], ['keyPoints', '그때까지 간 거리(0~1). keyTimes 와 calcMode="linear" 를 같이 적어요', '0; 0.8; 1'], ['repeatCount', '되풀이할 횟수', 'indefinite']],
     parent: ['svg-path', 'svg-g', 'svg-use'],
-    see: ['svg-path', 'svg-path-curve', 'svg-animatetransform', 'svg-textpath', 'css:offset-path'],
+    see: ['svg-path', 'svg-path-curve', 'svg-animatetransform', 'svg-textpath', 'css:offset-path', 'svg-mpath'],
     kw: '경로 길따라 비행기 노선 지도 엠패스 mpath 모션패스 따라가기',
   },
   {
@@ -295,7 +295,7 @@ export default [
 </svg>`,
     attrs: [['feMergeNode', '겹칠 종이 한 장. 안에 넣는 태그예요'], ['in', 'feMergeNode 에 적는, 얹을 결과의 이름', 'far']],
     parent: ['svg-filter'],
-    see: ['svg-filter-in', 'svg-feblend', 'svg-fecomposite', 'svg-fegaussianblur', 'css:text-shadow'],
+    see: ['svg-filter-in', 'svg-feblend', 'svg-fecomposite', 'svg-fegaussianblur', 'css:text-shadow', 'svg-femergenode'],
     kw: '머지 합치기 쌓기 레이어 feMergeNode 네온 간판 빛나는글자 원본사라짐',
   },
   {
@@ -382,7 +382,7 @@ export default [
 </svg>`,
     attrs: [['feFuncR · G · B', '빨강, 초록, 파랑을 다루는 안쪽 태그'], ['feFuncA', '투명도를 다루는 안쪽 태그'], ['type', '안쪽 태그에 적는 바꾸는 법', 'discrete'], ['tableValues', 'table 과 discrete 가 쓸 값들(0~1)', '0.1 0.4 0.7 1'], ['slope · intercept', 'linear 가 곱할 수와 더할 수', '0.5'], ['amplitude · exponent · offset', 'gamma 가 쓸 수', '1']],
     parent: ['svg-filter'],
-    see: ['svg-fecolormatrix', 'svg-lineargradient', 'css:fn-brightness', 'css:fn-contrast', 'css:fn-invert'],
+    see: ['svg-fecolormatrix', 'svg-lineargradient', 'css:fn-brightness', 'css:fn-contrast', 'css:fn-invert', 'svg-fefunc'],
     kw: 'feFuncR feFuncG feFuncB feFuncA 포스터 밝기 대비 감마 반전 색단계 판화',
   },
   {

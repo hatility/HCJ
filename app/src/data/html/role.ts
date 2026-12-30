@@ -2250,7 +2250,7 @@ p {
 }`,
     say: '세 곳을 찾았어요.',
     attrs: [['aria-live', '저절로 polite. 따로 안 적어요', 'polite'], ['aria-atomic', '저절로 true. 바뀐 곳만 읽게 하려면 바꿔요', 'false'], ['aria-label', '알림 칸이 여럿일 때의 이름', '찾은 결과']],
-    see: ['output', 'role-alert', 'aria-live', 'role-log', 'css:make-toast', 'js:make-toast'],
+    see: ['output', 'role-alert', 'aria-live', 'role-log', 'css:make-toast', 'js:make-toast', 'make-quiz-page'],
     kw: '롤 스테이터스 상태 메시지 토스트 저장됨 알림 검색 결과 개수 조용히 알리기 polite',
   },
   {

@@ -41,11 +41,11 @@ console.log('# 뒤:', location.hash || '없음');
 // 아래 줄은 다른 페이지로 옮겨 가요. 이 창에서는 돌리지 않으려고 막아 두었어요
 // location.assign('/trips/jeju');`,
     see: ['url', 'url-search-params', 'history', 'window', 'html:a', 'html:attr-href'],
-    kw: '새로고침 페이지이동 주소 URL 이동 페이지 이동 리다이렉트 href 쿼리 해시 로케이션 reload replace assign pathname',
+    kw: '새로고침 페이지이동 주소 URL 이동 페이지 이동 리다이렉트 href 쿼리 해시 로케이션 reload replace assign pathname 버튼누르면페이지이동 새로고침버튼',
     mdn: 'Web/API/Window/location',
   },
   {
-    id: 'history', name: 'history', ko: '방문 기록 다루기', cat: 'web', lv: 3, kind: 'api', tok: ['history', 'pushState', 'replaceState'],
+    id: 'history', name: 'history', ko: '방문 기록 다루기', cat: 'web', lv: 3, kind: 'api', tok: ['history', 'pushState', 'replaceState', 'back', 'forward'],
     easy: '뒤로 가기와 앞으로 가기에 쓰는 방문 기록을 다뤄요. 페이지를 새로 불러오지 않고 주소만 바꿀 수도 있어요.',
     pro: "back(), forward(), go(n) 은 방문 기록을 따라 옮겨 가요. pushState(state, '', url) 은 페이지를 다시 불러오지 않고 기록을 하나 더하면서 주소를 바꿔요. replaceState 는 기록을 더하지 않고 지금 기록을 바꿔요. 주소는 같은 출처 안에서만 바꿀 수 있어요. 뒤로 가기나 앞으로 가기를 하면 popstate 이벤트가 일어나고 event.state 에 넣어 둔 값이 와요. pushState 를 부를 때는 popstate 가 일어나지 않아요.",
     tips: ['pushState 로 바꾼 주소에서 새로 고침하면 서버가 그 주소에도 페이지를 줘야 해요. 아니면 404 가 나요.', 'state 에는 structuredClone 으로 복제되는 값만 넣어요. 함수나 요소를 넣으면 DataCloneError 가 나요.', '페이지를 처음 열 때는 popstate 가 일어나지 않아요. 첫 화면은 location 을 읽어 직접 그려요.'],
@@ -78,7 +78,7 @@ window.addEventListener('popstate', (event) => {
   console.log('popstate', event.state);
 });
 show();`,
-    see: ['location', 'url', 'url-search-params', 'structured-clone', 'event-load', 'navigation-api', 'idea-spa'],
+    see: ['location', 'url', 'url-search-params', 'structured-clone', 'event-load', 'navigation-api', 'idea-spa', 'msg-history-origin'],
     kw: '히스토리 방문 기록 뒤로 가기 앞으로 가기 replaceState popstate 라우터 SPA 주소 바꾸기 뒤로가기 back forward go',
     mdn: 'Web/API/History_API',
   },
@@ -104,7 +104,7 @@ for (const [name, value] of rows) {
 console.log(navigator.language, navigator.onLine);
 window.addEventListener('offline', () => console.log('연결이 끊겼어요'));
 window.addEventListener('online', () => console.log('다시 연결됐어요'));`,
-    see: ['window', 'clipboard', 'geolocation', 'match-media', 'intl-date-time-format', 'navigator-language', 'event-online'],
+    see: ['window', 'clipboard', 'geolocation', 'match-media', 'intl-date-time-format', 'navigator-language', 'event-online', 'user-agent'],
     kw: '내비게이터 브라우저 정보 언어 userAgent 유저 에이전트 온라인 오프라인 기기 휴대폰 진동 vibrate connection platform',
     mdn: 'Web/API/Navigator',
   },
@@ -123,7 +123,7 @@ localStorage.setItem('user', JSON.stringify({ name: '봄' }));
 const user = JSON.parse(localStorage.getItem('user'));
 console.log(user.name);`,
     see: ['session-storage', 'json-stringify', 'json-parse', 'cookie', 'msg-quota'],
-    kw: '저장 로컬스토리지 기억 유지 웹 스토리지 데이터저장',
+    kw: '저장 로컬스토리지 기억 유지 웹 스토리지 데이터저장 새로고침하면사라져요 새로고침하면초기화돼요 새로고침해도남아있게',
     mdn: 'Web/API/Window/localStorage',
   },
   {
@@ -166,7 +166,7 @@ console.log(decodeURIComponent(cookies.memo));
 
 document.cookie = 'memo=; max-age=0';
 console.log(document.cookie);`,
-    see: ['local-storage', 'session-storage', 'encode-uri-component', 'fetch-options', 'document', 'idea-cookie-session', 'cookie-store'],
+    see: ['local-storage', 'session-storage', 'encode-uri-component', 'fetch-options', 'document', 'idea-cookie-session', 'cookie-store', 'storage-access'],
     kw: '쿠키 저장 세션 로그인 HttpOnly 만료 max-age expires SameSite',
     mdn: 'Web/API/Document/cookie',
   },
@@ -245,7 +245,7 @@ form.addEventListener('submit', (event) => {
 });
 // 열자마자 결과가 보이게 한 번 보내 봐요
 form.requestSubmit();`,
-    see: ['event-submit', 'prevent-default', 'fetch-options', 'url-search-params', 'html:form', 'html:attr-name', 'event-formdata'],
+    see: ['event-submit', 'prevent-default', 'fetch-options', 'url-search-params', 'html:form', 'html:attr-name', 'event-formdata', 'radio-node-list'],
     kw: '폼 데이터 폼 값 모으기 전송 multipart 파일 올리기 submit 폼데이터',
     mdn: 'Web/API/FormData',
   },
@@ -306,7 +306,7 @@ const observer = new IntersectionObserver((entries) => {
 for (const card of document.querySelectorAll('.card')) {
   observer.observe(card);
 }`,
-    see: ['get-bounding-client-rect', 'event-scroll', 'mutation-observer', 'resize-observer', 'class-list', 'html:attr-loading', 'make-back-to-top'],
+    see: ['get-bounding-client-rect', 'event-scroll', 'mutation-observer', 'resize-observer', 'class-list', 'html:attr-loading', 'make-back-to-top', 'msg-type-node'],
     kw: '인터섹션 옵저버 스크롤 감지 화면 진입 지연 로딩 lazy load 무한 스크롤 보이면 observe unobserve disconnect 스크롤내리면나타나기 스크롤하면나타나기',
     mdn: 'Web/API/IntersectionObserver',
   },
@@ -344,7 +344,7 @@ add();`,
     mdn: 'Web/API/MutationObserver',
   },
   {
-    id: 'resize-observer', name: 'ResizeObserver', ko: '요소 크기 지켜보기', cat: 'web', lv: 3, kind: 'class',
+    id: 'resize-observer', name: 'ResizeObserver', ko: '요소 크기 지켜보기', cat: 'web', lv: 3, since: 2020, kind: 'class',
     easy: '요소의 크기가 바뀔 때마다 알려 줘요. 창 크기가 아니라 요소 하나하나의 크기를 지켜볼 수 있어요.',
     pro: 'observe(el) 로 지켜보면 처음 한 번과 크기가 바뀔 때마다 콜백이 ResizeObserverEntry 배열을 받아요. contentRect 는 padding 과 border 를 뺀 내용 상자의 크기예요. borderBoxSize 와 contentBoxSize 는 inlineSize 와 blockSize 를 담은 배열이에요. 레이아웃을 마친 뒤 그리기 전에 불려서, 그 안에서 고친 스타일이 같은 화면에 반영돼요. window 의 resize 와 달리 창은 그대로인데 요소만 바뀌어도 알려 줘요.',
     tips: ['콜백 안에서 지켜보는 요소의 크기를 또 바꾸면 ResizeObserver loop 오류가 날 수 있어요.', '크기에 따라 모양만 바꿀 거라면 CSS 의 @container 가 더 간단해요.', '다 쓴 요소는 unobserve 나 disconnect 로 그만 지켜봐요.'],
@@ -377,7 +377,7 @@ observer.observe(box);
 setTimeout(() => {
   box.style.width = '240px';
 }, 1000);`,
-    see: ['event-resize', 'get-bounding-client-rect', 'intersection-observer', 'mutation-observer', 'css:resize', 'css:at-container'],
+    see: ['event-resize', 'get-bounding-client-rect', 'intersection-observer', 'mutation-observer', 'css:resize', 'css:at-container', 'msg-resize-loop'],
     kw: '리사이즈 옵저버 크기 변화 감지 요소 크기 너비 높이 반응형 observe unobserve disconnect',
     mdn: 'Web/API/ResizeObserver',
   },
@@ -411,9 +411,9 @@ dark.addEventListener('change', show);`,
     mdn: 'Web/API/Window/matchMedia',
   },
   {
-    id: 'clipboard', name: 'navigator.clipboard', ko: '복사하고 붙여 넣기', cat: 'web', lv: 2, kind: 'api', manual: true, async: true, tok: ['clipboard', 'writeText', 'readText'],
+    id: 'clipboard', name: 'navigator.clipboard', ko: '복사하고 붙여넣기', cat: 'web', lv: 2, kind: 'api', manual: true, async: true, tok: ['clipboard', 'writeText', 'readText'],
     easy: '글자를 클립보드에 복사하거나 클립보드의 글자를 읽어 와요. 복사 단추를 만들 때 써요.',
-    pro: 'writeText(text) 와 readText() 는 프로미스를 돌려줘요. https 나 localhost 같은 보안 맥락에서만 있어요. 브라우저에 따라 사용자가 단추를 누른 때처럼 직접 한 동작 안에서만 돼요. 읽기는 사생활과 이어져서 브라우저가 허락을 묻거나 붙여 넣기 메뉴를 띄워요. 크롬에서는 iframe 안이면 바깥 페이지가 allow="clipboard-write" 처럼 권한을 열어 줘야 해요.',
+    pro: 'writeText(text) 와 readText() 는 프로미스를 돌려줘요. https 나 localhost 같은 보안 맥락에서만 있어요. 브라우저에 따라 사용자가 단추를 누른 때처럼 직접 한 동작 안에서만 돼요. 읽기는 사생활과 이어져서 브라우저가 허락을 묻거나 붙여넣기 메뉴를 띄워요. 크롬에서는 iframe 안이면 바깥 페이지가 allow="clipboard-write" 처럼 권한을 열어 줘야 해요.',
     tips: ['페이지를 열자마자 복사하면 브라우저에 따라 막혀요. click 리스너 안에서 불러요.', 'await 로 기다리고 try...catch 로 실패를 받아요. 안 되면 글자를 보여 주고 직접 복사하게 해요.', "옛 코드의 document.execCommand('copy') 는 이제는 쓰지 않아요."],
     sig: 'navigator.clipboard.writeText(text)', params: [['text', '복사할 글자']], ret: '복사를 마치면 이행하는 프로미스. readText 는 읽은 글자를 주는 프로미스',
     html: `<p id="text">내일 제주는 비, 18도예요. 우산을 챙겨요.</p>
@@ -460,7 +460,7 @@ document.querySelector('#where').addEventListener('click', () => {
   );
 });`,
     see: ['navigator', 'callback', 'clipboard', 'promise', 'permissions-api'],
-    kw: '위치 GPS 위도 경도 현재 위치 지오로케이션 내 위치 좌표 지도 위치정보',
+    kw: '위치 GPS 위도 경도 현재 위치 지오로케이션 내 위치 좌표 지도 위치정보 위치가져오기 현재위치',
     mdn: 'Web/API/Geolocation_API',
   },
   {
@@ -536,7 +536,7 @@ console.log(base64);
 
 const back = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
 console.log(new TextDecoder().decode(back));`,
-    see: ['encode-uri-component', 'blob-file', 'string-code-point', 'url', 'uint8-base64'],
+    see: ['idea-base64', 'encode-uri-component', 'blob-file', 'string-code-point', 'url', 'uint8-base64'],
     kw: 'base64 베이스64 인코딩 디코딩 TextEncoder TextDecoder 바이트 data URL',
     mdn: 'Web/API/Window/btoa',
   },
@@ -547,7 +547,7 @@ console.log(new TextDecoder().decode(back));`,
     tips: ['blob: 주소는 페이지를 닫을 때까지 메모리를 잡고 있어요. 다 쓰면 revokeObjectURL 로 풀어요.', 'size 는 글자 수가 아니라 바이트 수예요. 한글 한 글자는 UTF-8 로 3바이트예요.', 'input type="file" 로 고른 파일은 input.files 에 File 로 들어 있어요.'],
     sig: 'new Blob(parts, options)', params: [['parts', '이어 붙일 문자열, ArrayBuffer, Blob 의 배열'], ['options', "{ type: 'text/plain' } 처럼 MIME 형식. 안 줘도 돼요"]], ret: 'Blob 객체',
     html: `<a id="save" download="trip.txt">여행 기록 내려받기</a>
-<p><input type="file" id="pick"></p>
+<p><label>읽을 파일 <input type="file" id="pick"></label></p>
 <p id="out"></p>`,
     code: `const lines = ['나의 여행 기록\\n', '제주 비 12도'];
 const blob = new Blob(lines, { type: 'text/plain' });
@@ -604,10 +604,10 @@ console.log(ctx.getImageData(30, 90, 1, 1).data);`,
   },
   {
     id: 'performance-now', name: 'performance.now()', ko: '정밀하게 시간 재기', cat: 'web', lv: 3, kind: 'method', tok: ['performance'],
-    easy: '페이지가 열린 뒤로 몇 밀리초가 지났는지 소수점까지 알려 줘요. 코드가 얼마나 걸리는지 잴 때 써요.',
-    pro: '기준점(timeOrigin, 창이면 페이지를 열기 시작한 때)부터 지난 시간을 밀리초 단위의 소수로 돌려줘요. Date.now() 와 달리 컴퓨터 시계를 고쳐도 뒤로 가지 않고 늘 커지기만 해서(단조 증가) 걸린 시간을 재기에 알맞아요. 보안을 위해 브라우저가 정밀도를 일부러 낮춰서 아주 짧은 시간은 0 이나 같은 값이 나올 수 있어요. 지금 날짜와 시각이 필요하면 Date 를 써요.',
+    easy: '페이지가 열린 뒤로 몇 밀리초가 지났는지 알려 줘요. 코드가 얼마나 걸리는지 잴 때 써요.',
+    pro: '기준점(timeOrigin, 창이면 페이지를 열기 시작한 때)부터 지난 시간을 밀리초로 돌려줘요. Date.now() 와 달리 컴퓨터 시계를 고쳐도 뒤로 가지 않고 늘 커지기만 해서(단조 증가) 걸린 시간을 재기에 알맞아요. 보안을 위해 브라우저가 정밀도를 일부러 낮춰요. 크롬은 0.1밀리초, 사파리와 파이어폭스는 1밀리초쯤씩 커져서 아주 짧은 시간은 0 이 나올 수 있어요. 지금 날짜와 시각이 필요하면 Date 를 써요.',
     tips: ['한 번만 재면 들쭉날쭉해요. 여러 번 돌려서 가운데 값을 봐요.', '걸린 시간만 콘솔에 보려면 console.time 과 console.timeEnd 가 편해요.', 'Date.now() 끼리 뺀 값은 그사이 컴퓨터 시계가 맞춰지면 틀어질 수 있어요.'],
-    sig: 'performance.now()', ret: '기준점부터 지난 밀리초 (소수)',
+    sig: 'performance.now()', ret: '기준점부터 지난 밀리초',
     code: `const start = performance.now();
 
 let total = 0;
@@ -722,7 +722,7 @@ socket.addEventListener('message', (event) => {
 socket.addEventListener('close', (event) => {
   console.log('연결이 끊겼어요', event.code);
 });`,
-    see: ['fetch', 'web-worker', 'json-stringify', 'json-parse', 'event-object', 'event-source', 'webrtc'],
+    see: ['fetch', 'web-worker', 'json-stringify', 'json-parse', 'event-object', 'event-source', 'webrtc', 'web-transport'],
     kw: '웹소켓 실시간 채팅 소켓 양방향 통신 ws wss 푸시 소켓연결',
     mdn: 'Web/API/WebSocket',
   },

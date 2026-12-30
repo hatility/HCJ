@@ -15,7 +15,7 @@ const FLEX_ITEM = WRAP + '\n.wrap { display: flex; }'
 const GRID_ITEM = WRAP + '\n.wrap { display: grid; grid-template-columns: repeat(3, 1fr); }'
 // subgrid 무대: 부모 그리드의 줄 셋을 같이 쓰는 날씨 카드 둘 (.box 가 카드)
 const CARDS = '<div class="wrap"><div class="box"><b>제주 여행 첫째 날 아침</b><p>맑음</p><span>18도</span></div><div class="box"><b>서울</b><p>흐리고 저녁에 눈이 와요.</p><span>-3도</span></div></div>'
-const CARDS_CSS = '.wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; width: 250px; text-align: left; }\n.box { padding: 8px 10px; background: #dbe1ff; border-radius: 6px; }\n.box p { margin: 0; color: #555; }\n.box span { color: #b3400a; font-weight: 700; }'
+const CARDS_CSS = '.wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; width: 250px; text-align: left; }\n.box { padding: 8px 10px; background: #dbe1ff; border-radius: 6px; }\n.box p { margin: 0; color: #555; }\n.box span { color: #a33908; font-weight: 700; }'
 
 export default [
   // ─── 플렉스 ───
@@ -58,7 +58,7 @@ export default [
     demo: { on: 'row', base: 'display: flex', vals: [['space-between', '양 끝에 붙이고 사이를 똑같이'], ['center', '가운데로 모으기'], ['flex-end', '끝으로 모으기'], ['space-around', '둘레를 똑같이'], ['space-evenly', '모든 틈을 똑같이'], ['flex-start', '처음으로 모으기']] },
     syntax: 'normal | <content-distribution> | <overflow-position>? [ <content-position> | left | right ]', init: 'normal', inh: false, applies: '플렉스 컨테이너, 그리드 컨테이너, 다단 컨테이너', anim: false,
     see: ['align-items', 'flex-direction', 'gap', 'place-content', 'display', 'justify-center', 'justify-space-between', 'justify-space-around'],
-    kw: '가운데 가운데정렬 양끝 벌리기 주축 메인축 가로 정렬 양쪽끝 간격균등',
+    kw: '저스티파이 콘텐츠 가운데 가운데정렬 양끝 벌리기 주축 메인축 가로 정렬 양쪽끝 간격균등',
   },
   {
     id: 'align-items', name: 'align-items', ko: '엇갈린 쪽으로 맞추기', cat: 'flex', lv: 1, kind: 'prop',
@@ -68,7 +68,7 @@ export default [
     demo: { on: 'row', html: '<div class="box"><div>서울</div><div class="big">부산</div><div>제주<br>강릉</div></div>', css: '.box { height: 120px; }\n.box .big { font-size: 26px; }', base: 'display: flex', vals: [['center', '가운데에 맞추기'], ['flex-start', '위에 맞추기'], ['flex-end', '아래에 맞추기'], ['baseline', '첫 줄 글자의 밑선에 맞추기'], ['stretch', '줄 높이만큼 늘리기. 초깃값 normal 도 이렇게']] },
     syntax: 'normal | stretch | <baseline-position> | [ <overflow-position>? <self-position> ]', init: 'normal', inh: false, applies: '모든 요소 (효과는 플렉스 · 그리드 컨테이너에서)', anim: false,
     see: ['justify-content', 'align-self', 'align-content', 'place-items', 'flex-direction', 'idea-equal-height', 'align-center', 'align-baseline'],
-    kw: '세로 정렬 세로 가운데 수직 중앙 교차축 크로스축 높이 맞추기',
+    kw: '얼라인 아이템 세로 정렬 세로 가운데 수직 중앙 교차축 크로스축 높이 맞추기',
   },
   {
     id: 'align-content', name: 'align-content', ko: '여러 줄 맞추기', cat: 'flex', lv: 2, kind: 'prop',
@@ -120,7 +120,7 @@ export default [
     tips: ['모두에게 flex-grow: 1 을 줘도 너비가 같지 않으면 flex: 1 로 바꿔 처음 크기를 0 으로 맞춰요.', '0.5 처럼 소수도 되고, 혼자 0.5 면 남는 자리의 절반만 가져가요.'],
     demo: { html: ITEMS, css: FLEX_ITEM + '\n.wrap > div { flex-grow: 1; }', vals: [['3', '옆 상자보다 세 배 몫'], ['1', '옆 상자와 같은 몫'], ['0.5', '옆 상자의 절반 몫'], ['0', '늘지 않아요 (초깃값)']] },
     syntax: '<number [0,∞]>', init: '0', inh: false, applies: '플렉스 아이템', anim: true,
-    see: ['flex', 'flex-shrink', 'flex-basis', 'justify-content'],
+    see: ['flex', 'flex-shrink', 'flex-basis', 'justify-content', 'make-accordion-gallery'],
     kw: '늘리기 채우기 비율 나머지 공간 확장 grow',
   },
   {
@@ -161,7 +161,7 @@ export default [
     tips: ['열 수만 정해도 줄은 아이템 수에 맞춰 저절로 생겨요.', '1fr 열이 긴 글 때문에 넓어지면 minmax(0, 1fr) 로 바꿔요.', 'repeat(3, 1fr) 은 1fr 1fr 1fr 과 같아요.'],
     demo: { on: 'row', html: SIX, css: SIX_GRID, base: 'display: grid', vals: [['1fr 2fr 1fr', '가운데 열을 두 배로'], ['repeat(3, 1fr)', '똑같이 세 열'], ['60px 1fr', '60픽셀 열 하나와 나머지'], ['repeat(auto-fill, minmax(50px, 1fr))', '50픽셀 넘는 열을 들어가는 만큼'], ['none', '열을 정하지 않아 하나씩 쌓여요 (초깃값)']] },
     syntax: 'none | <track-list> | <auto-track-list> | subgrid <line-name-list>?', init: 'none', inh: false, applies: '그리드 컨테이너', anim: true,
-    see: ['grid-template-rows', 'grid-template-areas', 'grid-auto-columns', 'unit-fr', 'fn-repeat', 'fn-minmax'],
+    see: ['grid-template-rows', 'grid-template-areas', 'grid-auto-columns', 'unit-fr', 'fn-repeat', 'fn-minmax', 'idea-grid-12', 'grid-sidebar-main'],
     kw: '칼럼 컬럼 칸 나누기 바둑판 레이아웃 반응형 트랙 auto-fill 한줄에세개 한줄에네개 카드세줄',
   },
   {
@@ -177,7 +177,7 @@ export default [
   {
     id: 'grid-template-areas', name: 'grid-template-areas', ko: '이름으로 배치 그리기', cat: 'grid', lv: 2, kind: 'prop',
     easy: '그리드의 칸마다 이름을 적어서 배치를 그림처럼 그려요. 아이템의 grid-area 에 그 이름을 적으면 그 자리로 가요.',
-    pro: '따옴표로 감싼 문자열 하나가 한 줄이고, 그 안에서 띄어 쓴 낱말 하나가 한 칸이에요. 같은 이름을 이어 적으면 칸이 합쳐지는데, 합친 모양은 꼭 네모여야 해요. 점(.)은 빈칸이에요. 줄마다 칸 수가 같아야 하고, 어긋나거나 네모가 아니면 선언 전체가 무시돼요. 이름마다 이름-start 와 이름-end 라는 선 이름이 저절로 생겨요.',
+    pro: '따옴표로 감싼 문자열 하나가 한 줄이고, 그 안에서 띄어쓴 낱말 하나가 한 칸이에요. 같은 이름을 이어 적으면 칸이 합쳐지는데, 합친 모양은 꼭 네모여야 해요. 점(.)은 빈칸이에요. 줄마다 칸 수가 같아야 하고, 어긋나거나 네모가 아니면 선언 전체가 무시돼요. 이름마다 이름-start 와 이름-end 라는 선 이름이 저절로 생겨요.',
     tips: ['ㄱ 자 모양이나 떨어진 두 곳에 같은 이름을 쓰면 선언 전체가 무시돼요.', '화면 크기마다 이 값만 바꾸면 HTML 을 고치지 않고 배치를 바꿀 수 있어요.', '점을 이어 붙인 ... 도 빈칸 하나라서, 줄을 맞춰 보기 좋게 적을 때 써요.'],
     demo: { on: 'row', html: '<div class="box"><div class="h">머리</div><div class="s">옆</div><div class="m">본문</div><div class="f">꼬리</div></div>', css: '.h { grid-area: head; }\n.s { grid-area: side; }\n.m { grid-area: main; }\n.f { grid-area: foot; }', base: 'display: grid; gap: 4px', vals: [['"head head" "side main" "foot foot"', '머리와 꼬리는 두 칸을 다 쓰기'], ['"side head" "side main" "side foot"', '옆 칸을 왼쪽에 길게'], ['"head head" "main side" ". foot"', '옆 칸은 오른쪽에, 빈칸 하나'], ['"head" "main" "side" "foot"', '한 줄에 하나씩 (좁은 화면)']] },
     syntax: 'none | <string>+', init: 'none', inh: false, applies: '그리드 컨테이너', anim: false,
@@ -191,7 +191,7 @@ export default [
     tips: ['dense 는 빈칸을 메우는 대신 보이는 차례를 HTML 차례와 다르게 만들어요.', 'column 으로 채울 때 grid-template-rows 로 줄 수를 정하지 않으면 아이템이 모두 한 줄로 옆으로만 늘어서요.'],
     demo: { on: 'row', html: '<div class="box"><div>1</div><div>2</div><div class="w">3</div><div>4</div><div>5</div></div>', css: '.box .w { grid-column: span 2; background: #4f7a5a; }', base: 'display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, auto)', vals: [['column', '세로 열부터 채우기'], ['row dense', '빈칸을 뒤의 것으로 메우기'], ['row', '가로줄부터 채우기 (초깃값)']] },
     syntax: '[ row | column ] || dense', init: 'row', inh: false, applies: '그리드 컨테이너', anim: false,
-    see: ['grid-auto-columns', 'grid-template-columns', 'grid-column', 'order', 'grid-dense'],
+    see: ['grid-auto-columns', 'grid-template-columns', 'grid-column', 'order', 'grid-dense', 'make-mosaic', 'grid-flow-column'],
     kw: '자동 배치 채우기 순서 빈칸 메우기 촘촘하게 메이슨리',
   },
   {
@@ -201,23 +201,23 @@ export default [
     tips: ['grid-template-areas 로 만들었지만 크기를 정하지 않은 칸도 이 값으로 크기가 정해져요.', '카드 목록의 줄 높이를 모두 같게 하려면 grid-auto-rows: 1fr 을 써요.'],
     demo: { on: 'row', html: SIX, css: SIX_GRID + '\n.box { min-height: 0; }', base: 'display: grid; grid-template-columns: repeat(3, 1fr)', prop: 'grid-auto-rows', vals: [['70px', '새로 생기는 줄마다 70픽셀'], ['40px 70px', '40픽셀과 70픽셀을 번갈아'], ['minmax(50px, auto)', '50픽셀부터, 내용이 많으면 더'], ['auto', '내용 높이에 맞춰요 (초깃값)']] },
     syntax: '<track-size>+', init: 'auto', inh: false, applies: '그리드 컨테이너',
-    see: ['grid-template-rows', 'grid-template-columns', 'grid-auto-flow', 'fn-minmax'],
+    see: ['grid-template-rows', 'grid-template-columns', 'grid-auto-flow', 'fn-minmax', 'grid-auto-rows-min'],
     kw: '자동 행 자동 열 암시적 그리드 implicit 줄 높이 같은 높이',
   },
   {
     id: 'grid-column', name: 'grid-column', ko: '차지할 열 정하기', cat: 'grid', lv: 2, kind: 'prop',
-    easy: '그리드 아이템이 몇 번째 세로 선에서 시작해 어디서 끝날지 적어서, 차지할 열을 정해요.',
+    easy: '그리드 아이템이 몇 번째 세로선에서 시작해 어디서 끝날지 적어서, 차지할 열을 정해요.',
     pro: 'grid-column-start 와 grid-column-end 를 묶은 단축 속성이고, 시작 / 끝 꼴로 적어요. 열 번호가 아니라 열 사이의 선 번호예요. 선은 1부터 세고 음수는 끝에서부터 세서, 1 / -1 은 처음부터 끝까지를 다 차지해요. span 2 는 놓이는 자리에서 두 열을 차지하고, 끝을 적지 않으면 한 열이에요.',
     tips: ['세 열짜리 그리드의 선은 넷이라서, 마지막 열은 3 / 4 예요.', '-1 은 정해 둔 그리드의 끝 선이라서, 저절로 생긴 열까지는 닿지 않아요.', '자리를 정한 아이템 앞에 빈칸이 남으면 grid-auto-flow: dense 로 메울 수 있어요.'],
     demo: { html: '<div class="wrap"><div class="box">서울</div><div>부산</div><div>제주</div><div>강릉</div><div>전주</div></div>', css: GRID_ITEM, vals: [['1 / -1', '처음 선부터 끝 선까지'], ['span 2', '두 열 차지하기'], ['2 / 4', '2번 선부터 4번 선까지'], ['auto', '차례대로 한 칸 (초깃값)']] },
     syntax: '<grid-line> [ / <grid-line> ]?', init: 'auto', inh: false, applies: '그리드 아이템, 그리드가 기준인 절대 위치 요소', anim: false,
     parts: ['grid-column-start', 'grid-column-end'],
-    see: ['grid-row', 'grid-area', 'grid-template-columns', 'grid-auto-flow', 'grid-column-start', 'idea-full-bleed', 'grid-span'],
+    see: ['grid-row', 'grid-area', 'grid-template-columns', 'grid-auto-flow', 'grid-column-start', 'idea-full-bleed', 'grid-span', 'grid-line-names'],
     kw: '칼럼 합치기 셀 병합 가로로 길게 colspan 스팬 선 번호 전체 너비',
   },
   {
     id: 'grid-row', name: 'grid-row', ko: '차지할 줄 정하기', cat: 'grid', lv: 2, kind: 'prop',
-    easy: '그리드 아이템이 몇 번째 가로 선에서 시작해 어디서 끝날지 적어서, 차지할 줄을 정해요.',
+    easy: '그리드 아이템이 몇 번째 가로선에서 시작해 어디서 끝날지 적어서, 차지할 줄을 정해요.',
     pro: 'grid-row-start 와 grid-row-end 를 묶은 단축 속성이에요. 적는 법은 grid-column 과 같고, span 2 는 아래로 두 줄을 차지해요. 정해 둔 줄보다 아래에 놓이면 그만큼 줄이 저절로 생겨요. 두 아이템에 같은 줄과 열을 주면 겹쳐 놓이고, 앞뒤는 z-index 로 정해요.',
     tips: ['같은 칸에 두 아이템을 겹쳐 두면 position 없이도 그림 위에 글을 올릴 수 있어요.', '줄을 정한 아이템이 먼저 자리를 잡고 나머지가 빈 곳을 채워서, 차례가 달라 보일 수 있어요.'],
     demo: { html: ITEMS5, css: GRID_ITEM, vals: [['span 2', '아래로 두 줄 차지하기'], ['1 / 3', '1번 선부터 3번 선까지'], ['3', '셋째 줄에 놓기'], ['auto', '차례대로 한 칸 (초깃값)']] },
@@ -234,7 +234,7 @@ export default [
     demo: { html: ITEMS5, css: GRID_ITEM + '\n.wrap { grid-template-areas: ". . ." ". main main"; }', vals: [['1 / 1 / 3 / 3', '위 1, 왼쪽 1, 아래 3, 오른쪽 3 선까지'], ['main', 'main 이라고 이름 붙인 자리'], ['span 2 / span 2', '두 줄, 두 열 차지하기'], ['auto', '차례대로 한 칸 (초깃값)']] },
     syntax: '<grid-line> [ / <grid-line> ]{0,3}', init: 'auto', inh: false, applies: '그리드 아이템, 그리드가 기준인 절대 위치 요소', anim: false,
     parts: ['grid-row-start', 'grid-column-start', 'grid-row-end', 'grid-column-end'],
-    see: ['grid-template-areas', 'grid-column', 'grid-row', 'grid-template-columns'],
+    see: ['grid-template-areas', 'grid-column', 'grid-row', 'grid-template-columns', 'make-btn-close', 'make-cover-text'],
     kw: '영역 이름 자리 배치 위치 합치기 에어리어',
   },
   {
@@ -254,7 +254,7 @@ export default [
     tips: ['플렉스에서 아이템 하나만 오른쪽 끝으로 보내려면 margin-left: auto 를 써요.', '칸을 채우지 않으면 배경도 내용 너비까지만 칠해져요.'],
     demo: { html: ITEMS, css: GRID_ITEM, vals: [['center', '이것만 칸 가운데에'], ['end', '이것만 칸 끝에'], ['start', '이것만 칸 처음에'], ['auto', '부모의 justify-items 를 따라요 (초깃값)']] },
     syntax: 'auto | normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ]', init: 'auto', inh: false, applies: '그리드 아이템, 블록 수준 상자, 절대 위치 요소', anim: false,
-    see: ['justify-items', 'align-self', 'place-self', 'margin'],
+    see: ['justify-items', 'align-self', 'place-self', 'margin', 'justify-self-end'],
     kw: '하나만 가로 정렬 개별 정렬 셀프 칸 안 위치',
   },
   {
@@ -297,7 +297,7 @@ export default [
     tips: ['grid-row: span 3 처럼 차지할 줄 수를 적지 않으면 subgrid 의 줄이 하나뿐이라 내용이 겹쳐요.', '가로와 세로 가운데 한쪽만 subgrid 로 하고, 다른 쪽은 따로 정해도 돼요.'],
     demo: { html: CARDS, css: CARDS_CSS, base: 'display: grid; grid-row: span 3', prop: 'grid-template-rows', vals: [['subgrid', '부모의 줄을 같이 써서 높이가 맞아요'], ['none', '카드마다 따로라서 줄이 어긋나요']] },
     since: 2023,
-    see: ['grid-template-rows', 'grid-template-columns', 'grid-row', 'display', 'idea-equal-height'],
+    see: ['grid-template-rows', 'grid-template-columns', 'grid-row', 'display', 'idea-equal-height', 'make-form-rows'],
     kw: '서브그리드 중첩 그리드 카드 정렬 높이 맞추기 줄 맞춤',
     mdn: 'Web/CSS/CSS_grid_layout/Subgrid',
   },

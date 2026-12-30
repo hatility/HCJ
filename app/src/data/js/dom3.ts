@@ -123,7 +123,7 @@ console.log(memo.nextNode().data);`,
     mdn: 'Web/API/Document/createTreeWalker',
   },
   {
-    id: 'adopted-style-sheets', name: 'adoptedStyleSheets', ko: '스타일 시트 만들어 붙이기', cat: 'dom', lv: 3, kind: 'prop', tok: ['adoptedStyleSheets', 'CSSStyleSheet', 'replaceSync'],
+    id: 'adopted-style-sheets', name: 'adoptedStyleSheets', ko: '스타일시트 만들어 붙이기', cat: 'dom', lv: 3, kind: 'prop', tok: ['adoptedStyleSheets', 'CSSStyleSheet', 'replaceSync'],
     easy: 'JS 로 CSS 시트를 만들어 문서나 그림자 DOM 에 붙여요. 시트 하나를 여러 곳에 함께 붙일 수 있고, 시트를 고치면 붙은 곳이 모두 바뀌어요.',
     pro: 'new CSSStyleSheet() 로 빈 시트를 만들고 replaceSync(글) 로 규칙을 채워요. replace(글) 는 같은 일을 하고 프로미스를 돌려줘요. 둘 다 @import 규칙은 버려요. document 나 shadowRoot 의 adoptedStyleSheets 에 배열로 넣으면 적용되고, 문서의 style 과 link 보다 뒤에 온 것으로 쳐서 명시도가 같으면 이겨요. 붙인 시트는 document.styleSheets 에 나오지 않아요. style 요소의 시트처럼 직접 만들지 않은 시트를 붙이면 NotAllowedError 예요.',
     tips: ['그림자 DOM 에는 바깥 CSS 가 들어오지 않아요. 공통 꾸밈은 시트 하나를 만들어 shadowRoot.adoptedStyleSheets 에 붙여요.', '= [sheet] 처럼 새 배열을 넣으면 앞서 붙인 시트가 빠져요. [...document.adoptedStyleSheets, sheet] 로 더해요.', '컴포넌트마다 style 태그를 넣는 대신 시트 하나를 함께 붙이면, CSS 를 한 번만 읽어서 가벼워요.'],
@@ -256,7 +256,7 @@ undo.addEventListener('click', () => {
   sheet.deleteRule(at);
   console.log(sheet.cssRules.length);
 }, { once: true });`,
-    see: ['adopted-style-sheets', 'style', 'get-computed-style', 'class-list', 'html:style', 'html:link'],
+    see: ['adopted-style-sheets', 'style', 'get-computed-style', 'class-list', 'html:style', 'html:link', 'css-insert-rule'],
     kw: '스타일시트 시트 목록 CSSOM cssRules insertRule deleteRule CSSStyleRule selectorText 규칙 더하기 규칙 지우기 CSS 규칙 읽기 StyleSheetList',
     mdn: 'Web/API/Document/styleSheets',
   },
@@ -305,7 +305,8 @@ input.addEventListener('input', () => {
     pro: "selectionStart 와 selectionEnd 는 고른 범위의 처음과 끝 위치이고, 고른 것이 없으면 둘 다 커서 자리예요. setSelectionRange(처음, 끝) 로 고르고 select() 는 모두 골라요. setRangeText(글, 처음, 끝, 모드) 는 그 범위를 글로 바꾸고, 모드('select', 'start', 'end', 'preserve')로 바꾼 뒤 고를 곳을 정해요. 처음과 끝을 빼면 지금 고른 곳을 바꿔요. text, search, url, tel, password 칸과 textarea 에서만 되고, email 과 number 칸은 selectionStart 가 null 이에요.",
     tips: ['고르기만 하고 초점은 옮기지 않아요. 사용자에게 보이려면 focus() 를 함께 불러요.', 'value 에 값을 넣으면 커서가 맨 끝으로 가요. 커서 자리를 지키며 글을 넣으려면 setRangeText 를 써요.', 'email 칸에서 setSelectionRange 를 부르면 InvalidStateError 예요. 그런 칸은 select() 로 모두 고르는 것만 돼요.'],
     sig: 'el.setSelectionRange(start, end, direction)', params: [['start', '고를 첫 글자의 위치 (0 부터)'], ['end', '고를 끝 위치. 이 자리의 글자는 빠져요'], ['direction', "'forward', 'backward', 'none'. 안 줘도 돼요"]], ret: '없음 (undefined)',
-    html: `<textarea id="memo" rows="2" cols="30">서울 맑음, 제주 비</textarea>
+    html: `<label for="memo">메모</label>
+<textarea id="memo" rows="2" cols="30">서울 맑음, 제주 비</textarea>
 <button id="tag">고른 곳을 [ ] 로 감싸기</button>
 <p id="out"></p>`,
     code: `const memo = document.querySelector('#memo');
@@ -550,7 +551,7 @@ edit.addEventListener('click', () => {
     easy: '페이지에 있는 모든 폼, 그림, 링크를 목록으로 바로 꺼내요. 요소를 더하거나 빼면 목록도 저절로 따라 바뀌어요.',
     pro: "document.forms, images, links, scripts 는 요소를 문서 차례대로 담은 살아 있는 HTMLCollection 이에요. links 에는 href 가 있는 a 와 area 만 들어가요. [0] 처럼 차례로 꺼내거나, document.forms.trip 처럼 id 나 name 으로 꺼내요. forEach 는 없어서 for...of 로 돌거나 [...목록] 으로 배열로 바꿔요. querySelectorAll('img') 로도 같은 요소를 찾지만, 그쪽은 부른 순간의 목록이 그대로 남는 NodeList 예요.",
     tips: ["href 가 없는 a 는 links 에 들어가지 않아요. a 를 모두 찾으려면 querySelectorAll('a') 를 써요.", '목록을 돌면서 요소를 지우면 차례가 당겨져서 몇 개를 건너뛰어요. [...document.images] 로 배열로 바꾼 뒤 지워요.', 'document.anchors 는 name 속성이 있는 a 만 담는 옛 목록이에요. 새 코드에서는 쓰지 않아요.'],
-    html: `<form id="trip"><input name="city" value="부산"></form>
+    html: `<form id="trip"><label>도시 <input name="city" value="부산"></label></form>
 <img src="weather.svg" alt="날씨" width="40">
 <p><a href="#plan">일정</a> <a>주소 없는 링크</a></p>
 <p id="plan">부산 일정: 바다 보기</p>`,

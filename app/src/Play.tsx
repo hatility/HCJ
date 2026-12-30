@@ -13,7 +13,7 @@ import { swap } from './lib/route'
 import { buildDoc, siteFiles, useRunner } from './lib/run'
 import { decodeSrc, encodeSrc } from './lib/share'
 import type { Word } from './lib/word'
-import { MAX_SAVED, freeName, getPrefs, sameSrc, setPlay, setPrefs, undoPlay, usePrefs, type Saved } from './lib/store'
+import { MAX_SAVED, NOT_SAVED, freeName, getPrefs, sameSrc, setPlay, setPrefs, undoPlay, usePrefs, type Saved } from './lib/store'
 import { Code } from './ui/CodeLazy'
 import { Console, RunFrame } from './ui/Run'
 import { tidy } from './lib/prose'
@@ -112,8 +112,10 @@ export function Play({ r }: { r: Route }) {
     const same = list.some((x) => x.name === n)
     if (!same && list.length >= MAX_SAVED) return say(`${MAX_SAVED}개까지 저장할 수 있어요. 불러오기에서 안 쓰는 것을 지우고 다시 저장해 주세요.`)
     if (same && !confirm(`같은 이름(‘${n}’)이 이미 있어요. 지금 코드로 바꿀까요?`)) return
-    setPrefs((p) => ({ saved: [{ id: Math.random().toString(36).slice(2), name: n, at: Date.now(), src: { ...src } }, ...p.saved.filter((x) => x.name !== n)] }))
-    setMenu(''); setName(''); say(`‘${n}’ 저장했어요.`)
+    const before = getPrefs().saved
+    const ok = setPrefs((p) => ({ saved: [{ id: Math.random().toString(36).slice(2), name: n, at: Date.now(), src: { ...src } }, ...p.saved.filter((x) => x.name !== n)] }))
+    if (!ok) setPrefs({ saved: before }) // 못 남긴 것을 들고 있으면 그 뒤의 저장까지 모두 공간이 모자라 실패해요
+    setMenu(''); setName(''); say(ok ? `‘${n}’ 저장했어요.` : NOT_SAVED)
   }
   const remove = (x: Saved) => {
     const at = list.indexOf(x)
@@ -229,7 +231,8 @@ function MenuBtn({ icon, label, open, onToggle, children }: { icon: React.ReactN
   // 메뉴 안에 있던 초점은 메뉴가 닫히면 갈 곳이 없어요. 메뉴를 연 단추로 돌려줘요
   useEffect(() => { if (open) return () => { if (document.activeElement === document.body) box.current?.querySelector('button')?.focus() } }, [open])
   return (
-    <div className="menu" ref={box}>
+    // Enter 를 누르고 있으면 저장하고 돌아온 단추가 또 눌려서 저장이 쌓여요
+    <div className="menu" ref={box} onKeyDown={(e) => { if (e.repeat && e.key === 'Enter') e.preventDefault() }}>
       <button type="button" className="btn sm line" aria-expanded={open} aria-haspopup="true" onClick={onToggle}>{icon}{label}</button>
       {open && <div className="menu-pop">{children}</div>}
     </div>

@@ -69,7 +69,7 @@ export default [
     attrs: [['src', '영상 파일 주소 (꼴을 여럿 주려면 source)'], ['controls', '재생 단추와 소리 조절 막대를 보여 줘요'], ['poster', '재생하기 전에 보여 줄 그림'], ['autoplay · muted · loop', '저절로, 소리 없이, 되풀이해 재생해요'], ['playsinline', '아이폰에서 전체 화면으로 바꾸지 않고 재생해요'], ['preload', '미리 얼마나 받아 둘지', 'none · metadata · auto']],
     parent: ['figure', 'div', 'section'], child: ['source', 'track'], role: '없음',
     see: ['source', 'track', 'audio', 'attr-controls', 'attr-poster', 'attr-autoplay', 'idea-media-formats', 'css:media-pseudo'],
-    kw: '비디오 동영상 플레이어 mp4 재생 배경 영상 자동 재생 vedio',
+    kw: '비디오 동영상 넣기 플레이어 mp4 재생 배경 영상 자동 재생 vedio',
   },
   {
     id: 'audio', name: '<audio>', ko: '소리', cat: 'media', lv: 2, kind: 'el', box: 'inline',
@@ -96,7 +96,7 @@ export default [
 </video>`,
     attrs: [['src', '자막 파일 주소', 'jeju-ko.vtt'], ['kind', '트랙의 종류', 'subtitles · captions · chapters · descriptions · metadata'], ['srclang', '자막의 언어', 'ko · en'], ['label', '자막 메뉴에 보일 이름', '한국어'], ['default', '처음부터 켜 둬요']],
     parent: ['video', 'audio'], role: '없음',
-    see: ['video', 'audio', 'source', 'attr-lang', 'idea-a11y', 'attr-srclang', 'make-video-card'],
+    see: ['video', 'audio', 'source', 'attr-lang', 'idea-a11y', 'attr-srclang', 'make-video-card', 'attr-default'],
     kw: '자막 캡션 vtt webvtt subtitle 번역 청각 장애',
   },
   {
@@ -193,7 +193,8 @@ export default [
     easy: '그림이나 PDF 같은 바깥 파일을 페이지 안에 끼워 넣어요. 예전에 플래시 같은 플러그인을 넣던 태그라서 요즘은 거의 쓰지 않아요.',
     pro: 'src 의 파일을 type 에 맞게 보여 줘요. 플러그인이 사라진 지금은 그림, SVG, PDF 처럼 브라우저가 스스로 보여 줄 수 있는 파일만 보여요. 닫는 태그가 없어서 보여 주지 못할 때 대신 보일 내용을 넣을 수 없어요. 그림은 img, 영상과 소리는 video 와 audio, 다른 문서는 iframe 으로 바꿔 써요.',
     tips: ['플래시는 2020년 말에 지원이 끝났어요. 옛 코드의 embed 는 바꿔야 해요.', 'PDF 는 휴대폰 브라우저에서 안 보일 수 있어요. 내려받기 링크를 함께 둬요.', '대신 보일 내용이 필요하면 object 를 써요.'],
-    code: `<embed src="mountain.svg" type="image/svg+xml" width="160" height="100">`,
+    code: `<embed src="mountain.svg" type="image/svg+xml"
+  title="해가 뜬 산" width="160" height="100">`,
     attrs: [['src', '끼울 파일 주소'], ['type', '파일의 꼴 (MIME)', 'image/svg+xml · application/pdf'], ['width · height', '차지할 크기 (픽셀)']],
     parent: ['div', 'figure', 'p'], role: '없음',
     see: ['object', 'iframe', 'img', 'video', 'svg'],
@@ -204,7 +205,8 @@ export default [
     easy: '그림이나 PDF 같은 바깥 파일을 페이지 안에 넣어요. 보여 줄 수 없으면 태그 사이에 적은 내용을 대신 보여 줘요.',
     pro: '파일 주소는 src 가 아니라 data 에 적어요. type 을 적어 두면, 보여 줄 수 없는 꼴일 때 받아 보지 않고 바로 대신 보일 내용으로 넘어갈 수 있어요. embed 와 달리 닫는 태그가 있어서 대신 보일 내용을 넣을 수 있어요. 플러그인이 사라진 지금은 그림은 img, 영상은 video, 다른 문서는 iframe 으로 바꿔 쓰는 편이 나아요.',
     tips: ['주소는 data 속성에 적어요. object 에는 src 속성이 없어요.', '대신 보일 내용에 내려받기 링크를 넣어 두면 안 보일 때도 파일을 열 수 있어요.', '옛 코드의 param 태그는 플러그인에 값을 넘기던 것이라 이제는 뜻이 없어요.'],
-    code: `<object data="mountain.svg" type="image/svg+xml" width="160" height="100">
+    code: `<object data="mountain.svg" type="image/svg+xml"
+  aria-label="해가 뜬 산" width="160" height="100">
   <p>그림을 보여 줄 수 없어요. <a href="mountain.svg">그림 파일 열기</a></p>
 </object>`,
     attrs: [['data', '넣을 파일 주소'], ['type', '파일의 꼴 (MIME)', 'image/svg+xml · application/pdf'], ['width · height', '차지할 크기 (픽셀)'], ['name', '링크의 target 으로 가리킬 이름']],
@@ -264,15 +266,15 @@ export default [
   <p>우산, 충전기, 물병, 지도, 모자</p>
 </details>`,
     parent: ['details'], child: ['span', 'strong', 'img'],
-    see: ['details', 'css:marker', 'css:list-style', 'css:cursor', 'button'],
+    see: ['details', 'css:marker', 'css:list-style', 'css:cursor', 'button', 'css:marker-disclosure'],
     kw: '서머리 요약 제목 접기 펼치기 세모 화살표 아코디언 제목',
   },
   {
     id: 'dialog', name: '<dialog>', ko: '대화 상자', cat: 'active', lv: 2, kind: 'el', box: 'etc',
     easy: '알림이나 확인 창처럼 페이지 위에 뜨는 상자예요. 평소에는 숨어 있다가 열면 나타나요.',
-    pro: 'JS 의 showModal() 로 열면 모달(뒤를 막고 뜨는 창)이 돼요. 맨 위층(top layer)에 뜨고 뒤의 페이지는 누를 수 없어요. 뒤를 덮는 막은 CSS 의 ::backdrop 으로 꾸며요. 이때 Esc 로 닫을 수 있고, 초점도 브라우저가 상자 안으로 옮겨요. open 속성이나 show() 로 열면 모달이 아니라서 뒤의 페이지도 그대로 쓸 수 있어요. 안의 form 에 method="dialog" 를 적으면 보낼 때 상자가 닫혀요. 이때 누른 단추의 value 가 returnValue 에 남아요.',
+    pro: 'JS 의 showModal() 로 열면 모달(뒤를 막고 뜨는 창)이 돼요. 맨 위층(top layer)에 뜨고 뒤의 페이지는 누를 수 없어요. 뒤를 덮는 막은 CSS 의 ::backdrop 으로 꾸며요. 이때 Esc 로 닫을 수 있고, 초점도 브라우저가 상자 안으로 옮겨요. open 속성이나 show() 로 열면 모달이 아니라서 뒤의 페이지도 그대로 쓸 수 있어요. 안의 form 에 method="dialog" 를 적으면 보낼 때 상자가 닫혀요. 이때 누른 단추의 value 가 returnValue 에 남아요. aria-label 이나 aria-labelledby 로 이름을 붙이면 낭독기가 무슨 창인지 먼저 읽어요.',
     tips: ['모달로 쓰려면 open 속성 대신 showModal() 로 열어요. open 으로는 뒤가 막히지 않아요.', 'dialog 에 display: flex 를 주면 닫혀 있어도 보여요. dialog[open] 에만 줘요.', '닫히면 close 이벤트가 일어나요. 무엇을 눌렀는지는 returnValue 로 알아봐요.'],
-    code: `<dialog open>
+    code: `<dialog open aria-label="저장 알림">
   <p>여행 기록을 저장했어요.</p>
   <form method="dialog">
     <button value="ok">닫기</button>
@@ -314,7 +316,7 @@ export default [
   {
     id: 'template', name: '<template>', ko: '복사해 쓸 틀', cat: 'script', lv: 3, kind: 'el', box: 'hidden', nosee: true,
     easy: '화면에 보이지 않는 HTML 틀이에요. 같은 꼴의 목록이나 카드를 JS 로 여러 번 찍어 낼 때 이 틀을 복사해서 써요.',
-    pro: '안의 내용은 문서 밖의 content(DocumentFragment)에 따로 담겨요. 그래서 그려지지도, querySelector 로 찾아지지도 않아요. 안의 그림도 받지 않고 script 도 실행하지 않아요. JS 에서 content.cloneNode(true) 로 복사한 뒤 원하는 곳에 붙여요. ul 이나 tbody 처럼 넣을 수 있는 태그가 정해진 곳에도 둘 수 있어요.',
+    pro: '안의 내용은 문서 밖의 content(DocumentFragment)에 따로 담겨요. 그래서 그려지지도, querySelector 로 찾아지지도 않아요. 안의 script 는 돌지 않고 그림도 대개 받지 않아요(파이어폭스는 HTML 에 적힌 것이면 미리 받기도 해요). JS 에서 content.cloneNode(true) 로 복사한 뒤 원하는 곳에 붙여요. ul 이나 tbody 처럼 넣을 수 있는 태그가 정해진 곳에도 둘 수 있어요.',
     tips: ['template 자체를 붙이지 말고 content 를 복사해서 붙여요.', '복사한 조각은 붙이는 순간 속이 비어요. 붙이기 전에 글자를 먼저 채워요.', 'cloneNode 에 true 를 빼면 속은 빼고 빈 조각만 복사돼요.'],
     code: `<ul id="cities"></ul>
 <template id="row">

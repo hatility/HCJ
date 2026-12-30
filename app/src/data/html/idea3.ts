@@ -111,7 +111,7 @@ export default [
   color: #fff;
 }
 .skip:focus { top: 8px; }`,
-    see: ['idea-landmarks', 'main', 'attr-tabindex', 'idea-fragment-links', 'css:focus', 'js:focus'],
+    see: ['idea-landmarks', 'main', 'attr-tabindex', 'idea-fragment-links', 'css:focus', 'js:focus', 'make-skip-nav'],
     kw: '스킵 링크 skip link skip navigation 본문 바로가기 바로가기 링크 메뉴 건너뛰기 키보드접근성 WCAG',
   },
   {
@@ -172,7 +172,7 @@ export default [
     css: `label { display: block; }
 .error { color: #b3400a; }
 [aria-invalid="true"] { outline: 2px solid #b3400a; }`,
-    see: ['idea-form-validation', 'attr-aria', 'label', 'attr-required', 'js:constraint-validation', 'css:user-invalid'],
+    see: ['idea-form-validation', 'attr-aria', 'label', 'attr-required', 'js:constraint-validation', 'css:user-invalid', 'make-error-summary'],
     kw: '에러 메시지 오류 메시지 접근성 aria-invalid aria-describedby aria-live role="alert" 폼 검증 오류 표시 스크린 리더 오류 읽기 aria-errormessage 입력 오류',
     mdn: 'Web/Accessibility/ARIA/Attributes/aria-invalid',
   },
@@ -342,7 +342,7 @@ body { color: CanvasText; }`,
   {
     id: 'idea-manifest', name: '웹 앱 매니페스트', ko: '설치할 수 있는 웹 앱', cat: 'idea', lv: 3, kind: 'idea',
     easy: '웹 앱 매니페스트는 페이지를 앱처럼 설치할 때 쓸 이름, 아이콘, 첫 화면, 창 모양을 적은 JSON 파일이에요. head 의 link rel="manifest" 로 이어요.',
-    pro: '파일 이름은 보통 .webmanifest 로 짓고 application/manifest+json 으로 보내요. name, short_name, icons, start_url, display 가 기본이고, 크롬 계열은 이 칸들과 192px, 512px 아이콘이 있어야 설치를 권해요. start_url 과 icons 의 주소는 매니페스트 파일을 기준으로 풀려요. 매니페스트는 쿠키 없이 받아서, 로그인해야 받을 수 있다면 link 에 crossorigin="use-credentials" 를 붙여요. 사파리는 17 부터 PC 에서도 읽지만, PC 파이어폭스는 아직 읽지 않아요.',
+    pro: '파일 이름은 보통 .webmanifest 로 짓고 application/manifest+json 으로 보내요. name, short_name, icons, start_url, display 가 기본이고, 크롬 계열은 이 칸들과 192px, 512px 아이콘이 있어야 설치를 권해요. start_url 과 icons 의 주소는 매니페스트 파일을 기준으로 풀려요. 매니페스트는 쿠키 없이 받아서, 로그인해야 받을 수 있다면 link 에 crossorigin="use-credentials" 를 붙여요. 사파리는 17 부터 PC 에서도 읽지만, PC 파이어폭스는 윈도우에서만 읽어요.',
     tips: ['display 를 standalone 으로 두면 주소 막대 없이 앱 창으로 열려요. 뒤로 가기 단추가 없으니 페이지 안에 길을 둬요.', 'id 를 적어 두면 나중에 start_url 을 바꿔도 같은 앱으로 알아봐요.', 'CSS 의 @media (display-mode: standalone) 으로 설치한 앱으로 열렸을 때만 꾸밈을 바꿔요.'],
     code: `<head>
   <link rel="manifest" href="trip.webmanifest">
@@ -386,14 +386,14 @@ body { color: CanvasText; }`,
 </script>
 <h2>제주 여행 사진 모임</h2>
 <p>12월 20일 오후 2시, 제주 여행자 센터</p>`,
-    see: ['attr-microdata', 'idea-seo', 'script', 'meta-og', 'time', 'js:json-parse'],
+    see: ['attr-microdata', 'idea-seo', 'script', 'meta-og', 'time', 'js:json-parse', 'json-event', 'json-recipe'],
     kw: '구조화 데이터 구조화된 데이터 structured data JSON-LD 제이슨 엘디 schema.org 스키마 리치 결과 리치 스니펫 rich results 검색 결과 별점 ld+json',
   },
   {
     id: 'idea-resource-hints', name: '리소스 힌트', ko: '미리 연결하고 받기', cat: 'idea', lv: 3, kind: 'idea',
     easy: '곧 쓸 서버와 파일을 브라우저에 미리 알려서 페이지를 빨리 띄우게 돕는 link 태그들이에요. 무엇을 얼마나 미리 할지에 따라 rel 값이 달라요.',
     pro: 'dns-prefetch 는 다른 서버의 주소 찾기(DNS)만, preconnect 는 연결과 보안 협상까지 미리 해 둬요. preload 는 지금 페이지에서 곧 쓸 파일을 일찍 받아 두고, modulepreload 는 JS 모듈을 받아 읽어 둬요. prefetch 는 다음 페이지에서 쓸 파일을 한가할 때 받아 두는데, 사파리는 아직 지원하지 않아요. dns-prefetch, preconnect, prefetch 는 귀띔이라 브라우저가 따르지 않을 수도 있지만, preload 와 modulepreload 는 적은 대로 꼭 받아요. 미리 하는 일이 클수록 쓰지 않았을 때 버리는 것도 커요.',
-    tips: ['preconnect 는 꼭 쓰는 다른 서버 두세 곳에만 적어요. 쓰지 않은 연결은 곧 닫혀서 헛일이 돼요.', 'preconnect 를 모르는 옛 브라우저를 위해 같은 주소에 dns-prefetch 를 함께 적기도 해요.', 'rel="prerender" 는 이제 쓰지 않아요. 크롬은 script type="speculationrules" 로 다음 페이지를 미리 그려요. 사파리는 27.3(2026년 12월에는 베타)부터 이 규칙으로 미리 받기만 해요.'],
+    tips: ['preconnect 는 꼭 쓰는 다른 서버 두세 곳에만 적어요. 쓰지 않은 연결은 곧 닫혀서 헛일이 돼요.', 'preconnect 를 모르는 옛 브라우저를 위해 같은 주소에 dns-prefetch 를 함께 적기도 해요.', 'rel="prerender" 는 이제 쓰지 않아요. 크롬은 script type="speculationrules" 로 다음 페이지를 미리 그려요. 사파리는 27.3(2026년 12월)부터 이 규칙으로 미리 받기만 해요.'],
     code: `<head>
   <link rel="dns-prefetch" href="https://img.example.com">
   <link rel="preconnect" href="https://cdn.example.com" crossorigin>
@@ -499,7 +499,7 @@ body { color: CanvasText; }`,
     id: 'idea-iframe-safety', name: 'iframe 안전', ko: '페이지 속 창 지키기', cat: 'idea', lv: 3, kind: 'idea',
     easy: 'iframe 은 두 쪽을 다 지켜야 해요. 내가 남의 페이지를 넣을 때는 그 페이지가 할 수 있는 일을 줄이고, 남이 내 페이지를 몰래 넣어 속이지 못하게 막아요.',
     pro: '남의 내용을 넣을 때는 sandbox 로 할 일을 막고 꼭 필요한 allow- 값만 풀어요. allow 로 넘기는 카메라 같은 기능도 필요한 것만 적어요. 남이 내 페이지를 넣는 것은 서버가 보내는 Content-Security-Policy 의 frame-ancestors 로 막고, 옛 브라우저를 위해 X-Frame-Options 도 함께 보내요. 둘 다 meta 로 적으면 무시돼요. 막지 않으면 내 페이지를 투명하게 덮어 놓고 단추를 몰래 누르게 하는 클릭재킹을 당할 수 있어요. 창끼리는 postMessage 로 말을 주고받고, 받는 쪽은 event.origin 이나 event.source 로 보낸 곳을 꼭 확인해요.',
-    tips: ['보내는 쪽은 \'*\' 대신 받을 곳의 출처를 적어요. 예시의 실행 창은 출처가 없는(null) 창이라서 \'*\' 를 썼어요.', 'CSP 의 frame-src 로 내 페이지에 띄울 수 있는 출처를 정해 두면, 몰래 끼워 넣은 iframe 도 막혀요.', '남의 페이지가 iframe 에 빈 창으로 뜨면 그 사이트가 frame-ancestors 나 X-Frame-Options 로 막아 둔 거예요. 콘솔에 까닭이 찍혀요.'],
+    tips: ['보내는 쪽은 \'*\' 대신 받을 곳의 출처를 적어요. 예시의 실행 창은 출처가 없는(null) 창이라서 \'*\' 를 썼어요.', 'CSP 의 frame-src 로 내 페이지에 띄울 수 있는 출처를 정해 두면, 몰래 끼워 넣은 iframe 도 막혀요.', '남의 페이지가 iframe 에 빈 창이나 오류 그림으로 뜨면 그 사이트가 frame-ancestors 나 X-Frame-Options 로 막아 둔 거예요. 콘솔에 까닭이 찍혀요.'],
     code: `<iframe id="box" title="손님이 쓴 날씨 메모" sandbox="allow-scripts"
   srcdoc="<p>제주는 비가 와요.</p>
   <script>parent.postMessage('우산 챙겨요', '*')</script>"></iframe>

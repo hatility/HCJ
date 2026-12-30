@@ -46,7 +46,7 @@ export const STAGES: Record<StageKind, Stage> = {
   // 제목과 글이 든 카드
   card: { html: '<div class="box"><b>제주</b><p>비가 오고 바람이 불어요.</p></div>', css: '.box { width: 190px; padding: 14px 16px; background: #fff; border: 1px solid #d5d9e0; text-align: left; }\n.box p { margin: 4px 0 0; color: #555; }' },
   // 글자를 적는 칸
-  input: { html: '<input class="box" value="글자를 적어 보세요">', css: '.box { width: 200px; padding: 8px 10px; font: inherit; }' },
+  input: { html: '<input class="box" value="글자를 적어 보세요" aria-label="글 적는 칸">', css: '.box { width: 200px; padding: 8px 10px; font: inherit; }' },
 }
 
 /** 무대 안 바탕 글꼴. 그림자 DOM 맨 위에 들어가요.

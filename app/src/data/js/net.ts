@@ -5,7 +5,7 @@ export default [
   {
     id: 'idea-http', name: 'HTTP', ko: '묻고 답하는 약속', cat: 'net', lv: 2, kind: 'idea', tok: [],
     easy: '브라우저와 서버가 글을 주고받을 때 지키는 약속이에요. 브라우저가 ‘이 주소의 것을 주세요’ 하고 물으면(요청), 서버가 번호와 내용을 담아 답해요(응답).',
-    pro: '요청은 방법, 경로, 머리글, 본문으로 이루어지고 응답은 상태 번호, 머리글, 본문으로 이루어져요. 요청 하나하나가 따로라서 서버는 앞의 요청을 기억하지 않아요. 로그인처럼 이어져야 하는 일은 쿠키나 토큰을 요청마다 실어서 알려요. 뜻은 어느 판이나 같고(RFC 9110) 나르는 방법만 달라요. HTTP/2 는 연결 하나에 여러 요청을 섞어 보내고, HTTP/3 는 TCP 대신 UDP 위의 QUIC 으로 보내요.',
+    pro: '요청은 방법, 경로, 헤더, 본문으로 이루어지고 응답은 상태 번호, 헤더, 본문으로 이루어져요. 요청 하나하나가 따로라서 서버는 앞의 요청을 기억하지 않아요. 로그인처럼 이어져야 하는 일은 쿠키나 토큰을 요청마다 실어서 알려요. 뜻은 어느 판이나 같고(RFC 9110) 나르는 방법만 달라요. HTTP/2 는 연결 하나에 여러 요청을 섞어 보내고, HTTP/3 는 TCP 대신 UDP 위의 QUIC 으로 보내요.',
     tips: [
       '개발자 도구의 네트워크 탭을 켜고 새로 고치면, 페이지 하나를 여는 데 요청이 몇 번 오갔는지 다 보여요.',
       '서버가 먼저 말을 걸 수는 없어요. 새 소식을 바로 받아야 하면 EventSource 나 WebSocket 을 써요.',
@@ -14,7 +14,7 @@ export default [
     code: `// 서버가 가진 것이에요. 주소마다 줄 내용이 정해져 있어요
 const pages = { '/jeju': '제주는 맑음, 12도' };
 
-// 요청의 첫 줄을 읽고 답을 골라요 (머리글은 줄였어요)
+// 요청의 첫 줄을 읽고 답을 골라요 (헤더는 줄였어요)
 function server(request) {
   const [method, path] = request.split(' ');
   if (method === 'GET' && pages[path]) {
@@ -90,7 +90,7 @@ for (const status of codes) {
   {
     id: 'idea-rest-api', name: 'REST API', ko: '주소는 이름, 방법은 동사', cat: 'net', lv: 2, kind: 'idea', tok: [],
     easy: "서버의 자료를 주소로 부르고, 할 일은 GET 이나 POST 같은 방법으로 알리는 약속이에요. 여행 목록은 '/trips', 2번 여행은 '/trips/2' 처럼 적어요.",
-    pro: "REST 는 표준 규격이 아니라 설계 방식이라서 사이트마다 조금씩 달라요. 주소에는 자료의 이름을 적고, 거르기와 차례는 물음표 뒤에 적는 것이 관례예요('/trips?city=jeju'). 요청마다 필요한 것을 모두 담아서, 서버가 앞의 요청을 기억하지 않아도 돼요. 새로 만들었으면 201 과 함께 Location 머리글에 새 주소를 적어 보내요. 지웠으면 본문 없이 204 를 보내곤 해요. 목록이 길면 한 번에 몇 개씩 나눠 줘요.",
+    pro: "REST 는 표준 규격이 아니라 설계 방식이라서 사이트마다 조금씩 달라요. 주소에는 자료의 이름을 적고, 거르기와 차례는 물음표 뒤에 적는 것이 관례예요('/trips?city=jeju'). 요청마다 필요한 것을 모두 담아서, 서버가 앞의 요청을 기억하지 않아도 돼요. 새로 만들었으면 201 과 함께 Location 헤더에 새 주소를 적어 보내요. 지웠으면 본문 없이 204 를 보내곤 해요. 목록이 길면 한 번에 몇 개씩 나눠 줘요.",
     tips: [
       "'/getTrips' 나 '/deleteTrip' 처럼 주소에 할 일을 적지 않아요. 할 일은 방법이 말해 줘요.",
       '처음 쓰는 API 는 문서에서 주소, 방법, 넣는 값, 답의 보기부터 찾아요. 키가 필요한지도 봐요.',
@@ -116,7 +116,7 @@ function api(method, path, body) {
 console.log(api('GET', '/trips'));
 console.log(api('GET', '/trips/2'));
 console.log(api('POST', '/trips', { city: '강릉' }));`,
-    see: ['idea-http-methods', 'idea-http-status', 'fetch', 'fetch-options', 'idea-json', 'idea-api-key', 'idea-webhook'],
+    see: ['idea-http-methods', 'idea-http-status', 'fetch', 'fetch-options', 'idea-json', 'idea-api-key', 'idea-webhook', 'idea-graphql'],
     kw: '레스트 api 뜻 RESTful 엔드포인트 endpoint 리소스 주소 설계 백엔드 서버 만들기 자료 주고받기 CRUD',
     mdn: 'Glossary/REST',
   },
@@ -177,7 +177,7 @@ console.log(receive(body));`,
   },
   {
     id: 'idea-api-key', name: 'API 키', ko: '코드에 안 적는 열쇠', cat: 'net', lv: 2, kind: 'idea', tok: [],
-    easy: '서비스가 어느 앱이 쓰는지 알아보려고 나눠 주는 긴 글자예요. 쓴 만큼 내 앞으로 세고 돈도 내니 남이 알면 안 돼요. 웹페이지의 JS 에 적으면 누구나 볼 수 있어요.',
+    easy: '서비스가 어느 앱이 쓰는지 알아보려고 나눠 주는 긴 글자예요. 쓴 만큼 내 앞으로 세고 돈도 내니 남이 알면 안 돼요. 웹 페이지의 JS 에 적으면 누구나 볼 수 있어요.',
     pro: '브라우저로 보낸 코드와 요청은 개발자 도구로 다 보여요. 압축해도 숨겨지지 않아요. 그래서 키는 서버의 환경 변수에 두고, 페이지는 내 서버에 묻고, 내 서버가 키를 붙여 바깥 서비스에 물어요. 지도처럼 브라우저에 드러내도 되게 만든 공개용 키도 있어요. 그런 키는 쓸 수 있는 사이트 주소와 하루 횟수를 서비스 설정에서 꼭 묶어 둬요. 키는 어느 앱인지만 알려 주고, 쓰는 사람이 누구인지는 알려 주지 않아요.',
     tips: [
       '키가 새면 코드를 고치기 전에 서비스에서 그 키부터 없애고 새로 받아요.',
@@ -198,13 +198,13 @@ const fromServer = new Request('https://weather.example.com/v1/now', {
   headers: { Authorization: \`Bearer \${env.WEATHER_KEY}\` },
 });
 console.log(fromServer.url, fromServer.headers.has('Authorization'));`,
-    see: ['idea-jwt', 'idea-oauth', 'fetch-options', 'idea-git', 'idea-minify', 'idea-devtools'],
+    see: ['idea-secret-key', 'idea-jwt', 'idea-oauth', 'fetch-options', 'idea-git', 'idea-minify', 'idea-devtools'],
     kw: 'api key 에이피아이 키 발급 숨기기 노출 유출 환경 변수 env 프록시 비밀 키 시크릿 secret 인증키 서비스키',
   },
   {
     id: 'idea-cookie-session', name: '쿠키와 세션', ko: '로그인을 기억하는 법', cat: 'net', lv: 3, kind: 'idea', tok: [],
     easy: '서버는 요청마다 누가 보냈는지 잊어버려요. 그래서 로그인할 때 번호표를 쿠키로 주고, 다음 요청에 실려 온 번호표로 누구인지 찾아요. 번호표마다 이어진 기억이 세션이에요.',
-    pro: '로그인에 성공하면 서버가 짐작할 수 없는 긴 무작위 글자(세션 id)를 만들어 Set-Cookie 머리글로 보내요. 사람의 정보는 서버에 두고 쿠키에는 id 만 담아요. 쿠키에는 JS 가 못 읽게 HttpOnly, HTTPS 로만 가게 Secure, 다른 사이트에서 온 요청에 덜 실리게 SameSite 를 붙여요. 이름을 __Host-sid 처럼 지으면, Secure 나 Path=/ 가 빠지거나 Domain 이 붙은 쿠키를 브라우저가 받지 않아요. 로그인할 때마다 id 를 새로 만들고, 로그아웃하면 서버의 세션도 지워요.',
+    pro: '로그인에 성공하면 서버가 짐작할 수 없는 긴 무작위 글자(세션 id)를 만들어 Set-Cookie 헤더로 보내요. 사람의 정보는 서버에 두고 쿠키에는 id 만 담아요. 쿠키에는 JS 가 못 읽게 HttpOnly, HTTPS 로만 가게 Secure, 다른 사이트에서 온 요청에 덜 실리게 SameSite 를 붙여요. 이름을 __Host-sid 처럼 지으면, Secure 나 Path=/ 가 빠지거나 Domain 이 붙은 쿠키를 브라우저가 받지 않아요. 로그인할 때마다 id 를 새로 만들고, 로그아웃하면 서버의 세션도 지워요.',
     tips: [
       'SameSite 를 안 적으면 크롬은 Lax 로 보지만 사파리와 파이어폭스는 그러지 않아요. 늘 직접 적어요.',
       'Max-Age 나 Expires 가 없으면 브라우저를 닫을 때 지워져요. 지난 탭을 되살리는 설정이면 남아 있기도 해요.',
@@ -218,7 +218,7 @@ function whoIs(cookie) {
   return sessions.get(id) ?? '손님';
 }
 
-// 로그인하면 이런 머리글로 쿠키를 줘요
+// 로그인하면 이런 헤더로 쿠키를 줘요
 // Set-Cookie: sid=k2m9; HttpOnly; Secure; SameSite=Lax; Path=/
 // 그다음부터 브라우저가 요청마다 이 쿠키를 실어 보내요
 const cookie = 'theme=dark; sid=k2m9';
@@ -323,11 +323,11 @@ console.log(isSame('https://example.com:443/trip'));`,
   {
     id: 'idea-https', name: 'HTTPS', ko: '잠가서 보내는 편지', cat: 'net', lv: 2, kind: 'idea', tok: [],
     easy: 'HTTP 로 주고받는 글을 잠가서 보내는 방식이에요. 카페 와이파이처럼 남과 함께 쓰는 길에서도 엿보거나 바꿔치기할 수 없고, 찾아간 서버가 진짜인지도 확인해 줘요.',
-    pro: 'TLS 라는 약속이 세 가지를 맡아요. 내용을 숨기고, 중간에 바뀌지 않았는지 보고, 인증서로 그 도메인의 서버가 맞는지 확인해요. 포트는 443 이에요. 경로와 물음표 뒤, 머리글, 본문은 모두 잠기지만 어느 도메인에 가는지는 보통 드러나요. 자물쇠는 통신이 안전하다는 뜻이지 그 사이트가 착하다는 뜻은 아니에요. 서비스 워커, 위치, 카메라, 클립보드 같은 기능은 HTTPS 에서만 돼요. localhost 는 예외로 쳐 줘요.',
+    pro: 'TLS 라는 약속이 세 가지를 맡아요. 내용을 숨기고, 중간에 바뀌지 않았는지 보고, 인증서로 그 도메인의 서버가 맞는지 확인해요. 포트는 443 이에요. 경로와 물음표 뒤, 헤더, 본문은 모두 잠기지만 어느 도메인에 가는지는 보통 드러나요. 자물쇠는 통신이 안전하다는 뜻이지 그 사이트가 착하다는 뜻은 아니에요. 서비스 워커, 위치, 카메라, 클립보드 같은 기능은 HTTPS 에서만 돼요. localhost 는 예외로 쳐 줘요.',
     tips: [
       'https 페이지에 http 로 적은 스크립트와 fetch 는 막혀요(혼합 콘텐츠). 그림과 파일 주소까지 모두 https 로 적어요.',
       '인증서에는 기한이 있어요. 새로 받는 것의 최대 기한은 2026년 3월 200일, 2027년 3월 100일, 2029년 3월 47일로 줄어요. 저절로 새로 받게 해 둬요.',
-      'Strict-Transport-Security 머리글을 보내 두면, 브라우저가 다음부터 http 로 적은 주소도 https 로 바꿔서 가요.',
+      'Strict-Transport-Security 헤더를 보내 두면, 브라우저가 다음부터 http 로 적은 주소도 https 로 바꿔서 가요.',
     ],
     code: `// 잠그는 원리만 흉내 냈어요. 진짜는 TLS 가 하니 직접 만든 암호는 쓰지 않아요
 const key = [23, 90, 4, 177, 151, 62, 8, 200]; // 둘만 아는 열쇠
@@ -342,7 +342,7 @@ console.log(lock(letter));
 
 // 같은 열쇠를 가진 서버는 도로 읽어요
 console.log(unlock(lock(letter)));`,
-    see: ['idea-http', 'idea-localhost', 'service-worker', 'crypto-subtle', 'geolocation', 'idea-cookie-session'],
+    see: ['idea-http', 'idea-localhost', 'service-worker', 'crypto-subtle', 'geolocation', 'idea-cookie-session', 'msg-mixed-content'],
     kw: 'http https 차이 자물쇠 SSL TLS 인증서 암호화 보안 연결 안전하지 않음 주의 요함 혼합 콘텐츠 mixed content 443 HSTS',
     mdn: 'Glossary/HTTPS',
   },
@@ -401,7 +401,7 @@ console.log(nearest);`,
   {
     id: 'idea-http-cache', name: '캐시', ko: '받은 것을 다시 쓰기', cat: 'net', lv: 2, kind: 'idea', tok: [],
     easy: '한 번 받은 파일을 컴퓨터에 두었다가 다시 쓰는 일이에요. 다시 받지 않으니 빠르지만, 서버의 파일을 고쳐도 옛것이 보일 수 있어요. 얼마나 둘지는 서버가 정해서 알려 줘요.',
-    pro: 'Cache-Control 머리글에 적어요. max-age=3600 은 한 시간 동안 묻지 않고 그대로 쓰라는 뜻이에요. no-cache 는 이름과 달리, 담아 두되 쓸 때마다 서버에 물어보라는 뜻이에요. 아예 담지 말라는 것은 no-store 예요. 물어볼 때는 담아 둔 파일의 지문(ETag)을 If-None-Match 로 보내고, 그대로면 서버가 본문 없이 304 로 답해요. 이름에 내용의 지문을 넣은 파일(app.3f2a.js)은 max-age 를 1년으로 길게, 그 파일을 부르는 HTML 은 no-cache 로 둬요.',
+    pro: 'Cache-Control 헤더에 적어요. max-age=3600 은 한 시간 동안 묻지 않고 그대로 쓰라는 뜻이에요. no-cache 는 이름과 달리, 담아 두되 쓸 때마다 서버에 물어보라는 뜻이에요. 아예 담지 말라는 것은 no-store 예요. 물어볼 때는 담아 둔 파일의 지문(ETag)을 If-None-Match 로 보내고, 그대로면 서버가 본문 없이 304 로 답해요. 이름에 내용의 지문을 넣은 파일(app.3f2a.js)은 max-age 를 1년으로 길게, 그 파일을 부르는 HTML 은 no-cache 로 둬요.',
     tips: [
       '고친 CSS 가 안 보이면 캐시부터 의심해요. 개발자 도구의 네트워크 탭에서 캐시를 끄고 새로 고쳐 봐요.',
       'Cache-Control 을 안 적어도 브라우저가 짐작으로 얼마간 담아 두기도 해요. 둘지 말지 늘 적어요.',
@@ -424,7 +424,7 @@ const server = (etag) => (etag === '"3f2a"' ? 304 : 200);
 console.log(server(headers.get('ETag')));
 console.log(server('"0b7c"'));`,
     see: ['headers', 'idea-http-status', 'cache-api', 'idea-cdn', 'service-worker', 'fetch-options'],
-    kw: 'cache 캐쉬 Cache-Control max-age no-cache no-store ETag 304 캐시 지우기 비우기 강력 새로고침 수정했는데 안바뀜 옛날 화면 반영 안됨',
+    kw: 'cache 캐쉬 Cache-Control max-age no-cache no-store ETag 304 캐시 지우기 비우기 강력 새로고침 수정했는데 안바뀜 옛날 화면 반영 안됨 캐시때문에안바뀌어요',
     mdn: 'Web/HTTP/Guides/Caching',
   },
   {
@@ -455,20 +455,20 @@ good.textContent = memo; // 적힌 글자 그대로 보여요
 
 console.log('innerHTML 로 생긴 태그:', bad.children.length);
 console.log('textContent 로 생긴 태그:', good.children.length);`,
-    see: ['vs-inner-html-text-content', 'inner-html', 'sanitizer', 'make-escape-html', 'html:meta-csp', 'idea-csrf'],
+    see: ['idea-csp', 'vs-inner-html-text-content', 'inner-html', 'sanitizer', 'make-escape-html', 'html:meta-csp', 'idea-csrf'],
     kw: '크로스 사이트 스크립팅 cross site scripting 스크립트 삽입 보안 취약점 공격 막기 방지 이스케이프 escape 댓글 태그 소독 sanitize CSP',
     mdn: 'Web/Security/Attacks/XSS',
   },
   {
     id: 'idea-csrf', name: 'CSRF', ko: '나인 척 보내는 요청', cat: 'net', lv: 3, kind: 'idea', tok: [],
     easy: '내가 로그인해 둔 사이트에, 다른 사이트가 나 몰래 요청을 보내는 공격이에요. 브라우저가 내 쿠키를 함께 실어 보내면 서버는 내가 한 일로 알아요.',
-    pro: '사이트 간 요청 위조라고 해요. 공격한 쪽은 답을 읽지 못하지만, 글쓰기나 송금처럼 보내기만 해도 되는 일은 이뤄져요. 막는 법은 겹쳐 써요. 로그인 쿠키에 SameSite 를 Lax 나 Strict 로 적고, 폼마다 서버가 준 무작위 글자(토큰)를 넣어 견주고, 요청의 Origin 이나 Sec-Fetch-Site 머리글을 봐요. Lax 여도 링크로 여는 GET 에는 쿠키가 실려요. 그래서 자료를 바꾸는 일은 GET 으로 만들지 않아요.',
+    pro: '사이트 간 요청 위조라고 해요. 공격한 쪽은 답을 읽지 못하지만, 글쓰기나 송금처럼 보내기만 해도 되는 일은 이뤄져요. 막는 법은 겹쳐 써요. 로그인 쿠키에 SameSite 를 Lax 나 Strict 로 적고, 폼마다 서버가 준 무작위 글자(토큰)를 넣어 견주고, 요청의 Origin 이나 Sec-Fetch-Site 헤더를 봐요. Lax 여도 링크로 여는 GET 에는 쿠키가 실려요. 그래서 자료를 바꾸는 일은 GET 으로 만들지 않아요.',
     tips: [
       'CORS 는 이 공격을 막지 않아요. 답을 못 읽게 할 뿐, 폼으로 보낸 요청은 서버에 닿아요.',
-      '쿠키 대신 Authorization 머리글에 토큰을 실으면, 브라우저가 저절로 붙이지 않아서 이 공격에 안 걸려요.',
+      '쿠키 대신 Authorization 헤더에 토큰을 실으면, 브라우저가 저절로 붙이지 않아서 이 공격에 안 걸려요.',
       'XSS 가 나면 토큰도 읽혀서 이 방어가 모두 뚫려요. XSS 부터 막아요.',
     ],
-    code: `// 브라우저가 Sec-Fetch-Site 머리글에 어디서 보냈는지 적어요. JS 로 못 바꿔요
+    code: `// 브라우저가 Sec-Fetch-Site 헤더에 어디서 보냈는지 적어요. JS 로 못 바꿔요
 const from = ['same-origin', 'same-site', 'cross-site'];
 
 // 글쓰기나 지우기는 내 페이지에서 온 것만 받아요
@@ -554,7 +554,7 @@ for (const work of [mixed, grouped]) {
   list.getBoundingClientRect();
   console.log(work.name, (performance.now() - start).toFixed(1) + 'ms');
 }`,
-    see: ['idea-browser-render', 'element-size', 'get-bounding-client-rect', 'request-animation-frame', 'document-fragment', 'css:contain'],
+    see: ['idea-dom-batch', 'idea-browser-render', 'element-size', 'get-bounding-client-rect', 'request-animation-frame', 'document-fragment', 'css:contain'],
     kw: 'reflow repaint 레이아웃 스래싱 layout thrashing 강제 레이아웃 버벅임 렉 걸림 화면 느림 성능 최적화 다시 그리기 offsetHeight',
     mdn: 'Glossary/Reflow',
   },
@@ -641,7 +641,7 @@ console.log(format(addDays(start, 3), 'M월 d일'));
 // 더 새것이 나왔는지, 알려진 구멍이 있는지 살펴봐요
 // npm outdated
 // npm audit`,
-    see: ['idea-package-json', 'idea-semver', 'idea-bundler', 'import', 'import-map', 'msg-bare-specifier'],
+    see: ['idea-package-json', 'idea-semver', 'idea-bundler', 'import', 'import-map', 'msg-bare-specifier', 'idea-open-source'],
     kw: '엔피엠 패키지 설치 npm install 라이브러리 깔기 node_modules 노드 Node 모듈 npx npm ci 꾸러미 package manager 의존성',
     mdn: 'Learn_web_development/Extensions/Client-side_tools/Package_management',
   },
@@ -726,7 +726,7 @@ function bundle(files, name) {
   return files[name].replace(importLine, putIn).replaceAll('export ', '');
 }
 console.log(bundle(files, 'main.js'));`,
-    see: ['module-script', 'idea-npm', 'idea-minify', 'idea-code-splitting', 'idea-transpile', 'import'],
+    see: ['module-script', 'idea-npm', 'idea-minify', 'idea-code-splitting', 'idea-transpile', 'import', 'idea-tree-shaking'],
     kw: 'bundler 번들링 묶기 빌드 build 트리 셰이킹 tree shaking 소스맵 source map HMR 파일 합치기 하나로 배포 dist 웹팩 바이트',
     mdn: 'Learn_web_development/Extensions/Client-side_tools/Overview',
   },
@@ -996,7 +996,7 @@ const site = new URL('http://localhost:3000/trip');
 const api = new URL('http://localhost:8080/trip');
 console.log(site.port, api.port);
 console.log('같은 출처인가요?', site.origin === api.origin ? '네' : '아니요');`,
-    see: ['idea-same-origin', 'idea-https', 'url', 'idea-dns', 'fetch-cors', 'location'],
+    see: ['idea-same-origin', 'idea-https', 'url', 'idea-dns', 'fetch-cors', 'location', 'msg-connection-refused'],
     kw: '로컬호스트 로컬 서버 127.0.0.1 포트 port 개발 서버 내 컴퓨터 연결을 거부했습니다 ERR_CONNECTION_REFUSED 휴대폰에서 보기 192.168 EADDRINUSE',
   },
   {
@@ -1021,7 +1021,7 @@ console.log(total);
 // 멈춰 보면 둘째 cost 가 글자예요. 숫자로 바꿔서 더해요
 const fixed = costs.reduce((sum, cost) => sum + Number(cost), 0);
 console.log(fixed);`,
-    see: ['debugger', 'console-log', 'console-trace', 'error-stack', 'idea-call-stack', 'css:idea-devtools'],
+    see: ['idea-breakpoint', 'debugger', 'console-log', 'console-trace', 'error-stack', 'idea-call-stack', 'css:idea-devtools'],
     kw: '디버깅 debugging 디버거 중단점 브레이크포인트 breakpoint F12 검사 크롬 개발자도구 devtools 버그 찾기 값 확인 한 줄씩 실행',
     mdn: 'Learn_web_development/Core/Scripting/Debugging_JavaScript',
   },
@@ -1047,7 +1047,7 @@ console.log(toF(37));
 // 이럴 때는 아주 작은 차이를 봐주며 견줘요
 const near = ([input, want]) => Math.abs(toF(input) - want) < 0.001;
 console.log(cases.every(near));`,
-    see: ['console-assert', 'number-epsilon', 'idea-side-effect', 'idea-dependency-injection', 'idea-devtools', 'idea-package-json'],
+    see: ['idea-e2e-test', 'console-assert', 'number-epsilon', 'idea-side-effect', 'idea-dependency-injection', 'idea-devtools', 'idea-package-json'],
     kw: '유닛 테스트 unit test 단위 시험 테스트 코드 자동 확인 assert expect TDD node:test 제스트 jest vitest 통합 테스트 E2E 회귀',
   },
   {

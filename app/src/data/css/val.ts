@@ -25,16 +25,16 @@ export default [
     pro: 'top, bottom, left, right 가운데 하나는 꼭 적어야 붙어요. 붙어 있는 곳은 가장 가까운 스크롤 상자이고, 담고 있는 부모가 끝나면 부모와 함께 밀려 나가요. 자리는 그대로 차지해서 아래의 글이 튀어 오르지 않아요. z-index 를 적지 않아도 쌓임 맥락을 만들어요.',
     tips: ['안 붙으면 top 을 적었는지, 부모의 키가 자기 키와 같지는 않은지 봐요. 움직일 자리가 없으면 붙지 않아요.', '조상 가운데 overflow: hidden 이 있으면 그 상자에 붙으려고 해서 안 듣는 것처럼 보여요. overflow: clip 으로 바꿔요.'],
     demo: { html: DAYS, css: DAYS_CSS, base: 'top: 0', prop: 'position', vals: [['sticky', '굴리면 제목이 위에 붙어 있기'], ['static', '글과 함께 올라가 버리기 (초깃값)']] },
-    see: ['position', 'position-fixed', 'inset', 'overflow-clip', 'z-index', 'idea-stacking-context'],
+    see: ['position', 'position-fixed', 'inset', 'overflow-clip', 'z-index', 'idea-stacking-context', 'make-btn-top', 'js:make-hide-header'],
     kw: '스티키 고정 헤더 상단 고정 따라오는 메뉴 안붙음 안먹힘 sticky',
   },
   {
     id: 'justify-center', name: 'justify-content: center', ko: '가로 가운데로', cat: 'flex', lv: 2, kind: 'val',
     easy: '플렉스 상자 안의 것들을 늘어선 방향의 가운데로 모아요. 가로로 늘어섰으면 가로 가운데예요.',
-    pro: '남는 자리를 반으로 나눠 앞뒤에 둬요. flex-direction 이 column 이면 세로 가운데가 돼요. 안의 것이 상자보다 크면 양쪽으로 똑같이 넘치는데, 앞쪽으로 넘친 부분은 굴려서 볼 수 없어요. 그럴 때는 safe center 라고 적으면 앞쪽에 맞춰 줘요.',
+    pro: '남는 자리를 반으로 나눠 앞뒤에 둬요. flex-direction 이 column 이면 세로 가운데가 돼요. 안의 것이 상자보다 크면 양쪽으로 똑같이 넘치는데, 크롬과 파이어폭스에서는 앞쪽으로 넘친 부분을 굴려서 볼 수 없어요. 그럴 때는 safe center 라고 적으면 앞쪽에 맞춰 줘요.',
     tips: ['가로와 세로를 모두 가운데로 보내려면 align-items: center 를 같이 적어요.', '하나뿐인 것을 가운데로 보낼 때는 아이템에 margin: auto 를 줘도 돼요.'],
     demo: { on: 'row', base: 'display: flex', prop: 'justify-content', vals: [['center', '가운데로 모으기'], ['flex-start', '앞으로 모으기'], ['flex-end', '뒤로 모으기']] },
-    see: ['justify-content', 'align-center', 'margin-auto', 'justify-space-between', 'idea-center'],
+    see: ['justify-content', 'align-center', 'margin-auto', 'justify-space-between', 'idea-center', 'justify-safe-center'],
     kw: '가운데 정렬 중앙 정렬 수평 센터 플렉스 가운데',
   },
   // ─── 놓는 방식 ───
@@ -113,7 +113,7 @@ export default [
       css: `${LINE}\n.box { margin: 4px 0; padding: 4px 12px; border-radius: 99px; background: #3451c6; color: #fff; vertical-align: middle; }\n.sun, .rain { width: 14px; height: 14px; border-radius: 50%; background: #ffd65a; }\n.rain { border-top-left-radius: 0; background: #bfd7ff; rotate: 45deg; }`, base: 'align-items: center; gap: 6px',
       prop: 'display', vals: [['inline-flex', '글줄 안에서 그림과 글을 나란히'], ['flex', '꼬리표가 한 줄을 통째로 차지해요'], ['inline', '속까지 글자처럼 놓여서, 크기를 준 그림이 안 보여요']],
     },
-    see: ['display', 'display-flex', 'display-inline-block', 'display-inline-grid', 'vertical-align', 'make-btn-icon'],
+    see: ['display', 'display-flex', 'display-inline-block', 'display-inline-grid', 'vertical-align', 'make-btn-icon', 'display-two-keyword'],
     kw: '인라인플렉스 아이콘 버튼 아이콘과 글자 나란히 배지 칩 태그 내용만큼 너비 단추 안 정렬',
   },
   {
@@ -127,7 +127,7 @@ export default [
       prop: 'display', vals: [['grid', '열 넷으로 나눈 바둑판에 차례대로'], ['block', '적어 둔 열이 듣지 않고 위아래로 쌓여요']],
     },
     see: ['display', 'grid-template-columns', 'grid-span', 'gap', 'vs-flex-grid', 'make-gallery'],
-    kw: '그리드 바둑판 격자 배치 여러 열 칸 나누기 사진첩 달력 만들기 표처럼 grid 안먹힘',
+    kw: '그리드 그리드레이아웃 바둑판 격자 배치 여러 열 칸 나누기 사진첩 달력 만들기 표처럼 grid 안먹힘',
   },
   {
     id: 'display-inline-grid', name: 'display: inline-grid', ko: '글자처럼 놓는 그리드', cat: 'layout', lv: 3, kind: 'val',

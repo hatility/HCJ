@@ -18,7 +18,7 @@ const rainbow = '🌈';
 console.log(rainbow.length);
 console.log([...rainbow].length);`,
     tok: ['length'],
-    see: ['string-index', 'string-iterate', 'string-trim', 'string-code-point', 'array-length'],
+    see: ['string-index', 'string-iterate', 'string-trim', 'string-code-point', 'array-length', 'make-bytes'],
     kw: '글자수 글자수세기 길이 문자 수 몇 글자 렝스 랭스 문자열 길이',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/length',
   },
@@ -152,7 +152,7 @@ console.log(answer.trim().toLowerCase() === 'jeju');
 
 console.log('서울 trip 2026'.toUpperCase());`,
     tok: ['toUpperCase', 'toLowerCase', 'toLocaleUpperCase', 'toLocaleLowerCase'],
-    see: ['string-trim', 'string-includes', 'string-locale-compare', 'css:text-transform'],
+    see: ['string-trim', 'string-includes', 'string-locale-compare', 'css:text-transform', 'string-to-locale-case'],
     kw: '대문자 소문자 대소문자 변환 uppercase lowercase 어퍼케이스 로어케이스',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/toUpperCase',
   },
@@ -172,7 +172,7 @@ console.log([input]);
 const blank = '   ';
 console.log(blank.length, blank.trim().length);`,
     tok: ['trim', 'trimStart', 'trimEnd'],
-    see: ['string-length', 'input-value', 'string-replace', 'regex-classes', 'string-to-upper-case'],
+    see: ['string-length', 'input-value', 'string-replace', 'regex-classes', 'string-to-upper-case', 'string-trim-start'],
     kw: '공백 제거 빈칸 지우기 공백 지우기 트림 whitespace strip 앞뒤 공백',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/trim',
   },
@@ -213,7 +213,7 @@ console.log('★'.repeat(score) + '☆'.repeat(5 - score));
 
 console.log(['맑음'.repeat(0), '하'.repeat(2.7)]);`,
     see: ['string-pad-start', 'op-string-concat', 'array-fill', 'array-join'],
-    kw: '반복 되풀이 여러 번 리피트 구분선 별점 곱하기',
+    kw: '반복 되풀이 여러 번 리피트 구분선 별점 곱하기 별찍기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/repeat',
   },
   {
@@ -235,7 +235,7 @@ console.log(date.replace(/(\\d+)-(\\d+)-(\\d+)/, '$1년 $2월 $3일'));
 const memo = '경비 120000원';
 console.log(memo.replace(/\\d+/, (n) => Number(n).toLocaleString('ko-KR')));`,
     see: ['string-replace-all', 'regex-flags', 'regex-groups', 'regex-literal', 'string-split'],
-    kw: '문자열바꾸기 글자바꾸기 문자바꾸기 바꾸기 치환 대체 교체 리플레이스 찾아 바꾸기 substitute',
+    kw: '문자열바꾸기 글자바꾸기 문자바꾸기 바꾸기 치환 문자열치환 대체 교체 리플레이스 찾아 바꾸기 substitute',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/replace',
   },
   {
@@ -360,7 +360,7 @@ console.log(typed === fixed, fixed.length);
 console.log(fromMac.length);
 
 console.log('①'.normalize('NFKC'));`,
-    see: ['string-length', 'string-locale-compare', 'string-code-point', 'string-iterate', 'op-equality'],
+    see: ['string-length', 'string-locale-compare', 'string-code-point', 'string-iterate', 'op-equality', 'msg-normalize-form', 'make-slug'],
     kw: '정규화 유니코드 NFC NFD 자소 분리 자모 분리 맥 파일명 한글 깨짐 노멀라이즈',
     mdn: 'Web/JavaScript/Reference/Global_Objects/String/normalize',
   },
@@ -425,7 +425,7 @@ console.log(folder, folder.length);
 console.log('\\uD55C\\uAE00', '\\u{AC00}');
 console.log('\\d+', '\\\\d+');`,
     see: ['string-literal', 'template-literal', 'regex-literal', 'string-length', 'json-stringify'],
-    kw: '이스케이프 escape 역슬래시 백슬래시 줄바꿈 개행 탭 특수문자 따옴표 넣기 유니코드 이스케이프',
+    kw: '이스케이프 escape 역슬래시 백슬래시 줄바꿈 개행 탭 특수문자 따옴표 넣기 유니코드 이스케이프 \\t \\r \\u \\" \\\'',
     mdn: 'Web/JavaScript/Reference/Lexical_grammar#escape_sequences',
   },
   {

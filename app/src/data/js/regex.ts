@@ -22,7 +22,7 @@ console.log('기온 18도, 습도 60%'.match(nums));
 
 console.log(/1+1/.test('1+1'), /1\\+1/.test('1+1'));`,
     tok: ['RegExp'],
-    see: ['regex-test', 'regex-flags', 'regex-classes', 'string-match', 'string-replace', 'string-escape', 'msg-invalid-regex'],
+    see: ['regex-test', 'regex-flags', 'regex-classes', 'string-match', 'string-replace', 'string-escape', 'msg-invalid-regex', 'msg-regex-flags'],
     kw: '정규표현식 정규 표현식 regex regexp 레직스 레젝스 패턴 리터럴 빗금 슬래시 정규식 만들기',
     mdn: 'Web/JavaScript/Guide/Regular_expressions',
   },
@@ -92,7 +92,7 @@ console.log('3.5'.replace(/[.]/g, '_'));`,
     mdn: 'Web/JavaScript/Guide/Regular_expressions/Character_classes',
   },
   {
-    id: 'regex-quantifiers', name: '반복', ko: '반복 횟수 정하기', cat: 'regex', lv: 2, kind: 'syntax',
+    id: 'regex-quantifiers', name: '반복 횟수', ko: '몇 번 되풀이되는지 적기', cat: 'regex', lv: 2, kind: 'syntax',
     easy: '바로 앞 글자가 몇 번 이어지는지 정해요. + 는 한 번 이상, * 는 없거나 한 번 이상, ? 는 없거나 한 번, {3} 은 딱 세 번이에요.',
     pro: '* 는 0번 이상, + 는 1번 이상, ? 는 0번이나 1번, {n} 은 n번, {n,} 은 n번 이상, {n,m} 은 n번에서 m번까지예요. 기본은 될 수 있는 한 길게 맞추는 욕심 많은 꼴(greedy)이고, 뒤에 ? 를 붙인 *? +? ?? {n,m}? 는 될 수 있는 한 짧게 맞춰요. 바로 앞 한 글자에만 붙어서, 여러 글자를 되풀이하려면 (ab)+ 처럼 묶어요.',
     tips: ['{2, 3} 처럼 쉼표 뒤에 빈칸을 넣으면 반복으로 읽지 않아요.', '태그나 따옴표 사이를 꺼낼 때는 .*? 처럼 짧게 맞추는 꼴을 써요.', '(a+)+ 처럼 반복 안에 반복을 겹치면 맞지 않는 긴 글에서 아주 느려질 수 있어요.'],

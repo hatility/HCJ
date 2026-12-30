@@ -43,7 +43,7 @@ console.log(packList);
 packList.length = 0;
 console.log(packList, packList.length);`,
     see: ['array-index', 'array-at', 'array-push', 'array-literal', 'string-length', 'for', 'array-holes'],
-    kw: '배열길이 배열개수 개수세기 길이 개수 몇 개 크기 사이즈 size count 렝스 비우기',
+    kw: '배열길이 배열개수 개수세기 길이 개수 몇 개 크기 사이즈 size count 렝스 비우기 배열비우기 배열이안비워져요',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/length',
   },
   {
@@ -194,7 +194,7 @@ console.log(cities.slice(3, 1));
 const copy = cities.slice();
 console.log(copy === cities);
 console.log(cities);`,
-    see: ['array-splice', 'array-to-spliced', 'array-copy', 'array-at', 'string-slice'],
+    see: ['array-splice', 'array-to-spliced', 'array-copy', 'array-at', 'string-slice', 'make-rotate'],
     kw: '자르기 부분 일부 범위 복사 슬라이스',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/slice',
   },
@@ -216,7 +216,7 @@ console.log(cities);
 const replaced = cities.splice(0, 1, '부산', '제주');
 console.log(replaced);
 console.log(cities);`,
-    see: ['array-slice', 'array-to-spliced', 'array-filter', 'array-find-index', 'array-index-of'],
+    see: ['array-slice', 'array-to-spliced', 'array-filter', 'array-find-index', 'array-index-of', 'make-capital-quiz'],
     kw: '배열삭제 배열요소삭제 삭제 지우기 제거 끼워넣기 중간에 넣기 교체 바꾸기 스플라이스',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/splice',
   },
@@ -535,7 +535,7 @@ const labels = cities.map((city, i) => \`\${city} \${temps[i]}도\`);
 console.log(labels);
 
 console.log(temps);`,
-    see: ['array-for-each', 'array-filter', 'array-reduce', 'array-flat-map', 'arrow-function', 'callback'],
+    see: ['array-for-each', 'array-filter', 'array-reduce', 'array-flat-map', 'arrow-function', 'callback', 'make-running-total'],
     kw: '맵 변환 바꾸기 각각 매핑',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/map',
   },
@@ -565,8 +565,8 @@ cities.forEach((city) => {
   {
     id: 'array-reduce', name: 'arr.reduce()', ko: '하나로 모으기', cat: 'array', lv: 2, kind: 'method',
     easy: '배열의 값을 앞에서부터 하나씩 모아 값 하나로 만들어요. 합계, 개수 세기처럼 여러 값을 모아 하나를 낼 때 써요.',
-    pro: '콜백은 (모은 값, 지금 값, 인덱스, 배열)을 받고, 돌려준 값이 다음 회차의 모은 값이 돼요. 둘째 인수(처음값)를 주면 거기서 시작해요. 안 주면 첫 값을 처음값으로 쓰고 둘째 값부터 돌아요. 그래서 처음값 없이 빈 배열에 쓰면 TypeError 가 나요. 뒤에서부터 모으려면 reduceRight 를 써요.',
-    tips: ['처음값을 꼭 적어요. 빈 배열에서도 오류가 없고, 모은 값의 종류도 분명해져요.', '콜백에서 모은 값을 return 하지 않으면 다음 회차에 undefined 가 들어가요.', '합계처럼 단순한 일은 for...of 가 더 읽기 쉬울 때도 있어요.'],
+    pro: '콜백은 (모은 값, 지금 값, 인덱스, 배열)을 받고, 돌려준 값이 다음 회차의 모은 값이 돼요. 둘째 인수(처음 값)를 주면 거기서 시작해요. 안 주면 첫 값을 처음 값으로 쓰고 둘째 값부터 돌아요. 그래서 처음 값 없이 빈 배열에 쓰면 TypeError 가 나요. 뒤에서부터 모으려면 reduceRight 를 써요.',
+    tips: ['처음 값을 꼭 적어요. 빈 배열에서도 오류가 없고, 모은 값의 종류도 분명해져요.', '콜백에서 모은 값을 return 하지 않으면 다음 회차에 undefined 가 들어가요.', '합계처럼 단순한 일은 for...of 가 더 읽기 쉬울 때도 있어요.'],
     sig: 'arr.reduce(fn, initialValue)', params: [['fn(모은 값, 지금 값, 인덱스, 배열)', '값마다 불리는 함수. 돌려준 값이 다음 회차의 모은 값이 돼요'], ['initialValue', '처음 모은 값. 꼭 주는 것이 좋아요']], ret: '다 모은 마지막 값', mut: false,
     code: `const costs = [35000, 52000, 18000];
 const total = costs.reduce((sum, cost) => sum + cost, 0);
@@ -695,7 +695,7 @@ console.log(days);
 const lists = Array.from({ length: 3 }, () => []);
 lists[0].push('우산');
 console.log(lists);`,
-    see: ['array-from', 'array-literal', 'array-copy', 'object-reference', 'array-map'],
+    see: ['array-from', 'array-literal', 'array-copy', 'object-reference', 'array-map', 'make-sand'],
     kw: '채우기 초기화 같은 값 기본값 만들기 필',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Array/fill',
   },

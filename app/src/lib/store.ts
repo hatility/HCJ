@@ -100,15 +100,20 @@ const subs = new Set<() => void>()
 const tell = () => subs.forEach((f) => f())
 
 export const getPrefs = () => state
+export const NOT_SAVED = '이 브라우저에 남기지 못했어요. 저장이 막혀 있거나 공간이 꽉 찼어요.'
 let warned = false
-export function setPrefs(patch: Partial<Prefs> | ((p: Prefs) => Partial<Prefs>)) {
+/** 브라우저에 남겼는지를 돌려줘요 */
+export function setPrefs(patch: Partial<Prefs> | ((p: Prefs) => Partial<Prefs>)): boolean {
   state = { ...state, ...(typeof patch === 'function' ? patch(state) : patch) }
   // 저장 공간이 꽉 찼거나 막혀 있어도 화면은 계속 돌아가게 해요
+  let ok = true
   try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {
+    ok = false
     // 이번 방문 동안만 기억해요. 저장이 안 된다는 것은 한 번 알려요 (bits 가 store 를 불러서, 서로 묶이지 않게 나중에 불러요)
-    if (!warned) { warned = true; void import('../ui/bits').then((m) => m.say('저장 공간이 꽉 차서 이 브라우저에 남기지 못했어요. 내 기록에서 저장한 코드를 줄여 주세요.')) }
+    if (!warned) { warned = true; void import('../ui/bits').then((m) => m.say(NOT_SAVED)) }
   }
   tell()
+  return ok
 }
 /** 고른 칸이 바뀔 때만 다시 그려요. pick 은 칸을 그대로 돌려줘야 해요 (새 배열 · 객체를 만들지 않기) */
 export function usePrefs<T>(pick: (p: Prefs) => T): T {
@@ -123,7 +128,7 @@ if (typeof window !== 'undefined') {
 }
 
 export const refOf = (lang: Lang, id: string) => `${lang}:${id}`
-export function toggleMark(ref: string) { setPrefs((p) => ({ marks: p.marks.includes(ref) ? p.marks.filter((x) => x !== ref) : [ref, ...p.marks] })) }
+export function toggleMark(ref: string) { return setPrefs((p) => ({ marks: p.marks.includes(ref) ? p.marks.filter((x) => x !== ref) : [ref, ...p.marks] })) }
 export function noteRecent(ref: string) { if (state.recent[0] !== ref) setPrefs((p) => ({ recent: [ref, ...p.recent.filter((x) => x !== ref)].slice(0, 24) })) }
 export function markDone(id: string, on = true) { setPrefs((p) => ({ done: on ? (p.done.includes(id) ? p.done : [...p.done, id]) : p.done.filter((x) => x !== id) })) }
 export function saveDraft(id: string, src: Src | null) { setPrefs((p) => { const drafts = { ...p.drafts }; if (src) drafts[id] = src; else delete drafts[id]; return { drafts } }) }

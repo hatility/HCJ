@@ -78,7 +78,7 @@ for (const [area, list] of Object.entries(byArea)) {
   {
     id: 'make-chunk', name: '몇 개씩 자르기', ko: '세 개씩 한 줄', cat: 'snip', lv: 2, kind: 'make',
     easy: '긴 목록을 정한 개수만큼 잘라 작은 배열 여러 개로 만들어요. 사진을 한 줄에 세 장씩 놓거나, 달력을 일주일씩 끊을 때 써요.',
-    pro: 'slice(i, i + size) 는 끝을 넘어가도 있는 데까지만 잘라요. 그래서 마지막 줄은 모자란 채로 남고, 원본은 그대로예요. 이터레이터에 같은 일을 하는 chunks() 가 생기고 있지만, 2026년 12월에는 파이어폭스(154 부터)에만 있어요. 크롬과 사파리에는 아직 없어요. 화면에서 줄을 맞추기만 할 거라면 자르지 말고 CSS grid 에 맡겨요. 화면 너비에 따라 한 줄의 개수를 바꾸기도 쉬워요.',
+    pro: 'slice(i, i + size) 는 끝을 넘어가도 있는 데까지만 잘라요. 그래서 마지막 줄은 모자란 채로 남고, 원본은 그대로예요. 이터레이터에 같은 일을 하는 chunks() 가 생기고 있어요. 파이어폭스 154 와 사파리 27.3(2026년 12월)부터 되고, 크롬에는 아직 없어요. 화면에서 줄을 맞추기만 할 거라면 자르지 말고 CSS grid 에 맡겨요. 화면 너비에 따라 한 줄의 개수를 바꾸기도 쉬워요.',
     tips: ['size 가 0 이면 i 가 늘지 않아 반복이 끝나지 않아요. 그래서 1 이상의 정수가 아니면 먼저 멈춰요.', '서버가 한 번에 백 개까지만 받을 때도 이렇게 나눠서 차례로 보내요.', '문자열을 그대로 넘기면 이모지가 반으로 쪼개질 수 있어요. [...text] 로 펼쳐서 넘겨요.'],
     code: `function chunk(list = [], size = 1) {
   if (!Number.isInteger(size) || size < 1) {
@@ -99,7 +99,7 @@ const days = Array.from({ length: 17 }, (_, i) => i + 1);
 for (const week of chunk(days, 7)) {
   console.log(week.join(' '));
 }`,
-    see: ['array-slice', 'for', 'make-paginate', 'make-range', 'css:grid-template-columns', 'iterator-take'],
+    see: ['array-slice', 'for', 'make-paginate', 'make-range', 'css:grid-template-columns', 'iterator-take', 'iterator-chunks'],
     kw: '배열 나누기 쪼개기 청크 chunk n개씩 분할',
   },
   {
@@ -367,7 +367,7 @@ const photos = [1, 2, 3, 4, 5, 6, 7];
 console.log(paginate(photos, 2, 3));
 console.log(paginate(photos, 99, 3));
 console.log(paginate(photos, '둘', 3).now, paginate([]));`,
-    see: ['array-slice', 'math-ceil', 'make-clamp', 'url-search-params', 'html:make-pagination', 'make-load-more'],
+    see: ['array-slice', 'math-ceil', 'make-clamp', 'url-search-params', 'html:make-pagination', 'make-load-more', 'make-table-pages'],
     kw: '페이지네이션 페이징 pagination 게시판 페이지 번호 몇 페이지 나눠 보기',
   },
   {
@@ -394,7 +394,7 @@ console.log('shorten():', shorten(family, 8));`,
     kw: '말줄임 말줄임표 글자 수 제한 자르기 ellipsis 이모지 깨짐 미리보기 글',
   },
   {
-    id: 'make-mask', name: '개인 정보 가리기', ko: '가운데에 별표', cat: 'snip', lv: 2, kind: 'make',
+    id: 'make-mask', name: '개인정보 가리기', ko: '가운데에 별표', cat: 'snip', lv: 2, kind: 'make',
     easy: '전화번호와 이름의 가운데를 별표로 가려요. 주문 확인이나 당첨자 발표처럼, 본인만 알아보면 되는 곳에 써요.',
     pro: '전화번호는 끝 네 자리를 남기고, 그 앞의 숫자를 네 개까지 가려요. 정규식의 (?=…) 는 뒤에 무엇이 오는지 보기만 해요. 그래서 숫자를 하나씩 별표로 바꿀 수 있고, 줄표나 빈칸이 있어도 없어도 돼요. 이름은 첫 글자와 끝 글자만 남기고, 두 글자면 뒤를 가려요. 별표로 바꾼 글은 되돌릴 수 없으니 원래 값은 따로 둬요.',
     tips: ['브라우저에서 가리면 개발자 도구에 원래 값이 다 보여요. 서버에서 가린 뒤 보내야 해요.', '이름과 전화번호 끝자리를 함께 보이면 누구인지 알아볼 수 있어요. 꼭 있어야 하는 것만 보여 줘요.'],
@@ -412,13 +412,13 @@ function maskName(name = '') {
 console.log(maskPhone('010-1234-5678'));
 console.log(maskPhone('02-123-4567'), maskPhone('01012345678'));
 console.log(maskName('가람'), maskName('문여름'), maskName('남궁하늘'));`,
-    see: ['regex-lookaround', 'string-replace', 'make-phone-format', 'string-iterate', 'idea-devtools'],
+    see: ['regex-lookaround', 'string-replace', 'make-phone-format', 'string-iterate', 'idea-devtools', 'find-id-number'],
     kw: '마스킹 masking 별표 처리 전화번호 가리기 이름 가운데 개인정보',
   },
   {
     id: 'make-won', name: '돈 단위 붙이기', ko: '1만 2천 원으로 읽기', cat: 'snip', lv: 2, kind: 'make',
     easy: "숫자를 '12,000원' 이나 '1만 2천 원' 처럼 돈으로 읽기 좋게 바꿔요. 쉼표는 세 자리마다, 만과 억은 네 자리마다 끊어요.",
-    pro: "쉼표는 toLocaleString('ko-KR') 이 넣어 줘요. 만, 억, 조는 10000 으로 나눈 나머지를 뒤에서부터 하나씩 떼어 붙이고, 비어 있는 자리는 건너뛰어요. Intl 의 notation: 'compact' 는 12345 를 '1.2만' 으로 줄여요. 정확한 금액을 적는 곳에는 맞지 않아요. 맞춤법에서 원은 앞말과 띄어 쓰되, 숫자 바로 뒤에는 붙여 써도 돼요. 그래서 '2천 원' 과 '5,500원' 이 돼요.",
+    pro: "쉼표는 toLocaleString('ko-KR') 이 넣어 줘요. 만, 억, 조는 10000 으로 나눈 나머지를 뒤에서부터 하나씩 떼어 붙이고, 비어 있는 자리는 건너뛰어요. Intl 의 notation: 'compact' 는 12345 를 '1.2만' 으로 줄여요. 정확한 금액을 적는 곳에는 맞지 않아요. 맞춤법에서 원은 앞말과 띄어쓰되, 숫자 바로 뒤에는 붙여 써도 돼요. 그래서 '2천 원' 과 '5,500원' 이 돼요.",
     tips: ['셈은 숫자로 끝까지 하고, 화면에 보일 때만 바꿔요. 쉼표가 든 글자는 Number() 로 바꾸면 NaN 이에요.', "돈을 내는 화면에는 '12,000원' 처럼 끝자리까지 적어요. '1만 2천 원' 은 대강 훑어보는 곳에 어울려요.", "좁은 표에서는 단위를 줄마다 적지 말고 제목에 한 번만 적어요. '단위: 만 원' 처럼요."],
     code: `const comma = (n) => n.toLocaleString('ko-KR');
 const won = (amount = 0) => \`\${comma(amount)}원\`;

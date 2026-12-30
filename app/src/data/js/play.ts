@@ -142,7 +142,7 @@ start();`,
   {
     id: 'make-number-guess', name: '숫자 맞히기', ko: '크다 · 작다로 좁히기', cat: 'play', lv: 2, kind: 'make',
     easy: '1부터 100 사이에 숨은 수를 일곱 번 안에 맞혀요. 적을 때마다 더 큰지 작은지 알려 주고, 답이 될 수 없는 칸은 빛을 잃어요.',
-    pro: '숨은 수 answer 와 남은 범위 low, high 만 기억해요. 적은 수가 답보다 작으면 low 를 그 다음 수로 올리고, 크면 high 를 그 앞 수로 내려요. 이미 좁힌 범위 밖의 수를 적어도 도로 넓어지지 않게 Math.max() 와 Math.min() 을 거쳐요. 늘 남은 칸의 가운데를 적으면 절반씩 줄어서 일곱 번 안에 꼭 맞혀요. 2 를 일곱 번 곱하면 128 이라 100 보다 크거든요.',
+    pro: '숨은 수 answer 와 남은 범위 low, high 만 기억해요. 적은 수가 답보다 작으면 low 를 그다음 수로 올리고, 크면 high 를 그 앞 수로 내려요. 이미 좁힌 범위 밖의 수를 적어도 도로 넓어지지 않게 Math.max() 와 Math.min() 을 거쳐요. 늘 남은 칸의 가운데를 적으면 절반씩 줄어서 일곱 번 안에 꼭 맞혀요. 2 를 일곱 번 곱하면 128 이라 100 보다 크거든요.',
     tips: ['1부터 100까지인지 보는 일은 input 의 min 과 max 에 맡겨요. 벗어나면 브라우저가 알려 주고 submit 이 오지 않아요.', '칸의 value 는 글자예요. 그대로 === 로 견주면 늘 틀리니 valueAsNumber 로 숫자를 받아요.', '끝났을 때 칸을 disabled 로 잠그면 초점이 사라져요. readOnly 로 두면 Enter 한 번으로 다시 시작할 수 있어요.'],
     html: `<form class="guess" id="form">
   <label for="number">1부터 100 사이의 수</label>
@@ -245,7 +245,7 @@ form.addEventListener('submit', (event) => {
 start();`,
     act: "const i = document.querySelector('#number'), go = document.querySelector('#go'); for (const n of [50, 80]) { i.value = n; go.click() } i.value = 64",
     see: ['make-binary-search', 'make-random-int', 'event-submit', 'html:input-number', 'math-max', 'vs-value-text-content', 'make-quiz'],
-    kw: '게임 업다운 업 다운 up down 숫자 추측 랜덤 스무고개 예측 number guessing game 만들기',
+    kw: '숫자맞추기 게임 업다운 업 다운 up down 숫자 추측 랜덤 스무고개 예측 number guessing game 만들기 숫자맞추기게임',
   },
   {
     id: 'make-memory-cards', name: '같은 그림 찾기', ko: '여덟 장 뒤집어 짝 찾기', cat: 'play', lv: 2, kind: 'make', still: 1,

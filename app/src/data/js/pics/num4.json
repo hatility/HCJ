@@ -1,0 +1,13 @@
+{
+"": "1bzluka",
+"number-is-safe-integer": {"do":"Number.isSafeInteger(2 ** 53)","to":"false"},
+"intl-number-currency": {"as":"codes","of":["'KRW'","'USD'","'EUR'"],"do":"codes.map((c) => money(1200.5, c))","to":["'₩1,201'","'US$1,200.50'","'€1,200.50'"]},
+"intl-number-compact": {"as":"views","of":["999","1200","12000","300000000"],"do":"views.map((n) => short.format(n))","to":["'999'","'1.2천'","'1.2만'","'3억'"]},
+"intl-number-unit": {"as":"units","of":["'celsius'","'kilometer'","'liter'","'hour'"],"do":"units.map((u) => withUnit(18, u))","to":["'18°C'","'18km'","'18L'","'18시간'"]},
+"intl-number-percent": {"do":"percent.format(0.73)","to":"'73%'"},
+"intl-number-sign": {"as":"diffs","of":["3","-2","0"],"do":"diffs.map((d) => signed.format(d))","to":["'+3'","'-2'","'0'"]},
+"intl-number-parts": {"do":"won.formatRange(30000, 50000)","to":"'₩30,000 ~ ₩50,000'"},
+"math-cbrt": {"do":"Math.cbrt(64)","to":"4"},
+"math-inverse-trig": {"do":"[0, 0.5, 1].map(asinDeg)","to":["0","30","90"]},
+"math-log1p": {"do":"Math.log1p(Math.E - 1)","to":"1"}
+}

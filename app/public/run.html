@@ -210,6 +210,8 @@
       if (!since) { since = now; later(rest, 0); return }
       if (now - since < 1500) return
       stops++; since = now
+      // 그사이 끝없이 늘린 요소는 비워요. 다 그리려고 들면 사이트까지 20초 넘게 멈춰요 (사파리)
+      if (document.body && document.body.getElementsByTagName('*').length > 20000) document.body.textContent = ''
     }
     throw new Error(STOP)
   }
@@ -313,8 +315,11 @@
     if (m !== 'post' && m !== 'dialog') m = 'get'
     if (m === 'dialog') return
     e.preventDefault()
-    var data = ''
-    try { data = new URLSearchParams(new FormData(f, e.submitter)).toString() } catch (x) { try { data = new URLSearchParams(new FormData(f)).toString() } catch (y) {} }
+    // 파일은 이름으로 보여 줘요. post 이고 enctype 이 multipart/form-data 여야 속까지 가요
+    var data = '', whole = m === 'post' && /multipart/i.test((s && s.getAttribute('formenctype')) || f.enctype), q = new URLSearchParams(), all
+    try { all = new FormData(f, s) } catch (x) { all = new FormData(f) }
+    all.forEach(function (v, k) { q.append(k, typeof v === 'string' ? v : v.name && v.name + (whole ? ' (파일째)' : ' (이름만)')) })
+    data = q.toString()
     try { data = decodeURIComponent(data.replace(/\+/g, ' ')) } catch (z) {}
     post({ t: 'submit', data: data, method: m })
   })
@@ -379,12 +384,16 @@
         })
       } catch (e) {}
     }
-    var waits = 0
+    var waits = 0, filled = 0 // filled: 바로 앞에 쟀을 때 창을 꽉 채웠던 높이
     var report = function () {
       // 휴대폰처럼 이 창이 화면 아래쪽에 있으면, 창의 크기가 정해지기 전에 다 열리기도 해요. 그때 재면 모두 0 이라 조금 뒤에 다시 재요 (끝내 안 보이는 창이면 그만둬요)
       if (!W.innerWidth && waits++ < 30) { later(report, 100); return }
       afloat('dialog[open]'); afloat(':popover-open')
-      post({ t: 'size', h: Math.ceil(Math.max(document.documentElement.getBoundingClientRect().height, need)), bare: bare() })
+      // 창을 꽉 채우는 페이지(min-height: 100vh)는 창을 따라 커져서 4px 씩 몇 초 동안 자라요. 커진 창을 또 따라왔으면 크게 알려서 한 번에 끝까지 키워요 (바깥에서 440px 로 막아요)
+      var h = Math.ceil(Math.max(document.documentElement.getBoundingClientRect().height, need))
+      var full = h === W.innerHeight
+      post({ t: 'size', h: full && filled && filled !== h ? 9999 : h, bare: bare() })
+      filled = full ? h : 0
     }
     report()
     try { new ResizeObserver(report).observe(document.documentElement) } catch (e) {}

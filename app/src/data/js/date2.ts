@@ -143,7 +143,7 @@ console.log(broken.toISOString());`,
   {
     id: 'date-to-string', name: 'date.toString()', ko: '영어 꼴 날짜 글자', cat: 'date', lv: 2, kind: 'method', tok: ['toString', 'toDateString', 'toTimeString', 'toUTCString'],
     easy: "날짜를 'Sun Dec 20 2026 09:30:00 GMT+0900' 같은 영어 글자로 바꿔요. 템플릿 리터럴에 날짜를 그대로 넣어도 이 꼴이 돼요.",
-    pro: "toString() 은 보는 곳의 시간대로 적고, 끝의 괄호 속 시간대 이름은 브라우저와 언어에 따라 달라요. toDateString() 은 날짜만, toTimeString() 은 시각만 적어요. toUTCString() 은 'Sun, 20 Dec 2026 00:30:00 GMT' 처럼 늘 UTC 로 적어서 쿠키의 expires 와 HTTP 머리글에 써요. Date 는 + 로 더하면 숫자가 아니라 이 글자로 바뀌고, - 로 빼면 밀리초 숫자가 돼요. Invalid Date 는 오류 없이 'Invalid Date' 라는 글자가 돼요.",
+    pro: "toString() 은 보는 곳의 시간대로 적고, 끝의 괄호 속 시간대 이름은 브라우저와 언어에 따라 달라요. toDateString() 은 날짜만, toTimeString() 은 시각만 적어요. toUTCString() 은 'Sun, 20 Dec 2026 00:30:00 GMT' 처럼 늘 UTC 로 적어서 쿠키의 expires 와 HTTP 헤더에 써요. Date 는 + 로 더하면 숫자가 아니라 이 글자로 바뀌고, - 로 빼면 밀리초 숫자가 돼요. Invalid Date 는 오류 없이 'Invalid Date' 라는 글자가 돼요.",
     tips: [
       '사용자에게 보여 줄 때는 toLocaleDateString() 이나 Intl.DateTimeFormat 을 써요. toString() 은 괄호 속 시간대 이름만 빼면 늘 영어예요.',
       'Node 의 console.log 는 날짜를 toISOString() 꼴(UTC)로 찍어요. 브라우저 콘솔과 시각이 달라 보여도 같은 순간이에요.',
@@ -167,11 +167,11 @@ console.log(String(new Date('내일')));`,
     mdn: 'Web/JavaScript/Reference/Global_Objects/Date/toString',
   },
   {
-    id: 'temporal', name: 'Temporal', ko: '새 날짜 시간 도구', cat: 'date', lv: 3, kind: 'idea', html: '', tok: ['Temporal'],
+    id: 'temporal', name: 'Temporal', ko: '새 날짜 시간 도구', cat: 'date', lv: 3, since: 2026, kind: 'idea', html: '', tok: ['Temporal'],
     easy: '날짜, 시각, 시간대, 기간을 저마다 알맞은 값으로 담는 새 도구 모음이에요. 월을 1 부터 세고, 계산해도 원본이 바뀌지 않아서 Date 보다 덜 헷갈려요.',
     pro: "다루는 것에 맞는 종류를 골라요. 날짜만이면 PlainDate, 시각만이면 PlainTime, 둘 다면 PlainDateTime 이에요. 어느 시간대의 언제인지까지 알면 ZonedDateTime, 시간대와 상관없는 한 순간은 Instant, 걸린 시간은 Duration 이에요. 모든 값은 바뀌지 않고, 계산하면 새 값을 돌려줘요. 글자는 '2026-12-20' 같은 ISO 꼴만 읽어서 '2026/12/20' 은 RangeError 예요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요. 쓰기 전에 typeof Temporal 로 살펴요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요. 쓰기 전에 typeof Temporal 로 살펴요.',
       '날짜만 다룰 때는 PlainDate 를 써요. 시간대가 없어서 UTC 로 바뀌다가 하루가 밀리는 일이 없어요.',
       'a < b 로 견주면 TypeError 가 나요. 앞뒤는 종류마다 있는 compare() 로, 같은지는 equals() 로 견줘요. Duration 에는 equals() 가 없어요.',
     ],
@@ -199,11 +199,11 @@ console.log(String(new Date('내일')));`,
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal',
   },
   {
-    id: 'temporal-now', name: 'Temporal.Now', ko: '지금 날짜와 시각', cat: 'date', lv: 3, kind: 'method', html: '', tok: ['Now', 'plainDateISO', 'plainTimeISO', 'plainDateTimeISO', 'zonedDateTimeISO', 'timeZoneId'],
+    id: 'temporal-now', name: 'Temporal.Now', ko: '지금 날짜와 시각', cat: 'date', lv: 3, since: 2026, kind: 'method', html: '', tok: ['Now', 'plainDateISO', 'plainTimeISO', 'plainDateTimeISO', 'zonedDateTimeISO', 'timeZoneId'],
     easy: '지금을 Temporal 값으로 돌려줘요. 오늘 날짜만, 지금 시각만, 시간대까지 붙은 시각 가운데 골라 받아요. 돌릴 때마다 값이 달라져요.',
     pro: 'instant() 는 지금 이 순간, plainDateISO() 는 오늘 날짜, plainTimeISO() 는 지금 시각, plainDateTimeISO() 는 날짜와 시각, zonedDateTimeISO() 는 시간대까지 붙은 값을 줘요. instant() 를 뺀 넷에는 시간대 이름을 넣을 수 있어요. 안 넣으면 사용자의 시간대를 쓰고, 그 이름은 timeZoneId() 로 알아요. 시각은 컴퓨터의 시계를 따르고, 1초보다 작은 자리가 얼마나 자세한지는 브라우저마다 달라요.',
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
       "오늘이 며칠인지는 시간대마다 달라요. 서울의 오늘이 필요하면 plainDateISO('Asia/Seoul') 처럼 시간대를 넣어요.",
       '걸린 시간을 재려면 performance.now() 를 써요. 컴퓨터의 시계는 도중에 맞춰져서 뒤로 갈 수도 있어요.',
     ],
@@ -230,11 +230,11 @@ if (typeof Temporal === 'undefined') {
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal/Now',
   },
   {
-    id: 'temporal-plain-date', name: 'Temporal.PlainDate', ko: '시각 없는 날짜', cat: 'date', lv: 3, kind: 'class', html: '', tok: ['PlainDate'],
+    id: 'temporal-plain-date', name: 'Temporal.PlainDate', ko: '시각 없는 날짜', cat: 'date', lv: 3, since: 2026, kind: 'class', html: '', tok: ['PlainDate'],
     easy: '시각과 시간대 없이 연, 월, 일만 담은 날짜예요. 생일이나 여행 날짜처럼 하루 단위로 다룰 때 써요.',
     pro: "from('2026-12-20') 이나 from({ year, month, day }) 로 만들어요. 월은 1 부터 세요. add(), subtract(), with() 는 새 날짜를 돌려주고 원본은 그대로예요. 계산한 날이 없으면 그달의 마지막 날로 맞춰서, 1월 31일의 한 달 뒤는 2월 28일이에요. { overflow: 'reject' } 를 주면 맞추는 대신 RangeError 가 나요. until() 과 since() 는 두 날짜 사이의 Duration 을 주고, 기본은 날 수로 세요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
       'dayOfWeek 은 월요일이 1, 일요일이 7 이에요. 일요일이 0 인 date.getDay() 와 달라요.',
       "글자로 없는 날을 주면 늘 RangeError 예요. '2026-02-31' 은 2월 28일로 맞춰지지 않아요.",
     ],
@@ -265,11 +265,11 @@ if (typeof Temporal === 'undefined') {
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal/PlainDate',
   },
   {
-    id: 'temporal-plain-time', name: 'Temporal.PlainTime', ko: '날짜 없는 시각', cat: 'date', lv: 3, kind: 'class', html: '', tok: ['PlainTime'],
+    id: 'temporal-plain-time', name: 'Temporal.PlainTime', ko: '날짜 없는 시각', cat: 'date', lv: 3, since: 2026, kind: 'class', html: '', tok: ['PlainTime'],
     easy: '날짜와 시간대 없이 시, 분, 초만 담은 시각이에요. 문 여는 시각이나 알람처럼 날마다 같은 시각을 다룰 때 써요.',
     pro: "from('09:30') 이나 from({ hour: 9, minute: 30 }) 으로 만들고, 1초보다 작은 자리는 나노초까지 담아요. 날짜가 없어서 더하고 빼면 자정을 지나 돌아가요. 23:30 에 한 시간을 더하면 00:30 이고, 하루가 지났다는 표시는 남지 않아요. until() 도 하루를 넘기지 않아서 18:00 에서 09:30 까지는 -8시간 30분이에요. round() 로 15분 단위처럼 맞출 수 있어요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
       "'25:00' 글자는 RangeError 지만, from({ hour: 25 }) 는 23시로 맞춰져요. 막으려면 { overflow: 'reject' } 를 줘요.",
       "글자로 바꾸면 '09:30:00' 처럼 초까지 나와요. 초를 빼려면 toString({ smallestUnit: 'minute' }) 을 써요.",
     ],
@@ -299,11 +299,11 @@ if (typeof Temporal === 'undefined') {
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal/PlainTime',
   },
   {
-    id: 'temporal-plain-date-time', name: 'Temporal.PlainDateTime', ko: '시간대 모르는 날짜 시각', cat: 'date', lv: 3, kind: 'class', html: '', tok: ['PlainDateTime'],
+    id: 'temporal-plain-date-time', name: 'Temporal.PlainDateTime', ko: '시간대 모르는 날짜 시각', cat: 'date', lv: 3, since: 2026, kind: 'class', html: '', tok: ['PlainDateTime'],
     easy: "날짜와 시각을 함께 담지만 시간대는 모르는 값이에요. 달력에 적은 '12월 20일 9시 30분' 처럼 적힌 그대로의 시각이에요.",
     pro: "어느 시간대의 9시 30분인지 모르니, 실제로 언제인지는 정해지지 않은 값이에요. toZonedDateTime('Asia/Seoul') 로 시간대를 붙이면 그때 한 순간이 정해지고, 다른 시간대를 붙이면 다른 순간이 돼요. add() 는 시각이 자정을 넘으면 날짜도 바꿔요. until() 은 기본으로 날, 시간, 분 차례로 나눠 세고, { largestUnit: 'hours' } 를 주면 시간으로 모아요. toPlainDate() 와 toPlainTime() 으로 한쪽만 꺼내요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
       "'2026-12-20T09:30+09:00' 을 넣으면 시차 +09:00 은 버려져요. 시차까지 지키려면 ZonedDateTime 이나 Instant 로 읽어요.",
       '약속이나 비행기처럼 정말 일어나는 때를 저장할 때는 시간대까지 담는 ZonedDateTime 을 써요.',
     ],
@@ -331,11 +331,11 @@ if (typeof Temporal === 'undefined') {
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal/PlainDateTime',
   },
   {
-    id: 'temporal-zoned-date-time', name: 'Temporal.ZonedDateTime', ko: '시간대 붙은 날짜 시각', cat: 'date', lv: 3, kind: 'class', html: '', tok: ['ZonedDateTime', 'withTimeZone', 'timeZoneId', 'hoursInDay'],
+    id: 'temporal-zoned-date-time', name: 'Temporal.ZonedDateTime', ko: '시간대 붙은 날짜 시각', cat: 'date', lv: 3, since: 2026, kind: 'class', html: '', tok: ['ZonedDateTime', 'withTimeZone', 'timeZoneId', 'hoursInDay'],
     easy: '날짜와 시각에 시간대까지 붙인 값이라서 정말 언제인지가 정해져요. 비행기처럼 떠나는 곳과 닿는 곳의 시각이 다른 일을 다룰 때 써요.',
     pro: "from('2026-12-20T09:30[Asia/Seoul]') 처럼 대괄호에 시간대 이름을 꼭 적어요. withTimeZone() 은 같은 순간을 다른 시간대의 시각으로 보여 줘요. add({ days: 1 }) 은 시계에 보이는 시각을 지키고, add({ hours: 24 }) 는 흐른 시간을 지켜요. 그래서 일광 절약 시간이 바뀌는 날에는 결과가 달라요. equals() 는 시간대까지 같아야 true 이고 compare() 는 순간만 견줘요. 시간대가 다른 두 값 사이의 until() 은 시간 단위까지만 돼요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
       '일광 절약 시간으로 없어진 시각은 뒤로 밀려요. 뉴욕의 2026년 3월 8일 2시 30분은 3시 30분이 돼요.',
       'toLocaleString() 은 품고 있는 시간대로 보여 줘요. timeZone 설정을 따로 주면 TypeError 가 나요.',
     ],
@@ -367,11 +367,11 @@ if (typeof Temporal === 'undefined') {
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime',
   },
   {
-    id: 'temporal-instant', name: 'Temporal.Instant', ko: '시간대 없는 한 순간', cat: 'date', lv: 3, kind: 'class', html: '', tok: ['Instant', 'toTemporalInstant', 'fromEpochMilliseconds', 'epochNanoseconds'],
+    id: 'temporal-instant', name: 'Temporal.Instant', ko: '시간대 없는 한 순간', cat: 'date', lv: 3, since: 2026, kind: 'class', html: '', tok: ['Instant', 'toTemporalInstant', 'fromEpochMilliseconds', 'epochNanoseconds'],
     easy: '1970년부터 흐른 시간으로만 적은 한 순간이에요. 시간대가 없어서 세계 어디서나 같은 값이고, 기록을 남기거나 서버와 주고받기 좋아요.',
     pro: "Date 와 같은 한 순간을 나노초까지 담아요. 글자로 만들 때는 '2026-12-20T09:30+09:00' 이나 Z 처럼 시차가 꼭 있어야 해요. 시간대가 없어서 year 나 hour 같은 칸이 없고, toZonedDateTimeISO('Asia/Seoul') 로 시간대를 붙이면 꺼낼 수 있어요. add() 에는 시간보다 큰 단위를 줄 수 없고, until() 은 기본으로 초로 세요. Date 에서는 date.toTemporalInstant() 로 바꾸고, 거꾸로는 new Date(instant.epochMilliseconds) 로 바꿔요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요. toTemporalInstant() 도 같아요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요. toTemporalInstant() 도 같아요.',
       "시차가 없는 '2026-12-20T09:30' 은 RangeError 예요. 어느 나라 시각인지 알 수 없기 때문이에요.",
       "보여 줄 때는 toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) 처럼 시간대를 정해 줘요.",
     ],
@@ -404,11 +404,11 @@ if (typeof Temporal === 'undefined') {
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal/Instant',
   },
   {
-    id: 'temporal-duration', name: 'Temporal.Duration', ko: '걸린 시간의 길이', cat: 'date', lv: 3, kind: 'class', html: '', tok: ['Duration'],
+    id: 'temporal-duration', name: 'Temporal.Duration', ko: '걸린 시간의 길이', cat: 'date', lv: 3, since: 2026, kind: 'class', html: '', tok: ['Duration'],
     easy: "'2시간 30분' 이나 '사흘' 처럼 시간의 길이를 담아요. 두 날짜의 차이를 구하면 이 값이 나오고, 날짜에 더하거나 단위를 바꿔 셀 수 있어요.",
     pro: "from({ hours: 2, minutes: 30 }) 이나 from('PT2H30M') 으로 만들고, 글자로 바꾸면 이 ISO 8601 꼴이 나와요. 넣은 칸을 그대로 둬서 150분은 PT150M 이에요. 시간과 분으로 나누려면 round({ largestUnit: 'hours' }), 한 단위로 모으려면 total('minutes') 를 써요. 주, 달, 해는 달력에 따라 달라지는 단위로 쳐서, 이런 칸이 있으면 round(), total(), compare() 에 기준 날짜 relativeTo 를 줘야 해요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
       '칸마다 부호가 다르면 RangeError 예요. 모두 양수이거나 모두 음수로 줘요.',
       "화면에는 toLocaleString('ko') 로 '2시간 30분' 처럼 보여요. Intl.DurationFormat 과 같은 꼴이에요.",
     ],
@@ -440,11 +440,11 @@ if (typeof Temporal === 'undefined') {
     mdn: 'Web/JavaScript/Reference/Global_Objects/Temporal/Duration',
   },
   {
-    id: 'temporal-plain-year-month', name: 'Temporal.PlainYearMonth', ko: '날짜 없는 연월', cat: 'date', lv: 3, kind: 'class', html: '', tok: ['PlainYearMonth'],
+    id: 'temporal-plain-year-month', name: 'Temporal.PlainYearMonth', ko: '날짜 없는 연월', cat: 'date', lv: 3, since: 2026, kind: 'class', html: '', tok: ['PlainYearMonth'],
     easy: "날짜 없이 연과 월만 담은 값이에요. 카드 유효 기간이나 달마다 모은 여행 기록처럼 '몇 년 몇 월' 이 필요할 때 써요.",
     pro: "from('2026-12') 나 from({ year: 2026, month: 12 }) 로 만들어요. add() 로는 달과 해만 더해요. 날이나 주를 더하면 RangeError 인데, 2026년 1월에 정해진 규칙이라 그 전에 나온 브라우저에서는 오류가 나지 않아요. until() 은 기본으로 해와 달로 나눠 세요. daysInMonth 로 그달의 날 수를 알고, toPlainDate({ day: 1 }) 로 날짜를 만들어요. 이 값은 ISO 달력으로 만들어져서, 다른 달력을 쓰는 toLocaleString('ko-KR') 로 바로 찍으면 RangeError 가 나요.",
     tips: [
-      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+      '크롬 144, 파이어폭스 139 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
       '화면에 보일 때는 toPlainDate({ day: 1 }) 로 날짜로 바꾼 뒤 연과 월만 골라 찍어요.',
       '카드가 지났는지는 compare(카드, 이번 달) < 0 으로 봐요. 카드는 적힌 달의 말일까지 쓸 수 있어요.',
     ],
@@ -610,7 +610,7 @@ try {
   console.log(e.name, /[\\(]/v.test('('));
 }
 console.log(notEnglish.unicodeSets, notEnglish.unicode);`,
-    see: ['regex-unicode', 'regex-classes', 'regex-flags', 'regex-modifiers', 'regex-constructor'],
+    see: ['regex-unicode', 'regex-classes', 'regex-flags', 'regex-modifiers', 'regex-constructor', 'find-emoji'],
     kw: 'v 플래그 유니코드 집합 빼기 교집합 차집합 글자 종류 계산 영어 빼고 한글만 이모지 정규식 character class set',
     mdn: 'Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets',
   },

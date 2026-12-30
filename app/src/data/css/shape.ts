@@ -380,7 +380,7 @@ export default [
   {
     id: 'make-ticket', name: '표', ko: '양옆이 파인 종이 표', cat: 'shape', lv: 3, kind: 'make',
     easy: '양옆이 동그랗게 파인 종이 표예요. 비행기나 공연 예약, 할인권 화면에 써요.',
-    pro: '배경을 반쪽씩 둘로 나누고, 저마다 바깥쪽 변에 투명한 동그라미를 둬요. radial-gradient() 하나에는 구멍이 하나뿐이라 둘이 필요해요. 배경을 비운 것이라 구멍으로 뒤가 비쳐요. 아래 칸은 37px, 점선은 2px 예요. 그래서 점선의 한가운데는 늘 아래에서 38px 이고, 구멍도 calc(100% - 38px) 에 뚫었어요. 위의 글이 길어져도 점선과 구멍이 어긋나지 않아요.',
+    pro: '배경을 반쪽씩 둘로 나누고, 저마다 바깥쪽 변에 투명한 동그라미를 둬요. radial-gradient() 하나에는 구멍이 하나뿐이라 둘이 필요해요. 배경을 비운 것이라 구멍으로 뒤가 비쳐요. 아래 칸은 37px, 점선은 2px 이에요. 그래서 점선의 한가운데는 늘 아래에서 38px 이고, 구멍도 calc(100% - 38px) 에 뚫었어요. 위의 글이 길어져도 점선과 구멍이 어긋나지 않아요.',
     tips: ['배경 둘은 51% 로 조금 겹쳐요. 50% 로 나누면 너비에 따라 가운데에 세로 실금이 보여요.', '그림자는 filter: drop-shadow() 로 줘요. box-shadow 는 구멍을 모르고 네모난 채로 생겨요.', '인쇄할 때는 브라우저가 노란 바탕을 빼고 찍어요. print-color-adjust: exact 를 적으면 색까지 찍혀요.'],
     html: `<div class="ticket">
   <p>서울에서 제주까지<b>12월 24일 09:20</b></p>
@@ -759,7 +759,7 @@ export default [
     100% 100%, 0 100%
   );
 }`,
-    see: ['clip-path', 'fn-basic-shape', 'fn-linear-gradient', 'make-sunset', 'make-wave-edge', 'html:svg-polygon'],
+    see: ['clip-path', 'fn-basic-shape', 'fn-linear-gradient', 'make-sunset', 'make-wave-edge', 'html:svg-polygon', 'make-fog'],
     kw: '산 그리기 산맥 능선 풍경 배경 그림 눈 덮인 산 등산 landscape mountain',
   },
   {

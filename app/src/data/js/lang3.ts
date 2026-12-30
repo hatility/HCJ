@@ -163,9 +163,9 @@ console.log(today.city, today[key]);`,
     mdn: 'Web/JavaScript/Reference/Global_Objects/eval',
   },
   {
-    id: 'using', name: 'using · await using', ko: '블록 끝에서 저절로 정리', cat: 'basic', lv: 3, kind: 'syntax',
+    id: 'using', name: 'using · await using', ko: '블록 끝에서 저절로 정리', cat: 'basic', lv: 3, since: 2026, kind: 'syntax',
     easy: 'using 으로 만든 값은 블록이 끝날 때 저절로 정리돼요. 파일이나 연결처럼 다 쓰면 꼭 닫아야 하는 것을 잊지 않게 해 줘요.',
-    pro: 'using 이름 = 값; 은 const 처럼 블록 스코프 상수를 만들고, 블록을 나갈 때 값의 [Symbol.dispose]() 를 불러요. return, break, 오류로 나가도 불리고, 여럿이면 만든 반대 차례로 정리해요. 값이 null 이나 undefined 면 건너뛰고, dispose 메서드가 없으면 그 줄에서 TypeError 예요. async 함수와 모듈에서는 await using 으로 [Symbol.asyncDispose]() 를 기다려요. 스크립트 맨 바깥에는 쓸 수 없어요. 크롬 134, 파이어폭스 141 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+    pro: 'using 이름 = 값; 은 const 처럼 블록 스코프 상수를 만들고, 블록을 나갈 때 값의 [Symbol.dispose]() 를 불러요. return, break, 오류로 나가도 불리고, 여럿이면 만든 반대 차례로 정리해요. 값이 null 이나 undefined 면 건너뛰고, dispose 메서드가 없으면 그 줄에서 TypeError 예요. async 함수와 모듈에서는 await using 으로 [Symbol.asyncDispose]() 를 기다려요. 스크립트 맨 바깥에는 쓸 수 없어요. 크롬 134, 파이어폭스 141 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
     tips: ['사파리는 27.2 까지 using 을 몰라서, 이 문법이 든 스크립트는 통째로 돌지 않아요. 사파리도 받으려면 try...finally 로 닫아요.', '정리하다 오류가 나면 먼저 난 오류와 함께 SuppressedError 로 묶여 던져져요.', '여러 값을 모아 두었다가 한꺼번에 정리하려면 DisposableStack 을 써요.'],
     code: `function openLog(name) {
   console.log(\`\${name} 열기\`);
@@ -187,7 +187,7 @@ try {
 }
 run?.();`,
     tok: ['using'],
-    see: ['disposable-stack', 'try-catch', 'block', 'const', 'well-known-symbols', 'async-function'],
+    see: ['disposable-stack', 'try-catch', 'block', 'const', 'well-known-symbols', 'async-function', 'suppressed-error'],
     kw: '유징 using await using 자원 정리 리소스 해제 자동 닫기 Symbol.dispose Symbol.asyncDispose 명시적 자원 관리 explicit resource management dispose finally 대신',
     mdn: 'Web/JavaScript/Reference/Statements/using',
   },
@@ -293,7 +293,7 @@ function* flat(list) {
 }
 console.log([...flat(['우산', ['지도', ['모자']]])]);`,
     tok: ['yield'],
-    see: ['generator', 'iterator', 'recursion', 'async-generator', 'for-of', 'array-flat', 'generator-object'],
+    see: ['generator', 'iterator', 'recursion', 'async-generator', 'for-of', 'array-flat', 'generator-object', 'msg-generator-running'],
     kw: '일드 스타 yield star yield 위임 제너레이터 위임 delegation 이어 내주기 재귀 제너레이터 트리 순회 펼치기',
     mdn: 'Web/JavaScript/Reference/Operators/yield*',
   },

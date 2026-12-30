@@ -96,7 +96,7 @@ check: {
 }
 console.log('끝');`,
     tok: [],
-    see: ['break', 'continue', 'for', 'for-of', 'while', 'return'],
+    see: ['break', 'continue', 'for', 'for-of', 'while', 'return', 'msg-undefined-label'],
     kw: '레이블 라벨 이름표 label break label continue label 바깥 반복 탈출 중첩 반복 겹친 반복 빠져나오기',
     mdn: 'Web/JavaScript/Reference/Statements/label',
   },
@@ -521,7 +521,7 @@ try {
   console.log(e.name);
 }`,
     tok: ['seal', 'preventExtensions', 'isSealed', 'isExtensible'],
-    see: ['object-freeze', 'object-define-property', 'strict-mode', 'op-delete', 'proxy', 'const', 'object-is-frozen'],
+    see: ['object-freeze', 'object-define-property', 'strict-mode', 'op-delete', 'proxy', 'const', 'object-is-frozen', 'object-is-extensible'],
     kw: '오브젝트 실 seal 봉인 preventExtensions 확장 막기 속성 추가 금지 isSealed isExtensible 얼리기 freeze 차이 불변',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Object/seal',
   },
@@ -660,7 +660,7 @@ const logged = new Proxy(trip, {
   },
 });
 console.log(logged.id);`,
-    see: ['proxy', 'object-define-property', 'op-in', 'op-delete', 'object-keys', 'symbol', 'object-get-own-property-names'],
+    see: ['proxy', 'object-define-property', 'op-in', 'op-delete', 'object-keys', 'symbol', 'object-get-own-property-names', 'reflect-construct'],
     kw: '리플렉트 Reflect 기본 동작 ownKeys 모든 키 Reflect.get Reflect.set Reflect.has deleteProperty defineProperty 프록시 트랩 receiver 메타 프로그래밍',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Reflect',
   },
@@ -689,7 +689,7 @@ notifyRain({ city: '제주' });
 
 console.log(notified.has(jeju), notified);
 console.log(Object.keys(jeju));`,
-    see: ['weak-map', 'set', 'weak-ref', 'object-reference', 'object-freeze'],
+    see: ['weak-map', 'set', 'weak-ref', 'object-reference', 'object-freeze', 'msg-weak-map-key'],
     kw: '위크셋 WeakSet 약한 집합 표시 이미 처리 방문 표시 메모리 누수 가비지 컬렉션 객체 표시 브랜드 확인 중복 처리 막기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/WeakSet',
   },
@@ -713,7 +713,7 @@ photo = null;
 // 지금 도는 코드가 끝날 때까지는 deref() 가 객체를 그대로 줘요
 console.log(ref.deref() ? '아직 남아 있어요' : '치워졌어요');`,
     tok: ['WeakRef', 'FinalizationRegistry', 'deref'],
-    see: ['weak-map', 'weak-set', 'object-reference', 'map', 'closure', 'idea-garbage-collection', 'idea-memory-leak'],
+    see: ['weak-map', 'weak-set', 'object-reference', 'map', 'closure', 'idea-garbage-collection', 'idea-memory-leak', 'finalization-registry'],
     kw: '위크레프 WeakRef 약한 참조 deref FinalizationRegistry 파이널라이제이션 정리 콜백 가비지 컬렉션 메모리 캐시 치우기 register',
     mdn: 'Web/JavaScript/Reference/Global_Objects/WeakRef',
   },

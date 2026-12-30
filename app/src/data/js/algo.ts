@@ -506,7 +506,7 @@ const roads = {
   부산: { 서울: 360, 강릉: 240, 전주: 160 },
 };
 console.log(fastest(roads, '서울', '부산'));`,
-    see: ['make-bfs', 'make-heap', 'map', 'infinity', 'object-entries', 'idea-big-o'],
+    see: ['make-bfs', 'make-heap', 'map', 'infinity', 'object-entries', 'idea-big-o', 'make-a-star'],
     kw: '다익스트라 dijkstra 최단 경로 최단 거리 길 찾기 내비게이션 빠른 길 가중치 그래프 shortest path',
   },
   {
@@ -593,7 +593,7 @@ console.log('큰 것부터:', bigFirst([1, 3, 4], 6));`,
 const temps = [8, 13, 12, 17, 19, 24];
 console.log(averages(temps, 3));
 console.log('이틀치뿐이면:', averages([18, 21], 3));`,
-    see: ['make-prefix-sum', 'make-sum', 'array-slice', 'floating-point', 'math-max', 'idea-big-o'],
+    see: ['make-prefix-sum', 'make-sum', 'array-slice', 'floating-point', 'math-max', 'idea-big-o', 'make-kadane'],
     kw: '슬라이딩 윈도우 sliding window 이동 평균 투 포인터 two pointers 연속 구간 구간 합 최근 며칠',
   },
   {
@@ -642,7 +642,7 @@ function ratio(width, height) {
 console.log(gcd(48, 18));
 console.log('화면 비율:', ratio(1920, 1080));
 console.log('4일, 6일마다 뜨는 배가 만나는 날:', lcm(4, 6));`,
-    see: ['op-arithmetic', 'while', 'destructuring-array', 'make-prime', 'math-abs', 'css:aspect-ratio'],
+    see: ['op-arithmetic', 'while', 'destructuring-array', 'make-prime', 'math-abs', 'css:aspect-ratio', 'make-lcm'],
     kw: '최대공약수 gcd 최소공배수 lcm 유클리드 호제법 약수 나머지 화면 비율 구하기 기약분수 약분',
   },
   {

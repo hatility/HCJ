@@ -40,7 +40,7 @@ export default [
     id: 'sel-class', name: '.이름', ko: '클래스 선택자', cat: 'sel', lv: 1, kind: 'sel',
     easy: 'class 에 그 이름이 붙은 요소를 모두 골라요. 점(.)을 찍고 이름을 적어요.',
     pro: '명시도는 (0, 1, 0)이에요. .a.b 처럼 붙여 쓰면 두 이름을 모두 가진 요소만 골라요. 이름은 대소문자를 구별해요.',
-    tips: ['HTML 에는 점 없이 class="note", CSS 에는 점을 붙여 .note 로 적어요.', '띄어 쓴 .a .b 는 a 안에 있는 b 라는 뜻이라 붙여 쓴 것과 달라요.'],
+    tips: ['HTML 에는 점 없이 class="note", CSS 에는 점을 붙여 .note 로 적어요.', '띄어쓴 .a .b 는 a 안에 있는 b 라는 뜻이라 붙여 쓴 것과 달라요.'],
     sel: {
       html: `<p class="note">알림이에요.</p>
 <p>그냥 문단이에요.</p>
@@ -98,7 +98,7 @@ export default [
 </ul>`,
       pick: '[data-weather="rain"]',
     },
-    see: ['sel-attr', 'sel-class', 'lang', 'html:attr-data', 'html:attr-lang', 'pick-external-link'],
+    see: ['sel-attr', 'sel-class', 'lang', 'html:attr-data', 'html:attr-lang', 'pick-external-link', 'pick-class-starts', 'pick-hash-link'],
     kw: '속성값 시작 끝 포함 들어있는 대소문자 무시 ^= $= *= ~= |= attribute value',
     mdn: 'Web/CSS/Attribute_selectors',
   },
@@ -121,7 +121,7 @@ export default [
   },
   {
     id: 'sel-descendant', name: 'A B', ko: '안에 든 요소 고르기', cat: 'sel', lv: 1, kind: 'sel',
-    easy: '두 선택자를 띄어 쓰면 앞 요소 안에 든 뒤 요소를 골라요. 바로 아래든, 몇 겹 안쪽이든 모두 골라요.',
+    easy: '두 선택자를 띄어쓰면 앞 요소 안에 든 뒤 요소를 골라요. 바로 아래든, 몇 겹 안쪽이든 모두 골라요.',
     pro: '사이의 띄어쓰기를 자손 결합자라고 해요. 명시도는 양쪽을 더한 값이라 nav a 는 (0, 0, 2)예요. 앞 요소는 바로 위 부모가 아니어도 되고, 위로 거슬러 올라가며 하나라도 맞으면 돼요.',
     tips: ['바로 아래 자식만 고르려면 띄어쓰기 대신 > 를 써요.', '.menu.on 과 .menu .on 은 띄어쓰기 하나 차이로 뜻이 전혀 달라요.', '선택자를 길게 이어 쓸수록 명시도가 올라가 나중에 덮어쓰기 어려워요.'],
     sel: {
@@ -168,7 +168,7 @@ export default [
 <p>맑음, 18도예요.</p>`,
       pick: 'h3 + p',
     },
-    see: ['sel-sibling', 'sel-child', 'has', 'first-child', 'not'],
+    see: ['sel-sibling', 'sel-child', 'has', 'first-child', 'not', 'pick-etc-option', 'pick-double-heading'],
     kw: '인접 형제 결합자 더하기 플러스 바로 뒤 다음 요소 adjacent sibling',
     mdn: 'Web/CSS/Next-sibling_combinator',
   },
@@ -229,7 +229,7 @@ export default [
 </div>
 <p>여행지 밖의 글이에요.</p>`,
     since: 2023,
-    see: ['sel-descendant', 'sel-compound', 'is', 'hover', 'at-media', 'idea-specificity'],
+    see: ['sel-descendant', 'sel-compound', 'is', 'hover', 'at-media', 'idea-specificity', 'mq-nested'],
     kw: '중첩 네스팅 Sass 사스 SCSS 앰퍼샌드 부모 선택자 nesting',
     mdn: 'Web/CSS/Nesting_selector',
   },

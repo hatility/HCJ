@@ -178,7 +178,7 @@ copy.city = '부산';
 full.city = '부산';
 console.log(copy.summary, full.summary);`,
     tok: ['getOwnPropertyDescriptor', 'getOwnPropertyDescriptors'],
-    see: ['object-define-property', 'object-define-properties', 'getter-setter', 'class-getter', 'object-is-frozen', 'object-copy'],
+    see: ['object-define-property', 'object-define-properties', 'getter-setter', 'class-getter', 'object-is-frozen', 'object-copy', 'object-get-own-property-descriptors'],
     kw: '겟 오운 프로퍼티 디스크립터 getOwnPropertyDescriptors 속성 설명자 서술자 속성 설정 보기 writable enumerable configurable 확인 게터 복사 접근자 복사 읽기 전용 확인 값이 안 바뀜',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor',
   },
@@ -299,7 +299,7 @@ try {
   {
     id: 'well-known-symbols', name: '잘 알려진 심볼', ko: '언어 동작 바꾸는 심볼', cat: 'object', lv: 3, kind: 'idea',
     easy: 'Symbol.iterator 처럼 자바스크립트가 미리 정해 둔 심볼이에요. 이 심볼을 키로 메서드를 달면 for...of, instanceof, 글자로 바꾸기 같은 기본 동작이 내 객체에서 달라져요.',
-    pro: '모두 Symbol 의 속성이고, 언어가 정해진 때에 그 키를 찾아 써요. iterator 와 asyncIterator 는 반복할 때, toPrimitive 는 원시값으로 바꿀 때 쓰여요. hasInstance 는 instanceof 의 답을, toStringTag 는 [object 이름] 의 이름을 정해요. isConcatSpreadable 은 concat 이 펼칠지를, species 는 map 같은 메서드가 만들 객체의 생성자를 정해요. match, matchAll, replace, search, split 은 같은 이름의 문자열 메서드가 불러요. dispose 와 asyncDispose 는 using 과 await using 이 불러요. 사파리는 27.3(2026년 12월에는 베타)부터예요.',
+    pro: '모두 Symbol 의 속성이고, 언어가 정해진 때에 그 키를 찾아 써요. iterator 와 asyncIterator 는 반복할 때, toPrimitive 는 원시값으로 바꿀 때 쓰여요. hasInstance 는 instanceof 의 답을, toStringTag 는 [object 이름] 의 이름을 정해요. isConcatSpreadable 은 concat 이 펼칠지를, species 는 map 같은 메서드가 만들 객체의 생성자를 정해요. match, matchAll, replace, search, split 은 같은 이름의 문자열 메서드가 불러요. dispose 와 asyncDispose 는 using 과 await using 이 불러요. 사파리는 27.3(2026년 12월)부터예요.',
     tips: ["Symbol.for('Symbol.iterator') 는 Symbol.iterator 가 아니에요. 잘 알려진 심볼은 등록소에 없어서 Symbol 의 속성으로만 꺼내요.", '[object Map] 같은 글자로 값의 종류를 가리는 것은 완전하지 않아요. toStringTag 는 누구나 바꿔 달 수 있어요.', '내 클래스에 달 일이 많은 것은 iterator 와 toPrimitive 예요. 나머지는 라이브러리를 만들 때 주로 봐요.'],
     code: `class Forecast {
   constructor(sky) {
@@ -325,7 +325,7 @@ console.log(['서울'].concat(more));
 
 console.log(Symbol.iterator === Symbol.for('Symbol.iterator'));`,
     tok: ['toStringTag', 'hasInstance', 'isConcatSpreadable', 'species', 'unscopables', 'asyncIterator'],
-    see: ['symbol', 'symbol-iterator', 'to-primitive', 'op-instanceof', 'symbol-for', 'using'],
+    see: ['symbol', 'symbol-iterator', 'to-primitive', 'op-instanceof', 'symbol-for', 'using', 'symbol-has-instance'],
     kw: '웰노운 심볼 well-known symbols toStringTag hasInstance isConcatSpreadable species unscopables asyncIterator dispose object Object 이름 바꾸기 instanceof 바꾸기 동작 바꾸기 메타 프로그래밍 훅',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Symbol#잘_알려진_심볼',
   },
@@ -380,7 +380,7 @@ words['__proto__'] = 3;
 console.log(Object.keys(words), words['toString'] !== undefined);
 const safe = new Map([['__proto__', 3]]);
 console.log(safe.get('__proto__'), safe.get('toString'));`,
-    see: ['map', 'object-literal', 'object-entries', 'object-from-entries', 'property-order', 'weak-map'],
+    see: ['map', 'object-literal', 'object-entries', 'object-from-entries', 'property-order', 'weak-map', 'make-hash-table'],
     kw: '맵 객체 차이 map vs object 언제 맵 해시맵 딕셔너리 사전 연관 배열 숫자 키 객체 키 프로토타입 오염 __proto__ 성능 비교 어느 것을 쓸까',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Map#객체_vs_맵',
   },
@@ -409,14 +409,14 @@ if (typeof visits.getOrInsertComputed !== 'function') {
   console.log(visits.getOrInsert('서울', 100), visits.size);
 }`,
     tok: ['getOrInsert', 'getOrInsertComputed'],
-    see: ['map', 'map-vs-object', 'map-group-by', 'weak-map', 'op-nullish', 'object-group-by'],
+    see: ['map', 'map-vs-object', 'map-group-by', 'weak-map', 'op-nullish', 'object-group-by', 'map-get-or-insert-computed'],
     kw: '겟 오어 인서트 getOrInsertComputed upsert 업서트 없으면 넣기 기본값 넣기 개수 세기 카운트 횟수 세기 묶기 캐시 has get set 줄이기 emplace',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Map/getOrInsert',
   },
   {
-    id: 'iterator-zip', name: 'Iterator.zip()', ko: '나란히 짝지어 돌기', cat: 'coll', lv: 3, kind: 'method', html: '',
+    id: 'iterator-zip', name: 'Iterator.zip()', ko: '나란히 짝지어 돌기', cat: 'coll', lv: 3, since: 2026, kind: 'method', html: '',
     easy: '여러 배열에서 같은 차례의 값을 하나씩 꺼내 [첫째, 둘째] 짝으로 묶어 줘요. 도시 목록과 기온 목록처럼 나란히 놓인 자료를 함께 돌 때 써요.',
-    pro: "Iterator.zip([a, b]) 는 [a 의 값, b 의 값] 짝을 차례로 내주는 이터레이터를 돌려줘요. 기본은 가장 짧은 쪽이 끝나면 멈춰요. { mode: 'longest' } 는 가장 긴 쪽까지 돌고, 빈 자리는 undefined 나 padding 에 준 값으로 채워요. { mode: 'strict' } 는 길이가 다르면 TypeError 예요. Iterator.zipKeyed({ city: a, temp: b }) 는 짝을 { city, temp } 객체로 내줘요. 크롬 153, 파이어폭스 148 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.",
+    pro: "Iterator.zip([a, b]) 는 [a 의 값, b 의 값] 짝을 차례로 내주는 이터레이터를 돌려줘요. 기본은 가장 짧은 쪽이 끝나면 멈춰요. { mode: 'longest' } 는 가장 긴 쪽까지 돌고, 빈 자리는 undefined 나 padding 에 준 값으로 채워요. { mode: 'strict' } 는 길이가 다르면 TypeError 예요. Iterator.zipKeyed({ city: a, temp: b }) 는 짝을 { city, temp } 객체로 내줘요. 크롬 153, 파이어폭스 148 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.",
     tips: ["문자열을 바로 넣으면 TypeError 예요. 글자끼리 짝지으려면 [...'서울'] 처럼 배열로 바꿔 넣어요.", '돌려받은 이터레이터는 한 번 돌면 끝이에요. 여러 번 쓰려면 toArray() 로 배열에 담아 둬요.', '사파리까지 받으려면 cities.map((city, i) => [city, temps[i]]) 처럼 번호로 짝지어요.'],
     sig: 'Iterator.zip(iterables, options) · Iterator.zipKeyed(obj, options)', params: [['iterables', '짝지을 배열이나 이터레이터들을 담은 배열'], ['obj', '{ 이름: 배열 } 꼴의 객체'], ['options', "{ mode: 'shortest' · 'longest' · 'strict', padding: 채울 값들 }. 안 줘도 돼요"]], ret: '짝을 하나씩 내주는 이터레이터', mut: false,
     code: `if (typeof globalThis.Iterator?.zip !== 'function') {
@@ -442,7 +442,7 @@ if (typeof visits.getOrInsertComputed !== 'function') {
   }
 }`,
     tok: ['zip', 'zipKeyed'],
-    see: ['iterator-helpers', 'iterator', 'array-map', 'for-of', 'object-from-entries', 'destructuring-array'],
+    see: ['iterator-helpers', 'iterator', 'array-map', 'for-of', 'object-from-entries', 'destructuring-array', 'iterator-zip-keyed'],
     kw: '집 지퍼 zip zipKeyed 짝짓기 두 배열 함께 돌기 배열 두 개 동시에 나란히 병렬 반복 joint iteration 엮기 합치기 길이 다른 배열 shortest longest strict padding',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Iterator/zip',
   },
@@ -481,9 +481,9 @@ console.log(plan[Symbol.iterator]() === plan);`,
     mdn: 'Web/JavaScript/Reference/Global_Objects/Generator',
   },
   {
-    id: 'disposable-stack', name: 'DisposableStack', ko: '정리할 일 모아 두기', cat: 'coll', lv: 3, kind: 'class',
+    id: 'disposable-stack', name: 'DisposableStack', ko: '정리할 일 모아 두기', cat: 'coll', lv: 3, since: 2026, kind: 'class',
     easy: '다 쓰면 닫아야 하는 것과 정리할 일을 쌓아 두었다가, dispose() 한 번에 넣은 반대 차례로 모두 정리해요. using 과 함께 쓰면 블록이 끝날 때 저절로 정리돼요.',
-    pro: 'use(값) 은 [Symbol.dispose] 메서드가 있는 값을 쌓아요. 그 메서드가 없는 값은 adopt(값, fn) 으로, 할 일만 있으면 defer(fn) 으로 쌓아요. dispose() 뒤에 더 쌓으려 하면 ReferenceError 예요. 정리하다 여러 번 오류가 나면 SuppressedError 로 묶어 던져요. move() 는 쌓은 일을 새 스택으로 넘기고, 원래 스택은 정리한 것으로 표시해요. 스택에도 [Symbol.dispose] 가 있어서 using stack = new DisposableStack() 으로 써요. 크롬 134, 파이어폭스 141 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+    pro: 'use(값) 은 [Symbol.dispose] 메서드가 있는 값을 쌓아요. 그 메서드가 없는 값은 adopt(값, fn) 으로, 할 일만 있으면 defer(fn) 으로 쌓아요. dispose() 뒤에 더 쌓으려 하면 ReferenceError 예요. 정리하다 여러 번 오류가 나면 SuppressedError 로 묶어 던져요. move() 는 쌓은 일을 새 스택으로 넘기고, 원래 스택은 정리한 것으로 표시해요. 스택에도 [Symbol.dispose] 가 있어서 using stack = new DisposableStack() 으로 써요. 크롬 134, 파이어폭스 141 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
     tips: ['using 없이 쓸 때는 try { … } finally { stack.dispose(); } 로 감싸요. 중간에 오류가 나도 꼭 정리돼요.', '여러 개를 여는 함수는 using 스택에 하나씩 쌓고, 다 열었으면 stack.move() 를 돌려줘요. 중간에 실패하면 그때까지 연 것이 닫혀요.', '닫을 때 기다려야 하면 AsyncDisposableStack 과 await using 을 써요.'],
     sig: 'new DisposableStack() · stack.use(value) · stack.adopt(value, fn) · stack.defer(fn) · stack.dispose()', params: [['value', '정리할 값. use 에 넣는 값은 [Symbol.dispose] 메서드가 있어야 해요'], ['fn', '정리할 때 불릴 함수. adopt 에서는 value 를 받아요']], ret: 'use 와 adopt 는 넣은 value 를 그대로 돌려줘요',
     code: `function open(name) {

@@ -20,7 +20,7 @@ btn.addEventListener('click', () => {
   console.log('click', count);
 });`,
     see: ['remove-event-listener', 'event-object', 'event-click', 'listener-options', 'event-delegation', 'html:attr-on'],
-    kw: '이벤트 리스너 클릭 감지 핸들러 걸기 이벤트추가',
+    kw: '이벤트 리스너 클릭 감지 핸들러 걸기 이벤트추가 애드이벤트리스너',
     mdn: 'Web/API/EventTarget/addEventListener',
   },
   {
@@ -131,7 +131,7 @@ document.querySelector('#tag').addEventListener('keydown', (event) => {
   out.textContent = '띄어쓰기는 들어가지 않아요';
   console.log('띄어쓰기를 막았어요');
 });`,
-    see: ['event-submit', 'stop-propagation', 'listener-options', 'event-object', 'event-click', 'html:a'],
+    see: ['event-submit', 'stop-propagation', 'listener-options', 'event-object', 'event-click', 'html:a', 'event-default-prevented'],
     kw: '기본 동작 막기 기본 행동 취소 이동 막기 새로고침 막기 return false 프리벤트디폴트',
     mdn: 'Web/API/Event/preventDefault',
   },
@@ -202,7 +202,7 @@ for (const id of ['outer', 'inner', 'btn']) {
     console.log(id, '에서 받음. target:', event.target.id);
   });
 }`,
-    see: ['stop-propagation', 'event-delegation', 'event-target', 'listener-options', 'event-focus'],
+    see: ['stop-propagation', 'event-delegation', 'event-target', 'listener-options', 'event-focus', 'event-phase'],
     kw: '버블링 bubbling 캡처링 capture 이벤트 전파 propagation 이벤트 흐름 단계 eventPhase 거품',
     mdn: 'Learn/JavaScript/Building_blocks/Event_bubbling',
   },
@@ -233,7 +233,7 @@ document.querySelector('#add').addEventListener('click', () => {
   console.log('물병을 더했어요. 새 줄에 리스너를 따로 걸지 않아요');
 });`,
     see: ['event-bubbling', 'event-target', 'closest', 'add-event-listener', 'dataset', 'insert-adjacent-html'],
-    kw: '위임 델리게이션 delegation 부모에 리스너 하나 동적 요소 새로 더한 요소 목록 클릭',
+    kw: '위임 델리게이션 delegation 부모에 리스너 하나 동적 요소 새로 더한 요소 목록 클릭 버튼여러개에이벤트걸기',
     mdn: 'Learn_web_development/Core/Scripting/Event_bubbling#event_delegation',
   },
   {
@@ -316,7 +316,7 @@ city.addEventListener('change', () => {
   document.querySelector('#done').textContent = '다 적은 도시: ' + city.value;
   console.log('change:', city.value);
 });`,
-    see: ['input-value', 'event-keydown', 'event-submit', 'event-focus', 'html:input', 'html:select', 'vs-keydown-input'],
+    see: ['input-value', 'event-keydown', 'event-submit', 'event-focus', 'html:input', 'html:select', 'vs-keydown-input', 'edit-context'],
     kw: '입력 변경 선택 이벤트 값 바뀜 체인지 인풋 실시간 onchange oninput 타이핑 글자 입력 입력할때 바뀌면 바뀌었을때 바뀔때',
     mdn: 'Web/API/Element/input_event',
   },
@@ -345,13 +345,13 @@ form.addEventListener('submit', (event) => {
   form.reset();
 });`,
     see: ['prevent-default', 'form-data', 'event-input', 'fetch-options', 'html:form', 'html:button', 'form-request-submit', 'event-formdata'],
-    kw: '폼 전송 제출 서브밋 보내기 새로고침 막기 onsubmit FormData requestSubmit submitter',
+    kw: '엔터 치면 전송 폼 전송 제출 서브밋 보내기 새로고침 막기 onsubmit FormData requestSubmit submitter',
     mdn: 'Web/API/HTMLFormElement/submit_event',
   },
   {
     id: 'event-keydown', name: 'keydown · keyup', ko: '키를 누르고 떼기', cat: 'event', lv: 2, kind: 'event', tok: ['keydown', 'keyup'],
     easy: '키보드의 키를 누를 때 keydown, 뗄 때 keyup 이 일어나요. 어떤 키인지는 event.key 로 알아요.',
-    pro: 'key 는 그 키가 만든 글자나 이름(a, A, Enter, ArrowUp)이에요. code 는 자판 위의 자리(KeyA, Space)라서 언어 설정과 Shift 에 따라 달라지지 않아요. 키를 누르고 있으면 keydown 이 되풀이되고 event.repeat 가 true 예요. Shift · Ctrl · Alt · ⌘ 를 함께 눌렀는지는 event.shiftKey · ctrlKey · altKey · metaKey 로 알아요. 한글을 조합하는 중에는 event.isComposing 이 true 이고(사파리는 늘 false 예요), key 가 Process 로 올 수도 있어요. keypress 는 이제는 쓰지 않아요.',
+    pro: 'key 는 그 키가 만든 글자나 이름(a, A, Enter, ArrowUp)이에요. code 는 자판 위의 자리(KeyA, Space)라서 언어 설정과 Shift 에 따라 달라지지 않아요. 키를 누르고 있으면 keydown 이 되풀이되고 event.repeat 이 true 예요. Shift · Ctrl · Alt · ⌘ 를 함께 눌렀는지는 event.shiftKey · ctrlKey · altKey · metaKey 로 알아요. 한글을 조합하는 중에는 event.isComposing 이 true 이고(사파리는 늘 false 예요), key 가 Process 로 올 수도 있어요. keypress 는 이제는 쓰지 않아요.',
     tips: ['단축키는 key 로, 게임처럼 자리가 중요한 키는 code 로 따져요.', '한글을 적다가 누른 Enter 는 조합 중인 keydown 으로 먼저 올 수 있어요. event.isComposing 이면 넘기고, 사파리까지 막으려면 event.keyCode === 229 도 함께 봐요.', 'keydown 은 초점이 있는 요소에서 일어나요. 페이지 전체의 단축키는 document 에 걸어요.'],
     html: `<input id="memo" placeholder="여기에서 키를 눌러 보세요">
 <p id="out">아직 누른 키가 없어요</p>`,
@@ -407,7 +407,7 @@ pad.addEventListener('pointermove', (event) => {
 pad.addEventListener('pointerup', (event) => {
   console.log('pointerup', event.pointerType);
 });`,
-    see: ['event-mouse', 'event-click', 'event-drag', 'css:touch-action', 'request-animation-frame', 'pointer-capture', 'make-paint'],
+    see: ['event-mouse', 'event-click', 'event-drag', 'css:touch-action', 'request-animation-frame', 'pointer-capture', 'make-paint', 'make-magnifier'],
     kw: '포인터 터치 펜 손가락 pointerdown pointermove pointerup pointerType 끌기 드래그 멀티터치 touchstart 터치 이벤트',
     mdn: 'Web/API/Pointer_events',
   },
@@ -560,7 +560,7 @@ window.addEventListener('load', () => {
   out.textContent = '그림까지 모두 받았어요';
 });`,
     see: ['document', 'html:script', 'html:attr-defer', 'html:img', 'module-script', 'event-pageshow'],
-    kw: '로드 페이지 로딩 완료 준비 onload readyState 다 읽은 뒤 window.onload 문서 준비',
+    kw: '로드 페이지 로딩 완료 준비 onload readyState 다 읽은 뒤 window.onload 문서 준비 온로드 페이지가열릴때',
     mdn: 'Web/API/Window/load_event',
   },
   {
@@ -627,12 +627,12 @@ document.querySelector('#memo').addEventListener('paste', (event) => {
   out.textContent = '붙여 넣은 글: ' + text;
   console.log('paste:', text);
 });`,
-    see: ['clipboard', 'prevent-default', 'event-input', 'event-object'],
+    see: ['clipboard', 'prevent-default', 'event-input', 'event-object', 'exec-command'],
     kw: '복사 붙여넣기 잘라내기 cut 클립보드 clipboardData 복붙 Ctrl+C Ctrl+V',
     mdn: 'Web/API/Element/copy_event',
   },
   {
-    id: 'event-visibility', name: 'visibilitychange', ko: '탭이 가려지거나 보일 때', cat: 'event', lv: 3, kind: 'event',
+    id: 'event-visibility', name: 'visibilitychange', ko: '탭이 가려지거나 보일 때', cat: 'event', lv: 3, since: 2021, kind: 'event',
     easy: '다른 탭으로 옮기거나 창을 내려서 페이지가 가려질 때와 다시 보일 때 일어나요. 지금 보이는지는 document.visibilityState 로 알아요.',
     pro: 'document 에서 일어나고, visibilityState 가 visible 이나 hidden 으로 바뀌어요. 탭을 옮기거나 창을 내리거나 화면이 꺼지면 hidden 이 돼요. 휴대폰에서는 가려진 페이지가 언제 닫힐지 몰라요. 그래서 저장할 것은 unload 보다 이 이벤트에서 hidden 일 때 해요. 가려진 동안 영상, 애니메이션, 주기적인 요청을 멈추면 배터리를 아껴요.',
     tips: ['창 두 개를 나란히 띄우고 다른 창을 누르는 것만으로는 hidden 이 되지 않아요. 그것은 blur 로 알아요.', '가려진 동안 멈춘 일은 visible 로 돌아올 때 다시 시작해요.'],
@@ -652,7 +652,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 console.log('지금:', document.visibilityState);`,
-    see: ['event-focus', 'local-storage', 'set-interval', 'request-animation-frame', 'event-pageshow'],
+    see: ['event-focus', 'local-storage', 'set-interval', 'request-animation-frame', 'event-pageshow', 'idle-detector'],
     kw: '페이지 가시성 탭 전환 숨김 visibilityState hidden visible 백그라운드 화면 꺼짐 Page Visibility',
     mdn: 'Web/API/Document/visibilitychange_event',
   },

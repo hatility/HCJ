@@ -163,7 +163,7 @@ export default [
   },
   {
     id: 'pick-not-first', name: 'li:not(:first-child)', ko: '첫째만 빼고', cat: 'pick', lv: 2, kind: 'sel',
-    easy: '맨 앞의 하나만 빼고 나머지를 모두 골라요. 첫 글은 그대로 두고 그 아래 답글만 들여 쓸 때처럼, 시작하는 것만 다를 때 써요.',
+    easy: '맨 앞의 하나만 빼고 나머지를 모두 골라요. 첫 글은 그대로 두고 그 아래 답글만 들여쓸 때처럼, 시작하는 것만 다를 때 써요.',
     pro: '첫째인지는 li 끼리가 아니라 모든 형제를 놓고 따져요. 제목이 먼저 오는 곳의 p:not(:first-child) 는 첫 문단도 첫째 자식이 아니라서 함께 골라요. p 끼리만 따지려면 p:not(:first-of-type) 으로 적어요. li + li 도 비슷하지만 바로 앞이 li 인 것만 골라요. 명시도는 그쪽이 (0, 0, 2), 이쪽이 (0, 1, 1)이라 이쪽이 더 세요.',
     tips: ['모두 꾸민 다음 :first-child 에서 지우는 것보다, 처음부터 빼고 꾸미면 지우는 규칙이 필요 없어요.', '첫째를 hidden 으로 숨겨도 자리는 그대로라, 눈에 맨 위로 보이는 줄에도 꾸밈이 붙어요.'],
     sel: {
@@ -309,7 +309,7 @@ export default [
 <p class=""><code>class=""</code> 바다가 보여요.</p>`,
       pick: 'p:not([class])',
     },
-    see: ['not', 'sel-attr', 'where', 'idea-reset', 'idea-naming', 'js:class-list'],
+    see: ['not', 'sel-attr', 'where', 'idea-reset', 'idea-naming', 'js:class-list', 'pick-plain-link'],
     kw: '클래스 없는 것만 클래스 안 붙인 본문만 마크다운 에디터 게시글 기본 꾸밈',
     mdn: 'Web/CSS/:not',
   },
@@ -326,7 +326,7 @@ export default [
       pick: 'a[href^="https://"]',
       decl: 'padding: 2px 6px; background: #dbe1ff; outline: 2px solid #3451c6; border-radius: 4px',
     },
-    see: ['sel-attr-value', 'pick-file-link', 'pick-attr-contains', 'before', 'html:attr-href', 'html:idea-link-safety'],
+    see: ['sel-attr-value', 'pick-file-link', 'pick-attr-contains', 'before', 'html:attr-href', 'html:idea-link-safety', 'pick-http-link'],
     kw: '외부 링크 새창 링크 아이콘 붙이기 바깥 사이트 https 로 시작 href 시작 ^=',
     mdn: 'Web/CSS/Attribute_selectors',
   },
@@ -352,7 +352,7 @@ export default [
   {
     id: 'pick-attr-contains', name: '[href*="jeju"]', ko: '그 글자가 든 주소', cat: 'pick', lv: 2, kind: 'sel',
     easy: '주소 어디에든 jeju 라는 글자가 들어 있으면 골라요. 제주에 관한 링크만 한꺼번에 찾아 꾸미거나 살펴볼 때 써요.',
-    pro: '*= 는 앞, 가운데, 끝을 가리지 않고 이어진 글자가 들어 있는지만 봐요. 낱말로 나눠 보지 않으니 [class*="col"] 은 col-2 와 함께 color 와 collapse 도 골라요. 앞이 정해져 있으면 ^=, 끝이면 $=, 띄어 쓴 낱말이면 ~= 로 좁혀요. 대소문자를 가리니 Jeju 까지 찾으려면 닫는 괄호 앞에 i 를 적어요. 따옴표 안을 비우면 아무것도 고르지 않아요. 명시도는 (0, 1, 0)이에요.',
+    pro: '*= 는 앞, 가운데, 끝을 가리지 않고 이어진 글자가 들어 있는지만 봐요. 낱말로 나눠 보지 않으니 [class*="col"] 은 col-2 와 함께 color 와 collapse 도 골라요. 앞이 정해져 있으면 ^=, 끝이면 $=, 띄어쓴 낱말이면 ~= 로 좁혀요. 대소문자를 가리니 Jeju 까지 찾으려면 닫는 괄호 앞에 i 를 적어요. 따옴표 안을 비우면 아무것도 고르지 않아요. 명시도는 (0, 1, 0)이에요.',
     tips: ['한글 주소는 %EC%A0%9C 처럼 바뀐 글자로 적혀 있기도 해서, 한글로 찾으면 빠질 수 있어요.', '이름의 일부로 고르는 규칙은 이름을 조금만 고쳐도 깨져요. 오래 둘 꾸밈이면 class 를 붙여요.'],
     sel: {
       html: `<p><a href="/jeju">/jeju</a></p>
@@ -417,7 +417,7 @@ export default [
       pick: 'img:not([alt])',
       decl: 'outline: 4px solid #b3400a; outline-offset: -4px',
     },
-    see: ['not', 'sel-attr', 'outline', 'html:attr-alt', 'html:idea-alt-text', 'js:query-selector-all'],
+    see: ['not', 'sel-attr', 'outline', 'html:attr-alt', 'html:idea-alt-text', 'js:query-selector-all', 'pick-alt-empty'],
     kw: '대체 텍스트 대체텍스트 없는 이미지 찾기 접근성 점검 검사 빠진 alt 안 적은',
     mdn: 'Web/CSS/:not',
   },
@@ -425,7 +425,7 @@ export default [
     id: 'pick-empty-cell', name: 'td:empty', ko: '비어 있는 표 칸', cat: 'pick', lv: 2, kind: 'sel',
     easy: '아무것도 적지 않은 표 칸만 골라요. 빠진 자료를 색으로 드러내거나, 빈 칸마다 줄표를 넣어 보일 때 써요.',
     pro: "칸 안에 글자도 요소도 없어야 맞아요. 빈칸 하나만 있거나 &nbsp; 를 넣은 칸은 비지 않은 것이에요. 주석만 든 칸은 비었다고 봐요. td:empty::before 에 content: '-' 를 주면 HTML 은 그대로 두고 빈 칸마다 줄표가 보여요. 빈 칸의 테두리와 바탕을 감추는 empty-cells: hide 는 기준이 달라서, 빈칸만 든 칸도 비었다고 봐요. 명시도는 (0, 1, 1)이에요.",
-    tips: ['JS 로 표를 만들 때 값의 앞뒤에 줄 바꿈을 넣으면, 값이 없어도 :empty 가 안 먹혀요.', '0도와 자료 없음은 달라요. 빈 칸이 무슨 뜻인지 표 아래에 한 줄로 적어 줘요.'],
+    tips: ['JS 로 표를 만들 때 값의 앞뒤에 줄바꿈을 넣으면, 값이 없어도 :empty 가 안 먹혀요.', '0도와 자료 없음은 달라요. 빈 칸이 무슨 뜻인지 표 아래에 한 줄로 적어 줘요.'],
     sel: {
       html: `<table>
   <tr><th>도시</th><th>오전</th><th>오후</th></tr>
@@ -460,7 +460,7 @@ export default [
       pick: 'tbody tr:nth-child(even)',
       decl: 'background: #dbe1ff',
     },
-    see: ['nth-child', 'pick-even', 'pick-nth-of', 'border-collapse', 'html:tbody', 'make-table'],
+    see: ['nth-child', 'pick-even', 'pick-nth-of', 'border-collapse', 'html:tbody', 'make-table', 'pick-two-rows'],
     kw: '얼룩말 표 줄무늬 테이블 번갈아 색 한 줄씩 행 배경 zebra stripe',
     mdn: 'Web/CSS/:nth-child',
   },
@@ -601,14 +601,14 @@ input:focus-visible + label { outline: 2px solid #3451c6; }
 <div class="card">전주는 눈이 와요.</div>`,
       pick: '.card:has(img)',
     },
-    see: ['has', 'not', 'sel-child', 'idea-has-patterns', 'html:img', 'make-card'],
+    see: ['has', 'not', 'sel-child', 'idea-has-patterns', 'html:img', 'make-card', 'pick-has-caption'],
     kw: '이미지 있는 카드 사진 있을 때만 이미지 없을 때 부모 선택자 썸네일 해즈',
     mdn: 'Web/CSS/:has',
   },
   {
     id: 'pick-parent-hover', name: '.card:hover .title', ko: '올린 카드의 제목', cat: 'pick', lv: 2, kind: 'sel',
     easy: '카드 어디에든 마우스를 올리면 그 안의 제목을 골라요. 카드 전체가 눌리는 것처럼 보이게, 제목에 밑줄을 긋거나 색을 바꿀 때 써요.',
-    pro: '마우스가 글이나 그림 위에 있어도 그것을 품은 카드까지 :hover 가 돼요. 뒤에 띄어 쓴 .title 은 그 카드 안의 제목만 가리켜서, 다른 카드의 제목은 그대로예요. 거꾸로 제목에 올렸을 때 카드를 바꾸려면 .card:has(.title:hover) 로 적어요. 명시도는 (0, 3, 0)이라 .title 하나로 적은 규칙보다 세요.',
+    pro: '마우스가 글이나 그림 위에 있어도 그것을 품은 카드까지 :hover 가 돼요. 뒤에 띄어쓴 .title 은 그 카드 안의 제목만 가리켜서, 다른 카드의 제목은 그대로예요. 거꾸로 제목에 올렸을 때 카드를 바꾸려면 .card:has(.title:hover) 로 적어요. 명시도는 (0, 3, 0)이라 .title 하나로 적은 규칙보다 세요.',
     tips: ['키보드로 다니는 사람도 같은 꾸밈을 보게 .card:focus-within .title 을 쉼표로 함께 적어요.', '카드 전체가 눌리는 것처럼 보이면 정말로 눌리게 해요. 제목 링크의 ::after 를 카드 크기로 펼치면 돼요.', '부드럽게 바꾸려면 transition 은 :hover 규칙이 아니라 .title 에 적어요. 그래야 뗄 때도 부드러워요.'],
     sel: {
       html: `<p>카드에 마우스를 올려 보세요.</p>
@@ -623,7 +623,7 @@ input:focus-visible + label { outline: 2px solid #3451c6; }
       pick: '.card:hover .title',
       decl: 'color: #3451c6; text-decoration: underline',
     },
-    see: ['hover', 'sel-descendant', 'pick-siblings-dim', 'focus-within', 'transition', 'mq-hover'],
+    see: ['hover', 'sel-descendant', 'pick-siblings-dim', 'focus-within', 'transition', 'mq-hover', 'pick-card-not-button'],
     kw: '부모 호버 자식 변경 카드 호버 마우스 올리면 안쪽 글자 바꾸기 부모에 올리면',
     mdn: 'Web/CSS/:hover',
   },
@@ -684,7 +684,7 @@ input:focus-visible + label { outline: 2px solid #3451c6; }
       pick: '[data-state="open"]',
       decl: 'background: #dcefe1; outline: 2px solid #4f7a5a; border-radius: 4px',
     },
-    see: ['sel-attr-value', 'pick-aria-state', 'sel-class', 'html:attr-data', 'js:dataset', 'js:idea-state-machine'],
+    see: ['sel-attr-value', 'pick-aria-state', 'sel-class', 'html:attr-data', 'js:dataset', 'js:idea-state-machine', 'pick-zero-count'],
     kw: '데이터 속성 상태별 꾸미기 data 속성 선택 열림 닫힘 켜짐 꺼짐 값에 따라',
     mdn: 'Web/CSS/Attribute_selectors',
   },
@@ -723,7 +723,7 @@ input:focus-visible + label { outline: 2px solid #3451c6; }
       pick: 'nav a[aria-current="page"]',
       decl: 'padding: 6px 10px; border-bottom: 3px solid #3451c6; background: #dbe1ff; text-decoration: none',
     },
-    see: ['sel-attr-value', 'pick-aria-state', 'html:aria-current', 'html:nav', 'any-link', 'js:make-scroll-spy'],
+    see: ['sel-attr-value', 'pick-aria-state', 'html:aria-current', 'html:nav', 'any-link', 'js:make-scroll-spy', 'pick-current-parent'],
     kw: '현재 페이지 메뉴 강조 활성 메뉴 active 메뉴 지금 위치 네비게이션 선택된 탭',
     mdn: 'Web/CSS/Attribute_selectors',
   },

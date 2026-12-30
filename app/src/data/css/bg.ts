@@ -72,7 +72,7 @@ export default [
     demo: { html: AREA, css: `${AREA_CSS}\n.box { background-size: 80px; }`, vals: [['right bottom', '오른쪽 아래'], ['center', '가운데'], ['right 12px top 8px', '오른쪽에서 12, 위에서 8'], ['25% 75%', '퍼센트로'], ['0% 0%', '왼쪽 위 (초깃값)']] },
     syntax: '<bg-position>#', init: '0% 0%', inh: false, anim: true,
     parts: ['background-position-x', 'background-position-y'],
-    see: ['background-size', 'background-origin', 'object-position', 'background-repeat', 'background', 'background-position-x'],
+    see: ['background-size', 'background-origin', 'object-position', 'background-repeat', 'background', 'background-position-x', 'make-text-fill'],
     kw: '배경 위치 배경 자리 배경 정렬 포지션 가운데',
   },
   {
@@ -92,7 +92,7 @@ export default [
     tips: ['스크롤 상자에서 내용과 배경이 따로 놀면 local 을 줘요.', 'fixed 는 화면 기준이라 상자가 화면 아래쪽에 있으면 그림이 상자 밖으로 벗어나 안 보일 수 있어요.'],
     demo: { on: 'scroll', base: 'overflow: auto', css: `.box { background: url("${PIC}") right 8px top 8px / 56px no-repeat, repeating-linear-gradient(#eef0ff 0 14px, #fbfbff 14px 28px); }`, vals: [['local', '내용과 함께 스크롤'], ['fixed', '화면 기준이 돼요. 그림은 화면 오른쪽 위로 가서 이 상자에서는 안 보여요'], ['scroll', '상자에 붙어 그대로 (초깃값)']] },
     syntax: '<attachment>#', init: 'scroll', inh: false, anim: false,
-    see: ['background-image', 'overflow', 'background-position', 'scroll-behavior', 'idea-scroll-shadow', 'bg-fixed'],
+    see: ['background-image', 'overflow', 'background-position', 'scroll-behavior', 'idea-scroll-shadow', 'bg-fixed', 'bg-local'],
     kw: '배경 고정 패럴랙스 스크롤 배경 붙이기 배경 따라오기',
   },
   {
@@ -112,7 +112,7 @@ export default [
     tips: ['배경색이 칠해지는 범위는 이 값이 아니라 background-clip 이 정해요.', '단축 속성 background 에 상자 이름을 하나만 적으면 origin 과 clip 이 함께 바뀌어요.'],
     demo: { html: '<div class="box">제주</div>', css: `${DASH}\n.box { background: #fff url("${PIC}") no-repeat 0 0 / 48px; }`, vals: [['content-box', '내용 자리부터'], ['border-box', '테두리 바깥부터'], ['padding-box', '테두리 안쪽부터 (초깃값)']] },
     syntax: '[ border-box | padding-box | content-box ]#', init: 'padding-box', inh: false, anim: false,
-    see: ['background-clip', 'background-position', 'background-size', 'idea-box-model'],
+    see: ['background-clip', 'background-position', 'background-size', 'idea-box-model', 'bg-clip-content'],
     kw: '배경 기준 배경 시작점 배경 원점 오리진',
   },
   {
@@ -123,7 +123,7 @@ export default [
     demo: { on: 'stack', vals: [['0.5', '반투명'], ['0.2', '거의 투명'], ['80%', '퍼센트로'], ['0', '완전히 투명, 자리는 그대로'], ['1', '그대로 (초깃값)']] },
     syntax: '<number> | <percentage>', init: '1', inh: false, anim: true,
     see: ['background-color', 'visibility', 'idea-stacking-context', 'filter', 'transition', 'z-index', 'fn-opacity', 'vs-opacity-alpha'],
-    kw: '투명도 반투명 흐리게 투명하게 알파 오파시티 투명',
+    kw: '투명도 반투명 흐리게 투명하게 알파 오파시티 투명 오퍼시티',
   },
   {
     id: 'accent-color', name: 'accent-color', ko: '폼 강조색', cat: 'bg', lv: 2, kind: 'prop',
@@ -131,7 +131,7 @@ export default [
     pro: '브라우저가 그리는 체크 상자, 라디오 단추, range, progress 의 칠해지는 부분에 이 색을 써요. 초깃값 auto 는 브라우저나 운영체제의 기본 색이에요. 물려받는 속성이라 form 이나 body 에 한 번 주면 안의 요소가 모두 따라가요. 체크 표시처럼 그 위에 얹히는 색은 브라우저가 대비에 맞춰 골라요.',
     tips: ['appearance: none 으로 모양을 새로 그린 요소에는 듣지 않아요.', '체크 상자, 라디오, range, progress 에만 들어서 글자 칸과 select 는 그대로예요.'],
     demo: {
-      html: '<div class="f"><label><input class="box" type="checkbox" checked> 우산</label><label><input class="box" type="radio" checked> 맑음</label><input class="box" type="range" value="70"><progress class="box" value="0.6"></progress></div>',
+      html: '<div class="f"><label><input class="box" type="checkbox" checked> 우산</label><label><input class="box" type="radio" checked> 맑음</label><input class="box" type="range" value="70" aria-label="소리 크기"><progress class="box" value="0.6" aria-label="받은 만큼"></progress></div>',
       css: '.f { display: grid; gap: 6px; justify-items: start; }',
       vals: [['#b3400a', '주황'], ['#4f7a5a', '초록'], ['#3451c6', '파랑'], ['auto', '브라우저 기본 색 (초깃값)']],
     },
@@ -155,7 +155,7 @@ export default [
     pro: '값은 normal, light, dark 와 그 조합이고, light dark 처럼 둘 다 적으면 사용자의 설정(prefers-color-scheme)을 따라요. 폼 부품과 스크롤 막대, Canvas, CanvasText 같은 시스템 색이 바뀌고, 내가 직접 정한 색은 그대로예요. 물려받는 속성이라 :root 에 주면 페이지 전체에 퍼지고, light-dark() 함수도 이 값을 보고 색을 골라요. meta name="color-scheme" 을 쓰면 CSS 를 받기 전부터 알려요.',
     tips: ['어두운 화면을 맞추는 페이지라면 :root 에 color-scheme: light dark 부터 적어요.', '색을 직접 칠한 페이지에 dark 만 주면 글자 칸과 스크롤 막대만 어두워져 어울리지 않을 수 있어요.'],
     demo: {
-      html: '<div class="box"><input value="제주 여행"><label><input type="checkbox" checked> 우산 챙기기</label><button>저장</button></div>',
+      html: '<div class="box"><input value="제주 여행" aria-label="할 일"><label><input type="checkbox" checked> 우산 챙기기</label><button>저장</button></div>',
       css: '.box { display: grid; gap: 8px; justify-items: start; padding: 12px 14px; background: Canvas; color: CanvasText; border-radius: 8px; }',
       vals: [['dark', '어두운 화면용 부품과 바탕'], ['light dark', '기기 설정을 따라요'], ['normal', '밝은 기본 모습 (초깃값)']],
     },
@@ -167,7 +167,7 @@ export default [
   {
     id: 'filter', name: 'filter', ko: '그림 효과', cat: 'effect', lv: 2, kind: 'prop',
     easy: '요소에 사진 필터처럼 흐림, 흑백, 밝기 같은 효과를 입혀요.',
-    pro: 'blur(), brightness(), contrast(), grayscale(), sepia(), saturate(), hue-rotate(), invert(), opacity(), drop-shadow() 를 띄어 쓰면 적은 차례대로 겹쳐서 적용돼요. 요소를 자식까지 한 장으로 합친 뒤 효과를 주고, none 이 아니면 새 쌓임 맥락을 만들어요. 요소 뒤에 비친 것을 흐리게 하려면 backdrop-filter 를 써요.',
+    pro: 'blur(), brightness(), contrast(), grayscale(), sepia(), saturate(), hue-rotate(), invert(), opacity(), drop-shadow() 를 띄어쓰면 적은 차례대로 겹쳐서 적용돼요. 요소를 자식까지 한 장으로 합친 뒤 효과를 주고, none 이 아니면 새 쌓임 맥락을 만들어요. 요소 뒤에 비친 것을 흐리게 하려면 backdrop-filter 를 써요.',
     tips: ['drop-shadow() 는 box-shadow 와 달리 투명한 곳을 빼고 그림 모양 그대로 그림자를 만들어요.', 'filter 를 준 요소 안의 position: fixed 는 화면이 아니라 그 요소를 기준으로 놓여요.', 'blur() 는 가장자리 밖까지 번지니 깔끔하게 자르려면 부모에 overflow: hidden 을 줘요.'],
     demo: { on: 'img', vals: [['grayscale(1)', '흑백'], ['blur(3px)', '흐리게'], ['brightness(1.3) contrast(1.3)', '밝고 또렷하게 (둘 겹치기)'], ['hue-rotate(180deg)', '색을 반대쪽으로 돌리기'], ['sepia(0.8)', '빛바랜 사진처럼'], ['none', '효과 없음 (초깃값)']] },
     syntax: 'none | <filter-value-list>', init: 'none', inh: false, anim: true,
@@ -215,7 +215,7 @@ export default [
     tips: ['자른 요소의 box-shadow 도 함께 잘리니 그림자는 부모에 filter: drop-shadow() 로 줘요.', 'polygon() 의 점을 퍼센트로 적으면 크기가 바뀌어도 모양이 그대로예요.', 'path() 는 픽셀 좌표로만 적어서 요소 크기에 맞춰 늘어나지 않아요.'],
     demo: { on: 'img', vals: [['circle(40%)', '동그랗게'], ['polygon(50% 0, 100% 100%, 0 100%)', '세모'], ['inset(10px 20px round 12px)', '안쪽으로 깎고 모서리는 둥글게'], ['ellipse(50% 30%)', '타원'], ['none', '자르지 않음 (초깃값)']] },
     syntax: '<clip-source> | [ <basic-shape> || <geometry-box> ] | none', init: 'none', inh: false, anim: true,
-    see: ['mask-image', 'border-radius', 'overflow', 'filter', 'idea-stacking-context', 'fn-shape'],
+    see: ['mask-image', 'border-radius', 'overflow', 'filter', 'idea-stacking-context', 'fn-shape', 'make-btn-slide', 'make-lighthouse'],
     kw: '자르기 모양 자르기 클립 패스 원형 다각형 도형 마스크',
   },
   {
@@ -236,7 +236,7 @@ export default [
     demo: { on: 'img', html: `<img class="box" src="${PHOTO}" alt="">`, vals: [['cover', '비율을 지키며 꽉 채우고 넘친 곳은 잘라요'], ['contain', '비율을 지키며 다 보이게'], ['none', '원래 크기 그대로'], ['fill', '칸에 맞게 늘이기 (초깃값)']] },
     syntax: 'fill | contain | cover | none | scale-down', init: 'fill', inh: false, applies: '대체 요소 (img, video 등)', anim: false,
     see: ['object-position', 'aspect-ratio', 'background-size', 'html:img', 'html:video', 'fit-cover', 'fit-contain', 'fit-fill'],
-    kw: '오브젝트 핏 이미지 꽉 채우기 비율 유지 사진 자르기 커버 컨테인',
+    kw: '오브젝트 핏 이미지 꽉 채우기 비율 유지 사진 자르기 커버 컨테인 사진이잘려요',
   },
   {
     id: 'object-position', name: 'object-position', ko: '칸 안의 그림 자리', cat: 'effect', lv: 3, kind: 'prop',

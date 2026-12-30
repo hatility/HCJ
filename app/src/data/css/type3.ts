@@ -109,7 +109,7 @@ export default [
   },
   {
     id: 'font-palette', name: 'font-palette', ko: '색 글꼴 팔레트 고르기', cat: 'font', lv: 3, kind: 'prop', since: 2022,
-    easy: '글자 하나에 여러 색이 칠해진 색 글꼴에서, 글꼴에 든 색 묶음(팔레트) 가운데 하나를 골라 글자 색을 한꺼번에 바꿔요.',
+    easy: '글자 하나에 여러 색이 칠해진 색 글꼴에서, 글꼴에 든 색 묶음(팔레트) 가운데 하나를 골라 글자색을 한꺼번에 바꿔요.',
     pro: 'COLR 표와 CPAL 팔레트가 든 색 글꼴(color font)에만 효과가 있어요. normal 은 글꼴의 기본 팔레트를 쓰고, 대개 0번이에요. light 와 dark 는 글꼴이 밝은 바탕용, 어두운 바탕용으로 표시해 둔 첫 팔레트를 쓰고, 그런 표시가 없으면 normal 과 같아요. --이름 꼴의 값은 @font-palette-values 로 만든 팔레트를 불러요. 보통 글꼴의 글자는 color 로 칠하니 이 속성으로는 달라지지 않아요.',
     tips: ['맥과 윈도의 기본 글꼴은 대부분 보통 글꼴이라 무대에서 달라지지 않아요. 색 글꼴을 @font-face 로 불러와야 보여요.', '@media (prefers-color-scheme: dark) 안에서 font-palette: dark 를 주면 어두운 화면에 맞는 색으로 바뀌어요.', '두 팔레트를 섞는 palette-mix() 와 팔레트를 부드럽게 바꾸는 애니메이션은 크롬만 지원해요.'],
     demo: { html: PAL, css: PAL_CSS, vals: [['dark', '어두운 바탕용 팔레트'], ['light', '밝은 바탕용 팔레트'], ['--trip', '@font-palette-values 로 만든 팔레트'], ['normal', '글꼴의 기본 팔레트 (초깃값)']] },
@@ -169,10 +169,10 @@ export default [
     mdn: 'Web/CSS/@font-face/unicode-range',
   },
   {
-    id: 'font-metric-override', name: 'size-adjust · ascent-override · descent-override · line-gap-override', ko: '대신 글꼴 크기 맞추기', cat: 'font', lv: 3, kind: 'at',
+    id: 'font-metric-override', name: 'size-adjust · ascent-override · descent-override · line-gap-override', ko: '대신 글꼴 크기 맞추기', cat: 'font', lv: 3, since: 2026, kind: 'at',
     easy: '@font-face 안에 적어요. 기기에 있는 글꼴의 크기와 위아래 높이를 고쳐 등록해서, 웹 글꼴과 비슷한 자리를 차지하게 만들어요.',
-    pro: 'size-adjust 는 글자 모양과 높이 값을 함께 몇 퍼센트로 키우거나 줄여요. ascent-override 와 descent-override 는 기준선 위와 아래의 높이를, line-gap-override 는 줄 사이 여백을 글자 크기의 퍼센트로 바꾸고, 이 값에도 size-adjust 가 곱해져요. line-height: normal 의 줄 높이가 이 값들로 정해져요. 웹 글꼴을 받기 전에 쓸 대신 글꼴을 local() 로 등록하며 웹 글꼴에 맞추면, 글꼴이 바뀔 때 줄이 덜 밀려요. 사파리는 아직 size-adjust 만 지원해요.',
-    tips: ['font-size-adjust 는 요소마다 글자 크기를 고치고, size-adjust 는 @font-face 로 등록한 그 글꼴만 고쳐요.', '알맞은 값은 두 글꼴의 너비와 위아래 높이를 견줘 셈해요. 높이 값은 글꼴 파일의 hhea, OS/2 표에 적혀 있어요.', 'line-height 를 숫자로 정해 두면 브라우저마다 줄 높이가 같아져요. 사파리처럼 override 가 듣지 않는 곳에서도요.'],
+    pro: 'size-adjust 는 글자 모양과 높이 값을 함께 몇 퍼센트로 키우거나 줄여요. ascent-override 와 descent-override 는 기준선 위와 아래의 높이를, line-gap-override 는 줄 사이 여백을 글자 크기의 퍼센트로 바꾸고, 이 값에도 size-adjust 가 곱해져요. line-height: normal 의 줄 높이가 이 값들로 정해져요. 웹 글꼴을 받기 전에 쓸 대신 글꼴을 local() 로 등록하며 웹 글꼴에 맞추면, 글꼴이 바뀔 때 줄이 덜 밀려요. 사파리는 17 부터 size-adjust 를, 27.3(2026년 12월)부터 나머지 셋을 지원해요.',
+    tips: ['font-size-adjust 는 요소마다 글자 크기를 고치고, size-adjust 는 @font-face 로 등록한 그 글꼴만 고쳐요.', '알맞은 값은 두 글꼴의 너비와 위아래 높이를 견줘 셈해요. 높이 값은 글꼴 파일의 hhea, OS/2 표에 적혀 있어요.', 'line-height 를 숫자로 정해 두면 브라우저마다 줄 높이가 같아져요. 나머지 셋을 모르는 옛 사파리에서도요.'],
     code: `/* 웹 글꼴(여기서는 Verdana)에 맞춰 대신 글꼴을 등록해요 */
 @font-face {
   font-family: '맞춘 대신 글꼴';
@@ -242,7 +242,7 @@ export default [
   {
     id: 'text-rendering', name: 'text-rendering', ko: '글자 그리는 방식 고르기', cat: 'text', lv: 3, kind: 'prop',
     easy: '글자를 빠르게 그릴지, 읽기 좋게 그릴지, 모양을 정확하게 그릴지 브라우저에 알려 줘요.',
-    pro: '원래 SVG 의 속성이지만 HTML 글자에도 쓰여요. optimizeSpeed 는 빨리 그리려고 커닝(글자 짝 사이 맞추기)과 합자를 끌 수 있고, optimizeLegibility 는 둘을 켜요. geometricPrecision 은 작은 글자를 픽셀에 맞춰 다듬지 않고 글꼴에 그려진 모양대로 정확하게 그리려 해요. auto 는 브라우저가 정해요. 결과는 브라우저와 운영 체제마다 달라요. 맥에서 사파리는 optimizeSpeed 일 때 커닝과 합자를 모두 끄고, 크롬은 합자만 꺼요.',
+    pro: '원래 SVG 의 속성이지만 HTML 글자에도 쓰여요. optimizeSpeed 는 빨리 그리려고 커닝(글자 짝 사이 맞추기)과 합자를 끌 수 있고, optimizeLegibility 는 둘을 켜요. geometricPrecision 은 작은 글자를 픽셀에 맞춰 다듬지 않고 글꼴에 그려진 모양대로 정확하게 그리려 해요. auto 는 브라우저가 정해요. 결과는 브라우저와 운영체제마다 달라요. 맥에서 사파리는 optimizeSpeed 일 때 커닝과 합자를 모두 끄고, 크롬은 합자만 꺼요.',
     tips: ['요즘 크롬과 사파리는 auto 에서도 커닝과 합자를 켜요. 본문 전체에 optimizeLegibility 를 주던 옛 습관은 쓸모가 줄었어요.', '커닝과 합자만 고르려면 font-kerning 과 font-variant-ligatures 를 써요. 뜻이 분명하고 브라우저마다 같게 움직여요.', '글자 크기를 조금씩 바꾸는 움직임에서 글자가 튀어 보이면 geometricPrecision 을 줘 봐요.'],
     demo: { html: REND, css: REND_CSS, vals: [['optimizeSpeed', '빠르게. 커닝이나 합자를 끌 수 있어요'], ['optimizeLegibility', '읽기 좋게. 커닝과 합자를 켜요'], ['geometricPrecision', '글꼴에 그려진 모양대로 정확하게'], ['auto', '브라우저가 정해요 (초깃값)']] },
     syntax: 'auto | optimizeSpeed | optimizeLegibility | geometricPrecision', init: 'auto', inh: true, anim: false,
@@ -253,7 +253,7 @@ export default [
     id: 'text-autospace', name: 'text-autospace', ko: '한자와 영문 사이 띄우기', cat: 'text', lv: 3, kind: 'prop', since: 2025,
     easy: '한자나 일본 글자 바로 옆에 영문이나 숫자가 붙어 있을 때, 그 사이를 조금 띄워 읽기 쉽게 해요. 빈칸을 넣지 않고 간격만 넓혀요.',
     pro: 'normal 은 ideograph-alpha(한자와 영문 사이)와 ideograph-numeric(한자와 숫자 사이)을 함께 켠 것이고, 한자 한 칸의 1/8 만큼 띄워요. 사이에 빈칸이 이미 있으면 그대로 둬요. 명세의 초깃값은 normal 이지만 크롬, 사파리, 파이어폭스는 모두 no-autospace 로 시작해요. 크롬은 normal 과 no-autospace 만 알아듣고, 둘을 따로 켜는 값은 사파리와 파이어폭스만 지원해요. 명세는 한글을 빼지만, 크롬은 한글과 영문 사이도 띄우고 사파리는 띄우지 않아요.',
-    tips: ['한국어 글은 낱말 사이를 띄어 쓰니 대개 끈 채로 둬요. 크롬에서 켜면 붙여 쓴 한글과 영문 사이에도 틈이 생겨요.', '일본어나 중국어 글이면 html 요소에 text-autospace: normal 을 줘서 문서 전체가 물려받게 해요.', '틈은 글자가 아니라 간격이라서, 복사해도 빈칸이 들어가지 않아요.'],
+    tips: ['한국어 글은 낱말 사이를 띄어쓰니 대개 끈 채로 둬요. 크롬에서 켜면 붙여 쓴 한글과 영문 사이에도 틈이 생겨요.', '일본어나 중국어 글이면 html 요소에 text-autospace: normal 을 줘서 문서 전체가 물려받게 해요.', '틈은 글자가 아니라 간격이라서, 복사해도 빈칸이 들어가지 않아요.'],
     demo: { html: AUTO, css: AUTO_CSS, vals: [['normal', '한자와 영문, 숫자 사이를 띄우기'], ['no-autospace', '띄우지 않기 (브라우저의 초깃값)']] },
     syntax: 'normal | no-autospace | [ ideograph-alpha || ideograph-numeric || punctuation ] || [ insert | replace ] | auto',
     init: 'no-autospace (명세는 normal)', inh: true, anim: false,
@@ -284,7 +284,7 @@ export default [
   {
     id: 'hyphenate-character', name: 'hyphenate-character', ko: '낱말 끊을 때 붙는 표', cat: 'text', lv: 3, kind: 'prop', since: 2023,
     easy: 'hyphens 로 긴 영어 낱말을 줄 끝에서 끊을 때, 끊긴 자리에 붙는 표를 다른 글자로 바꿔요. 보통은 하이픈(-)이에요.',
-    pro: '값은 따옴표로 감싼 글자이고, auto 는 글의 언어에 맞는 표를 브라우저가 골라요. hyphens: auto 로 끊은 자리와 &shy; 로 끊은 자리에 모두 쓰여요. 화면에만 그려지고 글에는 들어가지 않아서 복사하면 나오지 않아요. 함께 쓰는 hyphenate-limit-chars 는 끊을 낱말의 가장 짧은 길이와 앞뒤에 남길 글자 수를 숫자 셋으로 정해요(초깃값 auto). hyphenate-limit-chars 는 사파리가 27.3(2026년 12월에는 베타)부터 지원해요.',
+    pro: '값은 따옴표로 감싼 글자이고, auto 는 글의 언어에 맞는 표를 브라우저가 골라요. hyphens: auto 로 끊은 자리와 &shy; 로 끊은 자리에 모두 쓰여요. 화면에만 그려지고 글에는 들어가지 않아서 복사하면 나오지 않아요. 함께 쓰는 hyphenate-limit-chars 는 끊을 낱말의 가장 짧은 길이와 앞뒤에 남길 글자 수를 숫자 셋으로 정해요(초깃값 auto). hyphenate-limit-chars 는 사파리가 27.3(2026년 12월)부터 지원해요.',
     tips: ['브라우저가 끊을 자리를 찾으려면 lang 이 있어야 해요. 영어 글이면 lang="en" 을 붙여요.', '표 없이 끊으려면 빈 문자열("")을 줘요.', '한글 글은 낱말 중간에서 줄을 바꿔도 표를 붙이지 않아요.'],
     demo: { html: HYPH, css: HYPH_CSS, base: 'hyphens: auto', vals: [['"="', '끊긴 자리에 = 를'], ['"~"', '끊긴 자리에 ~ 를'], ['""', '표 없이 끊기'], ['auto', '언어에 맞는 표. 영어는 - (초깃값)']] },
     syntax: 'auto | <string>', init: 'auto', inh: true, anim: false,

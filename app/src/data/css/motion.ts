@@ -34,7 +34,7 @@ export default [
     demo: { html: SPOT, css: SPOT_CSS, base: 'transform: rotate(25deg)', vals: [['top left', '왼쪽 위 모서리를 축으로 돌기'], ['bottom right', '오른쪽 아래 모서리를 축으로'], ['-30px 50%', '상자 왼쪽 바깥 30픽셀을 축으로'], ['center', '가운데를 축으로 (초깃값과 같아요)']] },
     syntax: '[ <length-percentage> | left | center | right | top | bottom ] | [ [ <length-percentage> | left | center | right ] && [ <length-percentage> | top | center | bottom ] ] <length>?',
     init: '50% 50% 0', inh: false, applies: '변형할 수 있는 요소', anim: true,
-    see: ['transform', 'rotate', 'scale', 'perspective', 'fn-transform', 'transform-box'],
+    see: ['transform', 'rotate', 'scale', 'perspective', 'fn-transform', 'transform-box', 'make-text-circle', 'make-curtain'],
     kw: '기준점 회전축 중심점 축 트랜스폼 오리진 회전 중심',
   },
   {
@@ -44,7 +44,7 @@ export default [
     tips: ['transform 의 함수와 달리 쉼표 없이 띄어 적어요: translate: 10px 20px.', '따로 떼어 둔 속성이라 :hover 에서 scale 만 바꿔도 translate 는 그대로 남아요.', 'translate: -50% -50% 는 자기 크기의 절반만큼 되돌아가서 가운데 맞추기에 자주 써요.'],
     demo: { html: SPOT, css: SPOT_CSS, vals: [['40px 12px', '오른쪽으로 40, 아래로 12'], ['-30px', '하나만 적으면 가로로만, 왼쪽으로 30'], ['50% -50%', '자기 너비의 절반만큼 오른쪽, 높이의 절반만큼 위로'], ['none', '옮기지 않음 (초깃값)']] },
     syntax: 'none | <length-percentage> [ <length-percentage> <length>? ]?', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true, since: 2022,
-    see: ['transform', 'rotate', 'scale', 'fn-transform', 'position', 'vs-translate-top'],
+    see: ['transform', 'rotate', 'scale', 'fn-transform', 'position', 'vs-translate-top', 'make-btn-shine', 'make-btn-swap'],
     kw: '이동 옮기기 위치 이동 트랜슬레이트 개별 변형 가운데로옮기기',
   },
   {
@@ -54,7 +54,7 @@ export default [
     tips: ['1turn 은 360도라서 0.25turn 처럼 바퀴 수로 적으면 읽기 쉬워요.', '가로축(x)이나 세로축(y)으로 돌릴 때 입체로 보이려면 부모에 perspective 를 줘요.'],
     demo: { html: SPOT, css: SPOT_CSS, vals: [['30deg', '시계 방향으로 30도'], ['-0.25turn', '시계 반대 방향으로 4분의 1바퀴'], ['x 60deg', '가로축을 중심으로 60도 (납작해 보여요)'], ['none', '돌리지 않음 (초깃값)']] },
     syntax: 'none | <angle> | [ x | y | z | <number>{3} ] && <angle>', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true, since: 2022,
-    see: ['transform', 'translate', 'scale', 'transform-origin', 'unit-deg', 'perspective', 'make-orbit'],
+    see: ['transform', 'translate', 'scale', 'transform-origin', 'unit-deg', 'perspective', 'make-orbit', 'make-flip-in'],
     kw: '회전 돌리기 각도 로테이트 개별 변형 빙글',
   },
   {
@@ -64,7 +64,7 @@ export default [
     tips: ['마우스를 올렸을 때 살짝 키우는 꾸밈은 1.05 쯤이면 충분해요.', '안의 글자와 테두리도 같이 커지니, 상자의 크기를 바꾸려면 width 나 font-size 를 써요.'],
     demo: { html: SPOT, css: SPOT_CSS, vals: [['1.5', '1.5배로 키우기'], ['0.6', '0.6배로 줄이기'], ['1.5 0.8', '가로 1.5배, 세로 0.8배'], ['-1 1', '좌우 뒤집기'], ['none', '그대로 (초깃값)']] },
     syntax: 'none | [ <number> | <percentage> ]{1,3}', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true, since: 2022,
-    see: ['transform', 'translate', 'rotate', 'transform-origin', 'transition', 'zoom'],
+    see: ['transform', 'translate', 'rotate', 'transform-origin', 'transition', 'zoom', 'make-text-mirror', 'make-underline-center'],
     kw: '크기 확대 축소 키우기 줄이기 스케일 뒤집기 반전 개별 변형',
   },
   {
@@ -78,7 +78,7 @@ export default [
       vals: [['200px', '가까이서 보듯 원근이 뚜렷해요'], ['80px', '아주 가까이서, 원근이 아주 세요'], ['600px', '멀리서 보듯 원근이 약해요'], ['none', '원근 없이 납작하게 줄어 보여요 (초깃값)']],
     },
     syntax: 'none | <length [0,∞]>', init: 'none', inh: false, applies: '변형할 수 있는 요소', anim: true,
-    see: ['transform', 'rotate', 'backface-visibility', 'fn-transform', 'transform-origin', 'fn-perspective'],
+    see: ['transform', 'rotate', 'backface-visibility', 'fn-transform', 'transform-origin', 'fn-perspective', 'idea-three-d'],
     kw: '원근 3D 입체 소실점 깊이 퍼스펙티브 거리 원근법',
   },
   {
@@ -104,7 +104,7 @@ export default [
     demo: { on: 'box', css: '.box:hover { transform: scale(1.25) rotate(6deg); background: #ffd65a; }', hover: true, vals: [['transform 0.3s', '모양만 0.3초 동안'], ['transform 1.2s', '느리게 1.2초'], ['transform 0.4s ease-in-out, background 1s', '속성마다 따로'], ['none', '부드럽게 바꾸지 않음']] },
     syntax: '<single-transition>#', init: 'all 0s ease 0s', inh: false, anim: false,
     parts: ['transition-property', 'transition-duration', 'transition-timing-function', 'transition-delay', 'transition-behavior'],
-    see: ['transition-duration', 'transition-timing-function', 'animation', 'transform', 'hover', 'mq-prefers-reduced-motion', 'vs-transition-animation'],
+    see: ['transition-duration', 'transition-timing-function', 'animation', 'transform', 'hover', 'mq-prefers-reduced-motion', 'vs-transition-animation', 'make-link-fill'],
     kw: '트랜지션 부드럽게 애니메이션 전환 서서히',
   },
   {
@@ -205,7 +205,7 @@ export default [
     tips: ['키프레임이 여럿이면 구간마다 천천히 섰다 가는 것처럼 보여요. 한 번에 이어 가려면 linear 를 써요.', 'alternate 로 돌아올 때는 곡선도 뒤집혀서 ease-in 이 ease-out 처럼 보여요.', 'steps() 로 그림 조각을 한 칸씩 넘기면 손으로 그린 만화처럼 움직여요.'],
     demo: { html: LANE, css: `${LANE_CSS}\n${SLIDE}`, base: 'animation-name: d-slide; animation-duration: 2s; animation-iteration-count: infinite', vals: [['steps(5)', '다섯 번에 끊어 가요'], ['linear', '처음부터 끝까지 같은 빠르기'], ['ease-in', '천천히 출발해 점점 빨라져요'], ['ease-out', '빠르게 출발해 천천히 멈춰요'], ['cubic-bezier(0.3, 1.5, 0.6, 1)', '끝을 살짝 지나쳤다 돌아와요'], ['ease', '점점 빨라졌다가 끝에서 천천히 멈춰요 (초깃값)']] },
     syntax: '<easing-function>#', init: 'ease', inh: false, anim: false,
-    see: ['animation', 'transition-timing-function', 'fn-cubic-bezier', 'fn-steps', 'at-keyframes'],
+    see: ['animation', 'transition-timing-function', 'fn-cubic-bezier', 'fn-steps', 'at-keyframes', 'ease-step-end'],
     kw: '이징 가속 감속 곡선 easing 타이밍 속도 변화 베지어 스텝',
   },
   {
@@ -215,7 +215,7 @@ export default [
     tips: ['되풀이마다 쉬게 하려면 키프레임 안에 멈춰 있는 구간을 넣어요.', '기다리다 출발할 때 모습이 툭 바뀌면 animation-fill-mode: backwards 를 줘요.', '같은 움직임을 여러 개 엇갈려 돌릴 때 음수 지연을 주면 처음부터 흩어져 있어요.'],
     demo: { html: LANE, css: `${LANE_CSS}\n${SLIDE}`, base: 'animation-name: d-slide; animation-duration: 2s; animation-iteration-count: infinite; animation-direction: alternate', vals: [['1s', '1초 기다렸다 출발해요'], ['3s', '3초 기다렸다 출발해요'], ['-1s', '음수라 1초 지난 모습에서 바로 출발해요. 벌써 오른쪽 가까이 가 있어요'], ['0s', '바로 출발해요 (초깃값)']] },
     syntax: '<time>#', init: '0s', inh: false, anim: false,
-    see: ['animation', 'transition-delay', 'animation-fill-mode', 'animation-iteration-count'],
+    see: ['animation', 'transition-delay', 'animation-fill-mode', 'animation-iteration-count', 'make-text-wave'],
     kw: '지연 기다리기 딜레이 늦게 시작 차례로 엇갈리게 순서대로',
   },
   {
@@ -235,7 +235,7 @@ export default [
     tips: ['alternate 는 두 번 이상 되풀이해야 차이가 보여요.', '끝에서 처음으로 툭 끊겨 보이면 alternate 로 바꿔 오가게 해요.'],
     demo: { html: LANE, css: `${LANE_CSS}\n${SLIDE}`, base: 'animation-name: d-slide; animation-duration: 1.5s; animation-iteration-count: infinite', vals: [['alternate', '갔다가 거꾸로 돌아오기를 되풀이'], ['reverse', '끝에서 처음 쪽으로 거꾸로'], ['alternate-reverse', '거꾸로 시작해서 오가기'], ['normal', '처음에서 끝으로, 다시 처음부터 (초깃값)']] },
     syntax: '[ normal | reverse | alternate | alternate-reverse ]#', init: 'normal', inh: false, anim: false,
-    see: ['animation', 'animation-iteration-count', 'animation-timing-function', 'at-keyframes', 'anim-alternate'],
+    see: ['animation', 'animation-iteration-count', 'animation-timing-function', 'at-keyframes', 'anim-alternate', 'anim-reverse'],
     kw: '방향 거꾸로 역방향 왕복 오가기 되돌아오기 alternate reverse',
   },
   {
@@ -255,7 +255,7 @@ export default [
     tips: [':hover 에 paused 를 주면 마우스를 올린 동안만 멈추게 할 수 있어요.', 'JS 에서는 요소의 getAnimations() 로 꺼낸 움직임에 pause() 와 play() 를 불러도 돼요.'],
     demo: { html: LANE, css: `${LANE_CSS}\n${SLIDE}`, base: 'animation-name: d-slide; animation-duration: 1.5s; animation-iteration-count: infinite; animation-direction: alternate; animation-delay: -0.7s', vals: [['paused', '오른쪽으로 4분의 3쯤 간 자리에 멈춰 서 있어요'], ['running', '움직여요 (초깃값)']] },
     syntax: '[ running | paused ]#', init: 'running', inh: false, anim: false,
-    see: ['animation', 'hover', 'animation-name', 'js:element-animate', 'mq-prefers-reduced-motion'],
+    see: ['animation', 'hover', 'animation-name', 'js:element-animate', 'mq-prefers-reduced-motion', 'anim-paused'],
     kw: '멈춤 일시정지 정지 재생 pause 일시 멈춤 다시 시작',
   },
   {

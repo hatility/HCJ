@@ -93,7 +93,7 @@ document.querySelector('#close').addEventListener('click', () => {
   {
     id: 'window-print', name: 'window.print()', ko: '인쇄 창 띄우기', cat: 'web', lv: 2, kind: 'func', manual: true, tok: ['print'],
     easy: '브라우저의 인쇄 창을 열어 지금 페이지를 종이나 PDF 로 뽑게 해요. 인쇄할 때의 모양은 CSS 로 따로 정해요.',
-    pro: 'print() 는 인쇄 창을 띄우기만 하고, 뽑을지는 사용자가 정해요. 인쇄할 모양을 만들기 전에 window 에서 beforeprint 가, 인쇄 창을 닫은 뒤에 afterprint 가 일어나요. 인쇄 창이 떠 있는 동안 다음 줄을 기다릴지는 브라우저마다 달라요. 인쇄할 때의 모양은 CSS 의 @media print 와 @page 로 정해요. sandbox 에 allow-modals 가 없는 iframe 에서는 불러도 아무 일이 없어요.',
+    pro: 'print() 는 인쇄 창을 띄우기만 하고, 뽑을지는 사용자가 정해요. 인쇄할 모양을 만들기 전에 window 에서 beforeprint 가, 다 만들고 난 뒤에 afterprint 가 일어나요. 인쇄 창이 떠 있는 동안 다음 줄을 기다릴지는 브라우저마다 달라요. 인쇄할 때의 모양은 CSS 의 @media print 와 @page 로 정해요. sandbox 에 allow-modals 가 없는 iframe 에서는 불러도 아무 일이 없어요.',
     tips: ['인쇄할 때 숨길 메뉴와 단추는 JS 로 지우지 말고 @media print 안에서 display: none 으로 숨겨요.', 'Ctrl + P 로 인쇄해도 beforeprint 와 afterprint 가 일어나요. 인쇄 준비는 이 이벤트에서 해요.', '배경색과 배경 그림은 대개 빼고 인쇄돼요. 꼭 필요하면 CSS 의 print-color-adjust: exact 를 줘요.'],
     sig: 'window.print()', ret: '없음 (undefined)',
     html: `<h1>나의 여행 기록</h1>
@@ -110,14 +110,14 @@ window.addEventListener('beforeprint', () => {
   console.log('beforeprint: 인쇄할 모양을 준비해요');
 });
 window.addEventListener('afterprint', () => {
-  note.textContent = '인쇄 창을 닫았어요.';
+  note.textContent = '인쇄할 모양을 다 만들었어요.';
   console.log('afterprint');
 });
 
 document.querySelector('#print').addEventListener('click', () => {
   window.print();
 });`,
-    see: ['match-media', 'alert', 'css:mq-print', 'css:at-page', 'css:print-color-adjust', 'css:break-before'],
+    see: ['match-media', 'alert', 'css:mq-print', 'css:at-page', 'css:print-color-adjust', 'css:break-before', 'print-events'],
     kw: '프린트 인쇄 PDF저장 출력 인쇄 미리보기 beforeprint afterprint 인쇄 단추',
     mdn: 'Web/API/Window/print',
   },
@@ -125,7 +125,7 @@ document.querySelector('#print').addEventListener('click', () => {
     id: 'window-size', name: 'innerWidth · innerHeight', ko: '창 크기와 스크롤 위치', cat: 'web', lv: 2, kind: 'prop', tok: ['innerWidth', 'innerHeight', 'outerWidth', 'outerHeight', 'scrollX', 'scrollY', 'pageYOffset', 'devicePixelRatio', 'visualViewport'],
     easy: '브라우저 창에서 보이는 너비와 높이, 아래로 내려온 거리, 화면 픽셀이 얼마나 촘촘한지를 숫자로 알려 줘요.',
     pro: 'innerWidth 와 innerHeight 는 스크롤 막대까지 넣은 뷰포트 크기(CSS 픽셀)예요. 막대를 뺀 너비는 document.documentElement.clientWidth 로 읽어요. scrollX 와 scrollY 는 문서가 스크롤된 거리로, 소수가 나올 수 있어요. devicePixelRatio 는 CSS 픽셀 하나에 화면 픽셀이 몇 개 들어가는지예요. 고해상도 화면이면 2쯤이고, 확대하면 바뀌기도 해요. 손가락으로 확대한 부분이나 화면 키보드를 뺀 크기는 visualViewport 로 알아요.',
-    tips: ['canvas 를 선명하게 그리려면 width 와 height 속성에 devicePixelRatio 를 곱한 값을 줘요.', '휴대폰에서는 주소 창이 숨거나 나올 때 innerHeight 가 바뀌어요. CSS 에서는 dvh 단위가 이것을 따라가요.', 'scrollY 에 값을 넣어도 스크롤되지 않아요. 옮기려면 scrollTo() 를 불러요.'],
+    tips: ['canvas 를 선명하게 그리려면 width 와 height 속성에 devicePixelRatio 를 곱한 값을 줘요.', '휴대폰에서는 주소창이 숨거나 나올 때 innerHeight 가 바뀌어요. CSS 에서는 dvh 단위가 이것을 따라가요.', 'scrollY 에 값을 넣어도 스크롤되지 않아요. 옮기려면 scrollTo() 를 불러요.'],
     html: `<p id="out"></p>
 <p>아래로 내려 보세요.</p>
 <div id="road"></div>`,
@@ -156,8 +156,8 @@ console.log(innerWidth, innerHeight, scrollY, devicePixelRatio);
 
 addEventListener('resize', show);
 addEventListener('scroll', show);`,
-    see: ['window', 'event-resize', 'event-scroll', 'scroll-to', 'element-size', 'css:unit-dvh', 'virtual-keyboard'],
-    kw: '창 크기 화면 크기 뷰포트 크기 스크롤 위치 pageYOffset outerWidth clientWidth 레티나 픽셀 비율 해상도 scrollX',
+    see: ['window', 'event-resize', 'event-scroll', 'scroll-to', 'element-size', 'css:unit-dvh', 'virtual-keyboard', 'visual-viewport'],
+    kw: '창 크기 화면 크기 뷰포트 크기 스크롤 위치 pageYOffset outerWidth clientWidth 레티나 픽셀 비율 해상도 scrollX 화면크기구하기 화면너비구하기',
     mdn: 'Web/API/Window/innerWidth',
   },
   {
@@ -183,7 +183,7 @@ document.querySelector('#share').addEventListener('click', async () => {
     console.log('공유하지 않았어요:', e.name);
   }
 });`,
-    see: ['clipboard', 'navigator', 'event-click', 'try-catch', 'blob-file'],
+    see: ['clipboard', 'navigator', 'event-click', 'try-catch', 'blob-file', 'make-share', 'contact-picker'],
     kw: '공유 공유하기 쉐어 공유 시트 공유 창 모바일 공유 Web Share API canShare 보내기',
     mdn: 'Web/API/Navigator/share',
   },
@@ -213,7 +213,7 @@ document.querySelector('#ask').addEventListener('click', async () => {
   note.addEventListener('click', () => window.focus());
 });`,
     see: ['service-worker', 'navigator', 'event-visibility', 'async-function', 'geolocation', 'permissions-api'],
-    kw: '알림 푸시 알림 노티피케이션 바탕화면 알림 알림 권한 허락 알림 창 토스트',
+    kw: '알림 푸시 알림 노티피케이션 바탕화면 알림 알림 권한 허락 알림 창 토스트 알림보내기',
     mdn: 'Web/API/Notification',
   },
   {
@@ -366,10 +366,10 @@ gzip(text).then(async (packed) => {
   {
     id: 'file-reader', name: 'FileReader', ko: '파일 내용 읽기', cat: 'web', lv: 2, kind: 'class', tok: ['FileReader', 'readAsText', 'readAsDataURL', 'readAsArrayBuffer'],
     easy: '사용자가 고른 파일의 내용을 읽어요. 글 파일을 화면에 보여 주거나, 그림을 올리기 전에 미리 보여 줄 때 써요.',
-    pro: 'readAsText(파일), readAsDataURL(파일), readAsArrayBuffer(파일) 가운데 하나를 부르면 비동기로 읽고, 다 읽으면 load 이벤트가 일어나요. 결과는 reader.result 에 문자열이나 ArrayBuffer 로 들어 있어요. 읽는 도중에 또 읽기를 부르면 InvalidStateError 가 나요. 요즘은 blob.text() 와 blob.arrayBuffer() 처럼 프로미스로 읽는 쪽이 더 간단해요. 그림 미리 보기에는 Base64 로 길어지는 data: 주소보다 URL.createObjectURL 이 가벼워요.',
+    pro: 'readAsText(파일), readAsDataURL(파일), readAsArrayBuffer(파일) 가운데 하나를 부르면 비동기로 읽고, 다 읽으면 load 이벤트가 일어나요. 결과는 reader.result 에 문자열이나 ArrayBuffer 로 들어 있어요. 읽는 도중에 또 읽기를 부르면 InvalidStateError 가 나요. 요즘은 blob.text() 와 blob.arrayBuffer() 처럼 프로미스로 읽는 쪽이 더 간단해요. 그림 미리보기에는 Base64 로 길어지는 data: 주소보다 URL.createObjectURL 이 가벼워요.',
     tips: ['result 는 load 이벤트가 일어난 뒤에 읽어요. 읽기를 부른 바로 다음 줄에서는 아직 null 이에요.', "readAsText 의 둘째 인수로 인코딩을 줄 수 있어요. 옛 한글 파일이 깨지면 'euc-kr' 을 줘요.", 'input 의 accept="image/*" 는 고르는 창을 거르기만 해요. 읽기 전에 file.type 을 다시 확인해요.'],
     sig: 'reader.readAsText(blob, encoding)', params: [['blob', '읽을 File 이나 Blob'], ['encoding', "글자 인코딩. 안 주면 'utf-8'"]], ret: '없음 (undefined). 결과는 load 이벤트 뒤에 reader.result 로 읽어요',
-    html: `<p><input type="file" id="pick" accept="image/*"></p>
+    html: `<p><label>사진 <input type="file" id="pick" accept="image/*"></label></p>
 <img id="preview" alt="고른 그림" width="160">`,
     css: '#preview:not([src]) { display: none; }',
     code: `// 파일을 고르기 전에도 결과가 보이게 Blob 하나를 먼저 읽어요
@@ -490,6 +490,7 @@ document.querySelector('#play').addEventListener('click', async () => {
     tips: ['lang 을 주지 않으면 문서의 lang 을 따라요. 맞는 목소리가 없으면 다른 언어 목소리가 읽어 어색해요.', '읽어 주기는 단추를 눌렀을 때 시작해요. 열자마자 읽으면 막히거나 사용자를 놀라게 해요.', '목소리가 하나도 없는 기기도 있어요. 읽어 주기는 덤으로 두고 글도 함께 보여 줘요.'],
     sig: 'speechSynthesis.speak(utterance)', params: [['utterance', '읽을 글과 목소리 설정을 담은 SpeechSynthesisUtterance']], ret: '없음 (undefined). 시작과 끝은 utterance 의 start, end 이벤트로 알아요',
     html: `<p>
+  <label for="text">읽을 글</label>
   <textarea id="text" rows="2">내일 제주는 비가 와요. 우산을 챙겨요.</textarea>
 </p>
 <button id="say">읽어 주기</button>
@@ -515,7 +516,7 @@ document.querySelector('#say').addEventListener('click', () => {
 document.querySelector('#stop').addEventListener('click', () => {
   speechSynthesis.cancel();
 });`,
-    see: ['audio-play', 'web-audio', 'navigator', 'event-click', 'html:attr-lang', 'speech-recognition'],
+    see: ['audio-play', 'web-audio', 'navigator', 'event-click', 'html:attr-lang', 'speech-recognition', 'make-read-aloud'],
     kw: 'TTS 음성 합성 읽어 주기 텍스트 음성 변환 목소리 낭독 말하기 SpeechSynthesisUtterance 음성 출력 스피치',
     mdn: 'Web/API/SpeechSynthesis',
   },
@@ -595,7 +596,7 @@ document.querySelector('#next').addEventListener('click', async () => {
   await transition.finished;
   console.log('다 바뀌었어요:', card.textContent);
 });`,
-    see: ['css:view-transition-name', 'css:view-transition-class', 'css:at-view-transition', 'element-animate', 'class-list', 'css:mq-prefers-reduced-motion', 'css:view-transition-pseudo'],
+    see: ['css:view-transition-name', 'css:view-transition-class', 'css:at-view-transition', 'element-animate', 'class-list', 'css:mq-prefers-reduced-motion', 'css:view-transition-pseudo', 'page-reveal'],
     kw: '뷰 트랜지션 화면 전환 페이지 전환 애니메이션 부드럽게 바꾸기 View Transitions API 모핑 전환 효과',
     mdn: 'Web/API/Document/startViewTransition',
   },

@@ -36,7 +36,7 @@ button {
   font: 700 24px/1 sans-serif;
 }`,
     say: '지도 크게 보기, 단추',
-    attrs: [['aria-label', '글 대신 읽을 이름', '지도 크게 보기'], ['aria-labelledby', '이름이 화면에 글로 있을 때. 둘 다 있으면 이쪽이 이겨요', 'title'], ['title', '마우스를 올리면 뜨는 글. 휴대폰에서는 못 봐요']],
+    attrs: [['aria-label', '글 대신 읽을 이름', '지도 크게 보기'], ['aria-labelledby', '이름이 화면에 글로 있을 때. 둘 다 있으면 이쪽이 이겨요', 'title'], ['title', '마우스를 올리면 뜨는 글. 휴대폰에서는 거의 못 봐요']],
     see: ['aria-labelledby', 'attr-aria', 'vs-title-aria-label', 'label', 'attr-alt', 'css:make-btn-icon'],
     kw: '에어리어 라벨 아이콘 버튼 그림 단추 이름 없음 라벨 붙이기 스크린리더 접근성',
   },
@@ -199,7 +199,7 @@ svg {
 }`,
     say: '맑음 18도',
     attrs: [['true', '이 요소와 안쪽을 낭독기에게 감춰요'], ['false', '감추지 않아요. 안 적은 것과 같아요']],
-    see: ['attr-aria', 'attr-hidden', 'attr-inert', 'vs-hidden', 'role-none', 'attr-alt'],
+    see: ['attr-aria', 'attr-hidden', 'attr-inert', 'vs-hidden', 'role-none', 'attr-alt', 'make-thank-you'],
     kw: '에어리어 히든 안 읽게 하기 장식 아이콘 숨기기 스크린리더 무시 Blocked aria-hidden 경고',
   },
   {
@@ -395,7 +395,7 @@ b { font-size: 20px; }
 }`,
     say: '목 24, 현재 날짜',
     attrs: [['page', '링크들 가운데 지금 보는 쪽'], ['step', '차례가 있는 일에서 지금 단계'], ['location', '흐름도처럼 이어진 그림에서 지금 자리'], ['date', '달력에서 오늘'], ['time', '시간표에서 지금 시간'], ['true', '위에 맞는 것이 없을 때']],
-    see: ['aria-selected', 'make-breadcrumb', 'make-nav', 'make-steps', 'make-calendar', 'css:pick-current-link'],
+    see: ['aria-selected', 'make-breadcrumb', 'make-nav', 'make-steps', 'make-calendar', 'css:pick-current-link', 'make-docs-page'],
     kw: '커런트 현재 페이지 오늘 날짜 표시 지금 메뉴 활성 active 선택된 메뉴',
   },
   {
@@ -544,7 +544,7 @@ path {
 [aria-pressed="true"] path { fill: #b3400a; }`,
     say: '제주 찜하기, 전환 단추, 눌림',
     attrs: [['true', '눌린 채예요'], ['false', '눌러 둘 수 있지만 지금은 안 눌렸어요'], ['mixed', '고른 것들 가운데 일부만 눌린 상태예요']],
-    see: ['button', 'aria-checked', 'role-switch', 'aria-expanded', 'role-toolbar', 'css:pick-aria-state'],
+    see: ['button', 'aria-checked', 'role-switch', 'aria-expanded', 'role-toolbar', 'css:pick-aria-state', 'make-reaction'],
     kw: '토글 버튼 프레스드 좋아요 찜 하트 누름 눌림 상태 음소거 on off 전환 버튼',
   },
   {
@@ -1256,7 +1256,7 @@ li::before {
     id: 'aria-orientation', name: 'aria-orientation', ko: '가로인지 세로인지', cat: 'aria', lv: 3, kind: 'attr',
     easy: '가로로 늘어놓았는지 세로로 늘어놓았는지 알려요. 어느 화살표 키로 옮겨 다닐지 짐작할 수 있어요.',
     pro: '안 적었을 때의 방향은 역할마다 달라요. 도구 모음, 탭 줄, 슬라이더, 구분선은 가로이고, 목록 상자, 메뉴, 나무 목록은 세로예요. 이와 다르게 놓았을 때만 적으면 돼요. 알리기만 하므로 놓는 방향은 CSS 로, 화살표 키는 JS 로 같이 맞춰요.',
-    tips: ['세로로 세웠으면 왼쪽 오른쪽이 아니라 위아래 화살표로 옮기게 해요. 말과 키가 다르면 더 헷갈려요.', '세로 슬라이더는 만들 필요가 없어요. input type="range" 에 writing-mode: vertical-lr 를 주면 세로로 서요.', '화면이 좁아져 세로 줄이 가로 줄로 바뀌면 이 값과 화살표 키도 JS 로 바꿔 줘요.'],
+    tips: ['세로로 세웠으면 왼쪽 오른쪽이 아니라 위아래 화살표로 옮기게 해요. 말과 키가 다르면 더 헷갈려요.', '세로 슬라이더는 만들 필요가 없어요. input type="range" 에 writing-mode: vertical-lr 을 주면 세로로 서요.', '화면이 좁아져 세로줄이 가로줄로 바뀌면 이 값과 화살표 키도 JS 로 바꿔 줘요.'],
     code: `<div class="edit">
   <div role="toolbar" aria-label="사진 고치기" aria-orientation="vertical">
     <button type="button" value="brightness(1.3)">밝게</button>

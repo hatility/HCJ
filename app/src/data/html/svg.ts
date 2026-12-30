@@ -18,14 +18,14 @@ export default [
 </svg>`,
     css: `svg { border: 1px solid #9aa5e8; }`,
     attrs: [['viewBox', '왼쪽 위 x, 왼쪽 위 y, 너비, 높이', '0 0 24 24'], ['width · height', '화면에 보일 크기', '80'], ['preserveAspectRatio', '비율이 다를 때 맞추는 법', 'xMidYMid meet · none']],
-    see: ['svg', 'svg-preserveaspectratio', 'svg-icon', 'svg-symbol', 'css:object-fit'],
+    see: ['svg', 'svg-preserveaspectratio', 'svg-icon', 'svg-symbol', 'css:object-fit', 'make-weather-week', 'svg-nested'],
     kw: '뷰박스 좌표계 크기 조절 반응형 아이콘 확대 축소 잘림 비율',
     mdn: 'Web/SVG/Reference/Attribute/viewBox',
   },
   {
     id: 'svg-preserveaspectratio', name: 'preserveAspectRatio', ko: '비율이 다를 때 맞추기', cat: 'svg', lv: 3, kind: 'attr',
     easy: '그림의 비율과 그림이 놓일 칸의 비율이 다를 때 어떻게 맞출지 정해요. 다 보이게 줄일지, 꽉 채우고 자를지, 그냥 늘일지 골라요.',
-    pro: '맞출 자리와 맞추는 법을 띄어 적어요. 자리는 xMin, xMid, xMax 가운데 하나와 YMin, YMid, YMax 가운데 하나를 붙여 적어요. 맞추는 법은 다 보이게 줄이는 meet 와 꽉 채우고 넘치는 곳을 자르는 slice 예요. 안 적으면 xMidYMid meet 이에요. none 은 비율을 버리고 칸에 맞춰 늘여요. viewBox 가 없는 svg 에서는 아무 일도 하지 않아요. svg 말고도 image, symbol, pattern, marker 에 적을 수 있어요.',
+    pro: '맞출 자리와 맞추는 법을 띄어 적어요. 자리는 xMin, xMid, xMax 가운데 하나와 YMin, YMid, YMax 가운데 하나를 붙여 적어요. 맞추는 법은 다 보이게 줄이는 meet 과 꽉 채우고 넘치는 곳을 자르는 slice 예요. 안 적으면 xMidYMid meet 이에요. none 은 비율을 버리고 칸에 맞춰 늘여요. viewBox 가 없는 svg 에서는 아무 일도 하지 않아요. svg 말고도 image, symbol, pattern, marker 에 적을 수 있어요.',
     tips: ['배경처럼 칸을 꽉 채우려면 xMidYMid slice 를 적어요. CSS 의 object-fit: cover 와 같은 일이에요.', '가운데의 Y 는 대문자예요. xMidyMid 로 적으면 통째로 무시하고 초깃값으로 그려요.', '화면 너비에 맞춰 늘어나는 물결 띠는 none 으로 만들어요. 선 굵기까지 찌그러지면 vector-effect: non-scaling-stroke 를 더해요.'],
     code: `<svg viewBox="0 0 60 40">
   <rect width="60" height="40" fill="#bfd7ff" />
@@ -181,7 +181,7 @@ img {
     id: 'svg-polygon', name: '<polygon>', ko: '다각형', cat: 'svg', lv: 2, kind: 'el', box: 'svg',
     easy: '점을 차례로 잇고 마지막 점을 처음 점과 저절로 이어서 닫힌 도형을 만들어요. 산, 별, 세모, 화살표처럼 모서리가 있는 모양에 써요.',
     pro: 'points 를 적는 법은 polyline 과 같고, 끝에서 처음으로 돌아가는 선이 하나 더 그려져요. 그래서 처음 점을 끝에 또 적지 않아요. 점을 잇는 차례가 곧 모양이라, 같은 점이라도 차례를 바꾸면 선이 엇갈려요. 엇갈려 겹친 곳을 칠할지 비울지는 fill-rule 이 정해요.',
-    tips: ['별이나 정육각형의 점은 눈대중으로 찍지 말고 JS 의 Math.cos 와 Math.sin 으로 셈해요.', 'HTML 상자를 같은 모양으로 자르려면 CSS 의 clip-path: polygon() 을 써요. 거기서는 % 도 적을 수 있어요.'],
+    tips: ['별이나 정육각형의 점은 눈대중으로 찍지 말고 JS 의 Math.cos 과 Math.sin 으로 셈해요.', 'HTML 상자를 같은 모양으로 자르려면 CSS 의 clip-path: polygon() 을 써요. 거기서는 % 도 적을 수 있어요.'],
     code: `<svg width="240" height="120" viewBox="0 0 240 120">
   <rect width="240" height="120" rx="14" fill="#bfd7ff" />
   <polygon points="8,120 90,14 172,120" fill="#3451c6" />
@@ -305,7 +305,7 @@ img {
 </svg>`,
     attrs: [['x · y', '기준선이 시작하는 자리', '18 · 58'], ['text-anchor', '그 자리에 맞출 쪽', 'start · middle · end'], ['font-size · font-weight', '글자 크기와 굵기', '40 · bold'], ['fill · stroke', '글자색과 테두리색', '#3451c6'], ['textLength', '글 전체를 이 길이에 맞춰 벌리거나 좁혀요', '200']],
     parent: ['svg', 'svg-g', 'svg-a'], child: ['svg-tspan', 'svg-textpath'],
-    see: ['svg-tspan', 'svg-textpath', 'svg-foreignobject', 'css:text-anchor', 'css:paint-order', 'js:canvas-text'],
+    see: ['svg-tspan', 'svg-textpath', 'svg-foreignobject', 'css:text-anchor', 'css:paint-order', 'js:canvas-text', 'svg-switch'],
     kw: '텍스트 글씨 넣기 문구 라벨 이름표 안 보임 가운데 정렬 외곽선',
   },
   {
@@ -409,7 +409,7 @@ img {
 </svg>`,
     attrs: [['id', 'use 로 부를 이름', 'sun'], ['viewBox', '이 아이콘만의 좌표', '0 0 24 24'], ['preserveAspectRatio', '꺼낸 칸과 비율이 다를 때 맞추는 법', 'xMidYMid meet']],
     parent: ['svg', 'svg-defs'], child: ['svg-path', 'svg-circle', 'svg-g'],
-    see: ['svg-use', 'svg-icon', 'svg-viewbox', 'svg-defs', 'css:make-btn-icon'],
+    see: ['svg-use', 'svg-icon', 'svg-viewbox', 'svg-defs', 'css:make-btn-icon', 'svg-view'],
     kw: '스프라이트 아이콘 모음 심볼 템플릿 재사용 sprite 해 구름',
   },
   {
@@ -734,7 +734,7 @@ a:focus-visible {
 </svg>`,
     attrs: [['refX · refY', '선의 점과 맞닿을 자리', '3 · 5'], ['orient', '선의 방향을 따라 돌지, 정해진 각도일지', 'auto · 45'], ['markerWidth · markerHeight', '크기. 선 굵기의 몇 배인지 적어요', '4'], ['markerUnits', '크기를 재는 기준', 'strokeWidth · userSpaceOnUse'], ['viewBox', '화살촉 안만의 좌표', '0 0 10 10']],
     parent: ['svg-defs', 'svg'], child: ['svg-path', 'svg-circle', 'svg-polygon'],
-    see: ['svg-line', 'svg-polyline', 'svg-path', 'svg-defs', 'css:marker-props', 'css:make-arrow'],
+    see: ['svg-line', 'svg-polyline', 'svg-path', 'svg-defs', 'css:marker-props', 'css:make-arrow', 'svg-marker-orient'],
     kw: '화살표 점 찍기 흐름도 다이어그램 연결선 여행 경로 안 돌아감 arrow',
   },
   {

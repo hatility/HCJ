@@ -66,7 +66,7 @@ export default [
   color: #3451c6;
   text-align: center;
 }`,
-    see: ['make-signup', 'form', 'input-password', 'auto-username', 'auto-current-password', 'css:make-input'],
+    see: ['make-signup', 'form', 'input-password', 'auto-username', 'auto-current-password', 'css:make-input', 'make-login-page'],
     kw: '로그인 화면 로그인창 로그인 페이지 아이디 비밀번호 폼 만들기 회원',
   },
   {
@@ -1026,7 +1026,7 @@ export default [
   {
     id: 'make-otp', name: '인증 번호 칸', ko: '여섯 자리 번호 한 칸', cat: 'mform', lv: 2, kind: 'make',
     easy: '문자나 메일로 받은 여섯 자리를 적는 칸이에요. 칸은 하나인데 CSS 로 바탕에 상자 여섯을 그려서 여섯 칸처럼 보여요.',
-    pro: '칸이 하나라서 문자로 온 번호가 한 번에 채워지고, 붙여넣기와 지우기도 그대로 돼요. 글자 하나의 너비 1ch 에 letter-spacing 26px 를 더한 만큼마다 상자를 하나씩 그렸어요. 숫자의 너비가 모두 같은 monospace 글꼴이라야 어긋나지 않아요. 번호가 맞는지, 시간이 지났는지, 몇 번 틀렸는지는 서버에서 봐요.',
+    pro: '칸이 하나라서 문자로 온 번호가 한 번에 채워지고, 붙여넣기와 지우기도 그대로 돼요. 글자 하나의 너비 1ch 에 letter-spacing 26px 을 더한 만큼마다 상자를 하나씩 그렸어요. 숫자의 너비가 모두 같은 monospace 글꼴이라야 어긋나지 않아요. 번호가 맞는지, 시간이 지났는지, 몇 번 틀렸는지는 서버에서 봐요.',
     tips: ['‘다시 받기’ 에는 formnovalidate 를 적어요. 안 적으면 칸이 비었다고 막혀서 눌리지 않아요.', '몇 번 틀리면 서버에서 잠깐 막아요. 여섯 자리는 백만 가지뿐이라 기계로 다 넣어 볼 수 있어요.'],
     code: `<form class="otp" action="#" method="post">
   <label for="code">문자로 보낸 여섯 자리를 적어요</label>

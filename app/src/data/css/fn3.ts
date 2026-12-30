@@ -105,7 +105,7 @@ button {
   {
     id: 'fn-abs-sign', name: 'abs() · sign()', ko: '절댓값과 부호', cat: 'fn', lv: 3, kind: 'fn',
     easy: 'abs() 는 값에서 - 부호를 떼어 크기만 남기고, sign() 은 양수면 1, 음수면 -1, 0 이면 0 을 돌려줘요. 변수 하나에서 크기와 방향을 나눠 쓸 때 좋아요.',
-    pro: 'abs(A) 는 A 와 같은 종류의 값을 돌려줘서 abs(-20px) 는 20px 예요. sign(A) 는 A 가 길이든 각도든 단위 없는 숫자 -1, 0, 1 을 돌려줘요. 그래서 길이로 쓰려면 calc(sign(var(--x)) * 10px) 처럼 곱해요. 둘 다 calc() 없이 값 자리에 바로 써도 돼요. % 는 기준 크기로 바꾼 다음 셈해서, background-position 처럼 % 가 음수 길이가 되는 곳에서는 sign(10%) 가 -1 일 수도 있어요.',
+    pro: 'abs(A) 는 A 와 같은 종류의 값을 돌려줘서 abs(-20px) 는 20px 이에요. sign(A) 는 A 가 길이든 각도든 단위 없는 숫자 -1, 0, 1 을 돌려줘요. 그래서 길이로 쓰려면 calc(sign(var(--x)) * 10px) 처럼 곱해요. 둘 다 calc() 없이 값 자리에 바로 써도 돼요. % 는 기준 크기로 바꾼 다음 셈해서, background-position 처럼 % 가 음수 길이가 되는 곳에서는 sign(10%) 가 -1 일 수도 있어요.',
     tips: ['크롬은 138 판(2025년 6월)부터 지원해요. 못 쓰는 브라우저에서는 max(A, -1 * A) 로 같은 절댓값을 셈해요.', 'sign() 은 단위 없는 숫자라서 calc(sign(-5px) + 1px) 처럼 길이와 바로 더하면 틀린 값이에요.', '0 이 들어오면 sign() 도 0 이라서, 거기에 곱한 값은 모두 0 이 돼요.'],
     demo: { html: TEMP, css: TEMP_CSS, base: 'width: calc(abs(var(--t)) * 6px); translate: calc((sign(var(--t)) - 1) * 50%) 0; background: hsl(calc(30 + (1 - sign(var(--t))) * 100) 70% 50%)', prop: '--t', vals: [['-12', '영하 12도. 막대가 왼쪽으로 12도만큼, 파랑'], ['18', '18도. 막대가 오른쪽으로 18도만큼, 주황'], ['-3', '영하 3도. 짧은 파랑'], ['0', 'sign(0) 은 0 이고 길이도 0 이라 막대가 없어요']] },
     since: 2025,
@@ -325,7 +325,7 @@ button {
 <p>둘째 단추는 theme 꾸밈을 걷어 내 base 색으로 돌아가요.</p>
 <p>revert-layer 를 revert 로 바꾸면 브라우저 기본 단추가 돼요.</p>`,
     since: 2022,
-    see: ['at-layer', 'val-global', 'all', 'idea-cascade', 'idea-cascade-layers', 'idea-reset'],
+    see: ['at-layer', 'val-global', 'all', 'idea-cascade', 'idea-cascade-layers', 'idea-reset', 'val-revert-rule'],
     kw: '리버트 레이어 되돌리기 계층 캐스케이드 레이어 앞 계층 값 초기화 라이브러리 덮어쓰기 취소',
     mdn: 'Web/CSS/revert-layer',
   },
@@ -336,7 +336,7 @@ button {
     tips: ['animation-delay: calc(sibling-index() * 80ms) 로 목록이 하나씩 차례로 나타나게 할 수 있어요.', '0 부터 세고 싶으면 calc(sibling-index() - 1) 로 적어요.', '파이어폭스는 154 판(2026년 8월)부터 지원해요. 옛 판을 챙기려면 @supports 로 나눠 적어요.'],
     demo: { html: BARS, css: BARS_CSS, prop: 'width', vals: [['calc(sibling-index() * 20%)', '첫째 20%, 둘째 40% … 다섯째 100%'], ['calc(100% / sibling-count())', '형제가 다섯이라 모두 20%'], ['calc((sibling-count() - sibling-index() + 1) * 20%)', '거꾸로 세서 첫째가 가장 길어요'], ['calc(sibling-index() * 40px)', '차례마다 40px 씩 길어져요'], ['auto', '견주기: 모두 꽉 찬 너비']] },
     since: 2026,
-    see: ['nth-child', 'fn-calc', 'animation-delay', 'fn-counter', 'fn-trig', 'at-supports'],
+    see: ['nth-child', 'fn-calc', 'animation-delay', 'fn-counter', 'fn-trig', 'at-supports', 'fn-ident'],
     kw: '형제 순서 몇 번째 인덱스 개수 sibling index count 차례 지연 계단식 nth-child 대신',
     mdn: 'Web/CSS/sibling-index',
   },

@@ -337,7 +337,7 @@ if ('computedStyleMap' in bar) {
   more.disabled = true;
   console.log('이 브라우저는 아직 computedStyleMap 을 지원하지 않아요.');
 }`,
-    see: ['get-computed-style', 'style', 'parse-float', 'get-bounding-client-rect', 'css:fn-calc'],
+    see: ['get-computed-style', 'style', 'parse-float', 'get-bounding-client-rect', 'css:fn-calc', 'css-typed-om'],
     kw: '타입드 OM Typed OM 스타일 숫자로 px 떼기 단위 분리 CSS.px CSS.percent CSSUnitValue StylePropertyMap 너비 퍼센트 읽기',
     since: 2026,
     mdn: 'Web/API/Element/computedStyleMap',
@@ -448,7 +448,7 @@ Object.entries(temps).forEach(([city, temp], i) => {
 const wrong = document.createElement('circle');
 console.log(wrong.namespaceURI);
 console.log(chart.lastChild.namespaceURI);`,
-    see: ['create-element', 'html:svg-xmlns', 'html:svg-circle', 'get-attribute', 'inner-html', 'canvas-2d'],
+    see: ['create-element', 'html:svg-xmlns', 'html:svg-circle', 'get-attribute', 'inner-html', 'canvas-2d', 'html:svg-script'],
     kw: '네임스페이스 이름 공간 xmlns svg 동적 생성 안 보여요 그래프 차트 그리기 createElement svg 안 됨 SVG 요소 추가',
     mdn: 'Web/API/Document/createElementNS',
   },

@@ -2,9 +2,9 @@
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Check, Copy, Star, Volume2 } from 'lucide-react'
 import type { AnyEntry, Lang, Lv } from '../types'
-import { entryHref, resolve } from '../data'
-import { LANG_NAME } from '../data/plan'
-import { refOf, toggleMark, usePrefs } from '../lib/store'
+import { ALL, dataVersion, entryHref, onData, resolve } from '../data'
+import { LANGS, LANG_NAME } from '../data/plan'
+import { NOT_SAVED, refOf, toggleMark, usePrefs } from '../lib/store'
 import { KO_RUN } from '../lib/highlight'
 import { codeParts, hug, tidy } from '../lib/prose'
 
@@ -26,15 +26,16 @@ export function koSpace(text: string): ReactNode {
   return out
 }
 
-/** 긴 코드 이름은 자리가 모자라면 기호 앞뒤에서 줄을 바꿔요: document⏎.querySelector(⏎'#title'). 짧은 이름은 빈칸에서만 바꿔요.
- *  그렇게 나눈 조각도 hump 글자가 넘으면 대문자 앞에서도 바꿔요: justify⏎Content (좁은 칸의 이름은 짧아도, 설명 글에서는 한 줄에 안 들어갈 만큼 길 때만) */
-export const seams = (code: string, hump = 10) => code.split(/(?<= )/).flatMap((w) => w.length < 10 ? w : w.split(/(?<==)|(?<=[\w)\]])(?=\.[a-zA-Z])|(?<=\()(?=[^)])/)).flatMap((p) => p.length < hump ? p : p.split(/(?<=[a-z])(?=[A-Z])/))
+/** 긴 코드 이름은 자리가 모자라면 기호 앞뒤에서 줄을 바꿔요: document⏎.querySelector(⏎'#title') · li:last-child⏎:nth-child(odd). 짧은 이름은 빈칸에서만 바꿔요.
+ *  그렇게 나눈 조각도 hump 글자가 넘으면 대문자 앞에서도 바꿔요: justify⏎Content (좁은 칸의 이름은 짧아도, 설명 글에서는 한 줄에 안 들어갈 만큼 길 때만). 소문자만 이어진 긴 속성은 낱말 앞에서: virtualkeyboard⏎policy.
+ *  우리말 앞의 빈칸에서는 나누지 않아요. 나누면 빈칸이 코드 글꼴로 그려져서 넓어져요 */
+export const seams = (code: string, hump = 10) => code.split(/(?<= )(?![가-힣])/).flatMap((w) => w.length < 10 ? w : w.split(/(?<==)|(?<=\w\/)(?=\w)|(?<=[\w)\]])(?=\.[a-zA-Z]|::?[a-z-]+(?:[(:),]|$))|(?<=\()(?=[^)])/)).flatMap((p) => p.length < hump ? p : p.split(/(?<=[a-z])(?=[A-Z]|(?:policy|focus|clonable|serializable|suggestions|remoteplayback|pictureinpicture)$)/))
   .map((p, i) => <Fragment key={i}>{i > 0 && <wbr />}{koSpace(p)}</Fragment>)
 
 /** 항목의 이름. 긴 것은 낱말 덩어리로 두고, 자리가 모자라면 덩어리 사이에서 줄을 바꿔요: padding-top ·⏎padding-right, transition-timing-function:⏎linear.
- *  덩어리 하나가 칸보다 길 때만 그 안에서 바꿔요 */
-export const nameText = (name: string): ReactNode => name.length <= 20 ? koSpace(name)
-  : name.split(/(?<![가-힣]) (?![·/] )|(?<=[가-힣]) (?![·/] |[가-힣])/).map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className="chunk">{seams(w)}</span></Fragment>)
+ *  여닫는 괄호 · … · 두 글자까지의 끝말 · 조사는 앞말과 한 덩어리로 둬요: @page⏎{ size: … }. 덩어리 하나가 칸보다 길 때만 그 안에서 바꿔요 */
+export const nameText = (name: string): ReactNode => name.length <= 14 ? koSpace(name)
+  : name.split(/(?<![가-힣{]) (?![·/] |[…})\]]|\S{1,2}$|(?:[을를이가은는의에로과와]|으로|부터|까지|보다|이에요|예요)(?: |$))|(?<=[가-힣]) (?![·/] |[가-힣])/).map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className="chunk">{seams(w)}</span></Fragment>)
 
 // ─── 알림: 방금 한 일을 화면 아래 한 줄로 ───
 type Act = [label: string, run: () => void]
@@ -97,10 +98,10 @@ export const useLevel = () => usePrefs((p) => p.level)
 export const useView = () => usePrefs((p) => p.view ?? (p.level === 'pro' ? 'list' : 'grid'))
 
 /** 코드 이름과 우리말 이름. 입문은 우리말, 전문은 코드가 먼저예요 (보이는 차례와 낭독기가 읽는 차례를 같게). 크기와 색은 CSS 가 정해요.
- *  만들기의 이름은 '말풍선' 처럼 만드는 것이라 늘 먼저예요 */
+ *  만들기의 이름은 '말풍선' 처럼 만드는 것이라, 왜 안 되지? 의 이름은 '그림이 안 나와요' 처럼 눈에 보이는 일이라 늘 먼저예요 */
 export function Names({ e }: { e: AnyEntry }) {
   const code = <code key="c" className="nm-code">{nameText(e.name)}</code>, ko = <span key="k" className="nm-ko">{e.ko}</span>
-  return <>{useLevel() === 'easy' && e.kind !== 'make' ? [ko, code] : [code, ko]}</>
+  return <>{useLevel() === 'easy' && e.kind !== 'make' && e.kind !== 'why' ? [ko, code] : [code, ko]}</>
 }
 /** 화면 낭독기가 읽는 말: 눈에 보이지 않는 것(aria-* · role)을 말풍선으로 보여 줘요 */
 export const Say = ({ text }: { text: string }) => <p className="say"><Volume2 size={15} aria-hidden /><span className="sr">화면 낭독기가 읽는 말: </span>{text}</p>
@@ -142,12 +143,21 @@ export function SeeAlso({ refs, from }: { refs?: string[]; from?: Lang }) {
   )
 }
 
+/** 항목 끝의 함께 보기. 적어 둔 것 뒤에, 이 항목을 앞의 셋 안에 적은 '왜 안 되지?' 와 헷갈리는 짝을 넷까지 이어요 (본문이 온 뒤에 나와요) */
+export function Related({ lang, e }: { lang: Lang; e: AnyEntry }) {
+  useSyncExternalStore(onData, dataVersion)
+  const full = (l: Lang, see: string[] = []) => see.map((r) => r.includes(':') ? r : refOf(l, r)), mine = full(lang, e.see)
+  const back = LANGS.flatMap((l) => ALL[l].filter((x) => x.kind === 'why' || x.kind === 'vs').map((x) => ({ ref: refOf(l, x.id), at: full(l, x.see).slice(0, 3).indexOf(refOf(lang, e.id)) })))
+    .filter((x) => x.at >= 0 && !mine.includes(x.ref)).sort((a, b) => a.at - b.at).slice(0, 4).map((x) => x.ref)
+  return mine.length + back.length ? <section className="sec"><h3>함께 보기</h3><SeeAlso refs={[...mine, ...back]} from={lang} /></section> : null
+}
+
 export function MarkBtn({ lang, id }: { lang: Lang; id: string }) {
   const marks = usePrefs((p) => p.marks)
   const on = marks.includes(refOf(lang, id))
   return (
     <button type="button" className="icon-btn" aria-pressed={on} aria-label={on ? '책갈피에서 빼기' : '책갈피에 담기'} title={on ? '책갈피에서 빼기' : '책갈피에 담기'}
-      onClick={() => { toggleMark(refOf(lang, id)); say(on ? '책갈피에서 뺐어요.' : '책갈피에 담았어요.') }}>
+      onClick={() => say(!toggleMark(refOf(lang, id)) ? NOT_SAVED : on ? '책갈피에서 뺐어요.' : '책갈피에 담았어요.')}>
       <Star size={18} aria-hidden fill={on ? 'currentColor' : 'none'} />
     </button>
   )

@@ -1,5 +1,5 @@
 {
-"": "1cwx57g",
+"": "15gxwbf",
 "document": {"do":"document.body","to":"<body>…</body>"},
 "query-selector": {"do":"document.querySelector('#title')","to":"<h1 id=\"title\">나의 여행 기록</h1>"},
 "query-selector-all": {"do":"document.querySelectorAll('#cities li')","to":["<li>서울</li>","<li class=\"visited\">부산</li>","<li>제주</li>"]},

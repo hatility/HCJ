@@ -126,7 +126,7 @@ th { background: #eef1f6; }`,
     id: 'attr-sandbox', name: 'sandbox', ko: '페이지 속 창 가두기', cat: 'eattr', lv: 3, kind: 'attr',
     easy: 'iframe 태그에 적어서, 안에 띄운 페이지가 할 수 있는 일을 막아요. 값 없이 적으면 거의 모두 막고, allow- 로 시작하는 값으로 하나씩 풀어 줘요.',
     pro: '값 없이 적으면 스크립트, 폼 보내기, 새 창, alert 같은 창, 바깥 페이지 옮기기를 모두 막아요. 안의 페이지를 다른 출처로 다뤄서 쿠키와 저장소도 쓸 수 없어요. allow-scripts, allow-forms 처럼 풀 것을 빈칸으로 나눠 적어요. allow-scripts 와 allow-same-origin 을 함께 주면 같은 출처의 페이지는 sandbox 를 스스로 풀 수 있어서, 둘을 함께 주지 않아요. 값을 바꾸면 다음에 페이지를 열 때부터 적용돼요.',
-    tips: ['사용자가 쓴 HTML 처럼 믿을 수 없는 내용을 띄울 때는 sandbox 를 꼭 적어요.', 'alert() 을 쓰게 하려면 allow-modals, 새 창을 열게 하려면 allow-popups 를 더해요.', '서버에서 Content-Security-Policy: sandbox 머리말로도 같은 일을 해요.'],
+    tips: ['사용자가 쓴 HTML 처럼 믿을 수 없는 내용을 띄울 때는 sandbox 를 꼭 적어요.', 'alert() 를 쓰게 하려면 allow-modals, 새 창을 열게 하려면 allow-popups 를 더해요.', '서버에서 Content-Security-Policy: sandbox 머리말로도 같은 일을 해요.'],
     code: `<iframe title="막은 창" sandbox width="240" height="60"
   srcdoc="<p id='o'>막혔어요</p><script>o.textContent='돌았어요'</script>">
 </iframe>
@@ -138,14 +138,14 @@ th { background: #eef1f6; }`,
 <iframe title="스크립트만 푼 창" sandbox width="240" height="60" srcdoc="<p>돌았어요</p>"></iframe>`,
     attrs: [['sandbox', '값 없이 적으면 거의 모두 막아요'], ['allow-scripts', '스크립트를 돌게 해요'], ['allow-forms', '폼을 보낼 수 있게 해요'], ['allow-popups', '새 창을 열 수 있게 해요'], ['allow-modals', 'alert() 같은 창을 띄울 수 있게 해요'], ['allow-same-origin', '원래 출처로 다뤄요 (쿠키와 저장소를 써요)']],
     mdn: 'Web/HTML/Element/iframe#sandbox',
-    see: ['iframe', 'attr-srcdoc', 'attr-allow', 'attr-crossorigin', 'js:post-message', 'idea-iframe-safety'],
+    see: ['iframe', 'attr-srcdoc', 'attr-allow', 'attr-crossorigin', 'js:post-message', 'idea-iframe-safety', 'attr-credentialless'],
     kw: '샌드박스 아이프레임 보안 격리 iframe 제한 allow-scripts allow-same-origin 남의 HTML 안전하게 띄우기 임베드 보안',
   },
   {
     id: 'attr-allow', name: 'allow', ko: '창에 줄 기능 허락', cat: 'eattr', lv: 3, kind: 'attr',
     easy: 'iframe 태그에 적어서, 안에 띄운 페이지가 카메라, 위치, 전체 화면 같은 기능을 쓸 수 있게 허락해요. 다른 출처의 페이지는 허락이 없으면 이런 기능을 못 써요.',
     pro: '기능 이름 뒤에 허락할 출처를 적고, 기능이 여럿이면 쌍반점(;)으로 나눠요. 출처를 안 적으면 iframe 의 src 출처만 허락해요. * 는 모든 출처, \'self\' 는 이 페이지와 같은 출처예요. 카메라 같은 강한 기능은 다른 출처의 iframe 에서 처음부터 막혀 있고, 허락해도 사용자에게 다시 물어요. 바깥 페이지가 못 쓰는 기능은 안쪽에 넘겨줄 수도 없어요.',
-    tips: ['allowfullscreen 은 allow="fullscreen *" 과 같아요. 새로 쓸 때는 allow 를 써요.', '기능은 쉼표가 아니라 쌍반점(;)으로 나눠요.', '영상 서비스의 퍼 가기 코드에 붙은 allow 는 필요한 기능만 남기고 지워요.'],
+    tips: ['allowfullscreen 은 allow="fullscreen *" 과 같아요. 새로 쓸 때는 allow 를 써요.', '기능은 쉼표가 아니라 쌍반점(;)으로 나눠요.', '영상 서비스의 퍼가기 코드에 붙은 allow 는 필요한 기능만 남기고 지워요.'],
     code: `<iframe title="날씨 영상" width="240" height="60"
   allow="fullscreen; autoplay; picture-in-picture"
   srcdoc="<p>전체 화면과 자동 재생을 허락받은 창이에요.</p>">
@@ -155,7 +155,7 @@ th { background: #eef1f6; }`,
   srcdoc="<p>위치를 물어볼 수 있는 창이에요.</p>">
 </iframe>`,
     attrs: [['기능 이름', 'src 의 출처에 허락해요', 'fullscreen'], ['기능 이름 *', '모든 출처에 허락해요', 'geolocation *'], ['기능 이름 \'self\'', '이 페이지와 같은 출처에만 허락해요', 'camera \'self\''], ['기능; 기능', '쌍반점으로 여럿을 이어요', 'camera; microphone']],
-    see: ['iframe', 'attr-sandbox', 'attr-srcdoc', 'js:get-user-media', 'js:geolocation', 'js:fullscreen'],
+    see: ['iframe', 'attr-sandbox', 'attr-srcdoc', 'js:get-user-media', 'js:geolocation', 'js:fullscreen', 'js:header-permissions-policy'],
     kw: '얼로우 권한 정책 Permissions Policy 기능 정책 iframe 카메라 허용 전체 화면 허용 위치 허용 자동 재생 허용 allowfullscreen',
     mdn: 'Web/HTTP/Guides/Permissions_Policy#embedded_frame_syntax',
   },
@@ -283,7 +283,7 @@ meta::after { content: attr(name) " = " attr(content); }`,
 <p>창이 500px 보다 좁으면 이 글이 주황색이 돼요.</p>`,
     attrs: [['print', '인쇄할 때만'], ['(max-width: 500px)', '창 너비가 500px 이하일 때'], ['(prefers-color-scheme: dark)', '어두운 화면을 쓸 때'], ['screen and (orientation: portrait)', '세로로 긴 화면일 때']],
     mdn: 'Web/HTML/Element/link#media',
-    see: ['link', 'style', 'source', 'picture', 'css:at-media', 'css:mq-print'],
+    see: ['link', 'style', 'source', 'picture', 'css:at-media', 'css:mq-print', 'link-media'],
     kw: '미디어 미디어 쿼리 인쇄용 CSS 다크 모드 theme-color 반응형 이미지 조건부 CSS link media print',
   },
   {

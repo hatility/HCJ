@@ -22,7 +22,7 @@ export default [
   h1 이 선택자, color 가 속성, 그 뒤가 값이에요.
   ‘속성: 값;’ 한 줄을 선언이라고 해요.
 </p>`,
-    see: ['sel-type', 'sel-class', 'idea-comment', 'idea-ways', 'idea-cascade', 'idea-shorthand'],
+    see: ['sel-type', 'sel-class', 'idea-comment', 'idea-ways', 'idea-cascade', 'idea-shorthand', 'idea-property-order'],
     kw: '문법 구조 형식 선택자 중괄호 속성 값 세미콜론 콜론 규칙집합 rule set 쓰는법',
     mdn: 'Web/CSS/Syntax',
   },
@@ -473,7 +473,7 @@ span, a {
   {
     id: 'idea-reset', name: '초기화', ko: '기본 꾸밈 지우기', cat: 'idea', lv: 2, kind: 'idea',
     easy: '브라우저는 제목의 크기, 목록의 점, 바깥 여백 같은 기본 꾸밈을 미리 입혀 둬요. 이것을 지우거나 고르게 맞춰서 깨끗한 바탕에서 시작하는 방법이에요.',
-    pro: '브라우저의 기본 스타일 시트는 브라우저마다 조금씩 달라요. 모두 지우는 리셋과, 다른 점만 맞추고 쓸모 있는 기본값은 남기는 노멀라이즈가 있어요. 요즘은 꼭 필요한 몇 줄만 두는 작은 초기화를 많이 써요. box-sizing: border-box, body 의 margin: 0, 그림의 max-width: 100% 같은 것이에요.',
+    pro: '브라우저의 기본 스타일시트는 브라우저마다 조금씩 달라요. 모두 지우는 리셋과, 다른 점만 맞추고 쓸모 있는 기본값은 남기는 노멀라이즈가 있어요. 요즘은 꼭 필요한 몇 줄만 두는 작은 초기화를 많이 써요. box-sizing: border-box, body 의 margin: 0, 그림의 max-width: 100% 같은 것이에요.',
     tips: ['목록의 점을 지우면 화면 낭독기가 목록으로 알리지 않기도 하니, 필요하면 role="list" 를 붙여요.', 'h1 같은 제목의 크기까지 지웠다면 제목마다 크기를 다시 정해 줘요.', 'all: unset 은 초점 표시 같은 쓸모 있는 기본 꾸밈까지 지우니 조심해요.'],
     code: `.wrap {
   display: grid;

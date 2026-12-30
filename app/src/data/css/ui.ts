@@ -21,7 +21,7 @@ export default [
   {
     id: 'cursor', name: 'cursor', ko: '마우스 포인터 모양', cat: 'ui', lv: 1, kind: 'prop',
     easy: '마우스를 요소 위에 올렸을 때 포인터의 모양을 정해요. 누를 수 있는 곳은 손가락, 잡아 끄는 곳은 손바닥처럼 할 수 있는 일을 알려 줘요.',
-    pro: '초깃값 auto 는 브라우저가 알아서 골라서, 고를 수 있는 글 위에서는 text, 그 밖에서는 default(화살표)가 돼요. 링크의 손가락 모양은 브라우저 기본 CSS 가 a 에 준 pointer 예요. button 에는 주지 않는데, 운영 체제의 관례를 따른 것이라 단추에도 pointer 를 줄지는 의견이 갈려요. url() 그림을 쓸 때는 그림 뒤에 누르는 점의 좌표를 적을 수 있고, 맨 끝에는 그림을 못 쓸 때 보여 줄 낱말 값을 꼭 적어요.',
+    pro: '초깃값 auto 는 브라우저가 알아서 골라서, 고를 수 있는 글 위에서는 text, 그 밖에서는 default(화살표)가 돼요. 링크의 손가락 모양은 브라우저 기본 CSS 가 a 에 준 pointer 예요. button 에는 주지 않는데, 운영체제의 관례를 따른 것이라 단추에도 pointer 를 줄지는 의견이 갈려요. url() 그림을 쓸 때는 그림 뒤에 누르는 점의 좌표를 적을 수 있고, 맨 끝에는 그림을 못 쓸 때 보여 줄 낱말 값을 꼭 적어요.',
     tips: ['터치 화면에는 포인터가 없어서, 커서 모양으로만 알리는 정보는 손가락으로 쓰는 사람에게 전해지지 않아요.', '끝의 낱말 값을 빠뜨려 cursor: url(pin.png) 4 4 로만 적으면 선언 전체가 무시돼요. 끝에 , auto 를 꼭 적어요.', '끌 수 있는 것은 grab 을 주고, 끄는 동안인 :active 에 grabbing 을 주면 잡았다는 느낌이 나요.'],
     demo: {
       html: '<div class="box">제주 지도</div>',
@@ -80,13 +80,13 @@ export default [
   },
   {
     id: 'appearance', name: 'appearance', ko: '폼 기본 모양 끄기', cat: 'ui', lv: 2, kind: 'prop', since: 2022,
-    easy: '체크 상자나 select 같은 폼 요소를 운영 체제의 모양대로 그릴지 정해요. none 을 주면 기본 모양이 사라져서 CSS 로 처음부터 꾸밀 수 있어요.',
-    pro: '속성의 초깃값은 none 이지만, 브라우저 기본 CSS 가 폼 요소에 auto 를 줘서 운영 체제의 부품 모양으로 그려요. none 을 주면 그 모양을 끄고 보통 상자처럼 그려서 border, background 같은 꾸밈이 그대로 먹어요. 대신 체크 표시와 select 의 화살표도 사라지니 직접 그려야 해요. checkbox, button 처럼 부품 이름을 적는 옛 값은 이제 auto 와 같고, textfield 는 검색 칸을 보통 글자 칸 모양으로 그려요.',
+    easy: '체크 상자나 select 같은 폼 요소를 운영체제의 모양대로 그릴지 정해요. none 을 주면 기본 모양이 사라져서 CSS 로 처음부터 꾸밀 수 있어요.',
+    pro: '속성의 초깃값은 none 이지만, 브라우저 기본 CSS 가 폼 요소에 auto 를 줘서 운영체제의 부품 모양으로 그려요. none 을 주면 그 모양을 끄고 보통 상자처럼 그려서 border, background 같은 꾸밈이 그대로 먹어요. 대신 체크 표시와 select 의 화살표도 사라지니 직접 그려야 해요. checkbox, button 처럼 부품 이름을 적는 옛 값은 이제 auto 와 같고, textfield 는 검색 칸을 보통 글자 칸 모양으로 그려요.',
     tips: ['체크 상자의 색만 바꾸려면 none 으로 지우기보다 accent-color 한 줄이 간단해요.', 'none 으로 직접 그린 체크 상자는 :checked 와 :focus-visible 의 모습도 꼭 따로 그려요.', '옛 코드의 -webkit-appearance 는 이 속성에 접두어를 붙인 이름이에요.'],
     demo: {
-      html: '<div class="f"><select class="box"><option>제주</option><option>부산</option></select><label><input class="box" type="checkbox" checked> 우산 챙기기</label></div>',
+      html: '<div class="f"><select class="box" aria-label="도시"><option>제주</option><option>부산</option></select><label><input class="box" type="checkbox" checked> 우산 챙기기</label></div>',
       css: '.f { display: grid; gap: 12px; justify-items: start; }\n.f label { display: flex; align-items: center; gap: 6px; }\nselect.box { padding: 6px 14px; border: 2px solid #3451c6; border-radius: 8px; background: #fff; color: #16205e; font: inherit; }\ninput.box { width: 18px; height: 18px; margin: 0; border: 2px solid #3451c6; border-radius: 5px; background: #fff; }\ninput.box:checked { background: #3451c6; box-shadow: inset 0 0 0 3px #fff; }',
-      vals: [['none', '기본 모양을 끄고 CSS 로 그린 모양. 화살표도 사라져요'], ['auto', '운영 체제의 부품 모양 (폼 요소의 기본)']],
+      vals: [['none', '기본 모양을 끄고 CSS 로 그린 모양. 화살표도 사라져요'], ['auto', '운영체제의 부품 모양 (폼 요소의 기본)']],
     },
     syntax: 'none | auto | base | base-select | <compat-auto> | <compat-special>', init: 'none', inh: false, anim: false,
     see: ['accent-color', 'checked', 'focus-visible', 'picker-select', 'html:select', 'html:input-checkbox', 'idea-custom-checkbox', 'appearance-none'],
@@ -132,7 +132,7 @@ export default [
       vals: [['x mandatory', '가로로 밀면 늘 카드 앞쪽에 맞춰 멈춰요'], ['x proximity', '카드 앞쪽 가까이 멈췄을 때만 맞춰요'], ['none', '민 만큼 아무 데나 멈춰요 (초깃값)']],
     },
     syntax: 'none | [ x | y | block | inline | both ] [ mandatory | proximity ]?', init: 'none', inh: false, anim: false,
-    see: ['scroll-snap-align', 'scroll-padding', 'scroll-margin', 'overflow', 'scroll-behavior', 'js:event-scrollend', 'scroll-marker'],
+    see: ['scroll-snap-align', 'scroll-padding', 'scroll-margin', 'overflow', 'scroll-behavior', 'js:event-scrollend', 'scroll-marker', 'make-full-panels'],
     kw: '스크롤 스냅 슬라이드 캐러셀 카드 넘기기 한 장씩 넘기기 페이지 넘김 자석 스크롤 snap mandatory proximity',
     since: 2022,
   },
@@ -147,11 +147,11 @@ export default [
       vals: [['center', '카드 가운데를 상자 가운데에 맞춰요'], ['start', '카드 앞쪽을 상자 앞쪽에 맞춰요'], ['end', '카드 끝쪽을 상자 끝쪽에 맞춰요'], ['none', '맞출 자리가 없어 아무 데나 멈춰요 (초깃값)']],
     },
     syntax: '[ none | start | end | center ]{1,2}', init: 'none', inh: false, anim: false,
-    see: ['scroll-snap-type', 'scroll-margin', 'scroll-padding', 'overflow', 'flex', 'scroll-snap-stop', 'scroll-initial-target'],
+    see: ['scroll-snap-type', 'scroll-margin', 'scroll-padding', 'overflow', 'flex', 'scroll-snap-stop', 'scroll-initial-target', 'js:event-snap-change'],
     kw: '스냅 정렬 카드 정렬 가운데 맞춤 슬라이드 캐러셀 snap align start center end',
   },
   {
-    id: 'scroll-margin', name: 'scroll-margin', ko: '멈출 때 바깥 여유', cat: 'ui', lv: 3, kind: 'prop',
+    id: 'scroll-margin', name: 'scroll-margin', ko: '멈출 때 바깥 여유', cat: 'ui', lv: 3, since: 2021, kind: 'prop',
     easy: '링크나 스냅으로 이 요소까지 스크롤할 때, 요소 바깥에 남길 여유를 정해요. 위에 붙은 머리말에 제목이 가리지 않게 할 때 써요.',
     pro: '네 쪽의 scroll-margin-top 같은 세부 속성을 묶은 단축 속성이고, 값을 적는 차례는 margin 과 같아요. 상자의 크기와 놓인 자리는 그대로이고, #id 링크와 scrollIntoView(), 스냅이 이 요소에 맞춰 멈출 때만 그만큼 넓혀서 셈해요. 길이만 쓸 수 있고 퍼센트는 안 돼요. 여러 요소에 같은 여유를 줄 때는 스크롤 상자에 scroll-padding 을 한 번 주는 쪽이 편해요.',
     tips: ['위에 붙은 머리말이 있으면 h2 에 scroll-margin-top 을 머리말 높이만큼 줘서 링크로 가도 가리지 않게 해요.', 'margin 과 달리 다른 요소를 밀어내지 않아서 화면은 그대로예요.', 'scroll-margin-block-start 처럼 글 방향을 따르는 세부 속성도 있어요.'],
@@ -166,7 +166,7 @@ export default [
     kw: '스크롤 마진 앵커 위치 고정 헤더 가림 목차 이동 sticky header 가려짐 scroll-margin-top',
   },
   {
-    id: 'scroll-padding', name: 'scroll-padding', ko: '멈출 때 안쪽 여유', cat: 'ui', lv: 3, kind: 'prop',
+    id: 'scroll-padding', name: 'scroll-padding', ko: '멈출 때 안쪽 여유', cat: 'ui', lv: 3, since: 2021, kind: 'prop',
     easy: '스크롤 상자에 주어서, 링크나 스냅으로 멈출 때 상자 가장자리에서 얼마나 떼고 멈출지 정해요. 위에 붙은 머리말만큼 비워 둘 때 써요.',
     pro: '네 쪽의 scroll-padding-top 같은 세부 속성을 묶은 단축 속성이고, 값을 적는 차례는 padding 과 같아요. 상자가 보여 주는 칸(스크롤포트)에서 이만큼을 뺀 안쪽을 기준으로 멈출 자리를 셈해요. 상자의 안쪽 여백과 배치는 바뀌지 않아요. 페이지 전체라면 html 에 줘요. 퍼센트는 스크롤포트의 크기가 기준이고, 초깃값 auto 는 브라우저가 정하는데 보통 0 이에요.',
     tips: ['위에 붙은 머리말이 있는 페이지는 html { scroll-padding-top: 4rem } 한 줄로 모든 링크 이동을 맞출 수 있어요.', '카드 넘기기에 좌우 여유를 주면 옆 카드가 살짝 보여서 더 넘길 것이 있다는 것을 알려 줘요.', '요소마다 여유가 달라야 하면 그 요소에 scroll-margin 을 줘요.'],
@@ -198,7 +198,7 @@ export default [
   {
     id: 'scrollbar-width', name: 'scrollbar-width', ko: '스크롤 막대 굵기', cat: 'ui', lv: 3, kind: 'prop',
     easy: '스크롤 막대를 가늘게 하거나 숨겨요. 막대를 숨겨도 휠이나 손가락으로 스크롤은 돼요.',
-    pro: 'auto 는 기본 굵기, thin 은 가는 막대이고 none 은 막대를 그리지 않아요. 픽셀 같은 길이는 쓸 수 없고 실제 굵기는 브라우저와 운영 체제가 정해요. 막대가 내용 위에 잠깐 떠오르는 기기(휴대폰, 트랙패드를 쓰는 맥)에서는 auto 와 thin 의 차이가 작아요. 크롬에서는 auto 가 아닌 값을 주면 같은 요소의 ::-webkit-scrollbar 꾸밈이 무시돼요.',
+    pro: 'auto 는 기본 굵기, thin 은 가는 막대이고 none 은 막대를 그리지 않아요. 픽셀 같은 길이는 쓸 수 없고 실제 굵기는 브라우저와 운영체제가 정해요. 막대가 내용 위에 잠깐 떠오르는 기기(휴대폰, 트랙패드를 쓰는 맥)에서는 auto 와 thin 의 차이가 작아요. 크롬에서는 auto 가 아닌 값을 주면 같은 요소의 ::-webkit-scrollbar 꾸밈이 무시돼요.',
     tips: ['none 으로 숨기면 더 볼 것이 있다는 표시가 사라지니, 다음 내용이 살짝 잘려 보이게 둬요.', 'none 은 모양만 숨겨서 휠, 손가락, 키보드로는 그대로 굴러가요.', '막대가 생기면서 글이 옆으로 밀리는 것은 scrollbar-gutter 로 막아요.'],
     demo: {
       html: `${SCROLL}<p class="hint">상자 안을 굴리면 막대가 보여요</p>`,
@@ -252,7 +252,7 @@ export default [
     },
     syntax: 'normal | none | [ <content-replacement> | <content-list> ] [ / [ <string> | <counter> | <attr()> ]+ ]?', init: 'normal', inh: false, anim: false,
     applies: '모든 요소와 ::before, ::after 같은 가상 요소',
-    see: ['before', 'fn-attr', 'fn-counter', 'quotes', 'counter-increment', 'marker'],
+    see: ['before', 'fn-attr', 'fn-counter', 'quotes', 'counter-increment', 'marker', 'content-url', 'content-open-quote'],
     kw: '콘텐트 콘텐츠 가상 요소 내용 글자 넣기 아이콘 붙이기 before after 빈 content 대체 글',
   },
   {

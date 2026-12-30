@@ -80,7 +80,7 @@ export default [
     kw: '글자 폭 장평 좁은 글꼴 넓은 글꼴 condensed expanded 폰트 너비 font-width 가변 폰트 wdth',
   },
   {
-    id: 'font-optical-sizing', name: 'font-optical-sizing', ko: '크기에 맞춘 글자 모양', cat: 'font', lv: 3, kind: 'prop',
+    id: 'font-optical-sizing', name: 'font-optical-sizing', ko: '크기에 맞춘 글자 모양', cat: 'font', lv: 3, since: 2020, kind: 'prop',
     easy: '글자 크기에 맞춰 글자 모양을 다듬을지 정해요. 작은 글자는 획을 굵고 넓게, 큰 글자는 가늘고 섬세하게 그려 읽기 좋게 해요.',
     pro: '광학 크기(opsz) 축이 있는 가변 글꼴에서만 뜻이 있어요. auto 는 그 축의 값을 지금 글자 크기에 맞추고, none 은 맞추지 않아요. 축이 없는 글꼴에서는 아무 일도 없어요. 축 값을 직접 정하려면 font-variation-settings 에 "opsz" 를 적는데, 그러면 그쪽이 이겨요.',
     tips: ['auto 가 초깃값이라 보통은 따로 적지 않아도 돼요.', '이 무대는 기기의 기본 글꼴을 써서, 기기에 따라 두 값이 똑같이 보일 수 있어요.', '제목과 본문의 글자 모양을 크기와 상관없이 같게 두고 싶으면 none 을 줘요.'],
@@ -98,7 +98,7 @@ export default [
     tips: ['text-decoration 단축 속성은 적지 않은 색과 모양까지 초깃값으로 돌려요. 선의 종류만 바꿀 때는 이 속성을 써요.', ':hover 에서 이 속성으로 밑줄만 켜면, 미리 정해 둔 선의 색과 굵기가 그대로 남아요.'],
     demo: { on: 'text', base: 'text-decoration-color: #b3400a', vals: [['underline overline', '밑줄과 윗줄을 함께'], ['line-through', '가운데 줄'], ['underline', '밑줄'], ['overline', '윗줄'], ['none', '선 없음 (초깃값)']] },
     syntax: 'none | [ underline || overline || line-through || blink ] | spelling-error | grammar-error', init: 'none', inh: false, anim: false,
-    see: ['text-decoration', 'text-decoration-style', 'text-decoration-color', 'text-decoration-thickness', 'link', 'html:a'],
+    see: ['text-decoration', 'text-decoration-style', 'text-decoration-color', 'text-decoration-thickness', 'link', 'html:a', 'decoration-overline'],
     kw: '밑줄 윗줄 취소선 가운데줄 선 종류 언더라인 오버라인 라인 스루 밑줄 긋기',
   },
   {
@@ -145,7 +145,7 @@ export default [
     kw: '드러냄표 강조점 방점 글자 위 점 강조 표시 점 찍기 동그라미 표 emphasis mark 傍点',
   },
   {
-    id: 'text-underline-position', name: 'text-underline-position', ko: '밑줄 긋는 자리', cat: 'text', lv: 3, kind: 'prop',
+    id: 'text-underline-position', name: 'text-underline-position', ko: '밑줄 긋는 자리', cat: 'text', lv: 3, since: 2020, kind: 'prop',
     easy: '밑줄을 글자의 기준선 가까이에 그을지, 글자의 맨 아래보다 더 아래에 그을지 정해요. 한글 밑줄이 글자에 붙어 보일 때 under 를 줘요.',
     pro: 'auto 는 브라우저가 정하는데, 영어 글자가 앉는 기준선(baseline)이나 그 조금 아래에 그어요. under 는 g, p 처럼 아래로 내려온 글자와 아래첨자보다 더 아래에 그어서 선이 글자를 지나지 않아요. from-font 는 글꼴 파일에 적힌 자리를 쓰고, 그 정보가 없으면 auto 처럼 그어요. left 와 right 는 세로쓰기에서 밑줄을 줄의 왼쪽이나 오른쪽에 두는 값이고, under 와 함께 적을 수 있어요.',
     tips: ['auto 에서는 밑줄이 g 나 y 의 꼬리를 피해 끊겨 그려지기도 해요. 끊기지 않은 선을 원하면 under 를 줘요.', '거리를 픽셀로 더 띄우려면 text-underline-offset 을 같이 써요.', '화학식처럼 아래첨자가 많은 글에 under 를 주면 밑줄이 첨자를 가르지 않아요.'],
@@ -161,7 +161,7 @@ export default [
     tips: ['한글만 있는 글은 strict, normal, loose 의 차이가 거의 없어요. 한글 낱말 끊기는 word-break 로 다뤄요.', 'auto 의 규칙은 브라우저마다 조금씩 달라요. 결과를 맞춰야 하면 strict 나 normal 을 적어요.', '긴 주소만 넘치지 않게 끊으려면 anywhere 보다 overflow-wrap: anywhere 가 알맞아요.'],
     demo: { html: LB, css: LB_CSS, vals: [['strict', '작은 가나(ェ)를 줄 맨 앞에 두지 않기'], ['normal', '작은 가나 앞에서도 끊기'], ['loose', '々 앞에서도 끊기'], ['anywhere', '아무 데서나 끊기. 한글 낱말도 갈라요'], ['auto', '브라우저가 정해요 (초깃값)']] },
     syntax: 'auto | loose | normal | strict | anywhere', init: 'auto', inh: true, anim: false,
-    see: ['word-break', 'overflow-wrap', 'white-space', 'text-wrap', 'hyphens', 'html:attr-lang'],
+    see: ['word-break', 'overflow-wrap', 'white-space', 'text-wrap', 'hyphens', 'html:attr-lang', 'line-break-anywhere'],
     kw: '일본어 줄바꿈 금칙 처리 줄머리 금칙 작은 가나 엄격한 줄바꿈 strict loose anywhere 라인 브레이크',
   },
   {

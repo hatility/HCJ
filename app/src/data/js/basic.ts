@@ -19,7 +19,7 @@ console.log(daily * days);
   console.log('이 줄은 돌지 않아요');
 */
 console.log('// 따옴표 안은 주석이 아니에요');`,
-    see: ['semicolon', 'strict-mode', 'naming', 'html:comment', 'css:idea-comment'],
+    see: ['idea-good-comment', 'semicolon', 'strict-mode', 'naming', 'html:comment', 'css:idea-comment'],
     kw: '주석 코멘트 끄기 비활성화 JSDoc 슬래시 한 줄 여러 줄',
     mdn: 'Web/JavaScript/Reference/Lexical_grammar#comments',
   },
@@ -86,7 +86,7 @@ try {
 }
 console.log(items);`,
     see: ['let', 'var', 'scope', 'object-freeze', 'object-reference', 'array-push'],
-    kw: '상수 변수 선언 재할당 constant 콘스트 값고정',
+    kw: '상수 변수 선언 재할당 constant 콘스트 값고정 컨스트',
     mdn: 'Web/JavaScript/Reference/Statements/const',
   },
   {
@@ -454,7 +454,7 @@ let msg = '짐 싸기';
 msg += ' 완료';
 console.log(msg);`,
     tok: ['=', '+=', '-=', '*=', '/=', '%=', '**='],
-    see: ['let', 'const', 'op-arithmetic', 'op-increment', 'op-logical-assign', 'op-equality', 'msg-invalid-left'],
+    see: ['let', 'const', 'op-arithmetic', 'op-increment', 'op-logical-assign', 'op-equality', 'msg-invalid-left', 'op-plus-assign'],
     kw: '대입 할당 넣기 복합 대입 등호 assignment 값 바꾸기',
     mdn: 'Web/JavaScript/Reference/Operators/Assignment',
   },
@@ -588,7 +588,7 @@ try {
   console.log(e.name);
 }`,
     tok: ['?.'],
-    see: ['op-nullish', 'property-access', 'null', 'undefined', 'op-logical'],
+    see: ['op-nullish', 'property-access', 'null', 'undefined', 'op-logical', 'op-optional-call'],
     kw: '옵셔널 체이닝 물음표 점 안전하게 꺼내기 오류없이 optional chaining',
     mdn: 'Web/JavaScript/Reference/Operators/Optional_chaining',
   },
@@ -639,7 +639,7 @@ const copy = { ...plan };
 copy.cities.push('부산');
 console.log(plan.cities);`,
     tok: ['...'],
-    see: ['op-rest', 'array-copy', 'structured-clone', 'object-assign', 'array-concat', 'destructuring-array'],
+    see: ['op-rest', 'array-copy', 'structured-clone', 'object-assign', 'array-concat', 'destructuring-array', 'msg-spread-iterable'],
     kw: '스프레드 전개 연산자 점 세 개 복사 합치기 spread 얕은 복사',
     mdn: 'Web/JavaScript/Reference/Operators/Spread_syntax',
   },
@@ -710,7 +710,7 @@ function show({ city, temp = 0 }) {
 }
 show(today);
 show({ city: '전주' });`,
-    see: ['destructuring-array', 'object-literal', 'property-shorthand', 'op-rest', 'default-parameters', 'parameters', 'make-pick'],
+    see: ['destructuring-array', 'object-literal', 'property-shorthand', 'op-rest', 'default-parameters', 'parameters', 'make-pick', 'msg-destructure-target'],
     kw: '구조 분해 할당 디스트럭처링 비구조화 destructuring 객체 풀기 속성 꺼내기 이름 바꾸기 별칭',
     mdn: 'Web/JavaScript/Reference/Operators/Destructuring#object_destructuring',
   },
@@ -781,7 +781,7 @@ console.log(items, items.length);
 const fixed = Object.freeze({ id: 1 });
 console.log(delete fixed.id, fixed.id);`,
     tok: ['delete'],
-    see: ['op-in', 'object-freeze', 'array-splice', 'op-rest', 'undefined'],
+    see: ['op-in', 'object-freeze', 'array-splice', 'op-rest', 'undefined', 'msg-strict-delete'],
     kw: '삭제 지우기 속성 제거 키 삭제 딜리트 객체에서빼기',
     mdn: 'Web/JavaScript/Reference/Operators/delete',
   },
@@ -832,7 +832,7 @@ console.log(1 << 3, -16 >> 2, -1 >>> 0);
 console.log(3.7 | 0, 2 ** 31 | 0);
 console.log(2 ^ 3, 2 ** 3);`,
     tok: ['&', '|', '^', '~', '<<', '>>', '>>>'],
-    see: ['op-arithmetic', 'op-logical', 'math-trunc', 'bigint', 'number-type', 'math-clz32-imul'],
+    see: ['op-arithmetic', 'op-logical', 'math-trunc', 'bigint', 'number-type', 'math-clz32-imul', 'op-shift'],
     kw: '비트 연산 비트마스크 플래그 시프트 AND OR XOR NOT 이진수 2진수',
     mdn: 'Web/JavaScript/Guide/Expressions_and_operators#bitwise_operators',
   },

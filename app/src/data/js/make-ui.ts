@@ -51,7 +51,7 @@ plus.addEventListener('click', () => change(1));
 change(0);`,
     act: "for (let i = 0; i < 3; i++) document.querySelector('#plus').click()",
     see: ['event-click', 'text-content', 'math-max', 'html:output', 'html:make-quantity', 'make-cart'],
-    kw: '카운터 숫자 세기 증가 감소 플러스 마이너스 버튼 좋아요 수량 counter',
+    kw: '카운터 숫자 세기 증가 감소 플러스 마이너스 버튼 좋아요 수량 counter 버튼누르면숫자올라가게',
   },
   {
     id: 'make-todo', name: '할 일 목록', ko: '넣고 체크하고 지우기', cat: 'ui', lv: 2, kind: 'make',
@@ -434,7 +434,7 @@ dialog.addEventListener('close', () => {
 });
 render();`,
     act: "document.querySelector('#open').click(); document.querySelector('#dialog').style.cssText = 'inset: 0; box-shadow: 0 0 0 999px rgb(22 32 94 / 0.45)'",
-    see: ['dialog-show-modal', 'event-dialog-close', 'html:make-modal', 'css:make-modal', 'html:attr-closedby', 'make-toast'],
+    see: ['dialog-show-modal', 'event-dialog-close', 'html:make-modal', 'css:make-modal', 'html:attr-closedby', 'make-toast', 'make-command'],
     kw: '모달 모달창 팝업 팝업창 다이얼로그 modal popup 대화 상자 바깥 눌러 닫기 esc',
   },
   {
@@ -509,7 +509,7 @@ document.querySelectorAll('[data-toast]').forEach((button) => {
 });`,
     act: "document.querySelector('[data-toast]').click()",
     see: ['set-timeout', 'clear-timeout', 'element-animate', 'html:aria-live', 'css:make-toast', 'popover-api', 'make-undo'],
-    kw: '토스트 toast 스낵바 snackbar 알림 메시지 저장했어요 잠깐 뜨는 글 자동으로 사라지기',
+    kw: '토스트 toast 스낵바 snackbar 알림 메시지 저장했어요 잠깐 뜨는 글 자동으로 사라지기 토스트알림 토스트메시지',
   },
   {
     id: 'make-dropdown', name: '내려오는 메뉴', ko: '바깥을 누르면 닫기', cat: 'ui', lv: 3, kind: 'make',
@@ -734,7 +734,7 @@ track.addEventListener('scrollend', () => {
 render();`,
     act: "document.querySelector('#next').click(); await new Promise((r) => setTimeout(r, 900)); const t = document.querySelector('#track'), c = t.cloneNode(true); c.firstElementChild.remove(); t.replaceWith(c)",
     see: ['event-scrollend', 'scroll-to', 'css:scroll-snap-type', 'css:scroll-behavior', 'html:aria-current', 'css:make-scroll-row'],
-    kw: '캐러셀 carousel 슬라이드 슬라이더 slider 배너 사진 넘기기 이미지 슬라이드 스와이프',
+    kw: '캐러셀 carousel 슬라이드 슬라이더 slider 배너 사진 넘기기 이미지 슬라이드 스와이프 다음버튼누르면사진바뀌게 이미지슬라이더 사진넘기기',
   },
   {
     id: 'make-char-counter', name: '글자 수 세기', ko: '남은 글자와 고리', cat: 'ui', lv: 2, kind: 'make',
@@ -903,13 +903,13 @@ input.form.addEventListener('submit', () => {
 render();`,
     act: "document.querySelector('.go').remove(); document.querySelector('#password').value = 'jeju-tangerine-7'; const f = document.querySelector('.field'); f.before(f.cloneNode(true)); document.querySelector('.field:last-of-type button').click()",
     see: ['html:input-password', 'html:auto-current-password', 'html:make-login', 'html:attr-spellcheck', 'make-password-strength', 'event-submit'],
-    kw: '비밀번호 보이기 숨기기 표시 토글 눈 아이콘 show password 암호 보기 마스킹 해제',
+    kw: '비밀번호 보이기 숨기기 표시 토글 눈 아이콘 show password 암호 보기 마스킹 해제 비밀번호보이게하기',
   },
   {
     id: 'make-password-strength', name: '비밀번호 세기', ko: '네 칸 막대로 알리기', cat: 'ui', lv: 2, kind: 'make',
     easy: '비밀번호를 적는 동안 얼마나 튼튼한지 막대 네 칸으로 보여 줘요. 길게 적을수록 칸이 더 차요.',
     pro: '길이에 가장 큰 점수를 줘요. 한 글자가 늘 때마다 맞혀 봐야 할 가짓수가 몇십 배로 늘거든요. 이어지는 숫자나 자판 차례, 흔한 낱말이 들어 있으면 아무리 길어도 한 칸이에요. 색만으로 알리지 않고 글도 같이 적어요. levelOf() 는 글을 받아 숫자만 돌려줘서 규칙을 바꾸기 쉬워요. 이 막대는 길잡이일 뿐이라, 이미 새어 나간 비밀번호인지는 서버에서 따로 봐요.',
-    tips: ['대문자, 숫자, 기호를 모두 넣으라고 시키면 Jeju-2026 같은 뻔한 꼴이 늘어요. 길게 적게 하는 편이 나아요.', '붙여 넣기를 막지 않아요. 비밀번호 관리자가 만든 긴 값이 가장 튼튼해요.', '적는 도중의 비밀번호를 서버로 보내지 않아요. 세기를 재는 일은 브라우저 안에서 끝내요.'],
+    tips: ['대문자, 숫자, 기호를 모두 넣으라고 시키면 Jeju-2026 같은 뻔한 꼴이 늘어요. 길게 적게 하는 편이 나아요.', '붙여넣기를 막지 않아요. 비밀번호 관리자가 만든 긴 값이 가장 튼튼해요.', '적는 도중의 비밀번호를 서버로 보내지 않아요. 세기를 재는 일은 브라우저 안에서 끝내요.'],
     html: `<div class="new">
   <label for="password">새 비밀번호</label>
   <input type="password" id="password"
@@ -1148,7 +1148,7 @@ input.addEventListener('input', render);
 render();`,
     act: "const i = document.querySelector('#word'); i.value = 'ㅈㅈ'; i.dispatchEvent(new Event('input'))",
     see: ['event-input', 'event-composition', 'array-filter', 'make-choseong', 'debounce', 'html:input-search', 'make-autocomplete', 'make-filter'],
-    kw: '실시간 검색 초성 검색 필터 자동 찾기 한글 조합 자모 분리 search 목록 거르기',
+    kw: '실시간 검색 초성 검색 필터 자동 찾기 한글 조합 자모 분리 search 목록 거르기 검색기능',
   },
   {
     id: 'make-filter', name: '갈래로 거르기', ko: '단추로 골라 보기', cat: 'ui', lv: 2, kind: 'make',
@@ -1515,7 +1515,7 @@ render();`,
   {
     id: 'make-back-to-top', name: '맨 위로', ko: '내려가면 나타나는 단추', cat: 'ui', lv: 2, kind: 'make', w: 360,
     easy: '목록을 내리다 보면 오른쪽 아래에 화살표 단추가 나타나요. 누르면 맨 위로 올라가고, 단추는 다시 숨어요.',
-    pro: '굴린 거리를 재는 대신, 맨 위의 제목이 화면에 보이는지를 IntersectionObserver 로 지켜봐요. 보였다 안 보였다 할 때만 불려서 scroll 이벤트보다 일이 적어요. 숨겨 둔 동안에는 inert 를 달아 눌리지도, Tab 으로 닿지도 않게 해요. 누르면 제목에 초점을 줘요. 그러지 않으면 화면은 맨 위인데 다음 Tab 은 단추가 있던 맨 아래에서 이어져요. 부드럽게 올라가는 일은 CSS 의 scroll-behavior 가 맡아요.',
+    pro: '굴린 거리를 재는 대신, 맨 위의 제목이 화면에 보이는지를 IntersectionObserver 로 지켜봐요. 처음 걸 때와 보였다 안 보였다 할 때만 불려서 scroll 이벤트보다 일이 적어요. 숨겨 둔 동안에는 inert 를 달아 눌리지도, Tab 으로 닿지도 않게 해요. 누르면 제목에 초점을 줘요. 그러지 않으면 화면은 맨 위인데 다음 Tab 은 단추가 있던 맨 아래에서 이어져요. 부드럽게 올라가는 일은 CSS 의 scroll-behavior 가 맡아요.',
     tips: ['링크에 #top 만 적어도 맨 위로 가요. JS 는 내려갔을 때만 보이게 하려고 쓰는 거예요.', '단추가 마지막 줄을 가리지 않게 페이지 아래쪽에 단추 높이만큼 여백을 둬요.', "scrollTo() 에 behavior: 'smooth' 를 적으면 움직임을 줄인 기기에서도 미끄러져요. 그래서 CSS 의 미디어 쿼리 안에서 켜요."],
     html: `<h1 id="title" tabindex="-1">도시별 날씨</h1>
 <ul class="cities">

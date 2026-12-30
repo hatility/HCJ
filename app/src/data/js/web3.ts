@@ -146,7 +146,7 @@ try {
 } catch (e) {
   console.log('volume 은 0~1 이에요:', e.name, sound.volume);
 }`,
-    see: ['audio-play', 'event-media', 'web-audio', 'html:audio', 'html:video', 'html:attr-controls', 'barcode-detector'],
+    see: ['audio-play', 'event-media', 'web-audio', 'html:audio', 'html:video', 'html:attr-controls', 'barcode-detector', 'msg-play-interrupted'],
     kw: '오디오 비디오 재생 제어 미디어 컨트롤 currentTime duration volume playbackRate 재생 속도 배속 건너뛰기 seek 음소거 muted 플레이어 만들기',
     mdn: 'Web/API/HTMLMediaElement',
   },
@@ -624,7 +624,7 @@ badge.convertToBlob().then((blob) => {
   document.querySelector('#badge').src = URL.createObjectURL(blob);
   console.log(blob.type, blob.size + '바이트');
 });`,
-    see: ['canvas-2d', 'web-worker', 'post-message', 'canvas-to-blob', 'image-decode', 'request-animation-frame'],
+    see: ['canvas-2d', 'web-worker', 'post-message', 'canvas-to-blob', 'image-decode', 'request-animation-frame', 'video-decoder'],
     kw: '오프스크린 캔버스 워커에서 그리기 캔버스 워커 화면 밖 그리기 transferControlToOffscreen convertToBlob 무거운 그림 게임 렌더링 백그라운드 그리기',
     since: 2023,
     mdn: 'Web/API/OffscreenCanvas',
@@ -708,7 +708,7 @@ async function show() {
   await broken.decode().catch((e) => console.log('풀지 못했어요:', e.name));
 }
 show();`,
-    see: ['event-load', 'canvas-2d', 'offscreen-canvas', 'html:attr-decoding', 'html:attr-loading', 'html:img'],
+    see: ['event-load', 'canvas-2d', 'offscreen-canvas', 'html:attr-decoding', 'html:attr-loading', 'html:img', 'image-bitmap'],
     kw: '이미지 디코딩 그림 풀기 이미지 미리 불러오기 프리로드 decode createImageBitmap ImageBitmap 이미지 로딩 깜빡임 그림 줄이기 썸네일',
     mdn: 'Web/API/HTMLImageElement/decode',
   },
@@ -754,7 +754,7 @@ canvas.addEventListener('click', (event) => {
   document.querySelector('#out').textContent = \`누른 곳: \${name}\`;
   console.log(x, y, name);
 });`,
-    see: ['canvas-2d', 'canvas-image-data', 'event-click', 'event-mouse', 'html:svg', 'html:canvas'],
+    see: ['canvas-2d', 'canvas-image-data', 'event-click', 'event-mouse', 'html:svg', 'html:canvas', 'canvas-hit-test'],
     kw: '패스 경로 Path2D 캔버스 모양 클릭 판정 isPointInPath 충돌 판정 SVG path 캔버스 지도 누른 곳 찾기 히트 테스트',
     mdn: 'Web/API/Path2D',
   },
@@ -870,7 +870,7 @@ document.querySelector('#work').addEventListener('click', () => {
   temps.sort((a, b) => a - b);
   performance.measure('정렬', '시작');
 });`,
-    see: ['performance-mark', 'performance-now', 'intersection-observer', 'resize-observer', 'send-beacon', 'event-visibility'],
+    see: ['performance-mark', 'performance-now', 'intersection-observer', 'resize-observer', 'send-beacon', 'event-visibility', 'html:attr-elementtiming'],
     kw: '성능 관찰 웹 바이탈 Core Web Vitals LCP 가장 큰 콘텐츠 CLS INP 성능 모니터링 성능 모으기 longtask 성능 옵저버 퍼포먼스 옵저버',
     mdn: 'Web/API/PerformanceObserver',
   },

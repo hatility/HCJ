@@ -98,7 +98,7 @@ a[rel~="external"]::after {
     id: 'attr-width-height', name: 'width · height', ko: '너비와 높이', cat: 'eattr', lv: 2, kind: 'attr',
     easy: 'img 태그의 그림이 차지할 너비와 높이를 숫자로 적어요. 미리 적어 두면 그림이 뜨기 전에도 자리가 잡혀서 화면이 밀리지 않아요.',
     pro: '브라우저는 두 값으로 가로세로 비율을 먼저 구해 둬요. 그래서 CSS 로 width: 100%; height: auto 를 줘도 그림을 받기 전에 높이가 잡혀요. 이것이 레이아웃 이동(CLS)을 줄여요. CSS 의 width 와 height 가 있으면 CSS 가 이겨요. video, iframe, canvas 에도 쓰고, canvas 에서는 그림판의 픽셀 수를 정해요.',
-    tips: ['px 를 붙이지 않아요. width="160" 처럼 숫자만 적어요.', '그림 파일의 실제 비율과 같은 비율로 적어요.', 'CSS 로 너비만 바꿀 때는 height: auto 를 함께 줘야 그림이 찌그러지지 않아요.'],
+    tips: ['px 을 붙이지 않아요. width="160" 처럼 숫자만 적어요.', '그림 파일의 실제 비율과 같은 비율로 적어요.', 'CSS 로 너비만 바꿀 때는 height: auto 를 함께 줘야 그림이 찌그러지지 않아요.'],
     code: `<img src="mountain.svg" alt="해가 뜬 산" width="160" height="100">
 <img src="mountain.svg" alt="해가 뜬 산" width="80" height="50">`,
     view: `<img src="${PIC}" alt="해가 뜬 산" width="160" height="100">
@@ -106,7 +106,7 @@ a[rel~="external"]::after {
     attrs: [['width', '너비. 단위 없이 픽셀 숫자만 적어요', '160'], ['height', '높이. 단위 없이 픽셀 숫자만 적어요', '100']],
     mdn: 'Web/HTML/Element/img#width',
     see: ['img', 'video', 'canvas', 'css:aspect-ratio', 'css:width', 'css:object-fit'],
-    kw: '크기 가로 세로 화면 밀림 레이아웃 이동 CLS 비율 덜컹',
+    kw: '크기 가로 세로 화면 밀림 레이아웃 이동 CLS 비율 덜컹 이미지크기 이미지크기조절',
   },
   {
     id: 'attr-loading', name: 'loading', ko: '그림을 받는 때', cat: 'eattr', lv: 2, kind: 'attr',
@@ -223,9 +223,9 @@ a[rel~="external"]::after {
     easy: 'input 태그에서 어떤 입력 칸을 만들지 정해요. button, script, ol 같은 다른 태그에도 있지만 태그마다 뜻이 달라요.',
     pro: 'input 에서는 칸의 종류를 정하고, 안 적거나 모르는 값이면 text 예요. button 에서는 누르면 할 일을 정하고, 안 적으면 submit 이라서 폼 안에서는 폼을 보내요. script 에서는 module, importmap 처럼 스크립트의 종류를 정해요. ol 에서는 번호의 꼴(1, a, A, i, I)을 정해요. link, source, embed, object 에서는 파일의 형식(MIME 타입)을 알려요.',
     tips: ['button 의 type 을 빼먹으면 폼 안에서 누를 때마다 폼이 보내져요.', 'input 의 type 에 모르는 값을 적으면 오류 없이 text 칸이 돼요.', 'script 에 type="text/javascript" 는 적지 않아도 돼요. 안 적으면 JS 로 읽어요.'],
-    code: `<p><input type="text" value="글자 칸"></p>
-<p><input type="checkbox" checked> 체크 상자</p>
-<p><input type="date" value="2026-12-10"></p>
+    code: `<p><label>이름 <input type="text" value="글자 칸"></label></p>
+<p><label><input type="checkbox" checked> 체크 상자</label></p>
+<p><label>날짜 <input type="date" value="2026-12-10"></label></p>
 <p><button type="button">그냥 단추</button></p>
 <ol type="A">
   <li>서울</li>
@@ -274,7 +274,7 @@ a[rel~="external"]::after {
 </form>`,
     attrs: [['글자', '입력 칸에 처음 들어 있을 글', '제주'], ['보낼 값', '골랐을 때 보낼 값. checkbox 와 radio 는 안 적으면 on', 'yes'], ['숫자', 'li 의 번호, progress 와 meter 의 지금 수치', '3']],
     mdn: 'Web/HTML/Element/input#value',
-    see: ['attr-name', 'attr-placeholder', 'input', 'option', 'attr-checked', 'js:input-value', 'input-hidden'],
+    see: ['attr-name', 'attr-placeholder', 'input', 'option', 'attr-checked', 'js:input-value', 'input-hidden', 'make-profile-edit'],
     kw: '밸류 기본값 초기값 입력값 전송값 defaultValue',
   },
   {
@@ -337,7 +337,7 @@ a[rel~="external"]::after {
   <button type="button" disabled>마감</button>
 </form>`,
     attrs: [['disabled', '값 없이 이름만 적어요. 있으면 막히고 지우면 풀려요']],
-    see: ['attr-readonly', 'fieldset', 'button', 'attr-inert', 'css:disabled', 'attr-aria'],
+    see: ['attr-readonly', 'fieldset', 'button', 'attr-inert', 'css:disabled', 'attr-aria', 'make-color-options'],
     kw: '비활성 비활성화 막기 회색 클릭 금지 사용 불가 잠금 disable 버튼비활성화',
     mdn: 'Web/HTML/Attributes/disabled',
   },
@@ -503,7 +503,7 @@ a[rel~="external"]::after {
   <button type="submit">보내기</button>
 </form>`,
     attrs: [['maxlength', '적을 수 있는 가장 많은 글자 수', '8'], ['minlength', '보낼 때 있어야 하는 가장 적은 글자 수', '2']],
-    see: ['input-text', 'textarea', 'attr-min-max', 'attr-pattern', 'attr-required', 'js:string-length', 'attr-minlength'],
+    see: ['input-text', 'textarea', 'attr-min-max', 'attr-pattern', 'attr-required', 'js:string-length', 'attr-minlength', 'make-memo-form'],
     kw: '글자 수 제한 글자수 최대 글자 최소 글자 길이 제한 맥스렝스 입력 제한',
     mdn: 'Web/HTML/Attributes/maxlength',
   },
@@ -601,7 +601,7 @@ th[scope="col"] { background: #eef0ff; }
 th[scope="row"] { text-align: left; }`,
     attrs: [['col', '아래 세로줄의 제목이에요'], ['row', '옆 가로줄의 제목이에요'], ['colgroup', '여러 세로줄 묶음의 제목이에요'], ['rowgroup', '여러 가로줄 묶음의 제목이에요']],
     mdn: 'Web/HTML/Element/th#scope',
-    see: ['th', 'table', 'caption', 'attr-colspan', 'idea-a11y'],
+    see: ['th', 'table', 'caption', 'attr-colspan', 'idea-a11y', 'make-score-board'],
     kw: '표 제목 칸 머리글 헤더 셀 접근성 스크린 리더 행 열 제목 셀',
   },
 ] satisfies HtmlEntry[]

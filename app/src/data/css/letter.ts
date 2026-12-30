@@ -253,7 +253,7 @@ export default [
   .shine { color: CanvasText; }
 }`,
     see: ['background-position', 'background-clip', 'at-keyframes', 'idea-skeleton', 'idea-gradient-text', 'mq-prefers-reduced-motion'],
-    kw: '반짝이는 글자 광택 빛 효과 금색 글자 시머 shimmer shine',
+    kw: '반짝이는 글자 광택 빛 효과 금색 글자 시머 shimmer shine 반짝이는글자',
   },
   {
     id: 'make-highlighter', name: '형광펜', ko: '아래쪽만 칠한 표시', cat: 'letter', lv: 2, kind: 'make',
@@ -467,8 +467,8 @@ mark {
     kw: '커서 깜빡임 캐럿 입력 막대 점멸 대화창 프롬프트 blinking cursor',
   },
   {
-    id: 'make-quote-mark', name: '큰 따옴표 인용', ko: '옮긴 말 앞의 장식', cat: 'letter', lv: 2, kind: 'make',
-    easy: '옮겨 온 말 앞에 큰 따옴표를 그려요. 다녀온 사람의 한마디나 책에서 옮긴 글을 돋보이게 해요.',
+    id: 'make-quote-mark', name: '큰따옴표 인용', ko: '옮긴 말 앞의 장식', cat: 'letter', lv: 2, kind: 'make',
+    easy: '옮겨 온 말 앞에 큰따옴표를 그려요. 다녀온 사람의 한마디나 책에서 옮긴 글을 돋보이게 해요.',
     pro: '옮긴 말은 blockquote 에, 누구의 말인지는 figcaption 에 적고 figure 로 묶어요. 따옴표는 ::before 의 content 로 그린 장식이에요. 빗금 뒤에는 화면 낭독기가 대신 읽을 글을 적어요. 비워 두면 읽지 않고 지나가요. 이 꼴을 모르는 옛 브라우저는 그 줄을 통째로 버려요. 그래서 빗금이 없는 줄을 먼저 적어요. 따옴표는 글자 칸의 위쪽에만 그려져요. 높이를 0.5em 으로 줄여 밑의 빈 곳을 없앴어요.',
     tips: ['따옴표의 모양은 글꼴마다 달라요. Georgia 같은 명조 글꼴이 통통해서 크게 그리기 좋아요.', '문장 속의 짧은 인용은 q 로 적어요. 따옴표를 브라우저가 붙여 줘요.'],
     html: `<figure class="quote">

@@ -37,7 +37,7 @@ export default [
 </div>
 <p>일정을 펼쳐 글이 길어지면 꼬리말이 글 끝으로 밀려요.</p>`,
     see: ['grid-template-rows', 'unit-dvh', 'min-height', 'margin', 'idea-sticky-header', 'html:footer'],
-    kw: '푸터하단고정 푸터바닥고정 footer 아래 붙이기 sticky footer 푸터 떠 있음 짧은 페이지 푸터 100vh 100dvh 전체 높이 페이지 뼈대 레이아웃',
+    kw: '푸터하단고정 푸터바닥고정 footer 아래 붙이기 sticky footer 푸터 떠 있음 짧은 페이지 푸터 100vh 100dvh 전체 높이 페이지 뼈대 레이아웃 푸터가위로올라와요',
     mdn: 'Web/CSS/How_to/Layout_cookbook/Sticky_footers',
   },
   {
@@ -201,7 +201,7 @@ export default [
     kw: '오버레이 overlay 덮개 겹치기 이미지 위 글자 이미지 위 텍스트 그림 위 글 캡션 딤 dim 어둡게 덮기 반투명 층 카드 전체 클릭 stretched link 겹쳐 놓기',
   },
   {
-    id: 'idea-gradient-text', name: '그라디언트 글자', ko: '글자에 그라디언트 칠하기', cat: 'idea', lv: 2, kind: 'idea',
+    id: 'idea-gradient-text', name: '글자 그라디언트', ko: '글자에 그라디언트 칠하기', cat: 'idea', lv: 2, kind: 'idea',
     easy: '글자 모양대로 그라디언트를 보여 주는 방법이에요. 그라디언트를 배경으로 깔고 background-clip: text 로 글자 모양만 남긴 뒤, 글자색을 투명하게 해서 배경이 비치게 해요.',
     pro: '글자에 그라디언트를 바로 칠하는 속성은 없어서, 배경을 글자 모양으로 잘라 보여 줘요. 배경은 요소의 상자 전체에 칠해지므로, 블록 제목이면 그라디언트가 줄 전체 너비로 퍼져서 짧은 글에는 앞쪽 색만 보여요. width: fit-content 를 주면 글자 너비에 맞춰요. 잘라 내지 못하는 브라우저에서 글자가 사라지지 않게, 투명한 글자색은 @supports 안에 넣고 바깥에는 보통 글자색을 적어 둬요.',
     tips: ['background 단축 속성은 background-clip 을 초깃값으로 되돌려요. background 를 먼저, background-clip 을 뒤에 적어요.', '크롬은 120 부터 접두어 없는 이름을 알아들어요. 그보다 옛 판까지 챙기려면 -webkit-background-clip: text 도 함께 적어요.', '그라디언트에서 바탕과 가장 비슷한 색도 명암 대비가 4.5 대 1(큰 글자는 3 대 1) 이상이 되게 골라요.'],
@@ -231,7 +231,7 @@ export default [
 <h2 class="title wide">부산 여행</h2>
 <p>아래 제목은 줄 전체에 색이 퍼져서 짧은 글에는 앞쪽 색만 보여요.</p>`,
     see: ['background-clip', 'fn-linear-gradient', 'at-supports', '-webkit-text-fill-color', 'color', 'idea-vendor-prefix', 'make-text-image'],
-    kw: '그라데이션 글자 그라디언트 텍스트 gradient text 글자 그라데이션 무지개 글자 색이 번지는 글자 글자 배경 클립 투명글자 제목 꾸미기 텍스트 마스크',
+    kw: 'gradient text 글자 그라데이션 그라디언트 텍스트 무지개 글자 색이 번지는 글자 글자 배경 클립 투명글자 제목 꾸미기 텍스트 마스크',
   },
   {
     id: 'idea-focus-ring', name: '포커스 링', ko: '키보드 초점 고리 꾸미기', cat: 'idea', lv: 2, kind: 'idea',

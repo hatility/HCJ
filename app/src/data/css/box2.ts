@@ -77,7 +77,7 @@ export default [
       vals: [['circle(50%)', '동그란 해를 따라 글이 감싸요'], ['margin-box', '둥글린 바깥 여백 상자를 따라요'], ['polygon(0 0, 100% 0, 0 100%)', '세모를 따라 비켜요. 해는 그대로라 글이 겹쳐요'], ['none', '네모난 상자를 따라 감싸요 (초깃값)']],
     },
     syntax: 'none | [ <shape-box> || <basic-shape> ] | <image>', init: 'none', inh: false, applies: 'float 요소', anim: true,
-    see: ['shape-margin', 'float', 'clip-path', 'fn-basic-shape', 'border-radius', 'mask-image'],
+    see: ['shape-margin', 'float', 'clip-path', 'fn-basic-shape', 'border-radius', 'mask-image', 'shape-circle'],
     kw: '셰이프 아웃사이드 글 감싸기 도형 따라 글 흐르기 원형 배치 잡지 레이아웃 텍스트 랩 shape-margin shape-image-threshold',
   },
   {
@@ -97,15 +97,15 @@ export default [
   {
     id: 'mask', name: 'mask', ko: '가리개 한 번에 정하기', cat: 'effect', lv: 3, kind: 'prop',
     easy: '가리개 그림과 그 크기, 자리, 되풀이를 한 줄에 적어요. 가리개가 진한 곳만 요소가 보여요.',
-    pro: 'mask-image, mask-size, mask-position, mask-repeat 를 비롯한 가리개 세부 속성 여덟 개를 한 번에 정하는 단축 속성이에요. 적는 법은 background 와 닮아서, 자리 뒤에 빗금(/)을 두고 크기를 적어요. mask-repeat 의 초깃값이 repeat 라서 작은 가리개는 바둑판처럼 되풀이돼요. 그림 가리개는 기본으로 투명도를 보고, mask-mode: luminance 면 밝기를 봐요. 적지 않은 세부 속성은 초깃값으로 돌아가고, mask-border 도 초깃값이 돼요.',
-    tips: ['되풀이 초깃값이 repeat 라서, 가리개를 하나만 쓰려면 no-repeat 를 꼭 적어요.', '크기는 자리 뒤에 빗금을 두고만 적을 수 있어서 center / 50% 처럼 써요.', '오래된 크롬과 사파리까지 맞추려면 -webkit-mask 도 같이 적어요.'],
+    pro: 'mask-image, mask-size, mask-position, mask-repeat 을 비롯한 가리개 세부 속성 여덟 개를 한 번에 정하는 단축 속성이에요. 적는 법은 background 와 닮아서, 자리 뒤에 빗금(/)을 두고 크기를 적어요. mask-repeat 의 초깃값이 repeat 라서 작은 가리개는 바둑판처럼 되풀이돼요. 그림 가리개는 기본으로 투명도를 보고, mask-mode: luminance 면 밝기를 봐요. 적지 않은 세부 속성은 초깃값으로 돌아가고, mask-border 도 초깃값이 돼요.',
+    tips: ['되풀이 초깃값이 repeat 라서, 가리개를 하나만 쓰려면 no-repeat 을 꼭 적어요.', '크기는 자리 뒤에 빗금을 두고만 적을 수 있어서 center / 50% 처럼 써요.', '오래된 크롬과 사파리까지 맞추려면 -webkit-mask 도 같이 적어요.'],
     demo: {
       on: 'img',
       vals: [['radial-gradient(closest-side, black 95%, transparent) center / 80% 80% no-repeat', '가운데 동그라미 하나만 보이게'], ['radial-gradient(closest-side, black 95%, transparent) 0 0 / 30px 30px', '작은 동그라미를 바둑판처럼 되풀이'], ['linear-gradient(black, transparent) top / 100% 60% no-repeat', '위쪽 60% 만, 아래로 갈수록 흐리게'], ['none', '가리지 않음 (초깃값)']],
     },
     syntax: '<mask-layer>#', init: '세부 속성마다 다름', inh: false, anim: true, since: 2023,
     parts: ['mask-image', 'mask-mode', 'mask-repeat', 'mask-position', 'mask-clip', 'mask-origin', 'mask-size', 'mask-composite'],
-    see: ['mask-image', 'mask-size', 'mask-composite', 'clip-path', 'background-size', 'fn-radial-gradient'],
+    see: ['mask-image', 'mask-size', 'mask-composite', 'clip-path', 'background-size', 'fn-radial-gradient', 'make-corner-marks'],
     kw: '마스크 단축 속성 가리개 크기 가리개 자리 구멍 뚫기 마스킹 알파 마스크 밝기 마스크 mask-size mask-position mask-repeat mask-mode mask-composite mask-clip webkit-mask',
   },
   // ─── 놓는 방식 ───
@@ -165,14 +165,14 @@ export default [
       vals: [['1.5', '1.5배. 옆 칸이 밀려나요'], ['200%', '두 배'], ['0.75', '0.75배로 줄이기'], ['1', '그대로 (초깃값)']],
     },
     syntax: '<number [0,∞]> | <percentage [0,∞]>', init: '1', inh: false, anim: true, since: 2024,
-    see: ['scale', 'transform', 'font-size', 'width', 'unit-em'],
+    see: ['scale', 'transform', 'font-size', 'width', 'unit-em', 'origin-corner'],
     kw: '줌 확대 축소 배율 크게 보기 화면 확대 확대율 배수 scale 차이',
   },
   {
     id: 'grid-template', name: 'grid-template', ko: '그리드 틀 한 줄로', cat: 'grid', lv: 3, kind: 'prop',
     easy: '그리드의 줄 크기, 열 크기, 칸 이름을 한 줄에 적는 단축 속성이에요. 빗금(/) 앞에 줄을, 뒤에 열을 적어요.',
-    pro: 'grid-template-rows, grid-template-columns, grid-template-areas 를 묶어요. 줄 / 열 꼴로 적으면 두 크기만 정하고 칸 이름은 none 이 돼요. 칸 이름까지 적으려면 줄마다 "plan plan" 같은 문자열을 쓰고 바로 뒤에 그 줄의 높이를 붙인 다음, 맨 끝의 빗금 뒤에 열 너비를 적어요. 이 꼴에서는 열 너비에 repeat() 를 쓸 수 없어요. 적지 않은 부분은 초깃값으로 돌아가고, grid-auto-* 와 gap 은 건드리지 않아요.',
-    tips: ['앞에 grid-template-areas 를 따로 적고 뒤에 grid-template: 40px 1fr / 1fr 2fr 를 적으면 칸 이름이 지워져요.', '칸 이름 꼴에서 줄 높이를 빼면 그 줄은 auto 예요.', '선 이름은 [top] "plan plan" 40px [bottom] 처럼 문자열 앞뒤에 대괄호로 적어요.'],
+    pro: 'grid-template-rows, grid-template-columns, grid-template-areas 를 묶어요. 줄 / 열 꼴로 적으면 두 크기만 정하고 칸 이름은 none 이 돼요. 칸 이름까지 적으려면 줄마다 "plan plan" 같은 문자열을 쓰고 바로 뒤에 그 줄의 높이를 붙인 다음, 맨 끝의 빗금 뒤에 열 너비를 적어요. 이 꼴에서는 열 너비에 repeat() 을 쓸 수 없어요. 적지 않은 부분은 초깃값으로 돌아가고, grid-auto-* 와 gap 은 건드리지 않아요.',
+    tips: ['앞에 grid-template-areas 를 따로 적고 뒤에 grid-template: 40px 1fr / 1fr 2fr 을 적으면 칸 이름이 지워져요.', '칸 이름 꼴에서 줄 높이를 빼면 그 줄은 auto 예요.', '선 이름은 [top] "plan plan" 40px [bottom] 처럼 문자열 앞뒤에 대괄호로 적어요.'],
     demo: {
       on: 'row',
       html: '<div class="box"><div class="a">일정</div><div class="b">날씨</div><div class="c">지도</div></div>',
@@ -258,7 +258,7 @@ export default [
       vals: [['--trip', '이름 붙인 상자를 굴린 만큼 막대가 차요'], ['scroll()', '가장 가까운 스크롤 상자를 따라가요. 여기서는 같은 상자예요'], ['none', '타임라인이 없어 막대가 처음 모습에 멈춰 있어요'], ['auto', '시간을 따라 1초 만에 차요 (초깃값)']],
     },
     syntax: '[ auto | none | <dashed-ident> | <scroll()> | <view()> ]#', init: 'auto', inh: false, anim: false,
-    see: ['fn-scroll-view', 'scroll-timeline', 'view-timeline', 'animation-range', 'animation', 'at-supports', 'idea-scroll-shadow'],
+    see: ['fn-scroll-view', 'scroll-timeline', 'view-timeline', 'animation-range', 'animation', 'at-supports', 'idea-scroll-shadow', 'js:scroll-timeline-js'],
     kw: '스크롤 애니메이션 타임라인 스크롤 진행 막대 읽기 진행률 scroll-timeline view-timeline timeline-scope 스크롤 연동 scroll-driven',
   },
   {

@@ -5,7 +5,7 @@ export default [
   {
     id: 'attr-autocorrect', name: 'autocorrect', ko: '맞춤법 자동 고침', cat: 'attr', lv: 3, kind: 'attr', since: 2026,
     easy: '글을 적는 동안 틀린 낱말을 저절로 고쳐 주는 기능을 켤지 끌지 정해요. 아이디나 지명처럼 고치면 안 되는 칸에서 꺼요.',
-    pro: '값은 on 과 off 이고, 빈 값이나 모르는 값은 on 으로 쳐요. 안 적으면 on 이지만, form 에 적으면 값을 안 적은 칸들이 그 값을 따라요. type 이 email, url, password 인 칸은 on 을 적어도 늘 꺼져 있어요. 실제로 고치는 일은 운영 체제와 화면 자판이 해서, 자동 고침이 없는 환경에서는 달라지는 것이 없어요. JS 의 el.autocorrect 는 참이나 거짓으로 읽고 써요.',
+    pro: '값은 on 과 off 이고, 빈 값이나 모르는 값은 on 으로 쳐요. 안 적으면 on 이지만, form 에 적으면 값을 안 적은 칸들이 그 값을 따라요. type 이 email, url, password 인 칸은 on 을 적어도 늘 꺼져 있어요. 실제로 고치는 일은 운영체제와 화면 자판이 해서, 자동 고침이 없는 환경에서는 달라지는 것이 없어요. JS 의 el.autocorrect 는 참이나 거짓으로 읽고 써요.',
     tips: ['아이디, 예약 코드, 지명처럼 사전에 없는 말을 받는 칸은 off 로 꺼요.', 'spellcheck 는 틀린 곳에 밑줄만 긋고, autocorrect 는 글을 바꿔 버려요. 둘은 따로 정해요.', '크롬은 2026년 9월에 나온 153 판부터 지원해요. 그 전 판에서는 아무 일도 없어요.'],
     code: `<form action="#">
   <label>
@@ -58,8 +58,8 @@ trip-card::part(badge-temp) { font-weight: bold; }`,
   },
   {
     id: 'attr-writingsuggestions', name: 'writingsuggestions', ko: '이어 쓸 말 추천', cat: 'attr', lv: 3, kind: 'attr',
-    easy: '글을 적는 동안 브라우저나 운영 체제가 이어질 말을 미리 보여 주는 추천 기능을 켤지 끌지 정해요.',
-    pro: '값은 true 와 false 이고, 빈 값이나 모르는 값은 true 로 쳐요. 안 적으면 부모를 따라서, form 이나 body 에 false 를 적으면 그 안의 칸이 모두 꺼져요. 그 안에서 true 를 다시 적은 칸만 켜져요. 추천을 실제로 보여 줄지는 브라우저와 운영 체제가 정해요. JS 의 el.writingSuggestions 는 \'true\' 나 \'false\' 글자로 읽어요. 크롬과 사파리는 지원하고, 파이어폭스는 아직 지원하지 않아요.',
+    easy: '글을 적는 동안 브라우저나 운영체제가 이어질 말을 미리 보여 주는 추천 기능을 켤지 끌지 정해요.',
+    pro: '값은 true 와 false 이고, 빈 값이나 모르는 값은 true 로 쳐요. 안 적으면 부모를 따라서, form 이나 body 에 false 를 적으면 그 안의 칸이 모두 꺼져요. 그 안에서 true 를 다시 적은 칸만 켜져요. 추천을 실제로 보여 줄지는 브라우저와 운영체제가 정해요. JS 의 el.writingSuggestions 는 \'true\' 나 \'false\' 글자로 읽어요. 크롬과 사파리는 지원하고, 파이어폭스는 아직 지원하지 않아요.',
     tips: ['받아쓰기나 단어 시험처럼 추천이 답을 알려 주면 안 되는 칸에서 꺼요.', '맞춤법 밑줄은 spellcheck, 자동 고침은 autocorrect 가 따로 맡아요.', '파이어폭스는 아직 이 기능이 없어서 속성을 적어도 달라지는 것이 없어요.'],
     code: `<form action="#" writingsuggestions="false">
   <label>
@@ -254,8 +254,8 @@ th, td {
   {
     id: 'attr-abbr', name: 'abbr', ko: '머리 칸의 짧은 이름', cat: 'eattr', lv: 3, kind: 'attr',
     easy: '표의 th 태그에 그 머리 칸을 짧게 부를 이름을 적어요. 화면에는 보이지 않고, 화면 낭독기 같은 프로그램이 칸을 읽을 때 쓸 수 있어요.',
-    pro: '다른 칸을 읽으면서 이 머리 칸을 덧붙여 말할 때, 긴 글 대신 쓰라고 적어 두는 이름이에요. 꼭 줄임말이 아니어도 돼서, 다르게 부르는 말이나 풀어 쓴 말도 적을 수 있어요. 실제로 이 이름을 읽어 주는지는 화면 낭독기마다 달라요. td 의 abbr 는 이제는 쓰지 않아요. 글 속의 줄임말을 풀어 주는 abbr 태그와는 다른 것이에요.',
-    tips: ['화면에 보이지 않으니, 사람에게 꼭 알려야 할 말은 머리 칸의 글에 적어요.', '머리 칸의 글 자체를 짧게 줄일 수 있으면 그 편이 더 나아요.', 'CSS 의 th[abbr] 선택자로 abbr 가 붙은 칸만 고를 수 있어요.'],
+    pro: '다른 칸을 읽으면서 이 머리 칸을 덧붙여 말할 때, 긴 글 대신 쓰라고 적어 두는 이름이에요. 꼭 줄임말이 아니어도 돼서, 다르게 부르는 말이나 풀어 쓴 말도 적을 수 있어요. 실제로 이 이름을 읽어 주는지는 화면 낭독기마다 달라요. td 의 abbr 은 이제는 쓰지 않아요. 글 속의 줄임말을 풀어 주는 abbr 태그와는 다른 것이에요.',
+    tips: ['화면에 보이지 않으니, 사람에게 꼭 알려야 할 말은 머리 칸의 글에 적어요.', '머리 칸의 글 자체를 짧게 줄일 수 있으면 그 편이 더 나아요.', 'CSS 의 th[abbr] 선택자로 abbr 이 붙은 칸만 고를 수 있어요.'],
     code: `<table>
   <tr>
     <th scope="col">도시</th>
@@ -280,7 +280,7 @@ th, td {
     easy: '폼 안의 보내기 단추에 적으면, 그 단추로 보낼 때만 보내는 방식, 담는 꼴, 결과를 열 곳, 검사할지를 바꿔요. 한 폼에서 단추마다 다르게 보낼 수 있어요.',
     pro: 'formmethod 는 get, post, dialog 가운데 하나이고, 안 적으면 폼의 method 를, 모르는 값이면 get 을 써요. dialog 는 보내지 않고 둘러싼 dialog 를 닫으며 단추의 value 를 returnValue 로 넘겨요. 둘러싼 dialog 가 없으면 아무 일도 없어요. dialog 로 닫을 때도 검사가 먼저 돌아서, 빈 필수 칸이 있으면 닫히지 않아요. formenctype 은 post 로 보낼 때만 듣고, formtarget 은 결과를 열 곳을 정해요. formnovalidate 는 이 단추로 보낼 때 검사를 건너뛰어요.',
     tips: ['닫기 단추에서 formnovalidate 를 빼면, 필수 칸이 빈 채로는 창이 닫히지 않아요.', 'submit 이벤트의 e.submitter 로 어느 단추를 눌렀는지 알아요. dialog 로 닫을 때도 이벤트가 와요.', 'JS 의 button.formMethod 는 속성이 없으면 빈 글자예요. 그때는 form.method 가 실제 방식이에요.'],
-    code: `<dialog open>
+    code: `<dialog open aria-label="도시 찾기">
   <form action="#" method="post">
     <label for="city">가고 싶은 도시</label>
     <input id="city" name="city" required>
@@ -329,16 +329,16 @@ th, td {
     mdn: 'Web/HTML/Element/details#name',
   },
   {
-    id: 'attr-closedby', name: 'closedby', ko: '대화 상자 닫는 방법', cat: 'eattr', lv: 3, kind: 'attr',
+    id: 'attr-closedby', name: 'closedby', ko: '대화 상자 닫는 방법', cat: 'eattr', lv: 3, since: 2026, kind: 'attr',
     easy: 'dialog 태그를 사용자가 어떻게 닫을 수 있는지 정해요. 창 바깥을 눌러도 닫히게 하거나, Esc 키로도 닫히지 않게 할 수 있어요.',
-    pro: '값은 셋이에요. any 는 Esc 키나 휴대폰의 뒤로 가기 같은 닫기 요청에도, 창 바깥을 누를 때도 닫혀요. closerequest 는 닫기 요청에만 닫히고, none 은 둘 다 아니라서 단추나 코드로만 닫아요. 안 적으면 showModal() 로 연 창은 closerequest, 그냥 연 창은 none 처럼 굴어요. JS 의 dialog.closedBy 는 지금 실제로 쓰는 값을 알려 줘요. 크롬과 파이어폭스는 지원하지만 사파리는 아직 지원하지 않아서, 속성이 없는 것처럼 굴어요.',
-    tips: ['none 으로 둔 창에는 닫는 단추를 꼭 넣어요. 키보드만 쓰는 사람이 갇히지 않게요.', '적던 글이 사라질 수 있는 폼 창에는 any 를 피해요. 바깥을 잘못 눌러도 닫혀요.', '사파리는 2026년 12월에도 베타 판에서만 지원해요. 그래서 사파리에서는 none 이어도 Esc 로 닫혀요.'],
+    pro: '값은 셋이에요. any 는 Esc 키나 휴대폰의 뒤로 가기 같은 닫기 요청에도, 창 바깥을 누를 때도 닫혀요. closerequest 는 닫기 요청에만 닫히고, none 은 둘 다 아니라서 단추나 코드로만 닫아요. 안 적으면 showModal() 로 연 창은 closerequest, 그냥 연 창은 none 처럼 굴어요. JS 의 dialog.closedBy 는 지금 실제로 쓰는 값을 알려 줘요. 크롬 134, 파이어폭스 141 에 이어 사파리도 27.3(2026년 12월)부터 지원해요. 모르는 브라우저는 속성이 없는 것처럼 굴어요.',
+    tips: ['none 으로 둔 창에는 닫는 단추를 꼭 넣어요. 키보드만 쓰는 사람이 갇히지 않게요.', '적던 글이 사라질 수 있는 폼 창에는 any 를 피해요. 바깥을 잘못 눌러도 닫혀요.', '사파리 27.2 까지는 이 속성을 몰라요. 거기서는 none 이어도 Esc 로 닫혀요.'],
     code: `<button type="button" commandfor="tip" command="show-modal">날씨 팁</button>
 <button type="button" commandfor="storm" command="show-modal">태풍 알림</button>
-<dialog id="tip" closedby="any">
+<dialog id="tip" closedby="any" aria-label="날씨 팁">
   <p>바깥을 누르거나 Esc 를 눌러도 닫혀요.</p>
 </dialog>
-<dialog id="storm" closedby="none">
+<dialog id="storm" closedby="none" aria-label="태풍 알림">
   <p>태풍이 와요. 확인을 눌러야 닫혀요.</p>
   <button type="button" commandfor="storm" command="close">확인</button>
 </dialog>
@@ -360,7 +360,7 @@ th, td {
     pro: '정해진 명령은 dialog 의 show-modal, close, request-close 와 팝오버의 toggle-popover, show-popover, hide-popover 예요. -- 로 시작하는 이름은 직접 만드는 명령이라, 대상에 command 이벤트만 일어나요. e.command 로 이름을 읽어 JS 로 처리해요. 이 이벤트를 preventDefault() 로 막으면 정해진 동작도 멈춰요. close 는 단추의 value 를 returnValue 로 넘겨요. 폼 안에서 type 을 안 적은 명령 단추는 보내지도 명령하지도 않아요.',
     tips: ['폼 안의 명령 단추에는 type="button" 을 꼭 적어요. 안 적으면 눌러도 아무 일이 없어요.', '직접 만드는 명령은 --up 처럼 -- 로 시작해요. 그 밖의 모르는 이름은 무시돼요.', 'popovertarget 보다 나중에 생긴 방법이에요. 팝오버뿐 아니라 dialog 도 다뤄요.'],
     code: `<button type="button" commandfor="trip" command="show-modal">여행 계획</button>
-<dialog id="trip">
+<dialog id="trip" aria-label="여행 계획">
   <p>제주에서 사흘을 묵어요.</p>
   <button type="button" commandfor="trip" command="close">닫기</button>
 </dialog>
@@ -417,7 +417,7 @@ weather-card:focus-within {
   {
     id: 'attr-srclang', name: 'srclang · default', ko: '자막 언어와 기본 자막', cat: 'eattr', lv: 3, kind: 'attr',
     easy: 'track 태그에서 srclang 은 자막이 어느 나라 말인지 적고, default 는 사용자가 따로 고르지 않았을 때 켜 둘 자막을 정해요.',
-    pro: '브라우저는 사용자의 자막 설정을 kind, srclang, label 과 견주어 켤 트랙을 골라요. default 는 사용자가 아무것도 고르지 않았을 때만 듣고, 사파리처럼 운영 체제의 자막 설정을 따르는 브라우저는 default 가 있어도 켜지 않기도 해요. default 는 subtitles 와 captions 를 통틀어 하나, chapters 와 descriptions 도 하나씩만 적고, 여럿이면 앞의 것을 써요. metadata 에 적으면 화면에 보이지 않게(hidden) 읽어 들여요. 켜진 트랙의 mode 는 \'showing\' 이에요.',
+    pro: '브라우저는 사용자의 자막 설정을 kind, srclang, label 과 견주어 켤 트랙을 골라요. default 는 사용자가 아무것도 고르지 않았을 때만 듣고, 사파리처럼 운영체제의 자막 설정을 따르는 브라우저는 default 가 있어도 켜지 않기도 해요. default 는 subtitles 와 captions 를 통틀어 하나, chapters 와 descriptions 도 하나씩만 적고, 여럿이면 앞의 것을 써요. metadata 에 적으면 화면에 보이지 않게(hidden) 읽어 들여요. 켜진 트랙의 mode 는 \'showing\' 이에요.',
     tips: ['srclang 에는 ko, en-US 같은 언어 태그를 적어요. kind 가 subtitles 면 srclang 은 꼭 적어요.', "default 는 바람일 뿐이에요. 꼭 켜야 하면 JS 로 그 트랙의 mode 를 'showing' 으로 바꿔요.", '같은 언어의 트랙이 둘이면 label 로 나눠요. 메뉴에는 label 이 보여요.'],
     code: `<!-- crossorigin: 이 실행 창은 출처가 따로라서 자막을 받으려고 적었어요 -->
 <video src="jeju.mp4" poster="mountain.svg" controls width="320" crossorigin>
@@ -467,7 +467,7 @@ weather-card:focus-within {
   {
     id: 'attr-as', name: 'as', ko: '미리 받을 파일 종류', cat: 'eattr', lv: 3, kind: 'attr', since: 2021,
     easy: 'link 태그에 rel="preload" 로 파일을 미리 받을 때, 그 파일이 무엇(스타일, 그림, 글꼴 등)으로 쓰일지 알려 줘요.',
-    pro: '값은 style, script, font, image, fetch, track 처럼 파일이 쓰일 곳이에요. preload 에 as 가 없거나 모르는 값이면 아무것도 미리 받지 않아요. as 는 받는 우선순위, 요청 머리글, 따를 CSP 규칙을 정해서, 나중에 쓰는 요청과 종류가 다르면 같은 파일을 두 번 받아요. font 와 fetch 는 CORS 로 받으니 crossorigin 을 함께 적어야 짝이 맞아요. rel="modulepreload" 는 as 를 안 적으면 script 로 봐요.',
+    pro: '값은 style, script, font, image, fetch, track 처럼 파일이 쓰일 곳이에요. preload 에 as 가 없거나 모르는 값이면 아무것도 미리 받지 않아요. as 는 받는 우선순위, 요청 헤더, 따를 CSP 규칙을 정해서, 나중에 쓰는 요청과 종류가 다르면 같은 파일을 두 번 받아요. font 와 fetch 는 CORS 로 받으니 crossorigin 을 함께 적어야 짝이 맞아요. rel="modulepreload" 는 as 를 안 적으면 script 로 봐요.',
     tips: ['as 를 빠뜨리면 미리 받지 않아요. 개발자 도구 콘솔의 경고를 확인해요.', 'fetch() 로 쓸 파일은 as="fetch" 에 crossorigin 까지 적어야 두 번 받지 않아요.', 'srcset 이 있는 그림은 href 대신 imagesrcset 과 imagesizes 로 미리 받아요.'],
     code: `<head>
   <link rel="preload" href="style.css" as="style">
@@ -530,7 +530,7 @@ weather-card:focus-within {
   </ul>
 </body>`,
     attrs: [['render', '준비될 때까지 화면 그리기를 미뤄요']],
-    see: ['script', 'attr-async', 'attr-defer', 'link', 'style', 'css:at-view-transition'],
+    see: ['script', 'attr-async', 'attr-defer', 'link', 'style', 'css:at-view-transition', 'link-expect'],
     kw: '블로킹 렌더 블로킹 render blocking 첫 화면 깜빡임 FOUC 그리기 미루기 rel expect 화면 전환',
     mdn: 'Web/HTML/Element/script#blocking',
   },
@@ -538,7 +538,7 @@ weather-card:focus-within {
     id: 'attr-ping', name: 'ping', ko: '링크 누름 알리기', cat: 'eattr', lv: 3, kind: 'attr',
     easy: 'a 태그에 주소를 적어 두면, 사람이 그 링크를 눌러 이동할 때 브라우저가 그 주소로 짧은 알림을 따로 보내요. 어느 링크를 눌렀는지 셀 때 써요.',
     pro: '띄어쓰기로 나눈 주소마다 본문이 PING 인 POST 요청을 하나씩 보내요. 요청의 Ping-To 머리글에는 이동할 주소가 담기고, 경우에 따라 Ping-From 에 지금 페이지의 주소가 담겨요. 알림을 기다리지 않고 바로 이동해서, 세는 주소를 거쳐 돌려보내는 방법보다 빨라요. area 태그에도 써요. 크롬과 사파리는 보내지만, 파이어폭스는 browser.send_pings 설정을 켜지 않으면 보내지 않아요.',
-    tips: ['파이어폭스는 기본으로 보내지 않아요. 꼭 세어야 하면 다른 방법도 함께 써요.', '알림 주소에 ?link=jeju 처럼 어느 링크인지 적어 두면 세기 쉬워요.', '광고 막기 도구나 개인 정보 설정이 알림을 막기도 해요. 정확한 수로 믿지 않아요.'],
+    tips: ['파이어폭스는 기본으로 보내지 않아요. 꼭 세어야 하면 다른 방법도 함께 써요.', '알림 주소에 ?link=jeju 처럼 어느 링크인지 적어 두면 세기 쉬워요.', '광고 막기 도구나 개인정보 설정이 알림을 막기도 해요. 정확한 수로 믿지 않아요.'],
     code: `<p>링크를 누르면 이동하면서 /count 에 알림이 따로 가요.</p>
 <a href="jeju.html" ping="/count?link=jeju">제주 날씨 보기</a>
 <a href="busan.html" ping="/count?link=busan /stats">부산 날씨 보기</a>`,

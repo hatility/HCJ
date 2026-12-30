@@ -79,7 +79,7 @@ export default [
   {
     id: 'fn-if', name: 'if()', ko: '조건으로 값 고르기', cat: 'fn', lv: 3, kind: 'fn',
     easy: '조건에 따라 값 하나를 골라 줘요. 비 오는 날이면 파랑, 아니면 노랑처럼 속성 한 줄 안에서 값을 나눌 수 있어요.',
-    pro: '조건: 값 의 짝을 쌍반점(;)으로 늘어놓으면 앞에서부터 보고 처음 맞는 값을 써요. 조건에는 변수 값을 묻는 style( ), 화면을 묻는 media( ), 지원을 묻는 supports( ) 를 써요. style( ) 은 부모가 아니라 그 요소의 변수를 봐요. 맞는 조건도 else 도 없으면 위에 적어 둔 값으로 돌아가지 않고, 물려받은 값이나 초깃값이 나와요. 크롬 137부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요. 파이어폭스는 아직 몰라요.',
+    pro: '조건: 값 의 짝을 쌍반점(;)으로 늘어놓으면 앞에서부터 보고 처음 맞는 값을 써요. 조건에는 변수 값을 묻는 style( ), 화면을 묻는 media( ), 지원을 묻는 supports( ) 를 써요. style( ) 은 부모가 아니라 그 요소의 변수를 봐요. 맞는 조건도 else 도 없으면 위에 적어 둔 값으로 돌아가지 않고, 물려받은 값이나 초깃값이 나와요. 크롬 137부터 되고, 사파리는 27.3(2026년 12월)부터 돼요. 파이어폭스는 아직 몰라요.',
     tips: ['if 와 여는 괄호 사이를 띄우면 틀린 값이 돼요.', '여러 속성을 한꺼번에 바꿀 때는 속성마다 if( ) 를 쓰기보다 @container style( ) 이나 class 로 나눠요.', '모르는 브라우저는 그 선언을 버리니, 바로 위에 보통 값을 한 줄 적어 둬요. 안에 var( ) 가 있으면 버리지 않으니 그때는 @supports 로 나눠요.'],
     code: `.card {
   background: #eef0ff;
@@ -129,14 +129,14 @@ export default [
       base: 'position: absolute; top: random(2%, 92%)', prop: 'left', vals: [['random(2%, 96%)', '별마다 다른 자리'], ['random(10%, 90%, 20%)', '20% 간격의 자리 가운데 하나'], ['random(--line, 2%, 96%)', '이름을 붙이면 모두 같은 값'], ['50%', '견주기: 모두 가운데']],
     },
     since: 2026,
-    see: ['fn-sibling-index', 'fn-calc', 'animation-delay', 'fn-round', 'js:math-random', 'at-supports-not'],
+    see: ['fn-sibling-index', 'fn-calc', 'animation-delay', 'fn-round', 'js:math-random', 'at-supports-not', 'fn-random-item'],
     kw: '랜덤 무작위 난수 흩뿌리기 별 눈 파티클 제각각 아무 값 크기 다르게 css random',
     mdn: 'Web/CSS/Reference/Values/random',
   },
   {
-    id: 'fn-attr-type', name: 'attr(data-w type(…))', ko: '속성 값을 숫자로 읽기', cat: 'fn', lv: 3, kind: 'fn',
+    id: 'fn-attr-type', name: 'attr(data-w type(…))', ko: '속성 값을 숫자로 읽기', cat: 'fn', lv: 3, since: 2026, kind: 'fn',
     easy: 'HTML 속성에 적은 값을 글자가 아니라 숫자나 길이, 색으로 읽어 와요. data-temp="18" 을 그대로 막대의 길이로 바꿀 수 있어요.',
-    pro: 'attr(이름 type(<number>), 대신할 값) 꼴로 적어요. < > 안에는 number, length, color, percentage 같은 종류를 적고, 종류 대신 px 를 적으면 숫자에 px 를 붙인 길이가 돼요. 속성이 없거나 종류에 맞지 않으면 쉼표 뒤의 값을 써요. 이렇게 읽은 값으로는 url( ) 을 만들 수 없어요. 크롬 133, 파이어폭스 155 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
+    pro: 'attr(이름 type(<number>), 대신할 값) 꼴로 적어요. < > 안에는 number, length, color, percentage 같은 종류를 적고, 종류 대신 px 을 적으면 숫자에 px 을 붙인 길이가 돼요. 속성이 없거나 종류에 맞지 않으면 쉼표 뒤의 값을 써요. 이렇게 읽은 값으로는 url( ) 을 만들 수 없어요. 크롬 133, 파이어폭스 155 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
     tips: ['모르는 브라우저를 챙기려면 같은 값을 변수로도 적어요. style="--temp: 18" 과 var(--temp) 는 어디서나 돼요.', '막대의 길이만으로는 값을 읽을 수 없어요. 숫자를 글로도 적어 둬요.'],
     demo: {
       html: '<div class="box" data-temp="12">서울 12도</div><div class="box" data-temp="18">부산 18도</div><div class="box" data-temp="23">제주 23도</div>',

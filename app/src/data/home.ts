@@ -91,3 +91,26 @@ export const FACTS: [text: string, ref: string, check?: string][] = [
 
 /** 오늘이 며칠째인지로 고른 자리 (0 부터 n-1). 이 기기의 자정에 바뀌어요 */
 export const today = (n: number, at = new Date()) => Math.floor((at.getTime() - at.getTimezoneOffset() * 6e4) / 864e5) % n
+
+/** 웹의 기념일: 그날에는 '알고 있었나요' 대신 나와요. 열쇠는 '달-날', '256' 은 한 해의 256번째 날이에요. 날짜는 CERN · W3C · RFC 가 남긴 기록을 따랐어요 */
+export const DAYS: Record<string, [text: string, ref: string, check?: string]> = {
+  '1-1': ['컴퓨터의 시간은 1970년 1월 1일부터 세요. `new Date(0)` 이 바로 그날이에요.', 'js:date-now', 'new Date(0).getUTCFullYear() === 1970 && new Date(0).getUTCDate() === 1'],
+  '2-29': ['네 해에 한 번쯤 오는 날이에요. 없는 해에 `new Date(2027, 1, 29)` 라고 적으면 3월 1일이 돼요.', 'js:make-leap-year', 'new Date(2027, 1, 29).getMonth() === 2 && new Date(2027, 1, 29).getDate() === 1'],
+  '3-14': ['원주율의 날이에요. `Math.PI` 는 3.141592653589793 까지 알고 있어요.', 'js:math-pi', 'Math.PI === 3.141592653589793'],
+  '4-1': ['1998년 만우절에 찻주전자의 번호 `418` 이 나왔어요. 장난이었는데 지금도 그 번호는 비워 둬요.', 'js:http-418'],
+  '4-4': ['4월 4일은 `404` 를 닮았어요. 그 주소에는 아무것도 없다는 뜻이에요.', 'js:http-404'],
+  '4-30': ['1993년 오늘, CERN 이 웹을 누구나 공짜로 쓰게 열었어요. 그래서 웹에는 주인이 없어요.', 'html:html'],
+  '8-6': ['1991년 오늘, 팀 버너스리가 웹을 세상에 처음 알렸어요. 글과 글을 링크로 잇자는 생각이었어요.', 'html:a'],
+  '256': ['한 해의 256번째 날, 프로그래머의 날이에요. 256 은 2를 여덟 번 곱한 수예요.', 'js:make-binary-number', '2 ** 8 === 256'],
+  '10-9': ['한글날이에요. `<html lang="ko">` 라고 적어야 브라우저도 이 글이 한국어인 줄 알아요.', 'html:attr-lang'],
+  '10-10': ['1994년 오늘, 호콘 비움 리가 CSS 를 처음 제안했어요. C 는 겹쳐 흘러내린다는 뜻이에요.', 'css:idea-cascade'],
+  '10-28': ['2014년 오늘, HTML5 가 정식 표준이 됐어요. 첫 줄이 `<!doctype html>` 로 짧아진 것도 HTML5 부터예요.', 'html:doctype'],
+  '12-4': ['1995년 오늘, JavaScript 라는 이름이 세상에 나왔어요. 그전 이름은 LiveScript 였어요.', 'js:idea-js-history'],
+  '12-17': ['1996년 오늘, CSS 의 첫 표준이 나왔어요. 글꼴과 색과 여백을 HTML 에서 떼어 내 따로 적게 됐어요.', 'css:color'],
+  '12-25': ['1990년 크리스마스 무렵, 세상의 첫 브라우저와 첫 웹 서버가 돌기 시작했어요.', 'html:html'],
+}
+/** 오늘이 기념일이면 그 글 */
+export function dayOf(at = new Date()) {
+  const nth = Math.round((Date.UTC(at.getFullYear(), at.getMonth(), at.getDate()) - Date.UTC(at.getFullYear(), 0, 0)) / 864e5)
+  return DAYS[`${at.getMonth() + 1}-${at.getDate()}`] ?? (nth === 256 ? DAYS[256] : undefined)
+}

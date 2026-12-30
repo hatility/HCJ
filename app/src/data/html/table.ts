@@ -28,7 +28,7 @@ export default [
     css: T,
     parent: ['main', 'section', 'article', 'figure'], child: ['caption', 'thead', 'tbody', 'tr'], role: 'table',
     see: ['tr', 'th', 'td', 'caption', 'thead', 'css:border-collapse', 'idea-table-a11y', 'role-table'],
-    kw: '테이블 표 만들기 행 열 데이터 격자',
+    kw: '테이블 표 만들기 행 열 데이터 격자 성적표 급식표 출석부',
   },
   {
     id: 'caption', name: '<caption>', ko: '표 제목', cat: 'table', lv: 2, kind: 'el', box: 'etc',
@@ -52,7 +52,7 @@ caption {
   font-weight: 600;
 }`,
     parent: ['table'], role: 'caption',
-    see: ['table', 'th', 'figcaption', 'css:caption-side'],
+    see: ['table', 'th', 'figcaption', 'css:caption-side', 'make-exchange-table'],
     kw: '캡션 표 제목 표 이름 테이블 제목 설명',
   },
   {

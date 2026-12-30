@@ -36,6 +36,19 @@ function Cells({ v, other, from, at }: { v: Val; other?: Val; from?: boolean; at
   return <span className="cells">{Object.entries(v).map(([k, x], i) => <i key={k} data-m={mark(i)}><b>{k}</b>{x}</i>)}</span>
 }
 
+/** 정규식 모음의 그림: 글에서 찾은 곳을 칠하고, 그 아래에 정규식을 적어요. g 가 없는 정규식은 처음 하나만 찾아요 */
+export function Hit({ hit: [re, text], big }: { hit: [string, string]; big?: boolean }) {
+  const [, body, flags] = re.match(/^\/([^]+)\/(\w*)$/)!, out: ReactNode[] = []
+  let at = 0, found: Iterable<RegExpMatchArray | null> = []
+  try { const rx = new RegExp(body, flags); found = rx.global ? text.matchAll(rx) : [text.match(rx)] } catch { /* v 를 모르는 브라우저(사파리 16)에서는 칠하지 않고 글만 보여 줘요 */ }
+  for (const m of found) if (m?.[0]) { out.push(text.slice(at, m.index), <mark key={m.index}>{m[0]}</mark>); at = m.index! + m[0].length }
+  return <div data-l="js" className={cx('js-pic', 'hit', big && 'big')}><p className="hit-text">{out}{text.slice(at)}</p><p className="do"><Inline lang="js" code={re} /></p></div>
+}
+
+/** 응답 번호 · 헤더의 그림: 브라우저는 왼쪽에서, 서버는 오른쪽에서 말해요 */
+export const Talk = ({ talk, big }: { talk: [string, string][]; big?: boolean }) =>
+  <div data-l="js" className={cx('js-pic', 'talk', big && 'big')}>{talk.map(([who, line], i) => <p key={i} data-who={who}>{who !== talk[i - 1]?.[0] && <small>{who}</small>}<code>{line.split(' ').map((w, j) => <span key={j}>{w} </span>)}</code></p>)}</div>
+
 export function JsPic({ p, ret, big }: { p: JsPicData; ret?: string; big?: boolean }) {
   const longest = (i: 0 | 1) => Math.max(...p.rows!.map((r) => r[i].length))
   if (p.rows) return <div data-l="js" className={cx('js-pic', 'rows', big && 'big', (p.rows.some(([a, b]) => a.length + b.length > 28) || longest(0) + longest(1) > 33) && 'tall')}>{p.rows.map(([a, b]) => <p key={a}><Inline lang="js" code={a} /><span className="cells"><i data-m="new">{b}</i></span></p>)}</div>

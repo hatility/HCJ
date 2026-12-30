@@ -41,7 +41,7 @@ const price = '120,000';
 console.log(Number(price.replaceAll(',', '')));
 console.log(+'18', typeof +'18');`,
     see: ['type-conversion', 'parse-int', 'parse-float', 'number-is-nan', 'input-value', 'html:input-number'],
-    kw: '숫자로바꾸기 문자열을숫자로 문자를숫자로 형변환 숫자로 변환 문자열을 숫자로 캐스팅 단항 플러스 넘버 숫자 변환',
+    kw: '숫자로바꾸기 문자열을숫자로 문자를숫자로 형변환 숫자로 변환 문자열을 숫자로 캐스팅 단항 플러스 넘버 숫자 변환 글자를숫자로 글자를숫자로바꾸기 문자를숫자로바꾸기 문자열숫자변환',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Number/Number',
   },
   {
@@ -207,7 +207,7 @@ console.log(Number.MIN_SAFE_INTEGER);
 const data = JSON.parse('{"id": 9007199254740993}');
 console.log(data.id);
 console.log(BigInt(max) + 2n);`,
-    see: ['bigint', 'number-type', 'number-is-integer', 'infinity', 'json-parse', 'number-max-value', 'json-raw-json'],
+    see: ['bigint', 'number-type', 'number-is-integer', 'infinity', 'json-parse', 'number-max-value', 'json-raw-json', 'number-is-safe-integer'],
     kw: '최대 정수 큰 수 정밀도 안전한 정수 2의 53승 오차 큰 id 끝자리',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER',
   },
@@ -251,7 +251,7 @@ console.log(Math.round(-2.5), Math.round(-2.6));
 
 console.log(Math.round(1.005 * 100) / 100);
 console.log(Math.round('18.5'));`,
-    see: ['math-floor', 'math-trunc', 'to-fixed', 'intl-number-format', 'number-type'],
+    see: ['math-floor', 'math-trunc', 'to-fixed', 'intl-number-format', 'number-type', 'make-slot-machine'],
     kw: '반올림 사사오입 정수로 소수점 반올림 라운드 가까운 정수',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Math/round',
   },
@@ -457,7 +457,7 @@ console.log(String(new Date('내일')));`,
   {
     id: 'date-now', name: 'Date.now()', ko: '지금 시각의 밀리초', cat: 'date', lv: 2, kind: 'method',
     easy: '지금 이 순간을 1970년 1월 1일 0시(UTC)부터 흐른 밀리초 숫자로 돌려줘요. 돌릴 때마다 값이 커져요.',
-    pro: 'new Date().getTime() 과 같은 값이지만 Date 객체를 만들지 않아요. 이 숫자를 타임스탬프라고 하고, 시간대와 상관없이 세계 어디서나 같은 값이에요. 두 번 잰 값을 빼면 걸린 밀리초가 나와요. 사용자 컴퓨터의 시계를 따르므로 시계를 바꾸면 값도 바뀌어요. 브라우저가 개인 정보를 지키려고 정밀도를 낮추기도 해요. 짧은 시간을 정확히 재려면 performance.now() 를 써요.',
+    pro: 'new Date().getTime() 과 같은 값이지만 Date 객체를 만들지 않아요. 이 숫자를 타임스탬프라고 하고, 시간대와 상관없이 세계 어디서나 같은 값이에요. 두 번 잰 값을 빼면 걸린 밀리초가 나와요. 사용자 컴퓨터의 시계를 따르므로 시계를 바꾸면 값도 바뀌어요. 브라우저가 개인정보를 지키려고 정밀도를 낮추기도 해요. 짧은 시간을 정확히 재려면 performance.now() 를 써요.',
     tips: ['초 단위 타임스탬프가 필요하면 Math.floor(Date.now() / 1000) 으로 바꿔요.', '저장해 둔 숫자는 new Date(숫자) 로 다시 날짜로 바꿔요.', '서버와 시각을 맞춰야 하는 일에는 사용자의 시계를 믿지 않아요.'],
     sig: 'Date.now()', ret: '1970-01-01 00:00 UTC 부터 흐른 밀리초 (숫자)',
     code: `const start = Date.now();
@@ -496,7 +496,7 @@ console.log(\`\${month}월 \${trip.getDate()}일 \${days[trip.getDay()]}요일\`
 const mm = String(trip.getMonth() + 1).padStart(2, '0');
 const dd = String(trip.getDate()).padStart(2, '0');
 console.log(\`\${trip.getFullYear()}-\${mm}-\${dd}\`);`,
-    see: ['date-new', 'date-set', 'date-to-locale', 'intl-date-time-format', 'string-pad-start', 'date-get-utc', 'make-age'],
+    see: ['date-new', 'date-set', 'date-to-locale', 'intl-date-time-format', 'string-pad-start', 'date-get-utc', 'make-age', 'date-get-year'],
     kw: '연도 월 일 요일 시 분 초 꺼내기 날짜 정보 getUTCHours getMilliseconds 몇 월 무슨 요일',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Date/getFullYear',
   },
@@ -635,7 +635,7 @@ const paris = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Europe/Paris',
 });
 console.log('파리 시각', paris.format(start));`,
-    see: ['date-to-locale', 'intl-relative-time-format', 'intl-number-format', 'date-to-iso-string', 'date-new', 'intl-locale'],
+    see: ['date-to-locale', 'intl-relative-time-format', 'intl-number-format', 'date-to-iso-string', 'date-new', 'intl-locale', 'intl-date-calendar'],
     kw: '날짜 포맷 날짜 형식 시간대 타임존 국제화 i18n 요일 기간 표시 dateStyle timeStyle 인틀',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat',
   },

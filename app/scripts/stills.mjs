@@ -14,7 +14,7 @@ const TO = args.find((a) => a.startsWith('--to='))?.slice(5)
 const OUT = fileURLToPath(new URL(`../../사진/${TO ?? version}/`, import.meta.url))
 const SHOTS = [
   ['home', ''], ['html', 'html'], ['html-button', 'html/w/button'], ['html-map', 'html?f=frame'],
-  ['css', 'css'], ['css-radius', 'css/w/border-radius'], ['css-sel', 'css/w/nth-child'], ['css-pro', 'css', 'pro'], ['make', 'css?f=make'], ['vs', 'css/w/vs-flex-grid'],
+  ['css', 'css'], ['css-radius', 'css/w/border-radius'], ['css-sel', 'css/w/nth-child'], ['css-pro', 'css', 'pro'], ['make', 'css?f=make'], ['vs', 'css/w/vs-flex-grid'], ['why', 'css/w/why-z-index'],
   ['js', 'js'], ['js-map', 'js/w/array-map'], ['js-event', 'js/w/add-event-listener'], ['msg', 'js/w/msg-cors'],
   ['learn', 'html/learn'], ['learn-1', 'html/learn/1'], ['learn-css', 'css/learn/7'], ['learn-js', 'js/learn/10'], ['level', 'js/level'], ['level-q', 'js/level', 'quiz'],
   ['tools-outline', 'html/tools/outline'], ['tools-color', 'css/tools/color'], ['tools-regex', 'js/tools/regex'],

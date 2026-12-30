@@ -296,7 +296,7 @@ p { margin: 0 0 12px; color: #555; }
       hover: true,
       vals: [['grab', '펴진 손. 누르는 동안은 쥔 손이 돼요'], ['grabbing', '쥔 손. 이미 붙잡고 있어요'], ['default', '화살표라 끌 수 있는지 몰라요']],
     },
-    see: ['cursor', 'cursor-move', 'active', 'touch-action', 'js:make-drag-sort', 'js:event-pointer'],
+    see: ['cursor', 'cursor-move', 'active', 'touch-action', 'js:make-drag-sort', 'js:event-pointer', 'cursor-all-scroll'],
     kw: '손바닥 잡기 드래그 끌기 지도 밀기 슬라이더 쥔 손 그랩 그래빙 손 모양',
   },
   {
@@ -335,8 +335,8 @@ p { margin: 0 0 12px; color: #555; }
       css: `${CUR_CSS}.scene { width: 226px; }
 p { display: flex; justify-content: space-between; margin: 0 0 6px; padding: 9px 14px; border-radius: 8px; background: #fff; border: 1px solid #c9cfdd; font-weight: 600; }
 p b { color: #3451c6; }
-.box { background: #dfe2ea; color: #6b7180; }
-.box b { color: #6b7180; }`,
+.box { background: #dfe2ea; color: #5a6070; }
+.box b { color: #5a6070; }`,
       prop: 'cursor',
       hover: true,
       vals: [['not-allowed', '금지 표시. 지금은 못 눌러요'], ['no-drop', '끌어온 것을 여기에는 못 놓아요'], ['default', '화살표라 눌러 보고야 알아요']],
@@ -347,7 +347,7 @@ p b { color: #3451c6; }
   {
     id: 'cursor-wait', name: 'cursor: wait', ko: '기다리라는 포인터', cat: 'ui', lv: 2, kind: 'val',
     easy: '모래시계나 도는 동그라미로 바꿔서 끝날 때까지 기다리라고 알려요. 결제처럼 다 될 때까지 다른 것을 누르면 안 되는 순간에 써요.',
-    pro: 'wait 는 아무것도 못 한다는 뜻이고, progress 는 일하는 중이지만 다른 것은 눌러도 된다는 뜻이에요. 그래서 progress 에는 화살표가 같이 남아 있어요. 둘 다 모양일 뿐이라 누르기가 막히지는 않아요. 두 번 눌리면 안 되는 단추는 disabled 로 잠가요. 마우스가 없는 기기에서는 안 보이니, 화면에도 글이나 도는 그림을 같이 둬요.',
+    pro: 'wait 은 아무것도 못 한다는 뜻이고, progress 는 일하는 중이지만 다른 것은 눌러도 된다는 뜻이에요. 그래서 progress 에는 화살표가 같이 남아 있어요. 둘 다 모양일 뿐이라 누르기가 막히지는 않아요. 두 번 눌리면 안 되는 단추는 disabled 로 잠가요. 마우스가 없는 기기에서는 안 보이니, 화면에도 글이나 도는 그림을 같이 둬요.',
     tips: ['화면 전체에 걸었으면 실패했을 때도 꼭 풀어요. finally 안에서 지우면 빠뜨리지 않아요.', '금방 끝나는 일에 걸면 포인터만 깜빡여요. 1초 넘게 걸릴 때만 바꿔도 충분해요.'],
     demo: {
       html: `<div class="scene box">
@@ -364,7 +364,7 @@ b { display: block; font-size: 15px; }`,
       hover: true,
       vals: [['wait', '다 될 때까지 아무것도 못 해요'], ['progress', '일하는 중이지만 다른 것은 눌러도 돼요'], ['default', '기다리면 되는지 멈춘 건지 몰라요']],
     },
-    see: ['cursor', 'cursor-not-allowed', 'make-spinner', 'make-btn-loading', 'html:aria-busy', 'js:promise-finally'],
+    see: ['cursor', 'cursor-not-allowed', 'make-spinner', 'make-btn-loading', 'html:aria-busy', 'js:promise-finally', 'cursor-progress'],
     kw: '모래시계 로딩 기다리기 처리 중 진행 중 프로그레스 결제 중 바쁨 두 번 누름',
   },
   {
@@ -385,7 +385,7 @@ mark { position: relative; background: #a9c4ff; color: inherit; }`,
       hover: true,
       vals: [['text', '글자를 고르거나 적을 수 있어요'], ['vertical-text', '누운 막대. 세로로 쓴 글에 맞아요'], ['default', '화살표라 그림처럼 느껴져요']],
     },
-    see: ['cursor', 'user-select', 'selection', 'caret-color', 'writing-mode', 'html:attr-contenteditable'],
+    see: ['cursor', 'user-select', 'selection', 'caret-color', 'writing-mode', 'html:attr-contenteditable', 'cursor-vertical-text'],
     kw: '세로 막대 글자 선택 드래그 복사 아이빔 입력 커서 텍스트 커서 글 고르기',
   },
   {
@@ -404,7 +404,7 @@ mark { position: relative; background: #a9c4ff; color: inherit; }`,
       hover: true,
       vals: [['crosshair', '두 선이 만나는 점을 집어요'], ['cell', '두꺼운 더하기. 표의 칸을 고를 때예요'], ['default', '화살표라 어느 점인지 흐릿해요']],
     },
-    see: ['cursor', 'cursor-zoom', 'cursor-resize', 'js:vs-offset-client-scroll', 'js:event-mouse', 'html:input-color'],
+    see: ['cursor', 'cursor-zoom', 'cursor-resize', 'js:vs-offset-client-scroll', 'js:event-mouse', 'html:input-color', 'cursor-cell'],
     kw: '십자선 십자 커서 사진 자르기 크롭 캡처 색 뽑기 스포이트 정확히 좌표 그림판',
   },
   {
@@ -557,7 +557,7 @@ button:hover { background: #17803a; }
   {
     id: 'user-select-none', name: 'user-select: none', ko: '글자가 안 긁히게', cat: 'ui', lv: 2, kind: 'val',
     easy: '끌거나 두 번 눌러도 글자가 골라지지 않아요. 복사할 때 빠져야 하는 줄 번호나, 여러 번 누르면 파랗게 번지는 이름표에 써요.',
-    pro: '진짜 button 안의 글자는 이 값이 없어도 안 골라져요. 필요한 곳은 label, summary, 단추처럼 만든 div 예요. 모두 고르기에서도 빠져서, 코드 옆의 줄 번호에 주면 복사한 글에 번호가 안 섞여요. 입력 칸 안의 글은 이 값이 있어도 고를 수 있어요. 사파리에서는 -webkit-user-select 도 같이 적어야 먹어요.',
+    pro: '진짜 button 안의 글자는 이 값이 없어도 안 골라져요. 필요한 곳은 label, summary, 단추처럼 만든 div 예요. 모두 고르기에서도 빠져서, 코드 옆의 줄 번호에 주면 복사한 글에 번호가 안 섞여요. 입력 칸 안의 글은 이 값이 있어도 고를 수 있어요. 사파리는 27.2 판까지 -webkit-user-select 로만 알아들으니 함께 적어요.',
     tips: ['글을 못 베끼게 막는 데에는 쓰지 말아요. 소스에는 그대로 있고, 낱말을 찾거나 번역하려는 사람만 불편해요.', '번호를 ::before 로 그리는 방법도 있어요. CSS 로 넣은 글자는 원래 골라지지 않아요.'],
     demo: {
       html: `<div class="scene code">
@@ -585,10 +585,10 @@ small { grid-column: 2; padding: 0 6px; color: #c3cbf5; }`,
     demo: {
       html: `<div class="tools">
   <b>그대로</b><b>벗긴 뒤</b>
-  <input type="checkbox" checked><input class="box" type="checkbox" checked>
-  <select><option>제주</option></select><select class="box"><option>제주</option></select>
-  <input type="range"><input class="box" type="range">
-  <progress value="0.6"></progress><progress class="box" value="0.6"></progress>
+  <input type="checkbox" checked aria-label="그대로"><input class="box" type="checkbox" checked aria-label="벗긴 뒤">
+  <select aria-label="그대로"><option>제주</option></select><select class="box" aria-label="벗긴 뒤"><option>제주</option></select>
+  <input type="range" aria-label="그대로"><input class="box" type="range" aria-label="벗긴 뒤">
+  <progress value="0.6" aria-label="그대로"></progress><progress class="box" value="0.6" aria-label="벗긴 뒤"></progress>
 </div>`,
       css: `.tools { display: grid; grid-template-columns: 110px 110px; gap: 9px 22px; justify-items: start; align-items: center; min-height: 140px; }
 .tools b { color: #3451c6; }
@@ -597,7 +597,7 @@ input[type='checkbox'] { min-height: 18px; }`,
       prop: 'appearance',
       vals: [['none', '체크 상자는 사라지고 나머지는 뼈대만 남아요'], ['auto', '기기가 입힌 모습이에요']],
     },
-    see: ['appearance', 'accent-color', 'idea-custom-checkbox', 'make-select', 'val-unset', 'mq-forced-colors'],
+    see: ['appearance', 'accent-color', 'idea-custom-checkbox', 'make-select', 'val-unset', 'mq-forced-colors', 'color-swatch'],
     kw: '기본 모양 없애기 체크박스 꾸미기 셀렉트 화살표 제거 아이폰 기본 스타일 초기화 입력 칸',
   },
 

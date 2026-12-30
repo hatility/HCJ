@@ -163,11 +163,11 @@ document.querySelector('#pay').addEventListener('click', async () => {
   padding: 28px 0;
   color: white;
   text-align: center;
-  background: #2f8fe0;
+  background: #2276c4;
 }
 
 #sky b:nth-child(2) {
-  background: #d9603b;
+  background: #c24a24;
 }
 
 #sky b:nth-child(3) {
@@ -209,7 +209,8 @@ document.querySelector('#pick').addEventListener('click', async () => {
     pro: '고른 파일의 손잡이(FileSystemFileHandle)가 든 배열을 주는 프로미스예요. 읽을 때는 handle.getFile() 로 File 을 받고, 쓸 때는 handle.createWritable() 로 길을 열어 write() 한 뒤 close() 해요. 닫기 전까지 원래 파일은 그대로예요. 처음 고칠 때는 그래도 되는지 브라우저가 사용자에게 물어요. 누른 동작 안에서 불러야 하고, 고르지 않고 창을 닫으면 AbortError 로 거부돼요. 크롬 계열만 지원하고, 출처가 다른 iframe 안에서는 열리지 않아요.',
     tips: ["새 파일로 저장할 때는 showSaveFilePicker({ suggestedName: 'trip.txt' }) 를 써요.", '손잡이를 IndexedDB 에 담아 두면 다음에 왔을 때 같은 파일을 다시 열 수 있어요. 그때는 handle.requestPermission() 으로 새로 물어요.', '없는 브라우저에서는 <input type="file"> 로 열고, 고친 것은 내려받기로 저장하게 해요.'],
     sig: 'showOpenFilePicker(options)', params: [['options', '{ multiple, types } 같은 설정. types 로 보여 줄 파일의 종류를 정해요. 안 줘도 돼요']], ret: '파일 손잡이가 든 배열을 주는 프로미스',
-    html: `<textarea id="memo" rows="4">파일을 열면 글이 여기에 와요</textarea>
+    html: `<label for="memo">파일 내용</label>
+<textarea id="memo" rows="4">파일을 열면 글이 여기에 와요</textarea>
 <button id="open">파일 열기</button>
 <button id="save" disabled>그대로 저장</button>
 <p id="out"></p>`,
@@ -692,7 +693,7 @@ button.addEventListener('click', async () => {
 window.addEventListener('appinstalled', () => {
   console.log('앱으로 깔렸어요');
 });`,
-    see: ['html:idea-manifest', 'service-worker', 'badging', 'push-api', 'prevent-default', 'match-media'],
+    see: ['html:idea-manifest', 'service-worker', 'badging', 'push-api', 'prevent-default', 'match-media', 'launch-queue'],
     kw: '앱 설치 설치 단추 홈 화면에 추가 바로 가기 만들기 PWA 프로그레시브 웹 앱 웹앱 설치하기 install a2hs add to home screen',
     mdn: 'Web/API/Window/beforeinstallprompt_event',
   },
@@ -1202,7 +1203,7 @@ document.querySelector('#find').addEventListener('click', async () => {
     out.textContent = \`잇지 못했어요 (\${e.name})\`;
   }
 });`,
-    see: ['web-usb', 'data-view', 'geolocation', 'permissions-api', 'await', 'event-click'],
+    see: ['web-usb', 'data-view', 'geolocation', 'permissions-api', 'await', 'event-click', 'web-nfc'],
     kw: '블루투스 bluetooth BLE 무선 기기 연결 페어링 센서 심박수 온도계 전구 사물 인터넷 IoT GATT Web Bluetooth',
     mdn: 'Web/API/Web_Bluetooth_API',
   },
@@ -1252,7 +1253,7 @@ for (const [name, job] of Object.entries({ usb, serial })) {
     pro: 'HTML 글을 걸러 낸 뒤 요소의 내용으로 바꿔 넣어요. 따로 정하지 않으면 글과 제목, 목록, 링크쯤만 남고 그림, 단추, 입력 칸, class, style, data-* 속성, 주석까지 빠져요. 둘째 자리에 { sanitizer: { elements, attributes } } 를 주면 남길 것을 고를 수 있어요. 그래도 <script> 와 onclick 같은 속성, javascript: 로 시작하는 주소는 늘 빠져요. 2026년에 나온 크롬 146 과 파이어폭스 148 부터 되고, 사파리에는 아직 없어요.',
     tips: ['없는 브라우저라고 innerHTML 로 바꿔 넣으면 구멍이 그대로 열려요. 그때는 textContent 로 글만 보여 줘요.', '이름이 비슷한 setHTMLUnsafe() 는 그냥 쓰면 아무것도 걸러 주지 않아요.', '서버에서도 따로 걸러요. 여기서 막는 것은 이 화면뿐이고, 저장된 글은 메일이나 앱에서도 쓰여요.'],
     sig: 'el.setHTML(html, options)', params: [['html', '넣을 HTML 글'], ['options', '{ sanitizer } 남길 요소와 속성. 안 주면 기본 목록대로 걸러요']], ret: '없음 (undefined). 걸러진 것만 요소에 들어가요',
-    html: `<textarea id="memo" rows="5"><b>제주</b> 좋았어요
+    html: `<textarea id="memo" rows="5" aria-label="여행 후기"><b>제주</b> 좋았어요
 <img src="x" onerror="alert('몰래 돌았어요')">
 <a href="javascript:alert('속았지')">사진 더 보기</a></textarea>
 <div id="view"></div>
@@ -1330,9 +1331,9 @@ document.querySelector('#go').addEventListener('click', async () => {
     mdn: 'Web/API/Translator',
   },
   {
-    id: 'close-watcher', name: 'CloseWatcher', ko: '닫고 싶다는 신호 듣기', cat: 'web', lv: 3, kind: 'class', tok: ['CloseWatcher', 'requestClose'],
+    id: 'close-watcher', name: 'CloseWatcher', ko: '닫고 싶다는 신호 듣기', cat: 'web', lv: 3, since: 2026, kind: 'class', tok: ['CloseWatcher', 'requestClose'],
     easy: '직접 만든 창도 Esc 로 닫히게 해요. 컴퓨터의 Esc 와 안드로이드의 뒤로 가기가 같은 이벤트로 와서, 기기마다 따로 듣지 않아도 돼요.',
-    pro: '만든 순간부터 닫기 신호를 기다려요. 신호가 오면 cancel 이벤트가 먼저 오고, 막지 않으면 close 이벤트가 와요. 창을 감추는 일은 close 에서 직접 해요. close 가 한 번 오면 그 객체는 끝나서, 열 때마다 새로 만들어요. 여러 개가 열려 있으면 나중에 연 것부터 하나씩 닫혀요. 닫기 단추에서 requestClose() 를 부르면 단추도 같은 길로 닫혀요. 크롬 126 과 파이어폭스 149 부터 되고, 사파리는 아직 시험판에만 있어요.',
+    pro: '만든 순간부터 닫기 신호를 기다려요. 신호가 오면 cancel 이벤트가 먼저 오고, 막지 않으면 close 이벤트가 와요. 창을 감추는 일은 close 에서 직접 해요. close 가 한 번 오면 그 객체는 끝나서, 열 때마다 새로 만들어요. 여러 개가 열려 있으면 나중에 연 것부터 하나씩 닫혀요. 닫기 단추에서 requestClose() 를 부르면 단추도 같은 길로 닫혀요. 크롬 126, 파이어폭스 149 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
     tips: ['<dialog> 와 popover 는 이 일을 벌써 해 줘요. 그것으로 만들 수 없는 옆 패널이나 목록에만 써요.', '적던 글이 있으면 cancel 이벤트에서 preventDefault() 로 막고 물어봐요. 사용자가 페이지를 누른 적이 없으면 막아지지 않아요.', '누른 동작 없이 여러 개를 만들면 한 묶음이 되어 신호 한 번에 다 닫혀요.'],
     sig: 'new CloseWatcher(options)', params: [['options', '{ signal } 중단 신호. 안 줘도 돼요']], ret: 'CloseWatcher 객체. 닫으려 하면 close 가 와요',
     html: `<button id="open">날씨 패널 열기</button>

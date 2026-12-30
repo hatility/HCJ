@@ -332,7 +332,8 @@ export function runOnce(src: Src, opts: { checks?: string[]; timeout?: number; s
     window.addEventListener('message', on)
     const dog = window.setTimeout(() => end(!loaded || !!opts.checks?.length), opts.timeout ?? 6000)
     opts.signal?.addEventListener('abort', () => end(true))
-    frame.src = `${RUN}#${pack(k, src, {}, opts.checks)}`
     document.body.appendChild(frame)
+    void frame.offsetWidth // 자리부터 잡아요. 주소를 먼저 주면 안의 코드가 화면 크기를 0 으로 잴 때가 있어요
+    frame.src = `${RUN}#${pack(k, src, {}, opts.checks)}`
   })
 }

@@ -194,7 +194,7 @@ details[open]::details-content {
   <p>바람이 조금 불어서 모자를 챙겨요.</p>
 </details>
 <p>제목을 눌러 펴고 접어 보세요.</p>`,
-    see: ['open', 'html:details', 'html:summary', 'transition-behavior', 'interpolate-size', 'content-visibility', 'make-slide-in'],
+    see: ['open', 'html:details', 'html:summary', 'transition-behavior', 'interpolate-size', 'content-visibility', 'make-slide-in', 'make-details-smooth'],
     kw: 'details 애니메이션 아코디언 접기 펴기 펼침 부드럽게 열기 토글 자주 묻는 질문 FAQ accordion',
     mdn: 'Web/CSS/::details-content',
   },
@@ -329,7 +329,7 @@ html:active-view-transition-type(back)::view-transition-new(city) {
       pick: ':open',
       decl: 'background: #ffd65a; outline: 2px solid #b3400a',
     },
-    see: ['popover-open', 'modal', 'details-content', 'html:details', 'html:dialog', 'html:select'],
+    see: ['popover-open', 'modal', 'details-content', 'html:details', 'html:dialog', 'html:select', 'pick-details-open'],
     kw: '열림 펼침 펼쳐진 열린 상태 아코디언 드롭다운 목록 펼침 닫힘 closed',
     mdn: 'Web/CSS/:open',
   },
@@ -407,7 +407,7 @@ h2 {
     id: 'has-slotted', name: ':has-slotted', ko: '내용이 채워진 슬롯', cat: 'pseudo', lv: 3, kind: 'idea',
     easy: '웹 컴포넌트의 그림자 DOM 안에서, 바깥에서 내용을 넣어 준 slot 만 골라요. 비어 있을 때와 꾸밈을 다르게 할 때 써요.',
     pro: '그림자 DOM 안에 둔 style 에서만 뜻이 있어요. 바깥에서 넣은 것이 하나라도 있는 slot 에 맞고, slot 안에 적어 둔 기본 내용이 대신 보일 때는 맞지 않아요. 그래서 채워졌을 때만 바탕이나 여백을 줄 수 있어요. 파이어폭스만 136 판부터 지원하고, 크롬과 사파리는 아직 지원하지 않아요. 그 브라우저에서는 JS 의 slotchange 이벤트와 assignedNodes() 로 알아내요.',
-    tips: ['이름 없는 slot 은 빈칸이나 줄 바꿈만 들어와도 채워진 것으로 쳐요. 이름을 붙인 slot 은 요소만 받아서 헷갈리지 않아요.', '모르는 브라우저는 이 규칙을 통째로 버려요. 꾸밈이 없어도 내용은 잘 읽히게 만들어요.', '슬롯에 넣은 요소를 꾸미려면 ::slotted() 를 써요. :has-slotted 는 slot 요소 자신을 골라요.'],
+    tips: ['이름 없는 slot 은 빈칸이나 줄바꿈만 들어와도 채워진 것으로 쳐요. 이름을 붙인 slot 은 요소만 받아서 헷갈리지 않아요.', '모르는 브라우저는 이 규칙을 통째로 버려요. 꾸밈이 없어도 내용은 잘 읽히게 만들어요.', '슬롯에 넣은 요소를 꾸미려면 ::slotted() 를 써요. :has-slotted 는 slot 요소 자신을 골라요.'],
     code: `/* slot 을 고르는 규칙은 HTML 칸의 그림자 DOM 안에 있어요 */
 weather-card {
   display: block;
@@ -465,7 +465,7 @@ weather-card {
 <p class="off">@media 조건이 맞지 않아서 두 노을이 같은 색이에요.</p>
 <p class="on">@media 조건이 맞아서 아래 노을이 더 선명해요.</p>
 <p>CSS 의 p3 를 srgb 나 rec2020 으로 바꿔 보세요.</p>`,
-    see: ['fn-color', 'fn-oklch', 'idea-color-space', 'mq-dynamic-range', 'at-media', 'js:match-media', 'dynamic-range-limit'],
+    see: ['fn-color', 'fn-oklch', 'idea-color-space', 'mq-dynamic-range', 'at-media', 'js:match-media', 'dynamic-range-limit', 'mq-monochrome'],
     kw: '색 영역 색역 색재현율 광색역 넓은 색 선명한 색 디스플레이 P3 wide gamut display-p3 rec2020 srgb',
     mdn: 'Web/CSS/@media/color-gamut',
   },

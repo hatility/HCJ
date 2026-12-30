@@ -48,7 +48,8 @@ export function Check() {
     for (const e of HTML) { if (!pick('html', e.id)) continue; const fix = viewMap(e); jobs.push({ kind: 'HTML 예시', what: e.name, href: entryHref('html', e.id), src: { html: fix(e.code), css: withBase(e.css ?? '') } }) }
     for (const e of CSS) if (e.code && pick('css', e.id)) jobs.push({ kind: 'CSS 예시', what: e.name, href: entryHref('css', e.id), src: { html: e.html ?? '', css: withBase(e.code) } })
     for (const e of JS) if (!e.norun && !e.manual && pick('js', e.id)) jobs.push({ kind: 'JS 예시', what: e.name, href: entryHref('js', e.id), src: { html: e.html ?? '', css: e.css ?? '', js: e.code, ...(e.module ? { module: true } : {}) } })
-    for (const e of JS) if (e.bad && !e.norun && !e.manual && pick('js', e.id)) jobs.push({ kind: 'JS 틀린 코드', what: e.name, href: entryHref('js', e.id), src: { html: e.html ?? '', css: e.css ?? '', js: e.bad, ...(e.module ? { module: true } : {}) }, err: e.err })
+    // 왜 안 되지? 의 안 되는 코드는 오류 없이 돌아야 해요 (고친 코드와 찍는 것이 다른지는 npm run pics 가 봐요)
+    for (const e of JS) if (e.bad && !e.norun && !e.manual && pick('js', e.id)) jobs.push({ kind: e.kind === 'why' ? 'JS 안 되는 코드' : 'JS 틀린 코드', what: e.name, href: entryHref('js', e.id), src: { html: e.html ?? '', css: e.css ?? '', js: e.bad, ...(e.module ? { module: true } : {}) }, err: e.err })
     if (!only) for (const l of ['html', 'css', 'js'] as Lang[]) LESSONS[l].forEach((les, i) => {
       const fixed = (s: Src): Src => ({ ...s, ...Object.fromEntries((['html', 'css', 'js'] as Lang[]).filter((x) => !les.edit.includes(x)).map((x) => [x, les.start[x] ?? ''])) })
       const checks = les.steps.map((s) => s.check)

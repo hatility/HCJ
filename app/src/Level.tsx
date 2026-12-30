@@ -6,7 +6,7 @@ import type { Lang, Quiz } from './types'
 import { LESSONS, QUIZ, resolve } from './data'
 import { FAMILIES, LANG_NAME } from './data/plan'
 import { setPrefs, usePrefs, type QuizResult } from './lib/store'
-import { Empty, Prose, SeeAlso, cx, seams } from './ui/bits'
+import { Empty, Prose, SeeAlso, cx, say, seams } from './ui/bits'
 import { Pre } from './ui/Pre'
 import { cheer } from './eggs'
 
@@ -135,7 +135,7 @@ function LevelResult({ lang, r, asked, onAgain }: { lang: Lang; r: QuizResult; a
   const topics = FAMILIES[lang]
   const done = usePrefs((p) => p.done)
   // 숨겨 둔 것: 한 문제도 틀리지 않으면 그 언어의 기호가 내려요
-  useEffect(() => { if (r.total > 0 && r.right === r.total) cheer(lang) }, [lang, r])
+  useEffect(() => { if (r.total > 0 && r.right === r.total) { cheer(lang); say('한 문제도 틀리지 않았어요.') } }, [lang, r])
   const lessons = LESSONS[lang]
   const nextLesson = lessons.findIndex((l) => !done.includes(l.id))
   // 틀린 문제의 '함께 보기'를 모아서 다음에 볼 항목으로

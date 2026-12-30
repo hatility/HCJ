@@ -118,7 +118,7 @@ board.addEventListener('keydown', (event) => {
   y = Math.min(Math.max(y + move[1], 0), 3);
   bus.style.translate = \`\${x * 40}px \${y * 40}px\`;
 });`,
-    see: ['key-names', 'event-keydown', 'key-modifiers', 'event-composition', 'make-shortcut', 'gamepad'],
+    see: ['key-names', 'event-keydown', 'key-modifiers', 'event-composition', 'make-shortcut', 'gamepad', 'event-key-location'],
     kw: '한영 한글 자판 게임 조작 wasd 키 위치 물리 키 KeyA Digit1 Numpad 자판 배열 한글일 때 단축키 안 돼요 key 와 code 차이',
     mdn: 'Web/API/KeyboardEvent/code',
   },
@@ -238,7 +238,7 @@ addEventListener('keydown', (event) => {
 addEventListener('keyup', (event) => {
   if (event.key === ' ') console.log(\`뗐어요. keydown \${times}번\`);
 });`,
-    see: ['event-keydown', 'key-names', 'request-animation-frame', 'set', 'event-pointer', 'gamepad'],
+    see: ['event-keydown', 'key-names', 'request-animation-frame', 'set', 'event-pointer', 'gamepad', 'make-pong'],
     kw: '꾹 누르기 길게 누르기 키 반복 연속 입력 여러 번 실행돼요 한 번만 실행 키 누르고 있는 동안 동시 입력 대각선 이동',
     mdn: 'Web/API/KeyboardEvent/repeat',
   },

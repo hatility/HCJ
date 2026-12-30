@@ -402,6 +402,8 @@ describe('찾기', () => {
     expect(lookup('js', 'querySelector')[0].id).toBe('query-selector')
     expect(lookup('js', 'let')[0].id).toBe('let')
     expect(lookup('js', '없는것')).toEqual([])
+    // '400 Bad Request' · '500 Internal Server Error' 의 낱말은 코드에 적는 이름이 아니에요
+    expect(['Request', 'Error'].flatMap((w) => lookup('js', w)).filter((e) => /^(http|header)-/.test(e.id))).toEqual([])
   })
 })
 

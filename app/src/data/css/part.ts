@@ -491,7 +491,7 @@ main img {
   .toast { translate: 0 0 !important; }
 }`,
     see: ['position-fixed', 'at-keyframes', 'animation-play-state', 'visibility', 'fn-env', 'html:role-status', 'js:make-toast'],
-    kw: '토스트 잠깐 알림 저장했어요 메시지 스낵바 아래에서 올라오는 알림 사라지는 알림 toast snackbar',
+    kw: '토스트 잠깐 알림 저장했어요 메시지 스낵바 아래에서 올라오는 알림 사라지는 알림 toast snackbar 토스트알림 토스트메시지',
   },
   {
     id: 'make-progress', name: '진행 막대', ko: '채워지는 가로 막대', cat: 'part', lv: 2, kind: 'make',
@@ -643,7 +643,7 @@ main img {
 }
 .steps [aria-current]::after,
 .steps li:has(~ [aria-current])::after { background: #3451c6; }`,
-    see: ['has', 'sel-sibling', 'fn-counter', 'pick-previous', 'html:aria-current', 'html:make-steps'],
+    see: ['has', 'sel-sibling', 'fn-counter', 'pick-previous', 'html:aria-current', 'html:make-steps', 'js:make-wizard'],
     kw: '스테퍼 단계 표시줄 진행 단계 예약 단계 가입 단계 동그라미 번호 이어진 선 stepper steps wizard',
   },
   {
@@ -1332,7 +1332,7 @@ tbody tr:nth-child(even) { background: #edf0fd; }
   object-fit: cover;
 }`,
     see: ['position-absolute', 'z-index', 'idea-stacking-context', 'position-try-fallbacks', 'html:make-dropdown', 'html:details', 'js:make-dropdown'],
-    kw: '드롭다운 메뉴 더보기 메뉴 펼쳐지는 메뉴 내려오는 목록 화살표 뒤집기 점 세 개 메뉴 dropdown menu',
+    kw: '드롭다운 메뉴 더보기 메뉴 펼쳐지는 메뉴 내려오는 목록 화살표 뒤집기 점 세 개 메뉴 dropdown menu 드롭다운메뉴',
   },
   {
     id: 'make-accordion', name: '여닫는 글', ko: '화살표가 도는 질문들', cat: 'part', lv: 2, kind: 'make',
@@ -1528,7 +1528,7 @@ h3 { margin: 0; }
 }
 .me + .me p { border-radius: 18px; }`,
     see: ['align-self', 'border-radius-corners', 'overflow-wrap', 'sel-next', 'make-speech-bubble', 'html:role-log'],
-    kw: '채팅 화면 말풍선 메시지 대화창 메신저 문자 왼쪽 오른쪽 말풍선 채팅 UI chat bubble message',
+    kw: '채팅창 채팅 화면 말풍선 메시지 대화창 메신저 문자 왼쪽 오른쪽 말풍선 채팅 UI chat bubble message',
   },
   {
     id: 'make-price-tag', name: '값 이름표', ko: '구멍에 끈을 꿴 표', cat: 'part', lv: 3, kind: 'make',

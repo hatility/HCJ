@@ -1,0 +1,19 @@
+{
+"": "q4h7o4",
+"op-optional-call": {"as":"trip","of":{"city":"'제주'","spots":"['바다', '오름']"},"do":"[trip.spots?.[0], trip.foods?.[0]]","to":["'바다'","undefined"]},
+"op-remainder": {"as":"days","of":["6","7","8","9"],"do":"days.map((n) => n % 3)","to":["0","1","2","0"]},
+"op-power": {"as":"digits","of":["0","1","2","3"],"do":"digits.map((n) => 10 ** n)","to":["1","10","100","1000"]},
+"op-not": {"as":"values","of":["0","''","null","'0'","[]"],"do":"values.map((v) => !v)","to":["true","true","true","false","false"]},
+"op-not-equal": {"as":"cities","of":["'서울'","'부산'","'제주'"],"do":"cities.filter((c) => c !== '부산')","to":["'서울'","'제주'"]},
+"op-and": {"as":"rains","of":["70","0","null"],"do":"rains.map((r) => r && '우산')","to":["'우산'","0","null"]},
+"op-or": {"as":"names","of":["'봄'","''","null"],"do":"names.map((n) => n || '손님')","to":["'봄'","'손님'","'손님'"]},
+"op-strict-equal": {"as":"temps","of":["18","'18'","null"],"do":"temps.map((t) => t === 18)","to":["true","false","false"]},
+"op-plus-assign": {"as":"budget","of":"100000","do":"budget -= 35000","to":"65000"},
+"op-bit-and": {"do":"(0b1101 & 0b1011).toString(2)","to":"'1001'"},
+"op-bit-or": {"do":"(0b1000 | 0b0011).toString(2)","to":"'1011'"},
+"op-bit-xor": {"do":"(0b1100 ^ 0b0110).toString(2)","to":"'1010'"},
+"op-bit-not": {"as":"nums","of":["5","0","-1","3.7"],"do":"nums.map((n) => ~n)","to":["-6","-1","0","-4"]},
+"op-shift": {"do":"(0b0011 << 2).toString(2)","to":"'1100'"},
+"op-group": {"do":"[18 + 22 / 2, (18 + 22) / 2]","to":["29","20"]},
+"op-private-in": {"do":"[mine, fake].map(Ticket.isReal)","to":["true","false"]}
+}

@@ -51,7 +51,7 @@ export default [
     id: 'mask-size', name: 'mask-size', ko: '가리개 그림 크기', cat: 'effect', lv: 3, kind: 'prop', since: 2023,
     easy: '가리개 그림을 얼마나 크게 쓸지 정해요. 가리개가 커지면 요소가 보이는 곳도 그만큼 넓어져요.',
     pro: 'background-size 와 같은 값을 써요. 길이나 퍼센트를 하나만 적으면 너비이고, 높이는 그림의 비율을 따라가요. contain 은 가리개 그림이 잘리지 않게, cover 는 빈 곳이 없게 맞춰요. 퍼센트의 기준은 mask-origin 이 정하는 상자인데, 초깃값이 배경과 달리 테두리 상자(border-box)예요. 그라디언트는 원래 크기가 없어서 auto, contain, cover 모두 그 상자를 꽉 채워요.',
-    tips: ['가리개는 기본으로 바둑판처럼 되풀이돼요. 하나만 쓰려면 mask-repeat: no-repeat 를 함께 줘요.', 'mask 단축 속성에서는 mask: url(cloud.svg) center / contain no-repeat 처럼 자리 뒤에 빗금을 두고 적어요.', '오래된 크롬과 사파리까지 맞추려면 -webkit-mask-size 도 같이 적어요.'],
+    tips: ['가리개는 기본으로 바둑판처럼 되풀이돼요. 하나만 쓰려면 mask-repeat: no-repeat 을 함께 줘요.', 'mask 단축 속성에서는 mask: url(cloud.svg) center / contain no-repeat 처럼 자리 뒤에 빗금을 두고 적어요.', '오래된 크롬과 사파리까지 맞추려면 -webkit-mask-size 도 같이 적어요.'],
     demo: {
       html: '<div class="frame"><div class="box"></div></div><p class="hint">구름 그림(60 × 40)을 가리개로 썼어요</p>',
       css: `${MASKED(200, 100, `mask-image: ${CLOUD}; `)}\n${HINT}`,
@@ -104,7 +104,7 @@ export default [
       vals: [['allow-keywords', '0 에서 auto 까지 부드럽게 펼쳐져요'], ['numeric-only', '중간 크기를 셈하지 않고 단번에 열려요 (초깃값)']],
     },
     syntax: 'numeric-only | allow-keywords', init: 'numeric-only', inh: true, anim: false,
-    see: ['transition', 'height', 'details-content', 'transition-behavior', 'val-auto', 'mq-prefers-reduced-motion'],
+    see: ['transition', 'height', 'details-content', 'transition-behavior', 'val-auto', 'mq-prefers-reduced-motion', 'allow-keywords'],
     kw: '높이 auto 트랜지션 애니메이션 아코디언 접기 펼치기 부드럽게 열기 height auto calc-size 크기 보간',
   },
   {

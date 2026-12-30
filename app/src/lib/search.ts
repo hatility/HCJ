@@ -14,30 +14,34 @@ export const norm = (s: string) => s.toLowerCase().replace(/[\s<>()[\]{}.:#\-_'"
 const SAME: [RegExp, string][] = [
   [/플렉스박스|플렉스|flexbox/g, 'flex'], [/그리드/g, 'grid'], [/중앙정렬|정가운데|센터정렬/g, '가운데정렬'], [/글씨체|폰트/g, '글꼴'], [/글씨|텍스트/g, '글자'],
   [/동영상|비디오/g, '영상'], [/이미지|사진/g, '그림'], [/그래디언트|그라디언트/g, '그라데이션'], [/버튼/g, '단추'], [/박스/g, '상자'], [/리스트/g, '목록'],
-  [/메소드/g, '메서드'], [/인풋/g, 'input'], [/와일/g, 'while'], [/이프/g, 'if'], [/스위치문/g, 'switch문'], [/삭제|제거|없애/g, '지우'], [/호버/g, 'hover'], [/사이즈/g, '크기'], [/에러|예외/g, '오류'],
+  [/핸드폰/g, '휴대폰'], [/메소드/g, '메서드'], [/인풋/g, 'input'], [/와일/g, 'while'], [/이프/g, 'if'], [/스위치문/g, 'switch문'], [/삭제|제거|없애/g, '지우'], [/호버/g, 'hover'], [/사이즈/g, '크기'], [/에러|예외/g, '오류'],
   [/받아오기|불러오기|받기/g, '가져오기'], [/포커스/g, '초점'], [/스크린리더|화면읽기프로그램/g, '화면낭독기'], [/템플릿문자열/g, '템플릿리터럴'],
   [/\d+초/g, '몇초'], [/\d+번째/g, 'n번째'], [/(?<=.)하기/g, ''],
 ]
 /** 바꿀 말이 하나라도 든 글만 바꿔요. 색인을 만들 때 글이 이만 개가 넘어서 시간이 크게 달라져요 */
 const ANY = new RegExp(SAME.map(([from]) => from.source).join('|'))
-const same = (s: string) => { const n = norm(s); return ANY.test(n) ? SAME.reduce((t, [from, to]) => t.replace(from, to), n) : n }
+/** 안 되는 일을 묻는 말은 끝이 제각각이에요: '안 나와요' · '안보임' → 안나옴, '안 먹혀요' · '적용이 안 돼' → 안됨, '이상해요' → 이상. '안 보이게'(일부러 막기) 와 '안 보이는 글자' 는 다른 말이라 그대로 둬요 (‘동안 되풀이’ 의 안도요) */
+const FAIL = [['나[오와온옴]|보[이여임]|뜨|떠|뜸|뜬', '안나옴'], ['되|돼|된|됨|됩|먹|바뀌|바뀜|바껴|적용|잡|맞|풀|눌|열|닫|지워|움직', '안됨']]
+  .map(([w, to]): [RegExp, string] => [new RegExp(`(?<!동)안\\s*(${w})(?![가-힣]*(?:게|는(?!데)))[가-힣]*`, 'g'), to]).concat([[/이상[해하한함][가-힣]*/g, '이상']])
+const failed = (s: string) => (/안|이상/.test(s) ? FAIL.reduce((t, [from, to]) => t.replace(from, to), s) : s)
+const same = (s: string) => { const n = norm(failed(s)); return ANY.test(n) ? SAME.reduce((t, [from, to]) => t.replace(from, to), n) : n }
 /** 종류를 알려 주는 말: 'img 태그' 는 HTML 요소를, 'click 이벤트' 는 이벤트를, 'css 정렬' 은 CSS 를 앞에 둬요. 이 말과 띄어 쓴 조사('== 과 === 차이')는 안 맞아도 돼요 */
 const KIND = /^(태그|요소|속성|문|문법|함수|메서드|선택자|연산자|기호|이벤트|효과|방법|설정|사용법|뜻|의미|차이|vs|예시|예제|몇|때|왜|안|how|to|the|with|은|는|이|가|을|를|의|에|로|과|와|이랑|랑|html|css|js|자바스크립트|javascript)$/
 /** 하는 일을 알려 주는 말: '링크 넣기' 의 넣기. 맞으면 앞으로, 안 맞아도 찾아 줘요 */
-const VERB = /^(넣기|추가|만들기|걸기|주기|바꾸기|변경|구|가져오기|세기|쓰기|실행)$/
+const VERB = /^(넣기|추가|만들기|걸기|주기|바꾸기|변경|구|가져오기|세기|쓰기|찾기|실행|조절|넓히기|좁히기|늘리기|줄이기|키우기)$/
 /** 붙여 쓴 꼬리: 'for문' → for, 'map함수' → map, '클릭하면' → 클릭, '서버에서' → 서버 */
-const JOSA = /(했을|했|할|하려|하면|하는|되면|되는|된|이란|란|마다|에서|에|으로|로|을|를|이|가|은|는)$/, TAIL = new RegExp('(태그|요소|속성|문법|문|함수|메서드|이벤트|효과|추가|넣기|만들기|바꾸기|시키기|기)$|' + JOSA.source)
+const JOSA = /(했는데|했더니|하는데|했을|했|할|하려|하면|하는|되면|되는|된|이란|란|마다|에서|에|으로|로|을|를|이|가|은|는)$/, TAIL = new RegExp('(태그|요소|속성|문법|문|함수|메서드|이벤트|효과|추가|넣기|만들기|바꾸기|시키기|기)$|' + JOSA.source)
 const bare = (w: string) => { const t = w.replace(TAIL, ''); return t !== w && (/^[a-z0-9]+$/.test(t) || t.length > 1) ? t : '' }
 
 /** 항목의 주소 이름에서 갈래를 뺀 것: 'idea-url-path' → 'url-path'. math-round 처럼 이름에 갈래가 든 JS 항목은 그대로 둬요 */
 const head = (more: string) => new RegExp(`^(attr|input|sel|unit|fn|val|at|mq|idea|op|vs|make|${more})-`)
-const HEAD: Record<Lang, RegExp> = { html: head('svg|math|aria|role|char|auto|old'), css: head('pick'), js: head('msg') }
+const HEAD: Record<Lang, RegExp> = { html: head('svg|math|aria|role|char|auto|old|why'), css: head('pick|why'), js: head('msg|why|http') }
 const bareId = (lang: Lang, e: AnyEntry) => e.id.replace(HEAD[lang], '')
 /** 바탕이 되는 항목을 앞에, 그것으로 만든 것 · 견준 것 · 그 값 하나는 뒤에 둬요: '표' 는 <table> 이 먼저고 시간표 만들기는 그다음이에요 */
-const BACK: Record<Lang, Record<string, number>> = { html: { vs: 14, make: 14, auto: 12, old: 10, svg: 6, math: 6, role: 6, aria: 6, char: 3 }, css: { vs: 14, make: 14, pick: 8 }, js: { vs: 14, make: 14, msg: 14 } }
+const BACK: Record<Lang, Record<string, number>> = { html: { vs: 14, make: 14, why: 14, auto: 12, old: 10, svg: 6, math: 6, role: 6, aria: 6, char: 3 }, css: { vs: 14, make: 14, why: 14, pick: 8 }, js: { vs: 14, make: 14, why: 14, msg: 14, find: 14 } }
 const piece = (name: string) => name.split(' · ').map((x) => x.trim()).filter(Boolean)
-/** JS 항목을 부르는 낱말: 'JSON.parse()' 는 parse, '.then() · .catch()' 는 then 과 catch */
-const jsNames = (e: JsEntry) => /^(vs|make|msg)$/.test(e.kind) ? [] : e.tok ?? piece(e.name).map((p) => p.replace(/\(.*\)$/, '').match(/[A-Za-z_$][\w$]*$/)?.[0] ?? '')
+/** JS 항목을 부르는 낱말: 'JSON.parse()' 는 parse, '.then() · .catch()' 는 then 과 catch. '400 Bad Request' 의 Request 는 코드에 적는 이름이 아니에요 */
+const jsNames = (e: JsEntry) => /^(vs|make|msg|why)$/.test(e.kind) || /^(http|header)-/.test(e.id) ? [] : e.tok ?? piece(e.name).map((p) => p.replace(/\(.*\)$/, '').match(/[A-Za-z_$][\w$]*$/)?.[0] ?? '')
 
 let rows: Row[] | null = null, made = -1
 function index(): Row[] {
@@ -49,7 +53,7 @@ function index(): Row[] {
   rows = []
   for (const lang of LANGS) for (const entry of ALL[lang]) rows.push({
     lang, entry, back: BACK[lang][/^(\w+)-/.exec(entry.id)?.[1] ?? ''] ?? (entry.kind === 'val' ? 4 : 0), raw: piece(entry.name.toLowerCase()), name: same(entry.name), parts: [...piece(entry.name), ...(lang === 'js' ? jsNames(entry as JsEntry) : []), ...(entry.kind === 'val' ? piece(entry.name.replace(/^[\w-]+: /, '')) : [])].map(same).filter(Boolean), id: norm(bareId(lang, entry)), ko: same(entry.ko), heads: `${entry.name} ${entry.ko}`.split(' ').map(same),
-    kw: (entry.kw ?? '').split(/\s+/).map(same).filter(Boolean), kwAll: same(entry.kw ?? ''), cat: same(CATS[lang][entry.cat].ko), text: same(`${entry.easy ?? ''} ${entry.pro ?? ''}`),
+    kw: `${failed(entry.kw ?? '')}${entry.kind === 'why' ? ' 안됨 이상 문제' : ''}`.split(/\s+/).map(same).filter(Boolean), kwAll: same(entry.kw ?? ''), cat: same(CATS[lang][entry.cat].ko), text: same(`${entry.easy ?? ''} ${entry.pro ?? ''}`),
   })
   return rows
 }
@@ -137,7 +141,7 @@ function words() {
     const kw = (e.kw ?? '').split(/\s+/)
     // 이름은 통째로도, 낱말로도: 'border-radius' → borderradius · border · radius, 'getElementById' → get · element · by · id. 오류 글은 문장이라 낱말로 나누지 않아요
     const id = bareId(l, e)
-    for (const s of [e.name, ...(e.kind === 'msg' ? [] : [...piece(e.name), ...(l === 'js' ? jsNames(e as JsEntry) : []), ...(e.name.match(/[A-Z]?[a-z]+|[가-힣]+/g) ?? []), id, ...id.split('-')]), e.ko, ...e.ko.split(' ')]) add(s, e.lv)
+    for (const s of [e.name, ...(e.kind === 'msg' || e.kind === 'why' ? [] : [...piece(e.name), ...(l === 'js' ? jsNames(e as JsEntry) : []), ...(e.name.match(/[A-Z]?[a-z]+|[가-힣]+/g) ?? []), id, ...id.split('-')]), e.ko, ...e.ko.split(' ')]) add(s, e.lv)
     kw.forEach((w, i) => { add(w, e.lv + 0.5 + i / 50); if (i) add(`${kw[i - 1]} ${w}`, e.lv + 0.8 + i / 50, true) })
   }
   // 같은 말 · 종류 · 하는 일을 알려 주는 말도 잘못 칠 수 있어요
@@ -172,8 +176,9 @@ function guess(w: string): { to: string; d: number; typo: boolean }[] {
     // 앞머리가 똑같으면(0.5) 적는 중이라서, 잘못 친 말이 아니에요
     if (d <= max && !(pair && d === 0.5)) all.push({ to, d, rank, typo: d !== 0.5 })
   }
-  // 띄어쓰기를 안 한 우리말은 아는 낱말 둘로도 나눠 봐요 ('글자굵게' → '글자 굵게')
-  if (/^[가-힣]{4,}$/.test(w)) for (let i = w.length - 2; i > 1; i--) if (has(w.slice(0, i)) && has(w.slice(i)) && find(`${w.slice(0, i)} ${w.slice(i)}`)[0].length) { all.push({ to: `${w.slice(0, i)} ${w.slice(i)}`, d: 0.5, rank: 0, typo: false }); break }
+  // 띄어쓰기를 안 한 말은 아는 낱말 둘로도 나눠 봐요 ('글자굵게' → '글자 굵게', '이너html' → '이너 html')
+  const seam = /^(?:[가-힣]+(?=[a-z])|[a-z]+(?=[가-힣]))/.exec(w)?.[0].length
+  if (seam || /^[가-힣]{4,}$/.test(w)) for (let i = seam ?? w.length - 2; i > 1; i = seam ? 0 : i - 1) if (has(w.slice(0, i)) && has(w.slice(i)) && find(`${w.slice(0, i)} ${w.slice(i)}`)[0].length) { all.push({ to: `${w.slice(0, i)} ${w.slice(i)}`, d: 0.5, rank: 0, typo: false }); break }
   // 거의 비슷하게 가까운 것도 봐요. 무엇이 맞는지는 찾은 결과가 알려 줘요 ('글자 크키' → 쿠키보다 크기)
   const best = Math.min(...all.map((x) => x.d)) + 0.3
   return all.filter((x) => x.d <= best).sort((a, b) => a.rank - b.rank + 4 * (a.d - b.d)).slice(0, 4)
@@ -217,17 +222,23 @@ const ASK: [RegExp, string][] = [
   [/^[}\s]*(if|else if|for|while|switch|catch|function)\s*\(.*$/s, 'js $1'], [/^(const|let|var)\s+[\w$]+\s*=(?!=).*$/s, 'js $1'], [/^class\s+[\w$]+\s+extends\b.*$/s, 'js extends'],
   [/^(async function|function|class)\s+[\w$]+\s*[({].*$/s, 'js $1'], [/^import\b.*\bfrom\b.*$/s, 'js import'], [/^export\s+(const|let|function|class|async|\{).*$/s, 'js export'],
   [/^(const|let|var)\s*\{.*\}\s*=.*$/s, 'destructuring-object'], [/^(const|let|var)\s*\[.*\]\s*=.*$/s, 'destructuring-array'],
-  // 기호 하나가 알맹이인 것: '(a, b) => a + b' → =>, 'i++' → ++, '!x' → !, 'a?.b' → ?.
-  [/^\(?[\w$, ]*\)?\s*=>.*$/s, '=>'], [/^(!|\+\+|--|\.{3})[\w$]+$/, '$1'], [/^[\w$]+(\+\+|--|\?\.(?=\w))[\w$]*;?$/, '$1'],
+  // 기호 하나가 알맹이인 것: '(a, b) => a + b' → =>, 'i++' → ++, '!x' → !, 'a?.b' → ?., '(?<year>\d{4})' → 이름 붙인 묶음
+  [/^\(\?<\w.*$/s, 'js 이름붙인묶음'], [/^\(?[\w$, ]*\)?\s*=>.*$/s, '=>'], [/^(!!?(?!important$)|\+\+|--|\.{3})[\w$]+$/, '$1'], [/^[\w$]+(\+\+|--|\?\.(?=\w))[\w$]*;?$/, '$1'],
+  // '<input type="checkbox">' → type="checkbox", '--main-color: red' → CSS 변수, '[object HTMLDivElement]' → [object Object]
+  [/^<\w+\s[^>]*?\b((?:type|role|rel)=["'][\w-]+["']).*$/s, '$1'], [/^--[a-z][\w-]*\s*(:.*)?$/is, 'css 변수'], [/^\[object HTML\w+\]$/i, '[object Object]'],
+  [/^Failed to load resource.*status of (\d{3}).*$/is, '$1'],
+  // '500 에러' · 'HTTP ERROR 502' · '403 떴어요' → 응답 번호. '100번 반복' · '100 나누기' 는 아니에요
+  [/^(?:(?:https?|status|code|error|에러|오류|상태|응답|코드)[\s:]*)*([1-5]\d\d)[\s:]*[번이가]?\s*(?:(?:에러|오류|코드|응답|상태|페이지|error|status|안나옴|안됨|뜨|떠|떴|뜸|뜹|뜬|났|나[와왔오옴온요는서타]).*)?$/i, '$1'],
   // '가운데 정렬 어떻게 해요?' → 가운데 정렬, '정렬하는 법' · '정렬하려면' · '정렬하고 싶어요' → 정렬하기, '클릭했을 때' → 클릭 이벤트
-  [/\s+(어떻게|뭐|뭔|무엇|무슨|알려)\S*(\s+\S+)?$/, ''], [/는\s*방?법\??$/, '기'], [/고\s*싶\S*$/, '기'], [/으?려면$/, '기'], [/(했을|할|됐을|될)\s*때/g, ' 이벤트'],
+  [/\s+(어떻게|뭐|뭔|무엇|무슨|알려)\S*(\s+\S+)?$/, ''],
+  [/는\s*방?법\??$/, '기'], [/고\s*싶\S*$/, '기'], [/으?려면$/, '기'], [/(했을|할|됐을|될)\s*때/g, ' 이벤트'],
 ]
 /** '자리 잡는 방법' · '움직임을 시작할 때' 처럼 묻는 말투로 된 제목을 그대로 적었는지. 그러면 말투를 다듬지 않아요 */
 const titled = (s: string) => { const ko = same(s); return index().some((r) => r.ko === ko) }
 /**
  * 코드 조각을 그대로 붙여 넣어도 찾게 다듬어요: 'rgba(0, 0, 0, .5)' → rgba, '10px' → px, '#ff8800' → #16진수
  */
-const plain = (s: string) => (titled(s) ? s.trim() : ASK.reduce((t, [from, to]) => t.replace(from, to), s.trim().slice(0, 80))).replace(/^#[0-9a-f]{3,8};?$/i, '#16진수').replace(/^[-+]?[\d.]+(px|r?em|fr|[sdl]?v[whib]|vmin|vmax|ch|ex|deg|turn|m?s|%);?$/i, 'css $1')
+const plain = (s: string) => (titled(s) ? s.trim() : ASK.reduce((t, [from, to]) => t.replace(from, to), failed(s.trim().slice(0, 80)))).replace(/^#[0-9a-f]{3,8};?$/i, '#16진수').replace(/^[-+]?[\d.]+(px|r?em|fr|[sdl]?v[whib]|vmin|vmax|ch|ex|deg|turn|m?s|%);?$/i, 'css $1')
   .replace(/(\S)\([^()]*\)/g, '$1').replace(/(\S)\(.*$/s, '$1')
 /** 낱말로 나눠요. 값('100%', '"_blank"')과, 점으로 이은 말에서 이름이 아닌 쪽('list.map' 의 list)은 따로 둬요 */
 let cut: { of: string; words: string[]; values: string[]; signs: string[] } | null = null // 한 번 찾을 때 같은 말을 세 번 물어서 하나만 기억해요
@@ -239,15 +250,17 @@ function split(query: string) {
     // 뒤쪽만 잘못 친 것('e.preventDefalt')이면 그대로 두고, 처음 보는 것('user.x1')이면 그 앞의 아는 이름을 써요
     const dots = t.split(/\.(?=[a-z_$])/i).filter(norm), tail = dots.at(-1), near = (w: string, dot: boolean) => guess(norm(w)).some((x) => x.d <= 1 && (!dot || x.to.includes('.')))
     const name = dots.length < 2 ? tail : !known(t) && near(t, true) ? t : known(tail!) || near(tail!, false) ? tail : dots.findLast(has) ?? tail
-    if (!name) signs.push(t)
+    const slash = /\\\S/.exec(t)?.[0] // '\d{3}' 과 '\n' 은 역슬래시 뒤의 글자까지가 기호예요
+    if (!name || slash) signs.push(slash ?? t)
     else if (/^(["'`\d]|[-+.]\d)/.test(t) && !(/^\d+[가-힣]/.test(t) && has(t))) values.push(t) // '1초마다' 는 값이 아니라 말이에요
     else { words.push(name); if (name !== t) values.push(...dots.filter((x) => x !== name)) }
   }
-  return (cut = words.length ? { of: query, words, values, signs } : { of: query, words: values, values: [], signs })
+  // '401 403 차이' 처럼 값 말고는 종류를 알려 주는 말뿐이면 그 값을 찾아요
+  return (cut = words.some((w) => !KIND.test(w)) || !values.length ? { of: query, words, values, signs } : { of: query, words: [...values, ...words], values: [], signs })
 }
 
-/** 다듬은 말 그대로 찾아요: [낱말이 다 맞는 것, 하나라도 세게 맞는 것] */
-function find(query: string, lang?: Lang, typed = query): [Hit[], Hit[]] {
+/** 다듬은 말 그대로 찾아요: [낱말이 다 맞는 것, 그것이 모자랄 때 부를 비슷한 것] */
+function find(query: string, lang?: Lang, typed = query): [Hit[], () => Hit[]] {
   const q = same(query), raw = typed.trim().toLowerCase(), { words: names, values, signs } = split(query)
   const tight = names.length > 1 && !values.length && !signs.length ? same(names.map((w) => w.replace(/(?<=[가-힣]{2})(을|를|이|가|은|는|에)$/, '')).join(' ')) : q
   // ‘미디어 쿼리’ 처럼 띄어 쓴 말은 붙여서도 맞춰 보고, 낱말마다도 맞춰 봐요 (종류 · 하는 일 · 값을 뺀 모든 낱말이 어딘가에 맞아야 해요)
@@ -257,64 +270,83 @@ function find(query: string, lang?: Lang, typed = query): [Hit[], Hit[]] {
   // ?. · === · > 처럼 기호만 적었거나 '?? 연산자' 처럼 종류만 덧붙였으면 기호로 찾아요
   const bySign = signs.length > 0 && !must.length, joined = signs.join('')
   const need = must.length ? must : words, rest = [...(must.length || bySign ? words.filter((w) => !must.includes(w)) : []), ...values.map(same).filter(Boolean)]
-  if (!need.length && !bySign) return [[], []]
+  if (!need.length && !bySign) return [[], () => []]
   // 'css 정렬' 은 CSS 를, 'e.key' 처럼 점으로 이은 말은 JS 를 앞에 둬요
   const of = words.find((w) => /^(html|css|js|자바스크립트|javascript)$/.test(w)), want = of ? (/^(html|css)$/.test(of) ? of : 'js') : /[\w$)\]]\.[a-z_$]/.test(raw) && 'js', last = words.at(-1)
-  const many = words.filter((w) => !KIND.test(w)).length > 1 // 두 낱말로 물은 말('배열 추가')을 찾는 말에 통째로 적어 두었으면(배열추가) 앞으로 와요
+  const many = words.filter((w) => !KIND.test(w)).length + values.length > 1 // 두 낱말로 물은 말('배열 추가' · '500 에러')을 찾는 말에 통째로 적어 두었으면(배열추가) 앞으로 와요
   const pair = /차이|비교|다른 ?점|헷갈|뭐가 달|\bvs\b/.test(raw), making = /만들|그리/.test(raw)
-  const out: Hit[] = [], part: Hit[] = []
+  // '그림 안 나옴' · '글자 깨짐' 처럼 뜻대로 안 되는 일을 물으면 왜 안 되지? 가 앞이에요. '겹치게' · '사라지기' 는 하고 싶은 일이에요
+  const failing = /안나옴|안됨/.test(q) || (/안\s?[붙생줄늘커]|못\s?[가-힣]|왜(\s|$)|않|이상[해하한함]|깨[져진짐]|틀어|삐[져진]|튀어|사라[져졌짐]|겹[쳐침]|찌그|잘[려림]|밀[려림]|넘[쳐침]|나[와옴]|생[겨김긴]|바뀌어|바뀜|바껴|줄어|늘어|늦[어음]|틈|엑박|문제|고장/.test(raw) && !/[게기](\s|$)/.test(raw))
+  const out: Hit[] = []
+  // '차이' 를 물으면 헷갈리는 짝이, '만들기' 를 물으면 만들기가 물러나지 않아요. '모달' · '토스트' 처럼 부품을 부르는 흔한 이름(첫 찾는 말)이면 조금만 물러나요
+  // '전화번호 찾기' 는 정규식 모음이 물러나지 않고, 'history.back()' 같은 코드를 물으면 개념 글(백엔드 · 백오프)이 물러나요
+  // '날짜 차이' 처럼 견줄 것이 하나뿐이고 그것이 짝의 이름에도 없으면, 둘을 견주는 말이 아니라 그런 이름의 일이에요
+  const backOf = (r: Row) => r.entry.kind === 'vs' && pair && (need.length > 1 || bySign || r.name.includes(need[0])) ? -30 : r.entry.kind === 'why' && failing ? -10 : r.entry.kind === 'idea' && want === 'js' && !of ? 14 : r.entry.cat === 'find' && /찾기|정규식/.test(raw) ? 0 : r.entry.kind !== 'make' ? r.back : making ? 0 : r.kw[0] === q && r.id !== q ? 6 : r.back
   for (const r of index()) {
     if (lang && r.lang !== lang) continue
-    const each = bySign ? signs.map((s) => symbolScore(r.entry, s)) : need.map((w) => wordScore(r, w)), top = Math.max(...each)
-    let score = bySign ? symbolScore(r.entry, joined) : Math.max(scoreOf(r, q), tight === q ? 0 : scoreOf(r, tight)), half = 0
+    const each = bySign ? signs.map((s) => symbolScore(r.entry, s)) : need.map((w) => wordScore(r, w))
+    let score = bySign ? symbolScore(r.entry, joined) : Math.max(scoreOf(r, q), tight === q ? 0 : scoreOf(r, tight))
     if (!score || each.length > 1 || rest.length) {
-      let s = 0
-      if (each.every(Boolean)) s = each.reduce((a, b) => a + b) / each.length - (each.length > 1 || rest.length ? 5 : 0)
-      else if (top >= 58) s = half = top - 45
-      if (s) {
+      if (each.every(Boolean)) {
+        let s = each.reduce((a, b) => a + b) / each.length - (each.length > 1 || rest.length ? 5 : 0)
         for (const w of rest) { const hit = wordScore(r, w) >= 38; s += VERB.test(w) ? (hit ? 8 : -8) : hit ? 10 : 0 }
         if (r.lang === want) s += of ? 15 : 25
         if (last === '태그' && (r.entry as HtmlEntry).kind === 'el' || last === '이벤트' && (r.entry as JsEntry).kind === 'event') s += 25
-        if (half) half = s
-        else score = Math.max(score, s, 1)
+        score = Math.max(score, s, 1)
       }
-    } else score = Math.max(score, top)
+    } else score = Math.max(score, ...each)
     // '@media' · '<map>' · 'rgb(from …)' 처럼 기호까지 똑같거나, 'console.table' · 'type="email"' 처럼 여러 낱말로 된 이름이 통째로 맞으면 그것이 맨 앞이에요
     if (score && /[@:<>(]/.test(raw) && r.raw.includes(raw)) score += 60
     else if (score && !/[@:<>]/.test(raw) && names.length + values.length > 1) score += r.name === q || r.id === q || r.ko === q || r.parts.includes(q) ? 40 : many && (r.kw.includes(q) || r.kw.includes(tight)) ? 25 : r.name.startsWith(q) && /\.[a-z_$]/.test(raw) ? 25 : 0 // 뒤의 것은 아직 적는 중인 'console.l'
-    // '차이' 를 물으면 헷갈리는 짝이, '만들기' 를 물으면 만들기가 물러나지 않아요. '모달' · '토스트' 처럼 부품을 부르는 흔한 이름(첫 찾는 말)이면 조금만 물러나요
-    // '날짜 차이' 처럼 견줄 것이 하나뿐이고 그것이 짝의 이름에도 없으면, 둘을 견주는 말이 아니라 그런 이름의 일이에요
-    const back = r.entry.kind === 'vs' && pair && (each.length > 1 || bySign || r.name.includes(need[0])) ? -30 : r.entry.kind !== 'make' ? r.back : making ? 0 : r.kw[0] === q && r.id !== q ? 6 : r.back
-    if (score) out.push({ lang: r.lang, entry: r.entry, score: Math.max(1, score - back) })
-    else if (half > back) part.push({ lang: r.lang, entry: r.entry, score: half - back })
+    if (score) out.push({ lang: r.lang, entry: r.entry, score: Math.max(1, score - backOf(r)) })
   }
-  return [out, part]
+  // 말로 길게 적으면 낱말이 다 맞는 항목이 드물어요. 우리말은 두 글자씩 끊어 견주고('바뀌게' 의 바뀌 는 '바뀌어요' 에도 있어요), 어디에나 있는 단추 · 글자보다 드문 말을 무겁게 쳐요
+  const near = (): Hit[] => {
+    if (need.length < 2 || bySign) return []
+    const all = index().filter((r) => !lang || r.lang === lang), sum = (l: number[]) => l.reduce((a, b) => a + b, 0)
+    const parts = need.map((w) => {
+      const bits = /^[가-힣]{3,}$/.test(w) ? Array.from(w.slice(1), (_, i) => w.slice(i, i + 2)) : [w]
+      const hits = bits.map((b) => all.map((r) => (r.name.includes(b) || r.ko.includes(b) || r.kwAll.includes(b) ? 1 : r.text.includes(b) ? 0.35 : 0)))
+      const rare = hits.map((h) => Math.log((all.length + 1) / (h.filter(Boolean).length + 1))), total = sum(rare) || 1
+      return { rare: Math.max(...rare), fit: all.map((_, k) => sum(hits.map((h, i) => h[k] * rare[i])) / total) }
+    })
+    const total = sum(parts.map((w) => w.rare)) || 1, got = all.map((_, k) => (90 * sum(parts.map((w) => w.fit[k] * w.rare))) / total), least = Math.max(12, Math.max(...got) / 2)
+    return all.flatMap((r, k) => (got[k] < least ? [] : { lang: r.lang, entry: r.entry, score: got[k] + 2 * (3 - r.entry.lv) - backOf(r) * (failing && r.entry.kind === 'why' ? 2 : 1) }))
+  }
+  return [out, near]
 }
 
-/** 오류 글 → 그 오류의 항목. 콘솔의 글을 통째로 붙여 넣어도, 줄 번호가 붙어 있어도 찾아요 (err 는 세 브라우저의 글을 다 받는 정규식이에요) */
+/** 사파리와 파이어폭스가 여러 오류에 함께 쓰는 글. 이 글만으로는 가릴 수 없어서, 앞에 적은 더 흔한 오류로 봐요 */
+const VAGUE = /assign to readonly property|object can not be found here|not allowed by the user agent|fetch is aborted|operation was aborted|operation is insecure/i
+/** 오류 글 → 그 오류의 항목. 콘솔의 글을 통째로 붙여 넣어도, 줄 번호가 붙어 있어도 찾아요 (err 는 세 브라우저의 글을 다 받는 정규식이에요). 나중에 적은 것이 더 좁은 오류라서 뒤에서부터 맞춰요 */
 let errs: [RegExp, JsEntry][] | null = null
-export const errorEntry = (text: string) => (errs ??= JS.filter((e) => e.err).map((e) => [new RegExp(e.err!, 'iu'), e])).find(([re]) => re.test(text.trim().slice(0, 2000)))?.[1]
+export const errorEntry = (text: string) => {
+  const list = (errs ??= JS.filter((e) => e.err).map((e) => [new RegExp(e.err!, 'iu'), e])), all = text.trim().slice(0, 2000)
+  const of = (said: string) => { const hit = ([re]: [RegExp, JsEntry]) => re.test(said); return (VAGUE.test(said) ? list.find(hit) : list.findLast(hit))?.[1] }
+  // 'Uncaught (in promise) TypeError: Failed to fetch' 는 뒤에 적힌 것이 진짜 까닭이에요
+  return of(all.replace(/^Uncaught \(in promise\)\s*/i, '')) ?? of(all)
+}
 
 export function search(query: string, opts: { lang?: Lang; limit?: number } = {}): Hit[] {
   cut = null // 그사이 찾는 말이 더 왔으면 나누는 법도 달라져요
   query = query.normalize('NFC') // 맥의 파일 이름에서 복사한 한글은 ㄱ ㅏ ㄴ 처럼 풀려 있어요
   const q = plain(query)
-  let [out, part] = find(q, opts.lang, query)
+  let [out, more] = find(q, opts.lang, query)
   // 사전에 없는 낱말이 있으면 잘못 친 말로 보고 비슷한 이름을 찾아서 앞에 둬요
   const names = split(q).words
   if (norm(q) && names.length < 7 && !known(q) && !names.every(known)) {
     const near = nearly(q, opts.lang).sort((a, b) => b.score - a.score).slice(0, 12)
-    if (near.length) { out = merge(near, out.map((h) => ({ ...h, score: h.score - 40 })), part); part = [] }
+    if (near.length) out = merge(near, out.map((h) => ({ ...h, score: h.score - 40 })))
   }
-  // 낱말이 다 맞는 것이 모자라면 하나라도 세게 맞는 것을 이어 붙여요
-  if (out.length < 5) out = merge(out, part)
+  if (out.length < 5) out = merge(out, more())
   // 'a href' · 'input type' 처럼 태그와 속성을 나란히 적으면 그 속성과 태그가 먼저예요. 'table width' 처럼 CSS 에도 있는 이름과, 'form data' 처럼 붙이면 다른 이름이 되는 말은 빼요
   const [, tag, attr] = /^<?([a-z]\w*)\s+([a-z-]+)=?>?$/i.exec(query.trim()) ?? []
   if (attr && (opts.lang ?? 'html') === 'html' && !lookup('css', attr).some((e) => (e as CssEntry).kind === 'prop') && !out.some((h) => same(h.entry.name) === same(query))) {
     const now = (t: string) => lookup('html', t).filter((e) => !(e as HtmlEntry).old), a = now('@' + attr), t = now(tag)
     if (a.length && t.length) out = merge([...a, ...t].map((entry, i) => ({ lang: 'html', entry, score: 250 - i })), out)
   }
-  const err = (opts.lang ?? 'js') === 'js' && errorEntry(query)
+  // 'is not defined' · 'null is not an object' 처럼 오류 글의 한 토막만 적었으면, 항목에 적어 둔 브라우저의 말에서 찾아요
+  const bit = query.trim().toLowerCase(), err = (opts.lang ?? 'js') === 'js' && (errorEntry(query) ?? (bit.length > 9 && bit.includes(' ') && (JS.find((e) => e.says && e.name.toLowerCase().startsWith(bit)) ?? JS.find((e) => e.says?.some((s) => s.toLowerCase().includes(bit))))))
   if (err) out = merge([{ lang: 'js', entry: err, score: 300 }], out)
   out = out.filter((h) => h.score > 0).sort((a, b) => b.score - a.score)
   return opts.limit ? out.slice(0, opts.limit) : out
@@ -327,14 +359,14 @@ function tokenIndex() {
   const maps: Record<Lang, Map<string, AnyEntry[]>> = { html: new Map(), css: new Map(), js: new Map() }
   const add = (lang: Lang, key: string, e: AnyEntry) => { if (!key) return; const k = lang === 'js' ? key : key.toLowerCase(); const list = maps[lang].get(k); if (list) { if (!list.includes(e)) list.push(e) } else maps[lang].set(k, [e]) }
   for (const e of ALL.html as HtmlEntry[]) {
-    if (e.kind === 'vs' || e.kind === 'make') continue
+    if (e.kind === 'vs' || e.kind === 'make' || e.kind === 'why') continue
     if (e.kind === 'el') { for (const [, tag] of e.name.matchAll(/<([a-z][\w-]*)>/gi)) add('html', tag, e); if (e.id === 'h1') for (const h of ['h2', 'h3', 'h4', 'h5']) add('html', h, e) }
     else if (e.kind === 'attr') for (const p of piece(e.name)) add('html', '@' + p.replace(/[*…]/g, ''), e)
     // 값까지 적힌 이름: type="email" · role="button" · <meta name="robots">. 특수 문자는 &nbsp; 그대로
     for (const [, name, value] of e.name.matchAll(/([\w-]+)="([\w-]+)"/g)) add('html', `${name}=${value}`, e)
     for (const [it] of e.name.matchAll(/&#?\w+;/g)) add('html', it, e)
   }
-  for (const e of ALL.css as CssEntry[]) if (e.kind !== 'vs' && e.kind !== 'make') for (const p of piece(e.name)) add('css', p.replace(/\(\)$/, ''), e)
+  for (const e of ALL.css as CssEntry[]) if (!/^(vs|make|why)$/.test(e.kind)) for (const p of piece(e.name)) add('css', p.replace(/\(\)$/, ''), e)
   for (const e of ALL.js as JsEntry[]) for (const n of jsNames(e)) add('js', n, e)
   // 이름이 같으면 먼저 배우는 것을 앞에: async 는 async function, 그다음 async function*
   for (const l of LANGS) for (const list of maps[l].values()) list.sort((a, b) => a.lv - b.lv)

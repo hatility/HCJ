@@ -510,7 +510,7 @@ svg { display: block; }
       prop: 'font-family',
       vals: [['cursive', '영어가 손으로 쓴 듯해요. 한글은 기기마다 달라요'], ['serif', '삐침 있는 글꼴 (명조)'], ['sans-serif', '반듯한 글꼴 (고딕)']],
     },
-    see: ['font-family', 'at-font-face', 'font-style', 'html:attr-lang', 'html:make-invitation'],
+    see: ['font-family', 'at-font-face', 'font-style', 'html:attr-lang', 'html:make-invitation', 'font-fantasy'],
     kw: '커시브 필기체 손글씨체 붓글씨 엽서 초대장 글씨 흘림체 폰트 한글 안먹힘',
   },
   {
@@ -533,7 +533,7 @@ svg { display: block; }
       vals: [['system-ui', '기기의 알림과 같은 글꼴이에요'], ['sans-serif', '비슷하지만 숫자의 생김새가 달라요'], ['serif', '알림에서 보던 느낌이 사라져요']],
     },
     since: 2021,
-    see: ['font-family', 'font-sans-serif', 'font', 'at-font-face', 'make-alert-box'],
+    see: ['font-family', 'font-sans-serif', 'font', 'at-font-face', 'make-alert-box', 'font-ui-rounded'],
     kw: '시스템 글꼴 기본 글꼴 앱처럼 애플 시스템 맑은 고딕 로보토 폰트 안 불러오기 유아이',
   },
   // ── 빈칸과 줄바꿈
@@ -551,7 +551,7 @@ svg { display: block; }
       vals: [['nowrap', '한 줄로 이어져 상자 밖으로 나가요'], ['normal', '상자 끝에서 줄이 바뀌어요 (초깃값)']],
     },
     see: ['white-space', 'text-overflow', 'space-pre', 'break-keep-all', 'html:br'],
-    kw: '노랩 한 줄로 줄바꿈 막기 줄바꿈안되게 단추 글자 두 줄 쪼개짐 말줄임 옆으로 밀림',
+    kw: '노랩 한 줄로 줄바꿈 막기 줄바꿈안되게 단추 글자 두 줄 쪼개짐 말줄임 옆으로 밀림 글자가두줄로나와요 두줄로나옴',
   },
   {
     id: 'space-pre', name: 'white-space: pre', ko: '적은 대로 보이기', cat: 'text', lv: 2, kind: 'val',
@@ -585,15 +585,15 @@ svg { display: block; }
 비가 오면 바다 대신 실내 전시관으로 가요.</div>`,
       css: '.box { width: 200px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #dbe1ff; text-align: left; word-break: keep-all; }',
       prop: 'white-space',
-      vals: [['pre-wrap', '들여 쓴 빈칸과 빈 줄이 살고 긴 줄은 바뀌어요'], ['pre', '긴 줄이 말풍선 밖으로 나가요'], ['pre-line', '줄바꿈만 살고 들여 쓴 빈칸은 사라져요'], ['normal', '모두 한 문단으로 이어져요 (초깃값)']],
+      vals: [['pre-wrap', '들여쓴 빈칸과 빈 줄이 살고 긴 줄은 바뀌어요'], ['pre', '긴 줄이 말풍선 밖으로 나가요'], ['pre-line', '줄바꿈만 살고 들여쓴 빈칸은 사라져요'], ['normal', '모두 한 문단으로 이어져요 (초깃값)']],
     },
-    see: ['white-space', 'space-pre', 'space-pre-line', 'overflow-wrap', 'html:textarea', 'js:text-content'],
+    see: ['white-space', 'space-pre', 'space-pre-line', 'overflow-wrap', 'html:textarea', 'js:text-content', 'break-spaces'],
     kw: '프리랩 엔터 그대로 채팅 메모 댓글 줄바꿈 유지 줄바꿈안나옴 적은 글 보여 주기',
   },
   {
     id: 'space-pre-line', name: 'white-space: pre-line', ko: '줄바꿈만 살리기', cat: 'text', lv: 3, kind: 'val',
     easy: '적은 줄바꿈은 살리고, 여러 번 띄운 빈칸은 한 칸으로 줄여요. 시, 주소, 초대 글처럼 줄을 나눈 자리만 지키면 되는 글에 써요.',
-    pro: '줄의 앞과 뒤에 있는 빈칸은 모두 지워서 들여 쓴 자국이 남지 않아요. 탭도 빈칸 한 칸으로 줄어요. 빈 줄은 적은 만큼 그대로 보이고, 긴 줄은 상자 끝에서 바뀌어요.',
+    pro: '줄의 앞과 뒤에 있는 빈칸은 모두 지워서 들여쓴 자국이 남지 않아요. 탭도 빈칸 한 칸으로 줄어요. 빈 줄은 적은 만큼 그대로 보이고, 긴 줄은 상자 끝에서 바뀌어요.',
     tips: ['여는 태그 바로 뒤에서 줄을 바꾸면 맨 위에 빈 줄이 생겨요. 글을 태그에 붙여서 시작해요.', '코드에는 쓰지 않아요. 들여쓰기가 모두 사라져요.', '줄마다 br 을 넣지 않아도 돼서, 자주 고치는 글이면 이쪽이 편해요.'],
     demo: {
       html: `<div class="box">제주 바다에서
@@ -602,16 +602,16 @@ svg { display: block; }
    12월 24일      오후 다섯 시</div>`,
       css: '.box { width: 200px; padding: 16px 10px; background: #fffaf0; border: 2px dashed #e0a100; font-size: 17px; line-height: 1.6; }',
       prop: 'white-space',
-      vals: [['pre-line', '나눈 줄만 지켜서 가운데가 반듯해요'], ['pre-wrap', '들여 쓴 빈칸까지 살아서 비뚤어져요'], ['normal', '모두 이어져요 (초깃값)']],
+      vals: [['pre-line', '나눈 줄만 지켜서 가운데가 반듯해요'], ['pre-wrap', '들여쓴 빈칸까지 살아서 비뚤어져요'], ['normal', '모두 이어져요 (초깃값)']],
     },
     see: ['white-space', 'space-pre-wrap', 'white-space-collapse', 'html:br', 'html:address'],
     kw: '프리라인 엔터만 살리기 줄바꿈 유지 공백 없애기 시 주소 초대장 br 없이 줄 나누기',
   },
   {
     id: 'break-keep-all', name: 'word-break: keep-all', ko: '한글을 낱말로 끊기', cat: 'text', lv: 2, kind: 'val',
-    easy: '한글도 띄어 쓴 자리에서만 줄을 바꿔요. 낱말이 두 줄로 쪼개지지 않아서 제목과 안내 글이 훨씬 읽기 편해져요.',
+    easy: '한글도 띄어쓴 자리에서만 줄을 바꿔요. 낱말이 두 줄로 쪼개지지 않아서 제목과 안내 글이 훨씬 읽기 편해져요.',
     pro: '브라우저는 한글을 글자마다 떼어도 되는 글로 봐요. 그래서 normal 에서는 낱말 가운데에서도 줄이 바뀌어요. keep-all 은 한글, 한자, 가나의 글자 사이를 모두 막아요. 영어는 원래 낱말 단위로 끊어서 달라지지 않아요.',
-    tips: ['물려받는 속성이라 body 에 한 번만 주면 온 페이지에 들어요.', '일본어와 중국어는 띄어 쓰지 않아서 문장이 통째로 넘치기도 해요. 여러 언어를 쓰면 :lang(ko) 에만 걸어요.', '좁은 단에서는 줄 끝이 많이 남아 들쭉날쭉해요. 단을 넓히거나 글자를 줄여 봐요.'],
+    tips: ['물려받는 속성이라 body 에 한 번만 주면 온 페이지에 들어요.', '일본어와 중국어는 띄어쓰지 않아서 문장이 통째로 넘치기도 해요. 여러 언어를 쓰면 :lang(ko) 에만 걸어요.', '좁은 단에서는 줄 끝이 많이 남아 들쭉날쭉해요. 단을 넓히거나 글자를 줄여 봐요.'],
     demo: {
       html: `<p class="box">
   <i>바닷가에서</i> <i>아름다운</i>
@@ -754,7 +754,7 @@ ul { margin: 0; padding: 12px 18px 12px 32px; background: #eef0ff; font-size: 17
       prop: 'list-style-type',
       vals: [['lower-alpha', 'a, b, c 작은 글자'], ['upper-alpha', 'A, B, C 큰 글자'], ['lower-greek', '알파, 베타, 감마 같은 그리스 글자'], ['decimal', '바깥과 같은 1, 2, 3']],
     },
-    see: ['list-style-type', 'marker-roman', 'marker-hangul', 'html:ol', 'html:attr-type', 'fn-counter'],
+    see: ['list-style-type', 'marker-roman', 'marker-hangul', 'html:ol', 'html:attr-type', 'fn-counter', 'marker-greek'],
     kw: '알파벳 번호 abc 매기기 영어 순서 소문자 대문자 겹친 목록 안쪽 목록 번호 매기기',
   },
   {

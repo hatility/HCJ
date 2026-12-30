@@ -57,7 +57,7 @@ weather.textContent = '맑음, 18도';`,
     code: `const weather = document.querySelector('#weather');
 weather.textContent = '맑음, 18도';`,
     says: ["TypeError: Cannot set properties of null (setting 'textContent')", "TypeError: null is not an object (evaluating 'weather.textContent = '맑음, 18도'')", `TypeError: can't access property "textContent", weather is null`],
-    err: "Cannot set propert(y|ies) .*of (?:null|undefined)|(?:null|undefined) is not an object \\(evaluating '.* = |can't access property (?!Symbol\\.iterator).* is null",
+    err: "Cannot set propert(y|ies) .*of (?:null|undefined)|(?:null|undefined) is not an object \\(evaluating '.* = |can't access property \"(?:textContent|innerHTML|innerText)\".* is null",
     see: ['query-selector', 'get-element-by-id', 'msg-read-null', 'null', 'event-dom-content-loaded', 'html:vs-defer-async'],
     kw: '널 요소를 못 찾음 텍스트 넣기 안됨 setting textContent innerHTML 에러 오류 id 틀림',
     mdn: 'Web/JavaScript/Reference/Errors/Unexpected_type',
@@ -76,7 +76,7 @@ console.log(\`제주는 지금 \${temp}도예요.\`);`,
     says: ['ReferenceError: tmep is not defined', "ReferenceError: Can't find variable: tmep", 'ReferenceError: tmep is not defined'],
     err: "(?:^|[\\s:'\"])(?!await )\\S+ is not defined|Can't find variable: (?!await\\b)|assignment to undeclared variable",
     see: ['scope', 'let', 'string-literal', 'undefined', 'msg-before-init', 'strict-mode'],
-    kw: '정의되지 않음 낫디파인드 변수 못 찾음 선언 안함 오타 따옴표 빠짐 레퍼런스에러',
+    kw: '정의되지 않음 낫디파인드 변수 못 찾음 선언 안함 오타 따옴표 빠짐 레퍼런스에러 ReferenceError',
     mdn: 'Web/JavaScript/Reference/Errors/Not_defined',
   },
   {
@@ -248,7 +248,7 @@ console.log(city, '기온', temp);`,
   {
     id: 'msg-invalid-token', name: 'Invalid or unexpected token', ko: '쓸 수 없는 글자', cat: 'msg', lv: 2, kind: 'msg',
     easy: '코드에 쓸 수 없는 글자를 만나 읽기를 멈췄어요. 문서나 웹에서 복사한 굽은 따옴표, 닫지 않은 따옴표가 흔한 까닭이에요.',
-    pro: '글자 하나 때문에 파일 전체가 돌지 않아요. 크롬은 어느 글자인지 말해 주지 않는데, 눈으로는 비슷한 글자가 많아요. ‘ ’ 와 “ ” 같은 굽은 따옴표, 전각 쉼표와 괄호, 폭이 없어 안 보이는 글자가 그래요. 사파리와 파이어폭스는 U+2018 처럼 그 글자의 번호를 알려 줘요. 따옴표를 안 닫은 채 줄을 바꾸거나, 100px 처럼 숫자에 글자를 붙여 적어도 크롬은 똑같이 말해요.',
+    pro: '글자 하나 때문에 파일 전체가 돌지 않아요. 크롬은 어느 글자인지 말해 주지 않는데, 눈으로는 비슷한 글자가 많아요. ‘ ’ 와 “ ” 같은 굽은 따옴표, 전각 쉼표와 괄호, 폭이 없어 안 보이는 글자가 그래요. 사파리와 파이어폭스는 U+2018 처럼 그 글자의 번호를 알려 줘요. 따옴표나 /* 주석을 안 닫거나, 100px 처럼 숫자에 글자를 붙여 적어도 크롬은 똑같이 말해요.',
     tips: ['복사해 온 코드라면 따옴표부터 지우고 자판으로 다시 쳐요.', '멀쩡해 보이는 줄에서 나면 그 줄을 통째로 지우고 손으로 다시 적어요. 안 보이는 글자도 같이 사라져요.', '여러 줄로 된 글은 작은따옴표로 감쌀 수 없어요. 백틱으로 감싸요.'],
     bad: `const city = ‘제주’;
 

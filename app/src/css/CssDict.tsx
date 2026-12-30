@@ -12,12 +12,13 @@ import { noteRecent, refOf } from '../lib/store'
 import { specificity, specText, validSelector } from '../lib/spec'
 import { Contents, DetailHead, DictHead, DictRows, More, Tips, VsTable, useDict } from '../ui/dict'
 import { DocLayout } from '../ui/DocLayout'
-import { Badge, Prose, SeeAlso, useLevel } from '../ui/bits'
+import { Badge, Prose, Related, useLevel } from '../ui/bits'
 import { SEL_CSS, Stage, selRule, stageLink, validValue } from '../ui/Stage'
 import { Try } from '../ui/Try'
+import { Why, useSwap } from '../ui/Why'
 import { Pre } from '../ui/Pre'
 
-const KIND_NAME: Partial<Record<CssEntry['kind'], string>> = { prop: '속성', val: '값', sel: '선택자', unit: '단위', fn: '함수 · 값', at: '@규칙', idea: '개념', vs: '헷갈리는 짝' }
+const KIND_NAME: Partial<Record<CssEntry['kind'], string>> = { prop: '속성', val: '값', sel: '선택자', unit: '단위', fn: '함수 · 값', at: '@규칙', idea: '개념', why: '왜 안 되지?', vs: '헷갈리는 짝' }
 
 export function CssDict({ id }: { id: string }) {
   const d = useDict<CssEntry>('css')
@@ -41,11 +42,12 @@ function CssDetail({ e }: { e: CssEntry }) {
       </>} />
       <p className="lead"><Prose text={e.easy} /></p>
       <VsTable e={e} />
+      {e.bad && <Why lang="css" e={e} />}
       <More pro={e.pro} />
       {e.demo ? <DemoStage e={e} /> : e.sel ? <SelStage e={e} /> : e.code ? <CodeStage e={e} /> : null}
       <Facts e={e} />
       <Tips tips={e.tips} />
-      {e.see?.length ? <section className="sec"><h3>함께 보기</h3><SeeAlso refs={e.see} from="css" /></section> : null}
+      <Related lang="css" e={e} />
     </article>
   )
 }
@@ -162,12 +164,14 @@ function SelStage({ e }: { e: CssEntry }) {
 
 /** 코드 무대: @규칙 · 개념처럼 문서 전체가 필요한 것은 고쳐 보는 칸으로 */
 function CodeStage({ e }: { e: CssEntry }) {
-  const start = useMemo<Src>(() => ({ html: e.html ?? '', css: e.code ?? '' }), [e])
+  const { wrong, swap, onEdit } = useSwap(e)
+  const start = useMemo<Src>(() => ({ html: e.html ?? '', css: (wrong ? e.bad : e.code) ?? '' }), [e, wrong])
   const prep = useMemo(() => (s: Src): Src => ({ ...s, css: withBase(s.css ?? '') }), [])
   return (
     <section className="sec">
       <h3>직접 고쳐 보기 <small>고치면 바로 화면이 바뀌어요</small></h3>
-      <Try edit={['css', 'html']} start={start} prep={prep} playNote={`CSS 사전의 ${e.name} 예시`} frameTitle={`${e.name} 예시 실행 화면`} />
+      {swap}
+      <Try edit={['css', 'html']} start={start} prep={prep} onEdit={onEdit} playNote={`CSS 사전의 ${e.name} 예시`} frameTitle={`${e.name} 예시 실행 화면`} />
     </section>
   )
 }

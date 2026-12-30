@@ -1,0 +1,4 @@
+{
+"": "1vp98rh",
+"why-sort-number": {"rows":[["temps.sort()","[1, 10, 25, 9]"],["temps.sort((a, b) => a - b)","[1, 9, 10, 25]"]]}
+}

@@ -18,7 +18,7 @@ export default [
     <h1>나만 보는 여행 계획</h1>
   </body>
 </html>`,
-    attrs: [['content', '실을지와 따라갈지를 쉼표로 이어 적어요', 'noindex, nofollow'], ['noindex', '검색 결과에 싣지 않기'], ['nofollow', '안의 링크를 따라가지 않기'], ['nosnippet', '결과에 글 미리 보기를 싣지 않기'], ['max-image-preview', '그림 미리 보기의 크기', 'none · standard · large']],
+    attrs: [['content', '실을지와 따라갈지를 쉼표로 이어 적어요', 'noindex, nofollow'], ['noindex', '검색 결과에 싣지 않기'], ['nofollow', '안의 링크를 따라가지 않기'], ['nosnippet', '결과에 글 미리보기를 싣지 않기'], ['max-image-preview', '그림 미리보기의 크기', 'none · standard · large']],
     parent: ['head'],
     see: ['meta', 'meta-description', 'link-canonical', 'rel-nofollow', 'idea-seo', 'meta-site-verification'],
     kw: '검색 안 나오게 구글 네이버 노출 막기 색인 noindex nofollow 크롤러 봇 SEO',
@@ -27,8 +27,8 @@ export default [
   {
     id: 'meta-viewport-options', name: 'viewport 의 값들', ko: '노치와 자판 챙기기', cat: 'meta', lv: 3, kind: 'idea', box: 'hidden', void: true, nosee: true,
     easy: 'viewport 메타에 더 적을 수 있는 값들이에요. 휴대폰의 노치 둘레까지 그릴지, 화면 자판이 뜰 때 페이지를 줄일지 정해요.',
-    pro: 'viewport-fit 을 안 적으면 노치와 둥근 모서리를 피해서 그려요. cover 로 적으면 화면 끝까지 그리고, 가려지는 크기는 CSS 의 env(safe-area-inset-left) 같은 값으로 알 수 있어요. interactive-widget 을 안 적으면 자판이 떠도 페이지의 높이는 그대로예요. resizes-content 로 적으면 높이가 줄어서, 아래에 붙인 단추가 자판 위로 올라와요. 안드로이드의 크롬 108 과 파이어폭스 133 부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요.',
-    tips: ['cover 만 적고 여백을 안 주면, 휴대폰을 눕혔을 때 글의 첫머리가 노치에 가려요. env() 로 여백을 꼭 같이 줘요.', '확대를 막는 maximum-scale=1 은 적지 않아요. 아이폰은 iOS 10 부터 듣지 않고, 다른 휴대폰에서는 글을 못 읽는 사람이 생겨요.', '지금 나온 사파리까지 챙기려면 자판을 뺀 높이를 JS 의 visualViewport 로 재요.'],
+    pro: 'viewport-fit 을 안 적으면 노치와 둥근 모서리를 피해서 그려요. cover 로 적으면 화면 끝까지 그리고, 가려지는 크기는 CSS 의 env(safe-area-inset-left) 같은 값으로 알 수 있어요. interactive-widget 을 안 적으면 자판이 떠도 페이지의 높이는 그대로예요. resizes-content 로 적으면 높이가 줄어서, 아래에 붙인 단추가 자판 위로 올라와요. 안드로이드의 크롬 108 과 파이어폭스 133 부터 되고, 사파리는 27.3(2026년 12월)부터 돼요.',
+    tips: ['cover 만 적고 여백을 안 주면, 휴대폰을 눕혔을 때 글의 첫머리가 노치에 가려요. env() 로 여백을 꼭 같이 줘요.', '확대를 막는 maximum-scale=1 은 적지 않아요. 아이폰은 iOS 10 부터 듣지 않고, 다른 휴대폰에서는 글을 못 읽는 사람이 생겨요.', '27.3 보다 앞선 사파리까지 챙기려면 자판을 뺀 높이를 JS 의 visualViewport 로 재요.'],
     code: `<head>
   <meta name="viewport" content="
     width=device-width,
@@ -247,7 +247,7 @@ img {
 }`,
     attrs: [['apple-mobile-web-app-title', '아이콘 아래에 보일 이름', '여행 가방'], ['apple-mobile-web-app-capable', '주소 막대 없이 앱처럼 열지', 'yes'], ['apple-mobile-web-app-status-bar-style', '앱처럼 열렸을 때 상태 표시줄의 모양', 'default · black · black-translucent']],
     parent: ['head'],
-    see: ['link-apple-touch-icon', 'idea-manifest', 'meta-application-name', 'meta-viewport-options', 'css:mq-display-mode'],
+    see: ['link-apple-touch-icon', 'idea-manifest', 'meta-application-name', 'meta-viewport-options', 'css:mq-display-mode', 'meta-apple-status-bar'],
     kw: '홈 화면에 추가 아이폰 앱 이름 전체 화면 주소창 없애기 capable status-bar-style 상태바 웹앱',
   },
   {
@@ -290,7 +290,7 @@ strong, small { padding: 0 12px; }
 small { color: #5b6070; }`,
     attrs: [['og:image', '그림의 절대 주소', 'https://example.com/jeju.png'], ['og:image:width', '그림의 너비 (픽셀)', '1200'], ['og:image:height', '그림의 높이 (픽셀)', '630'], ['og:image:alt', '그림을 설명하는 글', '해가 뜬 산'], ['og:image:type', '그림 파일의 종류', 'image/png']],
     parent: ['head'],
-    see: ['meta-og', 'meta-twitter-card', 'meta-og-type', 'idea-alt-text', 'idea-image-formats'],
+    see: ['meta-og', 'meta-twitter-card', 'meta-og-type', 'idea-alt-text', 'idea-image-formats', 'meta-og-video'],
     kw: '썸네일 링크 미리보기 그림 안 뜸 공유 이미지 카톡 섬네일 오픈그래프 크기 1200x630',
   },
   {
@@ -530,7 +530,7 @@ img {
 </body>`,
     attrs: [['rel', 'stylesheet 로 적어요', 'stylesheet'], ['href', 'CSS 파일의 주소', 'style.css'], ['media', '이 조건이 맞을 때만 써요', 'print · (min-width: 600px)'], ['disabled', '있으면 받지도 않아요. JS 로 떼면 그때 받아서 써요'], ['title', '고를 수 있는 꾸밈의 이름. rel="alternate stylesheet" 와 함께 적어요. 고르는 메뉴는 파이어폭스에만 있어요', '큰 글씨']],
     parent: ['head'],
-    see: ['link', 'style', 'attr-media', 'css:idea-cascade', 'css:at-media', 'attr-blocking'],
+    see: ['link', 'style', 'attr-media', 'css:idea-cascade', 'css:at-media', 'attr-blocking', 'link-alternate-stylesheet'],
     kw: '스타일시트 css 연결 안됨 css 안먹힘 외부 스타일 인쇄용 css 조건 캐시 새로고침',
     mdn: 'Web/HTML/Reference/Attributes/rel#stylesheet',
   },
@@ -1083,7 +1083,7 @@ p::after {
   border-radius: 8px;
 }`,
     attrs: [['rel', '링크와의 관계. 띄어쓰기로 여럿 적어요', 'noopener'], ['target', '열 곳. 이름을 적으면 그 이름의 창을 다시 써요', '_blank · help']],
-    see: ['rel-noreferrer', 'attr-target', 'attr-rel', 'idea-link-safety', 'js:window-open'],
+    see: ['rel-noreferrer', 'attr-target', 'attr-rel', 'idea-link-safety', 'js:window-open', 'rel-external', 'rel-opener'],
     kw: '노오프너 새 탭 보안 window.opener 탭 내빙 피싱 blank 같이 쓰기 원래 창 바뀜 opener',
     mdn: 'Web/HTML/Reference/Attributes/rel/noopener',
   },
@@ -1296,7 +1296,7 @@ li {
   {
     id: 'script-speculationrules', name: '<script type="speculationrules">', ko: '다음 페이지 미리 그리기', cat: 'meta', lv: 3, kind: 'idea', box: 'hidden', nosee: true,
     easy: '다음에 누를 만한 링크를 골라 그 페이지를 미리 준비해 둬요. 그래서 누르자마자 떠요. 지금은 크롬과 엣지에서만 돼요.',
-    pro: 'prefetch 로 적으면 문서만 받아 두고, prerender 로 적으면 안 보이는 탭에서 스크립트까지 돌려 다 그려 둬요. where 는 이 페이지의 링크 가운데 맞는 것을 고르고, urls 는 주소를 바로 적어요. 언제 시작할지는 eagerness 로 정해요. 안 적으면 where 는 누르는 순간에, urls 는 곧바로 시작해요. 크롬과 엣지 109 부터 되고 where 와 eagerness 는 121 부터예요. 사파리는 27.3(2026년 12월에는 베타)부터 되지만 prefetch 만 알아요. 파이어폭스는 아직 몰라요. 모르는 브라우저는 이 글을 그냥 지나가요.',
+    pro: 'prefetch 로 적으면 문서만 받아 두고, prerender 로 적으면 안 보이는 탭에서 스크립트까지 돌려 다 그려 둬요. where 는 이 페이지의 링크 가운데 맞는 것을 고르고, urls 는 주소를 바로 적어요. 언제 시작할지는 eagerness 로 정해요. 안 적으면 where 는 누르는 순간에, urls 는 곧바로 시작해요. 크롬과 엣지 109 부터 되고 where 와 eagerness 는 121 부터예요. 사파리는 27.3(2026년 12월)부터 되지만 prefetch 만 알아요. 파이어폭스는 아직 몰라요. 모르는 브라우저는 이 글을 그냥 지나가요.',
     tips: ['로그아웃처럼 열기만 해도 일이 벌어지는 주소는 not 으로 꼭 빼요. 누르지도 않았는데 로그아웃돼요.', '미리 그릴 때도 스크립트가 돌아요. 방문 수는 document.prerendering 이 거짓이 된 뒤에 세요.', '처음에는 moderate 로 써요. 마우스를 잠깐 올려 둔 링크만 준비해서 헛일이 적어요.'],
     code: `<script type="speculationrules">
   {

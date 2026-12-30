@@ -56,7 +56,7 @@ export default [
     id: 'attr-title', name: 'title', ko: '풍선 도움말', cat: 'attr', lv: 2, kind: 'attr',
     easy: '어느 태그에나 붙이는 덧붙임 설명이에요. 마우스를 올리고 잠깐 기다리면 작은 풍선 글로 떠요.',
     pro: '풍선의 생김새와 뜨는 때는 브라우저가 정해서 바꿀 수 없어요. 터치 화면과 키보드로는 볼 방법이 없으니 꼭 알아야 할 정보를 title 에만 두지 않아요. 화면 낭독기는 이름이 없는 요소에서 title 을 대신 읽기도 하지만 믿을 만하지 않아요. title 은 안쪽 요소에 물려 가서, 안쪽에 title="" 를 적으면 끌 수 있어요. abbr 에서는 줄임말의 원래 말을, iframe 에서는 담은 내용의 이름을 적어요.',
-    tips: ['title 태그와는 다른 것이에요. title 태그는 탭에 보이는 문서의 제목이에요.', '휴대폰에서는 볼 수 없으니 중요한 안내는 화면에 글로 적어요.', 'iframe 에는 title 로 무엇을 담았는지 적어요. 화면 낭독기가 그 이름을 읽어요.'],
+    tips: ['title 태그와는 다른 것이에요. title 태그는 탭에 보이는 문서의 제목이에요.', '휴대폰에서는 거의 볼 수 없으니 중요한 안내는 화면에 글로 적어요.', 'iframe 에는 title 로 무엇을 담았는지 적어요. 화면 낭독기가 그 이름을 읽어요.'],
     code: `<p><abbr title="HyperText Markup Language">HTML</abbr> 로 만든 페이지예요.</p>
 <button type="button" title="준비물 목록에 더해요">더하기</button>
 <p title="제주는 내일 비가 와요.">이 문단에 마우스를 올려 보세요.</p>`,
@@ -76,7 +76,7 @@ export default [
 <p lang="fr">Aujourd’hui, il fait <q>beau</q>.</p>
 <p lang="ja">今日の天気は<q>晴れ</q>です。</p>`,
     attrs: [['ko', '한국어'], ['en', '영어'], ['en-US', '미국 영어 (언어 뒤에 지역)'], ['ja', '일본어'], ['zh-Hans', '간체자로 쓴 중국어'], ['""', '어느 언어인지 모른다는 뜻이에요']],
-    see: ['html', 'attr-dir', 'attr-translate', 'q', 'css:lang', 'css:hyphens', 'idea-i18n'],
+    see: ['html', 'attr-dir', 'attr-translate', 'q', 'css:lang', 'css:hyphens', 'idea-i18n', 'meta-og-locale'],
     kw: '언어 설정 한국어 영어 다국어 발음 언어 코드 ko en',
     mdn: 'Web/HTML/Global_attributes/lang',
   },
@@ -115,7 +115,7 @@ export default [
   <li hidden>충전기</li>
 </ul>`,
     attrs: [['hidden', '값 없이 이름만 적어요. 있으면 숨겨요'], ['until-found', '숨기되, 찾기나 #id 링크로 찾아가면 열려요']],
-    see: ['attr-inert', 'details', 'css:display', 'css:visibility', 'js:element-hidden', 'idea-a11y', 'vs-hidden'],
+    see: ['attr-inert', 'details', 'css:display', 'css:visibility', 'js:element-hidden', 'idea-a11y', 'vs-hidden', 'hidden-until-found'],
     kw: '숨기기 감추기 안 보이게 display none 보이기 토글 until-found',
     mdn: 'Web/HTML/Global_attributes/hidden',
   },
@@ -165,7 +165,7 @@ export default [
 }
 [data-state="off"] {
   background: #eee;
-  color: #888;
+  color: #5b6270;
 }
 [data-temp]::after {
   content: " " attr(data-temp) "도";
@@ -354,7 +354,7 @@ export default [
 </p>
 <p>휴대폰에서 칸을 누르면 칸마다 다른 자판이 떠요.</p>`,
     attrs: [['numeric', '0 부터 9 까지의 숫자 자판'], ['decimal', '소수점이 있는 숫자 자판'], ['tel', '전화 걸 때 쓰는 숫자판'], ['email', '@ 가 있는 자판'], ['url', '/ 와 . 을 누르기 쉬운 자판'], ['search', 'Enter 자리에 찾기가 있는 자판'], ['none', '화면 자판을 띄우지 않아요']],
-    see: ['attr-enterkeyhint', 'attr-type', 'input-number', 'input-tel', 'attr-pattern', 'attr-autocomplete'],
+    see: ['attr-enterkeyhint', 'attr-type', 'input-number', 'input-tel', 'attr-pattern', 'attr-autocomplete', 'inputmode-email'],
     kw: '키패드 숫자키보드 가상키보드 모바일키보드 숫자 패드 소프트키보드',
     mdn: 'Web/HTML/Global_attributes/inputmode',
   },
@@ -375,7 +375,7 @@ export default [
   {
     id: 'attr-spellcheck', name: 'spellcheck', ko: '맞춤법 검사', cat: 'attr', lv: 3, kind: 'attr',
     easy: '입력 칸이나 글 칸에 붙여서, 브라우저가 맞춤법이 틀린 낱말에 빨간 밑줄을 그을지 정해요.',
-    pro: '값은 true 와 false 예요. 안 적으면 브라우저가 정해요. textarea 와 contenteditable 은 보통 검사하고, 한 줄 입력 칸은 브라우저마다 달라요. 안 적은 요소는 부모의 값을 따르기도 해요. 어떤 말로 검사할지는 사용자의 사전과 설정을 따르고 lang 을 참고하기도 해요. 일부 브라우저의 고급 맞춤법 기능은 글을 서버로 보내서 검사하니, 개인 정보 칸에는 false 를 적기도 해요.',
+    pro: '값은 true 와 false 예요. 안 적으면 브라우저가 정해요. textarea 와 contenteditable 은 보통 검사하고, 한 줄 입력 칸은 브라우저마다 달라요. 안 적은 요소는 부모의 값을 따르기도 해요. 어떤 말로 검사할지는 사용자의 사전과 설정을 따르고 lang 을 참고하기도 해요. 일부 브라우저의 고급 맞춤법 기능은 글을 서버로 보내서 검사하니, 개인정보 칸에는 false 를 적기도 해요.',
     tips: ['이름, 아이디, 코드처럼 사전에 없는 말을 적는 칸은 false 로 꺼요.', 'translate 는 yes 와 no 를 쓰지만 spellcheck 는 true 와 false 를 써요.', '밑줄만 그을 뿐 글을 저절로 고치지는 않아요.'],
     code: `<p>
   <label for="spell">검사함</label>

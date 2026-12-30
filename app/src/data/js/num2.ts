@@ -210,7 +210,7 @@ console.log('거리:', Math.sqrt(dx * dx + dy * dy), 'km');
 const area = 2500;
 console.log('한 변:', Math.sqrt(area), 'm');
 console.log(Math.cbrt(27), Math.cbrt(-8));`,
-    see: ['math-pow', 'math-hypot', 'math-abs', 'floating-point', 'number-is-integer'],
+    see: ['math-pow', 'math-hypot', 'math-abs', 'floating-point', 'number-is-integer', 'math-cbrt'],
     kw: '제곱근 루트 root 스퀘어루트 √ 거리 피타고라스 cbrt 세제곱근 제곱수',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Math/sqrt',
   },
@@ -288,7 +288,7 @@ console.log('500 이하로 반씩 줄인 횟수:', times);
 
 const budget = 1250000;
 console.log(Math.floor(Math.log10(budget)) + 1, String(budget).length);`,
-    see: ['math-pow', 'math-sqrt', 'math-pi', 'floating-point', 'number-type', 'math-exp'],
+    see: ['math-pow', 'math-sqrt', 'math-pi', 'floating-point', 'number-type', 'math-exp', 'math-log1p'],
     kw: '로그 자연로그 상용로그 ln log2 log10 밑 지수 e 오일러 수 exp log1p 몇 번 곱해야',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Math/log',
   },
@@ -301,7 +301,7 @@ console.log(Math.floor(Math.log10(budget)) + 1, String(budget).length);`,
       'Math.cos(Math.PI / 2) 는 0 이 아니라 6.123233995736766e-17 이에요. 결과는 반올림해서 써요.',
       '화면 좌표는 y 가 아래로 갈수록 커져요. 수학 그림과 위아래가 뒤집히니 y 의 부호를 바꿔 생각해요.',
     ],
-    sig: 'Math.sin(rad) · Math.cos(rad) · Math.atan2(y, x)', params: [['rad', '각도(라디안). 도 * Math.PI / 180'], ['y, x', 'atan2 에 주는 점의 좌표. y 가 먼저']], ret: 'sin 과 cos 는 -1 부터 1, atan2 는 -π 부터 π 까지의 라디안',
+    sig: 'Math.sin(rad) · Math.cos(rad) · Math.atan2(y, x)', params: [['rad', '각도(라디안). 도 * Math.PI / 180'], ['y, x', 'atan2 에 주는 점의 좌표. y 가 먼저']], ret: 'sin 과 cos 은 -1 부터 1, atan2 는 -π 부터 π 까지의 라디안',
     code: `const toRad = (deg) => deg * Math.PI / 180;
 const toDeg = (rad) => rad * 180 / Math.PI;
 
@@ -317,7 +317,7 @@ for (const deg of [0, 90, 180]) {
 
 console.log(toDeg(Math.atan2(1, 1)), toDeg(Math.atan2(-1, -1)));
 console.log(toDeg(Math.atan(-1 / -1)));`,
-    see: ['math-pi', 'math-hypot', 'math-sqrt', 'canvas-2d', 'css:fn-trig', 'math-hyperbolic', 'make-firework'],
+    see: ['math-pi', 'math-hypot', 'math-sqrt', 'canvas-2d', 'css:fn-trig', 'math-hyperbolic', 'make-firework', 'math-inverse-trig'],
     kw: '삼각함수 사인 코사인 탄젠트 아크탄젠트 라디안 각도 회전 원 방향 radian 도 바꾸기',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Math/sin',
   },

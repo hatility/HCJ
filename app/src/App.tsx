@@ -44,10 +44,10 @@ function Site({ r }: { r: Route }) {
   const shown = item ? hasBody(item) : r.page !== 'check' || data.ready
   // 글이 더 와도 높이가 그대로인가: 그림 목록은 카드 크기가 정해져 있어요. 표와 첫 화면은 글이 다 와야 정해져요
   const settled = data.ready || (item ? shown : !!lang && view === 'grid')
-  // 화면이 그려진 뒤 한가할 때 나머지 본문도 받아 둬요(보고 있는 언어부터). 편집기도 같이요. 그래야 다른 항목으로 넘어갈 때 기다리지 않고, 찾기가 자세한 설명 속의 말까지 찾아요
+  // 화면이 그려진 뒤 한가할 때 나머지 본문도 받아 둬요(찾는 말과 보고 있는 언어부터). 편집기도 같이요. 그래야 다른 항목으로 넘어갈 때 기다리지 않고, 찾기가 자세한 설명 속의 말까지 찾아요
   useEffect(() => {
     if (!data.ready) return
-    const t = setTimeout(() => { warmEditor(); (lang ? load(lang) : Promise.resolve()).finally(loadAll).catch(() => { /* 화면이 쓸 때 다시 받아요 */ }) }, 1500)
+    const t = setTimeout(() => { warmEditor(); Promise.allSettled([load('words'), lang && load(lang)]).then(loadAll).catch(() => { /* 화면이 쓸 때 다시 받아요 */ }) }, 1500)
     return () => clearTimeout(t)
   }, [data.ready, lang])
   // 위 줄의 실제 높이를 --top 에 적어요. 위에 붙는 찾기 칸 · 목록 머리가 위 줄과 꼭 맞닿게 (어림값을 쓰면 틈으로 글이 비쳐요)
@@ -164,7 +164,7 @@ function Lost({ r, onFind }: { r: Route; onFind: () => void }) {
     <div className="flow">
       <article className="lost">
         <h1 className="lost-word"><span>{[...String(code)].map((n, i) => <i key={i} data-l={(['html', 'css', 'js'] as const)[i]}>{n}</i>)}</span><small>[{word.read}]</small></h1>
-        <p className="lost-pos">명사 · HTTP 상태 번호</p>
+        <p className="lost-pos">명사 · <a className="link" href={`/js/w/http-${code}`}>HTTP 상태 번호</a></p>
         <ol className="lost-senses"><li>{tidy(word.means)}</li><li>{here.map((line) => <span key={line}>{tidy(line)}</span>)}</li></ol>
         <dl className="lost-more">
           <div><dt>예문</dt><dd>“{tidy(word.say)}”</dd></div>

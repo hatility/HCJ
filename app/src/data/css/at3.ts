@@ -117,7 +117,7 @@ p {
 <p class="main">hover: 주로 마우스로 써요</p>
 <p class="touch">any-pointer: 손가락으로도 눌러요</p>
 지금 기기에 맞는 줄이 노랗게 칠해져요.`,
-    see: ['mq-hover', 'hover', 'focus-visible', 'cursor', 'touch-action', 'js:match-media'],
+    see: ['mq-hover', 'hover', 'focus-visible', 'cursor', 'touch-action', 'js:match-media', 'mq-any-pointer'],
     kw: 'any-pointer 터치스크린 노트북 태블릿 마우스 연결 트랙패드 펜 여러 입력 장치 호버 감지 coarse fine',
     mdn: 'Web/CSS/@media/any-hover',
   },
@@ -215,7 +215,7 @@ p {
     id: 'at-supports-not', name: '@supports not (…)', ko: '모르는 브라우저에만', cat: 'at', lv: 3, kind: 'at',
     easy: '새 기능을 모르는 브라우저에서만 쓸 CSS 를 적어요. 새 기능이 없으면 어색해지는 곳을 옛 방법으로 메울 때 써요.',
     pro: 'not 뒤에는 조건 하나가 괄호로 감싸여 와요. 둘을 함께 뒤집으려면 not ((A: a) and (B: b)) 처럼 한 겹 더 감싸요. 모르는 값은 그 선언만 버려지니, 선언 하나로 끝나는 일은 옛 값을 바로 위에 적어 두는 것으로 충분해요. 옆의 다른 속성까지 같이 바꿔야 할 때 이 규칙이 필요해요.',
-    tips: ['예시의 corner-shape 는 크롬 139부터 되고 사파리는 27.3 베타에 들었어요. 모르는 브라우저에서 모서리를 50% 로 두면 동그라미가 돼요.', '아는 쪽과 모르는 쪽을 둘 다 적기보다, 모두에게 통하는 꾸밈을 바탕에 두고 한쪽만 덧붙이는 것이 고치기 쉬워요.'],
+    tips: ['예시의 corner-shape 는 크롬 139부터, 사파리는 27.3(2026년 12월)부터 돼요. 모르는 브라우저에서 모서리를 50% 로 두면 동그라미가 돼요.', '아는 쪽과 모르는 쪽을 둘 다 적기보다, 모두에게 통하는 꾸밈을 바탕에 두고 한쪽만 덧붙이는 것이 고치기 쉬워요.'],
     code: `.card {
   width: 120px;
   padding: 36px 0;
@@ -385,14 +385,14 @@ p {
 <div class="ticket">부산에서 서울까지, 5호차 2번</div>
 <button onclick="print()">인쇄 미리보기</button>`,
     since: 2024,
-    see: ['at-page', 'mq-print', 'break-before', 'fn-counter', 'js:window-print', 'html:make-print-ticket'],
+    see: ['at-page', 'mq-print', 'break-before', 'fn-counter', 'js:window-print', 'html:make-print-ticket', 'at-page-orientation'],
     kw: '용지 크기 A5 B5 라벨 이름표 영수증 프린터 쪽번호 페이지 번호 인쇄 가로 방향 landscape 사용자 정의 용지',
     mdn: 'Web/CSS/@page/size',
   },
   {
     id: 'at-function', name: '@function', ko: '내 함수 만들기', cat: 'at', lv: 3, kind: 'at',
     easy: '자주 쓰는 계산에 이름을 붙여 내 함수로 만들어요. --tint(#3451c6, 20%) 처럼 값을 넣으면 정해 둔 식으로 셈한 값이 나와요.',
-    pro: '이름은 -- 로 시작하고, 괄호에 받을 값과 안 넣었을 때 쓸 값을 적어요. 돌려줄 값은 result: 에 적어요. --size <length> 처럼 이름 뒤에 형을 적어 두면, 다른 값이 들어왔을 때는 안 넣은 것으로 쳐요. 그때 쓸 값이 없으면 함수가 값을 내지 못해요. 안에서 @media 로 화면에 따라 다른 값을 낼 수도 있어요. 크롬 139부터 되고, 사파리는 27.3(2026년 12월에는 베타)부터 돼요. 파이어폭스는 아직 몰라요.',
+    pro: '이름은 -- 로 시작하고, 괄호에 받을 값과 안 넣었을 때 쓸 값을 적어요. 돌려줄 값은 result: 에 적어요. --size <length> 처럼 이름 뒤에 형을 적어 두면, 다른 값이 들어왔을 때는 안 넣은 것으로 쳐요. 그때 쓸 값이 없으면 함수가 값을 내지 못해요. 안에서 @media 로 화면에 따라 다른 값을 낼 수도 있어요. 크롬 139부터 되고, 사파리는 27.3(2026년 12월)부터 돼요. 파이어폭스는 아직 몰라요.',
     tips: ['모르는 브라우저는 그 선언을 버려요. 바로 위에 보통 값을 한 줄 적어 두면 그 값이 남아요.', '값 하나를 되풀이해 쓰는 것이면 함수보다 변수가 간단해요. 넣는 값마다 결과가 다를 때 함수로 만들어요.'],
     code: `@function --tint(--color, --amount: 20%) {
   result: color-mix(in oklab, var(--color) var(--amount), white);

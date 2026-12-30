@@ -52,7 +52,7 @@ function Card({ path }: { path: string }) {
       </div>
       <Logo size={56} />
       <div className="og-band">
-        <div>{e?.kind === 'make' ? <><Fit as="b">{e.name}</Fit><p>{e.ko}</p></> // 만들기의 이름은 '말풍선' 처럼 만드는 것이라 먼저예요 (ui/bits.tsx 의 Names 처럼)
+        <div>{e?.kind === 'make' || e?.kind === 'why' ? <><Fit as="b">{e.name}</Fit><p>{e.ko}</p></> // 만들기의 이름은 '말풍선' 처럼 만드는 것이라, 왜 안 되지? 의 이름은 눈에 보이는 일이라 먼저예요 (ui/bits.tsx 의 Names 처럼)
           : e ? <><Fit as="b">{e.ko}</Fit><Fit as="code">{koSpace(e.name)}</Fit></> : <><Fit as="b">{name}</Fit><p>{f ? `${where} · ${ALL[l!].filter((x) => f.cats.includes(x.cat)).length}개` : where ?? '눈으로 배우는 HTML · CSS · JS 사전'}</p></>}</div>
         {l && <Letter l={l} />}
       </div>

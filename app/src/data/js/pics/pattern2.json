@@ -1,0 +1,22 @@
+{
+"": "110qh0",
+"idea-state-view": {"as":"state","of":{"items":"['우산', '지도']","packed":"['지도']"},"do":"view(state)","to":["'· 우산'","'✓ 지도'","'남은 것 1개'"]},
+"idea-code-style": {"as":"messy","of":"'const city=\"제주\";let temp=18'","do":"format(messy)","to":["'const city = '제주';'","'let temp = 18;'"]},
+"idea-good-comment": {"as":"comments","of":["'price 에 0.9 를 곱해요'","'청소년은 10% 깎아요'"],"do":"comments.map(judge)","to":["'지워요'","'남겨요'"]},
+"idea-debugging": {"as":"sums","of":["18","39","55","80","'8021'","'802119'"],"do":"wrongIndex(sums)","to":"4"},
+"idea-breakpoint": {"as":"temps","of":["18","21","99","25"],"do":"temps.findIndex(strange)","to":"2"},
+"idea-read-error": {"as":"red","of":"'TypeError: pack is not a function\n    at start (trip.js:12:3)'","do":"read(red)","to":{"종류":"'TypeError'","까닭":"'pack is not a function'","자리":"'trip.js 12줄'"}},
+"idea-error-handling": {"as":"typed","of":["'18'","'맑음'"],"do":"show(typed)","to":"'기온을 숫자로 적어 주세요'"},
+"idea-null-safety": {"as":"answer","of":{"city":"'제주'","temp":"0","sky":"null"},"do":"fill(answer)","to":{"city":"'제주'","temp":"0","sky":"'모름'","items":"[]"}},
+"idea-race-condition": {"as":"asked","of":["'제'","'제주'"],"do":"byArrival(asked)","to":["'제주'","'제'"]},
+"idea-idempotent": {"as":"keys","of":["'a1'","'a1'","'b2'"],"do":"keys.map(buy)","to":["'표 1번'","'표 1번'","'표 2번'"]},
+"idea-component": {"as":"skies","of":{"제주":"'비'","부산":"'맑음'"},"do":"cards(skies)","to":["'<li>제주 <b>비</b></li>'","'<li>부산 <b>맑음</b></li>'"]},
+"idea-virtual-dom": {"as":"before","of":{"h2":"'제주'","p":"'18도'","button":"'저장'"},"do":"diff(before, after)","to":{"p":"'21도'"}},
+"idea-signal": {"as":"temps","of":["12","21","28"],"do":"temps.map(follow)","to":["'긴소매'","'긴소매'","'반소매'"]},
+"idea-mvc": {"as":"costs","of":["59800","120000"],"do":"view(total(costs))","to":"'모두 179,800원'"},
+"idea-optimistic-update": {"as":"state","of":{"likes":"3","mine":"false"},"do":"press(state)","to":{"likes":"4","mine":"true"}},
+"idea-dom-batch": {"as":"changes","of":["{ city: '제주' }","{ temp: 21 }","{ temp: 24 }"],"do":"merge(changes)","to":{"city":"'제주'","temp":"24"}},
+"idea-js-history": {"as":"born","of":{"var":"1995","JSON":"2009","let":"2015","await":"2017","?.":"2020"},"do":"modern(born)","to":["'let'","'await'","'?.'"]},
+"idea-js-engine": {"as":"code","of":"'18 + 3 + 4'","do":"compile(code)","to":["'넣기 18'","'더하기 3'","'더하기 4'"]},
+"idea-ecmascript": {"as":"years","of":["2015","2020","2025"],"do":"years.map(edition)","to":["'ES6'","'ES11'","'ES16'"]}
+}

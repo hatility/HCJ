@@ -1,0 +1,9 @@
+{
+"": "1ryffaf",
+"string-char-code-at": {"do":"'A'.charCodeAt(0)","to":"65"},
+"string-to-locale-case": {"do":"'istanbul'.toLocaleUpperCase('tr')","to":"'İSTANBUL'"},
+"string-trim-start": {"as":"memo","of":"'  우산 챙기기  '","do":"memo.trimStart()","to":"'우산 챙기기  '"},
+"string-from-code-point": {"do":"String.fromCodePoint(0x1f308)","to":"'🌈'"},
+"string-substr": {"as":"day","of":"'2026-12-24'","do":"day.substr(5, 2)","to":"'12'"},
+"intl-canonical-locales": {"do":"Intl.getCanonicalLocales('KO-kr')","to":["'ko-KR'"]}
+}

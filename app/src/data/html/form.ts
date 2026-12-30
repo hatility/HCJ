@@ -37,7 +37,7 @@ export default [
 </p>`,
     attrs: [['for', '이을 입력 칸의 id']],
     parent: ['form', 'p', 'div', 'fieldset'], child: ['input', 'select', 'textarea', 'span'], role: '없음',
-    see: ['attr-for', 'input', 'fieldset', 'legend', 'attr-placeholder', 'idea-a11y', 'make-contact-form'],
+    see: ['attr-for', 'input', 'fieldset', 'legend', 'attr-placeholder', 'idea-a11y', 'make-contact-form', 'rel-help'],
     kw: '레이블 라벨 스크린 리더 꼬리표',
   },
   {
@@ -52,7 +52,7 @@ export default [
     attrs: [['type', '입력 칸의 종류', 'text · email · checkbox · date'], ['name', '폼으로 보낼 때의 이름'], ['value', '칸에 든 값'], ['placeholder', '비어 있을 때 보이는 도움말'], ['required', '비워 두면 보낼 수 없어요'], ['disabled', '쓸 수 없게 막고, 보내지도 않아요']],
     parent: ['label', 'form', 'p', 'fieldset'], role: 'type 에 따라 달라요',
     see: ['input-text', 'input-checkbox', 'label', 'form', 'attr-type', 'js:input-value'],
-    kw: '인풋 입력창 입력란 텍스트 박스 필드 글입력',
+    kw: '입력 인풋 입력창 입력란 텍스트 박스 필드 글입력',
   },
   {
     id: 'button', name: '<button>', ko: '단추', cat: 'form', lv: 1, kind: 'el', box: 'inline',
@@ -69,11 +69,11 @@ export default [
   {
     id: 'textarea', name: '<textarea>', ko: '여러 줄 글 칸', cat: 'form', lv: 1, kind: 'el', box: 'inline',
     easy: '여러 줄의 긴 글을 적는 칸이에요. 후기나 남길 말처럼 Enter 로 줄을 바꿔 가며 쓰는 글을 받을 때 써요.',
-    pro: '처음 값은 value 속성이 아니라 여는 태그와 닫는 태그 사이에 적어요. 사이의 띄어쓰기와 줄 바꿈이 그대로 값이 되고, 여는 태그 바로 뒤의 줄 바꿈 하나만 빠져요. rows 와 cols 는 보이는 크기만 정하므로 글자 수는 maxlength 로 막아요. rows 의 초깃값은 2, cols 의 초깃값은 20 이에요.',
-    tips: ['태그 사이를 보기 좋게 들여 쓰면 그 빈칸까지 값에 들어가요.', '크기를 끌어서 바꾸는 손잡이는 CSS 의 resize 로 없애거나 세로로만 둘 수 있어요.', 'input 과 달리 닫는 태그가 꼭 있어야 해요.'],
+    pro: '처음 값은 value 속성이 아니라 여는 태그와 닫는 태그 사이에 적어요. 사이의 띄어쓰기와 줄바꿈이 그대로 값이 되고, 여는 태그 바로 뒤의 줄바꿈 하나만 빠져요. rows 와 cols 는 보이는 크기만 정하므로 글자 수는 maxlength 로 막아요. rows 의 초깃값은 2, cols 의 초깃값은 20 이에요.',
+    tips: ['태그 사이를 보기 좋게 들여쓰면 그 빈칸까지 값에 들어가요.', '크기를 끌어서 바꾸는 손잡이는 CSS 의 resize 로 없애거나 세로로만 둘 수 있어요.', 'input 과 달리 닫는 태그가 꼭 있어야 해요.'],
     code: `<label for="memo">남길 말</label>
 <textarea id="memo" name="memo" rows="3" cols="30">창가 자리 부탁해요.</textarea>`,
-    attrs: [['rows', '보이는 줄 수', '3'], ['cols', '보이는 너비 (글자 수)', '30'], ['maxlength', '적을 수 있는 글자 수', '200'], ['placeholder', '비어 있을 때 보이는 도움말'], ['wrap', '보낼 때 줄 바꿈을 넣을지', 'soft · hard'], ['name', '폼으로 보낼 때의 이름']],
+    attrs: [['rows', '보이는 줄 수', '3'], ['cols', '보이는 너비 (글자 수)', '30'], ['maxlength', '적을 수 있는 글자 수', '200'], ['placeholder', '비어 있을 때 보이는 도움말'], ['wrap', '보낼 때 줄바꿈을 넣을지', 'soft · hard'], ['name', '폼으로 보낼 때의 이름']],
     parent: ['form', 'label', 'p'], role: 'textbox',
     see: ['input-text', 'label', 'attr-maxlength', 'attr-placeholder', 'css:resize', 'js:input-value', 'vs-input-textarea', 'make-contact-form'],
     kw: '텍스트에어리어 메모 내용 본문 댓글 자기소개',
@@ -94,7 +94,7 @@ export default [
 </form>`,
     attrs: [['name', '폼으로 보낼 때의 이름'], ['multiple', '여러 개를 고를 수 있어요'], ['size', '한 번에 보이는 줄 수', '4'], ['required', '고르지 않으면 보낼 수 없어요'], ['disabled', '고를 수 없게 막아요']],
     parent: ['form', 'label', 'p'], child: ['option', 'optgroup'], role: 'combobox (multiple 이나 size 가 1보다 크면 listbox)',
-    see: ['option', 'optgroup', 'datalist', 'input-radio', 'attr-selected', 'attr-multiple', 'vs-select-radio'],
+    see: ['option', 'optgroup', 'datalist', 'input-radio', 'attr-selected', 'attr-multiple', 'vs-select-radio', 'make-refund-form'],
     kw: '셀렉트 드롭다운 콤보박스 선택 박스 풀다운 base-select picker selectedcontent',
   },
   {
@@ -149,7 +149,7 @@ export default [
 </datalist>`,
     attrs: [['id', 'input 의 list 속성에 적을 이름']],
     parent: ['form', 'label', 'p'], child: ['option'], role: 'listbox',
-    see: ['input-text', 'select', 'option', 'input-search', 'input-range', 'attr-list', 'vs-datalist-select'],
+    see: ['input-text', 'select', 'option', 'input-search', 'input-range', 'attr-list', 'vs-datalist-select', 'make-lost-found'],
     kw: '데이터리스트 자동 완성 검색어 제안 콤보박스',
   },
   {
@@ -195,7 +195,7 @@ export default [
 </form>`,
     attrs: [['for', '계산에 쓰인 입력 칸의 id 들'], ['name', 'JS 에서 찾을 때의 이름'], ['form', '이을 form 의 id']],
     parent: ['form', 'p', 'label'], role: 'status',
-    see: ['input-range', 'input-number', 'progress', 'meter', 'attr-for', 'js:event-input', 'role-status'],
+    see: ['input-range', 'input-number', 'progress', 'meter', 'attr-for', 'js:event-input', 'role-status', 'make-translate-form'],
     kw: '아웃풋 출력 실시간 계산기 총액',
   },
   {

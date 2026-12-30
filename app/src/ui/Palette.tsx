@@ -7,10 +7,11 @@ import { LANG_NAME } from '../data/plan'
 import { search } from '../lib/search'
 import { usePrefs } from '../lib/store'
 import { go } from '../lib/route'
-import { blink, boxes, comic, gravity, matrix, naked, rainbow, roll, snow, torch } from '../eggs'
+import { ACTS, again, blink, boxes, bug, comic, gravity, matrix, naked, petals, plane, rain, rainbow, roll, snow, torch } from '../eggs'
 import { cx, Lines, nameText, say } from './bits'
 
-interface Item { lang?: Lang; entry?: AnyEntry; href: string; title: string; sub: string; run?: () => void; near?: string }
+/** stay: 골라도 창을 닫지 않아요 */
+interface Item { lang?: Lang; entry?: AnyEntry; href: string; title: string; sub: string; run?: () => void; near?: string; stay?: boolean }
 const keyOf = (it?: Item) => (it ? it.href + it.title : '')
 const QUICK: Item[] = [
   { href: '/html/learn', title: 'HTML 처음 배우기', sub: '열다섯 단계로 페이지의 뼈대를 세워요' },
@@ -22,6 +23,11 @@ const QUICK: Item[] = [
 const ALL_EGGS = /^(비밀|이스터 ?에그|easter ?eggs?|secret)$/i
 const EGGS: [RegExp, Item][] = [
   [/^(눈|snow)$/i, { href: '', run: snow, title: '눈', sub: '눈으로 배우는 사전이라서요' }],
+  [/^(비|rain)$/i, { href: '', run: rain, title: '비', sub: '눈과 같은 코드인데 빠르게만 내려요' }],
+  [/^(꽃잎|벚꽃|petals?)$/i, { href: '', run: petals, title: '꽃잎', sub: '눈과 같은 코드인데 글자와 색만 달라요' }],
+  [/^(비행기|여행|plane)$/i, { href: '', run: plane, title: '비행기', sub: '제주까지 날려 보내요' }],
+  [/^(버그|벌레|bug)$/i, { href: '', run: bug, title: '버그', sub: '화면을 기어가는 벌레를 눌러서 잡아요' }],
+  [/^(재귀|recursion)$/i, { href: '', run: again, stay: true, title: '재귀', sub: '혹시 ‘재귀’ 를 찾으셨나요?' }],
   [/^css ?(끄기|벗기|off)$/i, { href: '', run: naked, title: 'CSS 끄기', sub: '뼈대(HTML)만 남겨 봐요' }],
   [/^(상자|상자 ?보기|x-?ray)$/i, { href: '', run: boxes, title: '상자 보기', sub: '화면의 모든 것은 상자예요. 테두리를 그려 봐요' }],
   [/^(중력|gravity)$/i, { href: '', run: gravity, title: '중력', sub: '화면의 조각들이 아래로 떨어져요' }],
@@ -52,26 +58,27 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     }
     const found: Item[] = search(q, { limit: 40 }).map((h) => ({ lang: h.lang, entry: h.entry, href: entryHref(h.lang, h.entry.id), title: h.entry.name, sub: h.entry.ko, near: h.near }))
     // '비밀' 이라고 적으면 숨겨 둔 것이 먼저 모두 나와요. 그 밖에는 꼭 맞는 것 하나만 맨 아래에 나와요
-    if (ALL_EGGS.test(q.trim())) return [...EGGS.map(([, it]) => it), ...found]
+    if (ALL_EGGS.test(q.trim())) return [...EGGS.map(([, it]) => it), { href: '/css/w/letter-spacing', title: '제목 눌러 보기', sub: `항목의 제목을 누르면 그 뜻대로 움직여요. ${ACTS.length}개가 숨어 있어요` }, ...found]
     return [...found, ...EGGS.flatMap(([re, it]) => (re.test(q.trim()) ? it : []))]
     // ver: 창을 열어 둔 채 본문이 더 오면 자세한 설명 속의 말까지 다시 찾아요
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, seen, ver])
   const at = Math.max(0, items.findIndex((it) => keyOf(it) === on)), setAt = (i: number) => setOn(keyOf(items[i]))
 
-  // 열 때 있던 초점을 먼저 적어 두고 찾기 칸으로 옮겨요 (autoFocus 는 이보다 먼저 옮겨서, 닫을 때 돌아갈 곳을 잃어요)
+  // 열 때 있던 초점을 먼저 적어 두고 찾기 칸으로 옮겨요 (autoFocus 는 이보다 먼저 옮겨서, 닫을 때 돌아갈 곳을 잃어요). 초점이 오갈 때 보던 자리는 그대로 둬요
   useLayoutEffect(() => {
     if (!open) return
     back.current = document.activeElement
-    input.current?.focus()
+    input.current?.focus({ preventScroll: true })
     setQ(''); setOn('')
-    void load('words').catch(() => { /* 이름으로는 찾을 수 있어요 */ })
-    return () => { (back.current as HTMLElement | null)?.focus?.() }
+    // 찾는 말이 오면 색인을 미리 만들어 둬요. 느린 휴대폰에서는 0.5초쯤 걸려서, 첫 글자를 칠 때 만들면 그 글자가 늦게 보여요
+    void load('words').catch(() => { /* 이름으로는 찾을 수 있어요 */ }).then(() => setTimeout(() => search('a'), 100))
+    return () => { (back.current as HTMLElement | null)?.focus?.({ preventScroll: true }) }
   }, [open])
   useEffect(() => { list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }) }, [at])
   if (!open) return null
 
-  const pick = (it: Item) => { onClose(); if (it.run) it.run(); else go(it.href) }
+  const pick = (it: Item) => { if (!it.stay) onClose(); if (it.run) it.run(); else go(it.href) }
   const onKey = (e: React.KeyboardEvent) => {
     if (e.nativeEvent.isComposing || e.keyCode === 229) return // 한글을 조합하는 중의 Enter · 방향키는 글자를 끝내는 키예요
     if (e.key === 'ArrowDown') { e.preventDefault(); setAt(Math.min(items.length - 1, at + 1)) }
@@ -80,9 +87,10 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     else if (e.key === 'Escape') { e.preventDefault(); onClose() }
     else if (e.key === 'Tab') e.preventDefault()
   }
+  // 창 안을 눌러도 초점은 찾기 칸에 남아요. 밖으로 나가면 Esc 와 방향키가 안 먹어요
   return (
     <div className="pal-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="pal" role="dialog" aria-modal="true" aria-label="사전에서 찾기" onKeyDown={onKey}>
+      <div className="pal" role="dialog" aria-modal="true" aria-label="사전에서 찾기" onKeyDown={onKey} onMouseDown={(e) => { if (e.target !== input.current) e.preventDefault() }}>
         <div className="pal-in">
           <Search size={18} aria-hidden />
           <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setOn('') }} placeholder="낱말, 하고 싶은 일, 오류 글" aria-label="찾을 말"

@@ -364,7 +364,7 @@ if (typeof bytes.toBase64 === 'function') {
 } else {
   console.log('이 브라우저는 아직 toBase64 를 지원하지 않아요.');
 }`,
-    see: ['typed-array', 'atob-btoa', 'text-encoder', 'array-buffer', 'crypto-subtle', 'get-random-values'],
+    see: ['typed-array', 'atob-btoa', 'text-encoder', 'array-buffer', 'crypto-subtle', 'get-random-values', 'uint8-to-hex'],
     kw: 'base64 16진수 hex 헥스 인코딩 디코딩 바이트를 글자로 글자를 바이트로 btoa atob base64url 해시 지문 data 주소 바이너리 문자열 변환 프롬베이스64',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Uint8Array/fromBase64',
   },
@@ -397,10 +397,10 @@ if (typeof bytes.toBase64 === 'function') {
   },
   {
     id: 'shared-array-buffer', name: 'SharedArrayBuffer', ko: '워커와 함께 쓰는 메모리', cat: 'array', lv: 3, kind: 'class', since: 2021, tok: ['SharedArrayBuffer'],
-    easy: '화면과 워커가 복사하지 않고 같은 메모리를 함께 보는 통이에요. 한쪽에서 쓴 값을 다른 쪽에서도 볼 수 있어요. 보안 때문에 서버가 특별한 응답 머리글을 보낸 페이지에서만 쓸 수 있어요.',
-    pro: 'ArrayBuffer 와 쓰는 법이 같지만, postMessage() 로 보내도 복사되거나 옮겨지지 않고 같은 메모리를 함께 봐요. 2018년에 스펙터 같은 공격으로 다른 페이지의 자료를 훔칠 수 있다는 것이 드러나서 막혔고, 지금은 교차 출처 격리된 페이지에서만 이 이름이 보여요. https 로 문서를 보내면서 Cross-Origin-Opener-Policy: same-origin 과 Cross-Origin-Embedder-Policy: require-corp 머리글을 붙이면 격리되고, crossOriginIsolated 가 true 가 돼요.',
+    easy: '화면과 워커가 복사하지 않고 같은 메모리를 함께 보는 통이에요. 한쪽에서 쓴 값을 다른 쪽에서도 볼 수 있어요. 보안 때문에 서버가 특별한 응답 헤더를 보낸 페이지에서만 쓸 수 있어요.',
+    pro: 'ArrayBuffer 와 쓰는 법이 같지만, postMessage() 로 보내도 복사되거나 옮겨지지 않고 같은 메모리를 함께 봐요. 2018년에 스펙터 같은 공격으로 다른 페이지의 자료를 훔칠 수 있다는 것이 드러나서 막혔고, 지금은 교차 출처 격리된 페이지에서만 이 이름이 보여요. https 로 문서를 보내면서 Cross-Origin-Opener-Policy: same-origin 과 Cross-Origin-Embedder-Policy: require-corp 헤더를 붙이면 격리되고, crossOriginIsolated 가 true 가 돼요.',
     tips: [
-      '격리를 켜면 다른 출처의 그림이나 iframe 이 막힐 수 있어요. 그쪽에서 CORP 같은 머리글로 허락해 줘야 보여요.',
+      '격리를 켜면 다른 출처의 그림이나 iframe 이 막힐 수 있어요. 그쪽에서 CORP 같은 헤더로 허락해 줘야 보여요.',
       '여러 칸을 바꾸는 사이에 다른 쪽이 읽으면 반만 바뀐 자료를 볼 수 있어요. 다 썼다는 신호는 Atomics 로 주고받아요.',
       '값 몇 개만 주고받을 거라면 postMessage 로 보내는 편이 쉽고 안전해요.',
     ],
@@ -411,7 +411,7 @@ console.log('SharedArrayBuffer:', typeof SharedArrayBuffer);
 
 if (typeof SharedArrayBuffer === 'undefined') {
   console.log('이 페이지에서는 SharedArrayBuffer 를 쓸 수 없어요.');
-  console.log('서버가 COOP 와 COEP 머리글을 보낸 페이지에서만 쓸 수 있어요.');
+  console.log('서버가 COOP 와 COEP 헤더를 보낸 페이지에서만 쓸 수 있어요.');
 } else {
   const shared = new SharedArrayBuffer(4);
   const temps = new Int32Array(shared);
@@ -433,7 +433,7 @@ if (typeof SharedArrayBuffer === 'undefined') {
   {
     id: 'atomics', name: 'Atomics', ko: '쪼개지지 않는 계산', cat: 'array', lv: 3, kind: 'method', mut: true, since: 2021, tok: ['Atomics', 'compareExchange', 'waitAsync'],
     easy: '여러 워커가 같은 메모리를 함께 쓸 때, 읽고 더하고 쓰는 일이 중간에 끊기지 않고 한 번에 끝나게 해 줘요. 그래서 둘이 동시에 세어도 하나도 빠지지 않아요.',
-    pro: 'add, sub, and, or, xor, exchange 는 계산하고 나서 바꾸기 전의 값을 돌려줘요. compareExchange(ta, i, 바라는 값, 새 값) 는 지금 값이 바라는 값과 같을 때만 바꿔요. 정수 형식화 배열에만 쓸 수 있어서 Float64Array 나 Uint8ClampedArray 를 넣으면 TypeError 예요. wait 은 notify 가 깨울 때까지 스레드를 멈춰서 워커에서만 쓸 수 있고, 화면 쪽에서는 결과를 프로미스로 알려 주는 waitAsync 를 써요(파이어폭스는 145 부터). wait 과 waitAsync 는 SharedArrayBuffer 위의 Int32Array 와 BigInt64Array 에서만 돼요.',
+    pro: 'add, sub, and, or, xor, exchange 는 계산하고 나서 바꾸기 전의 값을 돌려줘요. compareExchange(ta, i, 바라는 값, 새 값) 는 지금 값이 바라는 값과 같을 때만 바꿔요. 정수 형식화 배열에만 쓸 수 있어서 Float64Array 나 Uint8ClampedArray 를 넣으면 TypeError 예요. wait 은 notify 가 깨울 때까지 스레드를 멈춰서 워커에서만 쓸 수 있고, 화면 쪽에서는 value 에 프로미스를 담아 주는 waitAsync 를 써요(파이어폭스는 145 부터). wait 과 waitAsync 는 SharedArrayBuffer 위의 Int32Array 와 BigInt64Array 에서만 돼요.',
     tips: [
       '공유 메모리에 counts[0]++ 를 쓰면 두 워커가 같은 값을 읽고 더해서 하나가 사라져요. Atomics.add 를 써요.',
       '여러 칸을 다 쓴 뒤 신호 칸에 Atomics.store 로 알려요. 읽는 쪽이 Atomics.load 로 그 신호를 보고 나면 앞서 쓴 칸도 다 볼 수 있어요.',
@@ -461,7 +461,7 @@ try {
 } catch (e) {
   console.log('공유가 아니거나 화면 쪽의 wait:', e.name);
 }`,
-    see: ['shared-array-buffer', 'web-worker', 'typed-array', 'post-message', 'array-buffer', 'op-increment'],
+    see: ['shared-array-buffer', 'web-worker', 'typed-array', 'post-message', 'array-buffer', 'op-increment', 'atomics-wait'],
     kw: '원자 연산 원자적 atomic 공유 메모리 스레드 동시성 경쟁 상태 race condition 잠금 lock 동기화 wait notify 신호 세마포어 아토믹스',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Atomics',
   },

@@ -277,7 +277,7 @@ form::after {
   font-size: 13px;
 }`,
     attrs: [['autocomplete', '채울 값의 종류', 'current-password'], ['type', '적은 글자를 점으로 가려요', 'password'], ['readonly', '계정 칸은 보여 주기만 하고 못 고치게 해요']],
-    see: ['auto-new-password', 'auto-username', 'input-password', 'attr-readonly', 'js:make-password-toggle'],
+    see: ['auto-new-password', 'auto-username', 'input-password', 'attr-readonly', 'js:make-password-toggle', 'make-withdraw'],
     kw: '비밀번호 자동 입력 저장된 비밀번호 로그인 비번 자동 완성 본인 확인 다시 묻기 커런트 패스워드',
     mdn: 'Web/HTML/Reference/Attributes/autocomplete#current-password',
   },
@@ -352,7 +352,7 @@ form::after {
     id: 'auto-one-time-code', name: 'autocomplete="one-time-code"', ko: '문자로 온 번호 채우기', cat: 'autofill', lv: 2, kind: 'attr',
     easy: '문자로 받은 인증 번호를 자판 위에 띄워서, 한 번 누르면 칸에 채워지게 해요.',
     pro: '아이폰과 맥의 사파리는 방금 받은 문자에서 번호를 찾아 권해 줘요. 문자의 마지막 줄을 @example.com #123456 꼴로 보내면 그 사이트에서만 권해서 가짜 사이트에 넣는 일을 막아요. 크롬에서 문자를 직접 읽으려면 WebOTP 라는 다른 기능을 써요.',
-    tips: ['type="number" 대신 inputmode="numeric" 을 써요. 앞의 0 이 사라지지 않고 숫자 자판이 떠요.', '칸을 여섯 개로 나누면 채워 주기와 붙여넣기가 잘 안 돼요. 한 칸으로 두고 CSS 로 벌려요.'],
+    tips: ['type="number" 대신 inputmode="numeric" 을 써요. 위아래 단추 없이 숫자 자판만 떠요.', '칸을 여섯 개로 나누면 채워 주기와 붙여넣기가 잘 안 돼요. 한 칸으로 두고 CSS 로 벌려요.'],
     code: `<form action="#" method="post">
   <label for="otp">문자로 받은 번호</label>
   <p>
@@ -649,7 +649,7 @@ form::after {
   font-size: 13px;
 }`,
     attrs: [['autocomplete', '채울 값의 종류', 'bday · bday-year · bday-month · bday-day'], ['type', '날짜를 고르는 칸으로 만들어요', 'date'], ['max', '고를 수 있는 가장 늦은 날', '2026-12-31']],
-    see: ['input-date', 'attr-autocomplete', 'attr-min-max', 'auto-name'],
+    see: ['input-date', 'attr-autocomplete', 'attr-min-max', 'auto-name', 'make-age-check'],
     kw: '생일 자동 입력 생년월일 자동 완성 태어난 날 나이 확인 birthday 생년월일 칸 생일 쿠폰',
     mdn: 'Web/HTML/Reference/Attributes/autocomplete#bday',
   },

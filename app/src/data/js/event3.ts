@@ -46,7 +46,7 @@ pin.addEventListener('pointermove', (event) => {
 for (const type of ['gotpointercapture', 'lostpointercapture']) {
   pin.addEventListener(type, () => console.log(type));
 }`,
-    see: ['event-pointer', 'event-drag', 'event-mouse', 'pointer-lock', 'get-bounding-client-rect', 'css:touch-action', 'make-paint'],
+    see: ['event-pointer', 'event-drag', 'event-mouse', 'pointer-lock', 'get-bounding-client-rect', 'css:touch-action', 'make-paint', 'make-split-view'],
     kw: '포인터 캡처 캡쳐 끌기 드래그 놓침 끊김 손잡이 슬라이더 만들기 지도 핀 밖으로 나가도 releasePointerCapture gotpointercapture',
     mdn: 'Web/API/Element/setPointerCapture',
   },
@@ -143,6 +143,7 @@ document.querySelector('#next').addEventListener('click', () => {
     pro: '페이지의 글을 고르면 document 에서 일어나요. input 과 textarea 안에서 고르면 2024년부터는 그 칸에서 일어나 document 까지 올라와요. 그래서 document 에서 들을 때는 event.target 으로 둘을 나눠요. 칸 안의 글은 그 칸의 selectionStart 와 selectionEnd 로 읽어요. 코드로 골라도 일어나고, 바꾼 그 줄이 아니라 조금 뒤에 와요. 취소할 수 없어서 고르기를 막지는 못해요. 고르기 시작할 때 일어나는 selectstart 는 막을 수 있어요.',
     tips: ['끌어서 고르는 동안 쉴 새 없이 일어나요. 무거운 일은 디바운스로 모아서 한 번만 해요.', '글을 고르지 못하게 하려면 CSS user-select: none 을 쓰거나, selectstart 에서 preventDefault() 를 불러요.'],
     html: `<p id="note">제주는 내일 비가 오고, 모레는 맑아요.</p>
+<label for="memo">준비물</label>
 <textarea id="memo" rows="2" cols="30">우산, 충전기, 물병</textarea>
 <p id="out">위 글이나 칸 안의 글을 끌어서 골라 보세요</p>`,
     code: `const memo = document.querySelector('#memo');
@@ -373,7 +374,7 @@ weather.addEventListener('toggle', (event) => {
     pro: 'showModal() 로 연 대화 상자에서 Esc 를 누르면 cancel 이 먼저 와요. preventDefault() 를 부르면 닫히지 않고, 막지 않으면 닫힌 뒤에 close 가 와요. requestClose() 도 cancel 부터 거쳐요. close() 나 method="dialog" 폼으로 닫으면 cancel 없이 close 만 와요. close 는 이미 닫힌 뒤라 막을 수 없고, returnValue 로 어떻게 닫았는지 읽어요. 둘 다 부모로 올라가지 않아요.',
     tips: ['cancel 을 늘 막을 수 있는 것은 아니에요. 사용자가 갇히지 않게 브라우저가 막을 수 없는 cancel 을 보내기도 해서, 잃으면 안 되는 글은 따로 저장해 둬요.', 'requestClose() 는 2025년부터 크롬, 사파리, 파이어폭스에서 다 돼요. 닫기 단추도 Esc 와 같은 길을 거치게 할 때 써요.', 'show() 로 연 대화 상자는 따로 정하지 않으면 Esc 로 닫히지 않고, cancel 도 오지 않아요.'],
     html: `<button id="open">여행 메모 쓰기</button>
-<dialog id="memo">
+<dialog id="memo" aria-label="여행 메모">
   <form method="dialog">
     <label>
       글을 쓰고 Esc 키나 닫기를 눌러 보세요
@@ -459,7 +460,7 @@ trip.addEventListener('reset', () => {
 });
 
 show();`,
-    see: ['event-submit', 'event-input', 'form-elements', 'set-timeout', 'html:input-reset', 'html:attr-type'],
+    see: ['event-submit', 'event-input', 'form-elements', 'set-timeout', 'html:input-reset', 'html:attr-type', 'form-reset'],
     kw: '폼 초기화 리셋 입력 지우기 처음 값 되돌리기 초깃값으로 폼 비우기 리셋 버튼 form.reset 다시 쓰기 기본값 defaultSelected',
     mdn: 'Web/API/HTMLFormElement/reset_event',
   },

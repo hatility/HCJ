@@ -31,16 +31,19 @@ export interface Dict<T extends AnyEntry> {
 
 /** 언어마다 마지막으로 거른 묶음: 항목의 '목록으로' 가 보던 묶음으로 돌아가요 */
 const last: Partial<Record<Lang, string>> = {}
+/** 언어마다 찾던 말: 다른 언어에 다녀와도, 뒤로 돌아오면 그대로예요 */
+const typed: Partial<Record<Lang, string>> = {}
 const listHref = (lang: Lang, f = last[lang]) => `/${lang}${f ? `?f=${f}` : ''}`
 
 export function useDict<T extends AnyEntry>(lang: Lang): Dict<T> {
   const all = ALL[lang] as T[]
   const r = useRoute()
   const asked = familyOf(lang, r.q.get('f'))?.id ?? ''
-  const [q, setQ] = useState('')
+  const [q, type] = useState(r.y === undefined ? '' : typed[lang] ?? '')
+  const setQ = useCallback((s: string) => { type(s); typed[lang] = s }, [lang])
   const [family, set] = useState(asked)
   // 목차 화면의 묶음은 주소를 따르고, 항목을 연 동안에는 옆 목록만 걸러요. 찾던 말은 돌아왔을 때(y)만 남겨요
-  useEffect(() => { if (!r.arg) { set(asked); last[lang] = r.q.get('f') === 'all' ? 'all' : asked; if (r.y === undefined) setQ('') } }, [r, asked, lang])
+  useEffect(() => { if (!r.arg) { set(asked); last[lang] = r.q.get('f') === 'all' ? 'all' : asked; if (r.y === undefined) setQ('') } }, [r, asked, lang, setQ])
   const setFamily = useCallback((f: string) => { set(f); last[lang] = f }, [lang])
   const dq = useDeferredValue(q).trim(), ver = dataVersion() // 찾는 동안 설명과 본문이 더 오면 다시 찾아요
   return useMemo(() => {
@@ -198,9 +201,9 @@ export function Contents<T extends AnyEntry>({ d, lang, placeholder, cols, above
 /** 항목 화면의 머리: 어디에 속하는지, 이름, 꼬리표, 책갈피 · 링크 · MDN */
 export function DetailHead({ lang, e, badges }: { lang: Lang; e: AnyEntry; badges?: ReactNode }) {
   const mdn = mdnUrl(lang, e)
-  const f = FAMILIES[lang].find((x) => x.cats.includes(e.cat))
+  const f = FAMILIES[lang].find((x) => x.cats.includes(e.cat)), act = titleEgg(`${lang}:${e.id}`)
   return (
-    <header className="dh">
+    <header className="dh" data-l={lang}>
       <div className="dh-top">
         <a className="icon-btn dh-back" href={listHref(lang)} onClick={keepList} aria-label="목록으로"><ArrowLeft size={18} aria-hidden /></a>
         <p className="dh-path"><a href={`/${lang}`}>{LANG_NAME[lang]}</a>{f && <><span aria-hidden> / </span><a href={`/${lang}?f=${f.id}`}>{f.ko}</a></>}</p>
@@ -210,7 +213,7 @@ export function DetailHead({ lang, e, badges }: { lang: Lang; e: AnyEntry; badge
           {mdn && <a className="btn sm ghost" href={mdn} target="_blank" rel="noopener noreferrer" title={mdnIsEnglish(lang, e) ? '한국어 문서가 없어서 영어 MDN 문서로 가요' : 'MDN 문서에서 자세히 보기'}>MDN{mdnIsEnglish(lang, e) && <small className="muted">(영어)</small>} <ExternalLink size={14} aria-hidden /></a>}
         </div>
       </div>
-      <h2 className="dh-title" id="dh" onClick={titleEgg(`${lang}:${e.id}`)}><Names e={e} /></h2>
+      <h2 className="dh-title" id="dh" onClick={act} data-act={act && ''}><Names e={e} /></h2>
       <div className="dh-badges">
         <LvBadge lv={e.lv} />
         {badges}

@@ -100,7 +100,7 @@ figure img {
   object-fit: cover;
 }`,
     see: ['idea-fragment-links', 'figure', 'vs-alt-figcaption', 'title', 'main', 'make-resume', 'css:object-fit', 'css:make-hero'],
-    kw: '포트폴리오 만들기 자기소개 작품집 한 페이지 사이트 원페이지 개인 홈페이지 portfolio',
+    kw: '포트폴리오 만들기 자기소개 작품집 한 페이지 사이트 원페이지 개인 홈페이지 portfolio 자기소개페이지',
   },
   {
     id: 'make-resume', name: '이력서', ko: '찍으면 종이 한 장', cat: 'mpage', lv: 2, kind: 'make', w: 480,
@@ -1172,8 +1172,8 @@ a:focus-visible {
     code: `<table role="presentation" width="100%" bgcolor="#ece6ef" cellpadding="18">
   <tr>
     <td align="center">
-      <table role="presentation" width="380" bgcolor="#ffffff"
-        cellpadding="24" cellspacing="0">
+      <table role="presentation" width="100%" style="max-width: 380px"
+        bgcolor="#ffffff" cellpadding="24" cellspacing="0">
         <tr>
           <td bgcolor="#a61e4d">
             <h1>나래님,<br>제주 표가 나왔어요</h1>
@@ -1224,7 +1224,7 @@ a {
   color: #a61e4d;
   text-decoration: underline;
 }`,
-    see: ['old-table-layout', 'old-bgcolor', 'old-conditional-comment', 'table', 'attr-style', 'idea-old-tags', 'make-newsletter'],
+    see: ['old-table-layout', 'old-bgcolor', 'old-conditional-comment', 'table', 'attr-style', 'idea-old-tags', 'make-newsletter', 'idea-email-html'],
     kw: '이메일 템플릿 뉴스레터 HTML 메일 아웃룩 지메일 표 레이아웃 인라인 스타일 email',
   },
   {

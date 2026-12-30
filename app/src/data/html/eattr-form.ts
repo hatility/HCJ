@@ -62,7 +62,7 @@ export default [
 </form>`,
     attrs: [['application/x-www-form-urlencoded', '이름=값 을 & 로 이어요 (초깃값)'], ['multipart/form-data', '칸마다 따로 담아요. 파일을 보낼 때 꼭 써요'], ['text/plain', '줄마다 이름=값 을 적어요. 프로그램이 정확히 풀 수 없어요']],
     mdn: 'Web/HTML/Element/form#enctype',
-    see: ['form', 'attr-method', 'input-file', 'attr-accept', 'js:form-data', 'js:fetch-options'],
+    see: ['form', 'attr-method', 'input-file', 'attr-accept', 'js:form-data', 'js:fetch-options', 'attr-formenctype'],
     kw: '인코딩 타입 엔크타입 파일 업로드 멀티파트 form-data 업로드 안 됨 urlencoded 폼 데이터',
   },
   {
@@ -140,7 +140,7 @@ export default [
   <input id="any" type="file" name="any">
 </p>`,
     attrs: [['image/*', '모든 그림 파일'], ['audio/* · video/*', '모든 소리 파일, 모든 영상 파일'], ['.pdf · .txt', '점으로 시작하는 확장자'], ['image/png · application/pdf', 'MIME 타입 하나'], ['image/*,.pdf', '쉼표로 여러 개를 이어 적어요']],
-    see: ['input-file', 'attr-capture', 'attr-multiple', 'attr-enctype', 'js:blob-file', 'js:file-reader'],
+    see: ['input-file', 'attr-capture', 'attr-multiple', 'attr-enctype', 'js:blob-file', 'js:file-reader', 'accept-extension'],
     kw: '어셉트 파일 형식 제한 확장자 제한 이미지만 업로드 업로드 제한 MIME',
     mdn: 'Web/HTML/Attributes/accept',
   },
@@ -218,11 +218,11 @@ export default [
     code: `<label for="city">도시</label>
 <select id="city" name="city">
   <optgroup label="바다가 있는 곳">
-    <option value="busan" label="부산 (맑음)">부산</option>
+    <option label="부산 (맑음)">부산</option>
     <option value="jeju">제주 (label 없음)</option>
   </optgroup>
   <optgroup label="산이 있는 곳">
-    <option value="pyeongchang" label="평창 (눈)">평창</option>
+    <option label="평창 (눈)">평창</option>
   </optgroup>
 </select>`,
     attrs: [['option 의 label', '목록에 보일 이름 (없으면 option 의 글)', '부산 (맑음)'], ['optgroup 의 label', '묶음의 제목 (꼭 적어요)', '바다가 있는 곳'], ['track 의 label', '자막 메뉴에 보일 이름', '한국어 자막']],
@@ -253,10 +253,10 @@ export default [
     kw: '로우 콜 rows cols 텍스트 영역 크기 여러 줄 입력 칸 높이 글 칸 너비 textarea 크기',
   },
   {
-    id: 'attr-wrap', name: 'wrap', ko: '보낼 때 줄 바꿈', cat: 'eattr', lv: 3, kind: 'attr',
-    easy: 'textarea 태그에서, 칸 끝에서 저절로 꺾인 줄을 보낼 때 줄 바꿈으로 넣을지 정해요. 초깃값 soft 는 넣지 않고, hard 는 넣어요.',
-    pro: 'soft 는 화면에서만 꺾고, 보낼 때는 사용자가 Enter 로 바꾼 줄만 남겨요. hard 는 보낼 때 꺾인 자리마다 줄 바꿈을 넣어요. 꺾는 너비를 cols 로 셈해서 hard 는 cols 와 함께 적도록 정해져 있어요. 넣은 줄 바꿈은 보내는 값에만 생기고, 화면과 JS 의 textarea.value 에는 없어요. 보낼 때 줄 바꿈은 모두 \\r\\n 이 돼요.',
-    tips: ['보낸 글의 줄 모양을 화면과 같게 받아야 할 때만 hard 를 써요. 보통은 초깃값 soft 로 둬요.', 'hard 로 넣은 줄 바꿈은 보낼 때만 생겨요. JS 로 value 를 읽어 보내면 들어 있지 않아요.', '꺾지 않고 옆으로 굴리려면 표준이 아닌 wrap="off" 보다 CSS 의 white-space: pre 를 써요.'],
+    id: 'attr-wrap', name: 'wrap', ko: '보낼 때 줄바꿈', cat: 'eattr', lv: 3, kind: 'attr',
+    easy: 'textarea 태그에서, 칸 끝에서 저절로 꺾인 줄을 보낼 때 줄바꿈으로 넣을지 정해요. 초깃값 soft 는 넣지 않고, hard 는 넣어요.',
+    pro: 'soft 는 화면에서만 꺾고, 보낼 때는 사용자가 Enter 로 바꾼 줄만 남겨요. hard 는 보낼 때 꺾인 자리마다 줄바꿈을 넣어요. 꺾는 너비를 cols 로 셈해서 hard 는 cols 와 함께 적도록 정해져 있어요. 넣은 줄바꿈은 보내는 값에만 생기고, 화면과 JS 의 textarea.value 에는 없어요. 보낼 때 줄바꿈은 모두 \\r\\n 이 돼요.',
+    tips: ['보낸 글의 줄 모양을 화면과 같게 받아야 할 때만 hard 를 써요. 보통은 초깃값 soft 로 둬요.', 'hard 로 넣은 줄바꿈은 보낼 때만 생겨요. JS 로 value 를 읽어 보내면 들어 있지 않아요.', '꺾지 않고 옆으로 굴리려면 표준이 아닌 wrap="off" 보다 CSS 의 white-space: pre 를 써요.'],
     code: `<form action="#" method="post">
   <label>
     soft (초깃값)
@@ -268,7 +268,7 @@ export default [
   </label>
   <button type="submit">보내 보기</button>
 </form>`,
-    attrs: [['soft', '저절로 꺾인 줄은 보낼 때 넣지 않아요 (초깃값)'], ['hard', '보낼 때 꺾인 자리마다 줄 바꿈을 넣어요 (cols 와 함께)'], ['off', '꺾지 않고 옆으로 굴려요 (표준 값이 아니에요)']],
+    attrs: [['soft', '저절로 꺾인 줄은 보낼 때 넣지 않아요 (초깃값)'], ['hard', '보낼 때 꺾인 자리마다 줄바꿈을 넣어요 (cols 와 함께)'], ['off', '꺾지 않고 옆으로 굴려요 (표준 값이 아니에요)']],
     mdn: 'Web/HTML/Element/textarea#wrap',
     see: ['textarea', 'attr-rows-cols', 'attr-maxlength', 'css:white-space', 'css:overflow-wrap'],
     kw: '랩 줄바꿈 자동 줄바꿈 하드 랩 소프트 랩 textarea 줄 바꿈 전송 개행 wrap hard',
@@ -309,7 +309,7 @@ export default [
   <summary>숙소</summary>
   <p>바닷가 앞 작은 집이에요.</p>
 </details>
-<dialog open>
+<dialog open aria-label="날씨 알림">
   <p>오늘 오후에 비 소식이 있어요.</p>
 </dialog>`,
     css: 'details[open] > summary { color: #3451c6; }',
@@ -343,7 +343,7 @@ export default [
 }`,
     attrs: [['popovertarget', '여닫을 팝오버의 id', 'weather'], ['popovertargetaction="toggle"', '열려 있으면 닫고 닫혀 있으면 열어요 (초깃값)'], ['popovertargetaction="show"', '열기만 해요'], ['popovertargetaction="hide"', '닫기만 해요']],
     mdn: 'Web/HTML/Element/button#popovertarget',
-    see: ['attr-popover', 'button', 'dialog', 'js:popover-api', 'css:popover-open', 'js:event-toggle', 'attr-command'],
+    see: ['attr-popover', 'button', 'dialog', 'js:popover-api', 'css:popover-open', 'js:event-toggle', 'attr-command', 'make-mega-menu'],
     kw: '팝오버 타겟 팝오버 버튼 팝업 열기 단추 토글 JS 없이 팝업 popover button 툴팁 메뉴 열기',
     since: 2024,
   },

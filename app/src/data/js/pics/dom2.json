@@ -1,5 +1,5 @@
 {
-"": "z7cy5g",
+"": "wh4s2m",
 "document-title": {"do":"document.title = '나의 여행 기록'","to":"'나의 여행 기록'"},
 "get-elements-by-class-name": {"do":"document.getElementsByClassName('todo')","to":["<li class=\"todo\">우산</li>","<li class=\"todo\">충전기</li>","<li class=\"todo\">물병</li>"]},
 "inner-text": {"rows":[["msg.textContent","'맑음 (밤에 비)'"],["msg.innerText","'맑음'"]]},

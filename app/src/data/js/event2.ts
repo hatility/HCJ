@@ -83,7 +83,7 @@ document.addEventListener('click', () => {
   {
     id: 'event-beforeinput', name: 'beforeinput', ko: '값이 바뀌기 바로 전', cat: 'event', lv: 3, kind: 'event', tok: ['beforeinput', 'inputType'],
     easy: '입력 칸의 값이 바뀌기 바로 전에 일어나요. 무엇이 들어오려는지 미리 보고, 마음에 들지 않으면 막을 수 있어요.',
-    pro: 'InputEvent 의 inputType 은 바뀌는 방식(insertText, insertFromPaste, deleteContentBackward 등)이고, data 는 들어오려는 글자예요. 지울 때는 data 가 null 이에요. 대부분 취소할 수 있어서, preventDefault() 를 부르면 값이 그대로이고 input 도 일어나지 않아요. 다만 한글처럼 조합 중인 글자(insertCompositionText)는 막을 수 없어요. keydown 과 달리 붙여 넣기, 끌어다 놓기, 되돌리기처럼 키로 적지 않은 변경도 받아요.',
+    pro: 'InputEvent 의 inputType 은 바뀌는 방식(insertText, insertFromPaste, deleteContentBackward 등)이고, data 는 들어오려는 글자예요. 지울 때는 data 가 null 이에요. 대부분 취소할 수 있어서, preventDefault() 를 부르면 값이 그대로이고 input 도 일어나지 않아요. 다만 한글처럼 조합 중인 글자(insertCompositionText)는 막을 수 없어요. keydown 과 달리 붙여넣기, 끌어다 놓기, 되돌리기처럼 키로 적지 않은 변경도 받아요.',
     tips: ['막기 전에 event.cancelable 을 봐요. false 면 preventDefault() 를 불러도 그대로 들어가요.', '코드로 value 를 바꿀 때는 일어나지 않아요. 사용자가 바꾸는 것만 받아요.', 'maxlength 처럼 HTML 속성으로 되는 제한은 속성으로 해요. 그것으로 안 될 때 beforeinput 을 써요.'],
     html: `<label for="temp">기온 (숫자만)</label>
 <input id="temp" placeholder="-3">
@@ -248,7 +248,7 @@ map.addEventListener('wheel', (event) => {
   label.style.transform = \`scale(\${scale})\`;
   out.textContent = \`지도 크기: \${Math.round(scale * 100)}%\`;
 }, { passive: false });`,
-    see: ['event-scroll', 'listener-options', 'event-mouse', 'event-touch', 'prevent-default', 'css:overscroll-behavior'],
+    see: ['event-scroll', 'listener-options', 'event-mouse', 'event-touch', 'prevent-default', 'css:overscroll-behavior', 'event-wheel-delta'],
     kw: '휠 마우스 휠 굴리기 스크롤 휠 확대 축소 줌 핀치 트랙패드 터치패드 WheelEvent mousewheel 두 손가락',
     mdn: 'Web/API/Element/wheel_event',
   },
@@ -280,7 +280,7 @@ document.querySelector('#late').addEventListener('click', () => {
   document.addEventListener('DOMContentLoaded', () => console.log('안 찍혀요'));
   ready(() => console.log('ready 로 건 것은 바로 돌아요'));
 });`,
-    see: ['event-load', 'document', 'module-script', 'query-selector', 'html:attr-defer', 'html:script'],
+    see: ['event-load', 'document', 'module-script', 'query-selector', 'html:attr-defer', 'html:script', 'document-ready-state'],
     kw: '돔 컨텐트 로디드 DOM 준비 문서 준비 다 읽은 뒤 ready document.ready readyState readystatechange interactive 페이지 로딩 load 차이',
     mdn: 'Web/API/Document/DOMContentLoaded_event',
   },
@@ -445,7 +445,7 @@ document.querySelector('#send').addEventListener('click', () => {
   if (navigator.onLine) flush();
   else out.textContent = \`끊겨서 모아 뒀어요 (\${waiting}개)\`;
 });`,
-    see: ['navigator', 'fetch-error', 'service-worker', 'event-visibility', 'window'],
+    see: ['navigator', 'fetch-error', 'service-worker', 'event-visibility', 'window', 'make-offline-notice'],
     kw: '온라인 오프라인 인터넷연결끊김 네트워크 상태 연결감지 와이파이 navigator.onLine ononline onoffline',
     mdn: 'Web/API/Window/online_event',
   },
@@ -541,7 +541,7 @@ tip.addEventListener('toggle', (event) => {
   out.textContent = \`준비물 창: \${event.newState}\`;
   console.log('popover toggle', event.newState);
 });`,
-    see: ['popover-api', 'dialog-show-modal', 'html:details', 'html:summary', 'html:attr-popover', 'html:attr-popovertarget', 'event-beforetoggle'],
+    see: ['popover-api', 'dialog-show-modal', 'html:details', 'html:summary', 'html:attr-popover', 'html:attr-popovertarget', 'event-beforetoggle', 'details-open'],
     kw: '토글 열기 닫기 펼치기 접기 아코디언 팝오버 beforetoggle ToggleEvent newState oldState ontoggle',
     mdn: 'Web/API/HTMLElement/toggle_event',
   },

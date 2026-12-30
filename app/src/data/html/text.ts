@@ -13,7 +13,7 @@ export default [
     attrs: [['href', '갈 곳의 주소', 'https://… · /about · #id · mailto:… · tel:…'], ['target', '어디에 열지', '_self · _blank'], ['rel', '이 링크와의 관계', 'noopener · nofollow · external'], ['download', '열지 않고 내려받아요 (같은 사이트의 파일만)', '파일 이름']],
     parent: ['p', 'li', 'nav'], child: ['span', 'img', 'strong'], role: 'link',
     see: ['attr-href', 'attr-target', 'attr-rel', 'nav', 'button', 'idea-buttons-vs-links', 'idea-link-text', 'css:link'],
-    kw: '하이퍼링크 앵커 주소 이동',
+    kw: '하이퍼링크 앵커 주소 이동 이미지에링크 이미지에링크걸기 사진누르면이동',
   },
   {
     id: 'strong', name: '<strong>', ko: '중요한 내용', cat: 'text', lv: 1, kind: 'el', box: 'inline',
@@ -24,7 +24,7 @@ export default [
   <strong>바람이 세서 배는 뜨지 않아요.</strong></p>`,
     parent: ['p', 'li', 'td'], role: 'strong',
     see: ['b', 'em', 'mark', 'idea-semantic', 'css:font-weight', 'vs-strong-b'],
-    kw: '굵게 굵은 글씨 볼드 bold 강조 경고 스트롱',
+    kw: '강조 굵게 굵은 글씨 볼드 bold 경고 스트롱',
   },
   {
     id: 'em', name: '<em>', ko: '힘줘 읽는 말', cat: 'text', lv: 1, kind: 'el', box: 'inline',
@@ -122,22 +122,22 @@ export default [
     kw: '스팬 인라인 감싸기 묶기 글자색 일부만',
   },
   {
-    id: 'br', name: '<br>', ko: '줄 바꿈', cat: 'text', lv: 1, kind: 'el', box: 'inline', void: true,
+    id: 'br', name: '<br>', ko: '줄바꿈', cat: 'text', lv: 1, kind: 'el', box: 'inline', void: true,
     easy: '그 자리에서 줄을 바꿔요. 주소나 시처럼 줄이 바뀌는 것이 내용의 일부일 때만 쓰고, 빈칸을 띄우는 데는 쓰지 않아요.',
-    pro: 'HTML 표준은 br 을 시나 주소처럼 줄 바꿈이 내용의 일부인 곳에만 쓰라고 해요. 생각의 덩어리를 나누려면 p 를, 위아래 사이를 띄우려면 CSS 의 margin 을 써요. 닫는 태그가 없는 빈 요소이고, <br> 과 <br /> 은 같아요.',
-    tips: ['br 을 겹쳐 빈 줄을 만들지 말고 CSS 의 margin 으로 띄워요.', '사용자가 적은 글의 줄 바꿈은 br 을 끼우는 대신 white-space: pre-line 으로 살릴 수 있어요.', '닫는 태그가 없어요.'],
+    pro: 'HTML 표준은 br 을 시나 주소처럼 줄바꿈이 내용의 일부인 곳에만 쓰라고 해요. 생각의 덩어리를 나누려면 p 를, 위아래 사이를 띄우려면 CSS 의 margin 을 써요. 닫는 태그가 없는 빈 요소이고, <br> 과 <br /> 은 같아요.',
+    tips: ['br 을 겹쳐 빈 줄을 만들지 말고 CSS 의 margin 으로 띄워요.', '사용자가 적은 글의 줄바꿈은 br 을 끼우는 대신 white-space: pre-line 으로 살릴 수 있어요.', '닫는 태그가 없어요.'],
     code: `<p>숙소 주소<br>
 제주시 바람길 12, 2층</p>
 <p>비 그친 아침<br>
 우산을 접고 길을 나서요</p>`,
     parent: ['p', 'address', 'td'], role: '없음',
-    see: ['wbr', 'p', 'address', 'pre', 'css:white-space', 'vs-br-p'],
+    see: ['wbr', 'p', 'address', 'pre', 'css:white-space', 'vs-br-p', 'make-lyrics'],
     kw: '줄바꿈 엔터 개행 다음 줄 newline',
   },
   {
     id: 'wbr', name: '<wbr>', ko: '끊어도 되는 자리', cat: 'text', lv: 3, kind: 'el', box: 'inline', void: true,
     easy: '긴 주소나 낱말에서 줄을 바꿔도 되는 자리를 알려 줘요. 자리가 모자랄 때만 그곳에서 줄이 바뀌고, 넉넉하면 아무 일도 없어요.',
-    pro: 'wbr 은 줄 바꿈 기회(line break opportunity)를 하나 만들어요. 줄이 넘칠 때만 그 자리에서 끊기고, 끊겨도 하이픈은 붙지 않아요. 띄어쓰기 없이 이어지는 긴 주소, 파일 이름, 코드 이름에 알맞아요. 닫는 태그가 없는 빈 요소예요.',
+    pro: 'wbr 은 줄바꿈 기회(line break opportunity)를 하나 만들어요. 줄이 넘칠 때만 그 자리에서 끊기고, 끊겨도 하이픈은 붙지 않아요. 띄어쓰기 없이 이어지는 긴 주소, 파일 이름, 코드 이름에 알맞아요. 닫는 태그가 없는 빈 요소예요.',
     tips: ['끊긴 자리에 하이픈(-)을 보이고 싶으면 wbr 대신 &shy; 를 넣어요.', '아무 곳에서나 끊어도 되면 CSS 의 overflow-wrap: anywhere 가 더 편해요.', '주소는 빗금(/) 뒤처럼 끊어도 읽기 쉬운 자리에 넣어요.'],
     code: `<p class="narrow">
   wbr 없이: jeju_trip_2026_12_10_rainy_morning.jpg
@@ -156,8 +156,8 @@ export default [
   {
     id: 'code', name: '<code>', ko: '코드 조각', cat: 'text', lv: 2, kind: 'el', box: 'inline',
     easy: '글 속에 컴퓨터 코드를 적을 때 써요. 누르는 키는 kbd, 프로그램이 낸 결과는 samp, 변수 이름은 var 로 나눠 적어요.',
-    pro: 'code 는 요소 이름, 파일 이름, 프로그램 조각처럼 컴퓨터가 알아보는 글을 나타내요. 여러 줄 코드는 pre 안에 code 를 넣어 띄어쓰기와 줄 바꿈을 살려요. 어떤 언어인지는 class="language-css" 처럼 적는 것이 관례예요. 브라우저는 고정폭 글꼴(monospace)로 그리고, 접근성 역할은 code 예요.',
-    tips: ['코드 속 < 와 & 는 태그나 문자 참조로 읽히지 않게 &lt; 와 &amp; 로 바꿔 적어요.', 'font-family 를 monospace 하나만 두면 글자가 작게 그려질 수 있으니 앞에 글꼴 이름을 함께 적어요.', 'code 만으로는 줄 바꿈이 살지 않으니 여러 줄이면 pre 로 감싸요.'],
+    pro: 'code 는 요소 이름, 파일 이름, 프로그램 조각처럼 컴퓨터가 알아보는 글을 나타내요. 여러 줄 코드는 pre 안에 code 를 넣어 띄어쓰기와 줄바꿈을 살려요. 어떤 언어인지는 class="language-css" 처럼 적는 것이 관례예요. 브라우저는 고정폭 글꼴(monospace)로 그리고, 접근성 역할은 code 예요.',
+    tips: ['코드 속 < 와 & 는 태그나 문자 참조로 읽히지 않게 &lt; 와 &amp; 로 바꿔 적어요.', 'font-family 를 monospace 하나만 두면 글자가 작게 그려질 수 있으니 앞에 글꼴 이름을 함께 적어요.', 'code 만으로는 줄바꿈이 살지 않으니 여러 줄이면 pre 로 감싸요.'],
     code: `<p>글자색은 <code>color</code> 속성으로 바꿔요.</p>
 <pre><code class="language-css">.rain {
   color: #3451c6;
@@ -180,14 +180,14 @@ export default [
   background: #eef0ff;
 }`,
     parent: ['p', 'li', 'samp'], child: ['kbd', 'samp'], role: '없음',
-    see: ['code', 'samp', 'var', 'attr-accesskey', 'css:make-keycap'],
+    see: ['code', 'samp', 'var', 'attr-accesskey', 'css:make-keycap', 'make-keyboard-table'],
     kw: '단축키 키보드 키 자판 키 조합 Ctrl 입력',
   },
   {
     id: 'samp', name: '<samp>', ko: '프로그램이 낸 글', cat: 'text', lv: 3, kind: 'el', box: 'inline',
     easy: '프로그램이나 컴퓨터가 내놓은 글을 표시해요. 사람이 넣는 입력은 kbd, 프로그램 코드는 code 로 나눠 적어요.',
     pro: 'samp 는 다른 프로그램이나 시스템이 내놓은 출력의 예나 옮긴 글을 나타내요. 오류 메시지, 터미널에 찍힌 결과 같은 것이에요. 여러 줄이면 pre 안에 넣고, 출력 속에 다시 찍혀 나온 사용자 입력은 samp 안에 kbd 로 적어요. 브라우저는 고정폭 글꼴로 그려요.',
-    tips: ['오류 메시지를 그대로 옮길 때 쓰면 설명 글과 구분돼서 읽기 쉬워요.', '여러 줄 출력은 pre 로 감싸야 줄 바꿈이 살아요.'],
+    tips: ['오류 메시지를 그대로 옮길 때 쓰면 설명 글과 구분돼서 읽기 쉬워요.', '여러 줄 출력은 pre 로 감싸야 줄바꿈이 살아요.'],
     code: `<p>저장하면 <samp>여행 기록을 저장했어요.</samp> 라는 글이 떠요.</p>
 <pre><samp>도시를 적으세요: <kbd>제주</kbd>
 제주는 흐림, 18도예요.</samp></pre>`,
@@ -199,7 +199,7 @@ export default [
     id: 'var', name: '<var>', ko: '변수 이름', cat: 'text', lv: 3, kind: 'el', box: 'inline',
     easy: '수식이나 프로그램에 나오는 변수 이름을 표시해요. 코드 조각 전체는 code, 누르는 키는 kbd, 프로그램이 낸 글은 samp 예요.',
     pro: 'var 는 수식이나 프로그래밍의 변수, 상수를 가리키는 이름, 함수의 매개변수를 나타내요. 글 속에서 바꿔 넣을 자리를 나타낼 때도 써요. 브라우저는 font-style: italic 으로 그려요. 복잡한 수식은 var 로 엮기보다 MathML(math 태그)로 적는 것이 알맞아요.',
-    tips: ['수학의 변수처럼 기울여 쓰는 관례를 따를 때는 i 가 아니라 var 를 써요.', '아래 첨자가 붙는 변수는 var 안에 sub 를 넣어 적어요.', '이름이 같아도 JS 의 var 와는 아무 관계가 없어요.'],
+    tips: ['수학의 변수처럼 기울여 쓰는 관례를 따를 때는 i 가 아니라 var 를 써요.', '아래첨자가 붙는 변수는 var 안에 sub 를 넣어 적어요.', '이름이 같아도 JS 의 var 와는 아무 관계가 없어요.'],
     code: `<p>여행 경비는 <var>하루 경비</var> × <var>날수</var> 로 셈해요.</p>
 <p>원의 넓이는 π<var>r</var><sup>2</sup> 이에요.</p>`,
     parent: ['p', 'code', 'pre'], role: '없음',
@@ -207,9 +207,9 @@ export default [
     kw: '변수 수식 수학 매개변수 자리 표시',
   },
   {
-    id: 'sub', name: '<sub>', ko: '아래 첨자', cat: 'text', lv: 2, kind: 'el', box: 'inline',
+    id: 'sub', name: '<sub>', ko: '아래첨자', cat: 'text', lv: 2, kind: 'el', box: 'inline',
     easy: 'H₂O 의 2처럼 글자 아래쪽에 작게 붙는 글자를 적어요. 위쪽에 붙는 글자는 sup 이에요.',
-    pro: 'sub 는 화학식이나 수식의 아래 첨자처럼 뜻이 있는 표기 관례에만 써요. 보기 좋게 내리려고 쓰지는 않아요. 브라우저는 vertical-align: sub 와 font-size: smaller 로 그려요. 접근성 역할은 subscript 예요.',
+    pro: 'sub 는 화학식이나 수식의 아래첨자처럼 뜻이 있는 표기 관례에만 써요. 보기 좋게 내리려고 쓰지는 않아요. 브라우저는 vertical-align: sub 와 font-size: smaller 로 그려요. 접근성 역할은 subscript 예요.',
     tips: ['첨자 때문에 줄 사이가 벌어지면 CSS 로 sub 에 line-height: 0 을 줘요.', '복잡한 수식은 math 태그로 적어요.', '꾸밈으로 글자를 내리기만 하려면 CSS 의 vertical-align 을 써요.'],
     code: `<p>물은 H<sub>2</sub>O, 이산화탄소는 CO<sub>2</sub> 예요.</p>
 <p><var>x</var><sub>1</sub> 과 <var>x</var><sub>2</sub> 를 더해요.</p>`,
@@ -218,9 +218,9 @@ export default [
     kw: '아래첨자 밑첨자 화학식 subscript 첨자',
   },
   {
-    id: 'sup', name: '<sup>', ko: '위 첨자', cat: 'text', lv: 2, kind: 'el', box: 'inline',
+    id: 'sup', name: '<sup>', ko: '위첨자', cat: 'text', lv: 2, kind: 'el', box: 'inline',
     easy: '제곱을 나타내는 2처럼 글자 위쪽에 작게 붙는 글자를 적어요. 아래쪽에 붙는 글자는 sub 예요.',
-    pro: 'sup 는 거듭제곱, 각주 번호, 몇몇 언어의 줄임 표기처럼 뜻이 있는 표기 관례에만 써요. 브라우저는 vertical-align: super 와 font-size: smaller 로 그려요. 접근성 역할은 superscript 예요. 각주 번호는 sup 안에 각주로 가는 링크를 넣으면 편해요.',
+    pro: 'sup 은 거듭제곱, 각주 번호, 몇몇 언어의 줄임 표기처럼 뜻이 있는 표기 관례에만 써요. 브라우저는 vertical-align: super 와 font-size: smaller 로 그려요. 접근성 역할은 superscript 예요. 각주 번호는 sup 안에 각주로 가는 링크를 넣으면 편해요.',
     tips: ['첨자 때문에 줄 사이가 벌어지면 CSS 로 sup 에 line-height: 0 을 줘요.', '꾸밈으로 글자를 올리기만 하려면 CSS 의 vertical-align 을 써요.', '복잡한 수식은 math 태그로 적어요.'],
     code: `<p>숙소 방의 넓이는 20 m<sup>2</sup> 예요.</p>
 <p>내일은 비가 와요.<sup><a href="#note1">1</a></sup></p>
@@ -252,7 +252,7 @@ export default [
   <figcaption>나래, <cite>나의 여행 기록</cite></figcaption>
 </figure>`,
     parent: ['p', 'figcaption', 'li'], role: '없음',
-    see: ['q', 'blockquote', 'figcaption', 'em', 'i'],
+    see: ['q', 'blockquote', 'figcaption', 'em', 'i', 'make-quote-block'],
     kw: '출처 책 제목 영화 제목 작품명 인용',
   },
   {
@@ -288,7 +288,7 @@ export default [
 <p>바닷가 걷기는 <time datetime="PT2H">두 시간</time> 걸려요.</p>`,
     attrs: [['datetime', '컴퓨터가 읽는 날짜와 시각', '2026-12-10 · 19:30 · PT2H']],
     parent: ['p', 'li', 'td'], role: 'time',
-    see: ['data', 'input-date', 'js:date-new', 'js:intl-date-time-format', 'attr-datetime'],
+    see: ['data', 'input-date', 'js:date-new', 'js:intl-date-time-format', 'attr-datetime', 'make-diary', 'make-terms-page'],
     kw: '날짜 시간 일시 기간 예약일 마감일',
   },
   {
@@ -330,7 +330,7 @@ export default [
 </ins>`,
     attrs: [['datetime', '더한 때', '2026-12-10'], ['cite', '고친 까닭을 적은 문서의 주소']],
     parent: ['p', 'li', 'td'], role: 'insertion',
-    see: ['del', 'u', 's', 'css:text-decoration', 'make-notice-page'],
+    see: ['del', 'u', 's', 'css:text-decoration', 'make-notice-page', 'make-changelog'],
     kw: '추가 삽입 밑줄 고친 기록 수정 이력 변경 내역',
   },
   {
@@ -341,7 +341,7 @@ export default [
     code: `<p><ruby>漢<rt>한</rt>字<rt>자</rt></ruby>는 뜻을 담은 글자예요.</p>
 <p><ruby>濟州<rp>(</rp><rt>제주</rt><rp>)</rp></ruby>로 여행을 가요.</p>`,
     parent: ['p', 'li', 'td'], child: ['rt', 'rp'], role: '없음',
-    see: ['rt', 'rp', 'attr-lang', 'css:ruby-position'],
+    see: ['rt', 'rp', 'attr-lang', 'css:ruby-position', 'css:display-ruby'],
     kw: '루비 후리가나 읽는 법 발음 표기 한자 음 독음',
   },
   {

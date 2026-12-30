@@ -8,14 +8,15 @@ import { entryHref, htmlById } from '../data'
 import { withBase } from '../lib/run'
 import { noteRecent, refOf } from '../lib/store'
 import { Contents, DetailHead, DictHead, DictRows, More, Tips, VsTable, useDict } from '../ui/dict'
-import { Badge, Prose, Say, SeeAlso, cx, koSpace, useLevel } from '../ui/bits'
+import { Badge, Prose, Say, Related, cx, koSpace, useLevel } from '../ui/bits'
 import { DocLayout } from '../ui/DocLayout'
 import { Try } from '../ui/Try'
+import { Why, useSwap } from '../ui/Why'
 
 export const BOX_NAME = { block: '블록', inline: '인라인', hidden: '화면에 없음', etc: '정해진 자리', svg: 'SVG 안', math: '수식 안' } as const
 const BOX_HINT = { block: '줄 하나를 통째로 차지해요', inline: '글자처럼 줄 안에 놓여요', hidden: '화면에 그려지지 않아요', etc: '표의 칸, 목록의 줄, 떠 있는 창처럼 정해진 자리에 놓여요', svg: '<svg> 안에서만 써요', math: '<math> 안에서만 써요' } as const
 /** 이름표 · 속성 표의 [제목, 첫 칸]. 적지 않은 종류는 '자주 쓰는 속성' 이에요 */
-const KIND_NAME: Partial<Record<HtmlEntry['kind'], string>> = { attr: '속성', input: 'input 의 type', char: '특수 문자', role: '역할', vs: '헷갈리는 짝' }
+const KIND_NAME: Partial<Record<HtmlEntry['kind'], string>> = { attr: '속성', input: 'input 의 type', char: '특수 문자', role: '역할', why: '왜 안 되지?', vs: '헷갈리는 짝' }
 const ATTR_HEAD: Partial<Record<HtmlEntry['kind'], [string, string]>> = { attr: ['쓸 수 있는 값', '값'], char: ['글자마다', '적는 법'], role: ['같이 쓰는 속성', '속성'] }
 const ALL_CODE: Lang[] = ['html', 'css'], HTML_ONLY: Lang[] = ['html']
 
@@ -42,7 +43,9 @@ export function viewMap(e: HtmlEntry): (html: string) => string {
 
 function HtmlDetail({ e }: { e: HtmlEntry }) {
   const level = useLevel()
-  const start = useMemo<Src>(() => ({ html: e.code, css: e.css ?? '' }), [e])
+  // 왜 안 되지? 는 안 되는 코드부터 보여 줘요. 단추로 고친 코드와 바꿔 봐요
+  const { wrong, swap, onEdit } = useSwap(e)
+  const start = useMemo<Src>(() => ({ html: wrong ? e.bad! : e.code, css: e.css ?? '' }), [e, wrong])
   const fix = useMemo(() => viewMap(e), [e])
   const prep = useMemo(() => (s: Src): Src => ({ html: fix(s.html ?? ''), css: withBase(s.css ?? '') }), [fix])
   const attrs = e.attrs ?? []
@@ -59,12 +62,14 @@ function HtmlDetail({ e }: { e: HtmlEntry }) {
       </>} />
       <p className="lead"><Prose text={e.easy} /></p>
       <VsTable e={e} />
+      {e.bad && <Why lang="html" e={e} />}
       <More pro={e.pro} />
 
       <section className="sec">
         <h3>직접 고쳐 보기 <small>고치면 아래 화면이 바로 바뀌어요</small></h3>
-        {e.nosee && <p className="note">{e.kind === 'attr' ? '이 속성은' : '이 요소는'} 화면에 따로 보이지 않아요. 코드가 어디에 들어가는지 보고, 필요하면 작업대에서 문서 전체로 써&nbsp;보세요.</p>}
-        <Try edit={e.kind === 'make' ? ALL_CODE : HTML_ONLY} start={start} prep={prep} playNote={`HTML 사전의 ${e.name} 예시`} frameTitle={`${e.name} 예시 실행 화면`} />
+        {e.nosee && <p className="note">{e.bad ? '이 실행 화면에서는 두 코드가 똑같이 보여요. 달라지는 모습은 맨 위의 그림으로 봐 주세요.' : <>{e.kind === 'attr' ? '이 속성은' : '이 요소는'} 화면에 따로 보이지 않아요. 코드가 어디에 들어가는지 보고, 필요하면 작업대에서 문서 전체로 써&nbsp;보세요.</>}</p>}
+        {swap}
+        <Try edit={e.kind === 'make' ? ALL_CODE : HTML_ONLY} start={start} prep={prep} onEdit={onEdit} playNote={`HTML 사전의 ${e.name} 예시`} frameTitle={`${e.name} 예시 실행 화면`} />
         {e.say && <div className="heard"><Say text={e.say} /><small>화면 낭독기는 이렇게 읽어요. 낭독기마다 말은 조금씩&nbsp;달라요.</small></div>}
       </section>
 
@@ -94,7 +99,7 @@ function HtmlDetail({ e }: { e: HtmlEntry }) {
           </dl>
         </section>
       )}
-      {e.see?.length ? <section className="sec"><h3>함께 보기</h3><SeeAlso refs={e.see} from="html" /></section> : null}
+      <Related lang="html" e={e} />
     </article>
   )
 }

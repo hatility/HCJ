@@ -32,7 +32,7 @@ export default [
   cursor: not-allowed;
 }`,
     see: ['html:button', 'hover', 'active', 'focus-visible', 'disabled', 'make-btn-outline'],
-    kw: '버튼 꾸미기 버튼 만들기 호버 효과 예쁜 버튼 눌림 효과 button',
+    kw: '버튼 꾸미기 버튼 만들기 호버 효과 예쁜 버튼 눌림 효과 button 버튼예쁘게 버튼디자인 버튼꾸미기',
   },
   {
     id: 'make-btn-outline', name: '테두리 단추', ko: '올리면 채워지는 단추', cat: 'btn', lv: 2, kind: 'make',
@@ -450,7 +450,7 @@ export default [
   cursor: not-allowed;
 }`,
     see: ['margin', 'first-child', 'z-index', 'html:role-group', 'make-radio-cards', 'make-btn-basic'],
-    kw: '버튼 그룹 이어진 버튼 세그먼트 버튼 나란히 붙이기 이전 다음 button group segmented',
+    kw: '버튼 그룹 이어진 버튼 세그먼트 버튼 나란히 붙이기 이전 다음 button group segmented 버튼두개나란히 버튼나란히',
   },
   {
     id: 'make-btn-float', name: '떠 있는 단추', ko: '오른쪽 아래에 붙는 단추', cat: 'btn', lv: 2, kind: 'make', w: 320,

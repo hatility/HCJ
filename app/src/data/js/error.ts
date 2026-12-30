@@ -85,8 +85,8 @@ console.timeEnd('합계');`,
   },
   {
     id: 'console-group', name: 'console.group()', ko: '찍은 줄 묶기', cat: 'error', lv: 3, kind: 'method', tok: ['group', 'groupEnd', 'groupCollapsed'],
-    easy: 'console.group 과 console.groupEnd 사이에 찍은 줄을 들여 써서 한 묶음으로 보여 줘요.',
-    pro: '묶음 안에 다시 묶음을 만들 수 있고, 깊어질수록 더 들여 써요. 개발자 도구에서는 이름표를 눌러 묶음을 접고 펼 수 있어요. groupCollapsed 는 처음부터 접힌 채로 보여 줘요. groupEnd 를 빼먹으면 그 뒤에 찍는 줄이 모두 묶음 안에 들어가요.',
+    easy: 'console.group 과 console.groupEnd 사이에 찍은 줄을 들여써서 한 묶음으로 보여 줘요.',
+    pro: '묶음 안에 다시 묶음을 만들 수 있고, 깊어질수록 더 들여써요. 개발자 도구에서는 이름표를 눌러 묶음을 접고 펼 수 있어요. groupCollapsed 는 처음부터 접힌 채로 보여 줘요. groupEnd 를 빼먹으면 그 뒤에 찍는 줄이 모두 묶음 안에 들어가요.',
     tips: ['group 과 groupEnd 의 짝을 꼭 맞춰요.', '반복문에서 한 번 돌 때마다 묶으면 어느 차례의 값인지 알아보기 쉬워요.', 'Node 에서는 접히지 않고 들여쓰기만 돼요.'],
     sig: 'console.group(label)', params: [['label', '묶음 이름표. 안 줘도 돼요']], ret: '없음 (undefined)',
     code: `const trips = [

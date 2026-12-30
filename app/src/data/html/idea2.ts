@@ -175,7 +175,7 @@ footer::before { content: 'contentinfo'; }
 </script>`,
     css: `.h2 { margin-left: 20px; }
 .h3 { margin-left: 40px; }`,
-    see: ['h1', 'hgroup', 'section', 'idea-landmarks', 'idea-a11y', 'css:font-size'],
+    see: ['h1', 'hgroup', 'section', 'idea-landmarks', 'idea-a11y', 'css:font-size', 'make-slide'],
     kw: '헤딩 구조 제목 단계 heading 순서 목차 아웃라인 outline 문서 개요 h1 하나만 제목 건너뛰기 스크린 리더 제목 이동',
     mdn: 'Web/HTML/Element/Heading_Elements',
   },

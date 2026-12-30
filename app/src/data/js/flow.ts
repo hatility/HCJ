@@ -71,7 +71,7 @@ for (let i = 10; i > 0; i -= 4) {
   console.log(i);
 }`,
     see: ['for-of', 'while', 'break', 'continue', 'array-for-each', 'op-increment'],
-    kw: '반복문 반복 루프 loop 되풀이 횟수 포문 반복하기',
+    kw: '반복 반복문 반복 루프 loop 되풀이 횟수 포문 반복하기 구구단',
     mdn: 'Web/JavaScript/Reference/Statements/for',
     tok: ['for'],
   },
@@ -133,7 +133,7 @@ while (budget >= 30000) {
 }
 
 console.log(days + '일 동안 여행할 수 있어요');`,
-    see: ['do-while', 'for', 'break', 'continue'],
+    see: ['do-while', 'for', 'break', 'continue', 'make-collatz'],
     kw: '와일 반복문 루프 조건 반복 될 때까지',
     mdn: 'Web/JavaScript/Reference/Statements/while',
     tok: ['while'],
@@ -205,7 +205,7 @@ for (let i = 1; i <= 6; i++) {
   if (i % 2 === 0) continue;
   console.log(i);
 }`,
-    see: ['break', 'for', 'while', 'array-filter', 'array-for-each'],
+    see: ['break', 'for', 'while', 'array-filter', 'array-for-each', 'msg-continue-outside'],
     kw: '컨티뉴 건너뛰기 넘기기 스킵 skip 다음 회차',
     mdn: 'Web/JavaScript/Reference/Statements/continue',
   },
@@ -229,7 +229,7 @@ for (let i = 1; i <= 6; i++) {
 
 console.log(readWeather('{"sky":"맑음"}'));
 console.log(readWeather('맑음 18도'));`,
-    see: ['throw', 'error-object', 'error-types', 'custom-error', 'json-parse', 'async-function', 'msg-try-without-catch'],
+    see: ['throw', 'error-object', 'error-types', 'custom-error', 'json-parse', 'async-function', 'msg-try-without-catch', 'idea-error-handling'],
     kw: '예외 처리 에러 잡기 오류 처리 exception 트라이 캐치 파이널리',
     mdn: 'Web/JavaScript/Reference/Statements/try...catch',
     tok: ['try', 'catch', 'finally'],
@@ -274,7 +274,7 @@ console.log(greet('여름'));
 console.log(greet);
 console.log(typeof greet);`,
     see: ['function-expression', 'arrow-function', 'return', 'parameters', 'hoisting', 'scope'],
-    kw: '펑션 함수 선언 함수 만들기 정의 기능 묶기',
+    kw: '함수 펑션 함수 선언 함수 만들기 정의 기능 묶기',
     mdn: 'Web/JavaScript/Reference/Statements/function',
     tok: ['function'],
   },
@@ -366,7 +366,7 @@ function addItem(trip) {
 const trip = { city: '전주', packList: ['충전기'] };
 addItem(trip);
 console.log(trip);`,
-    see: ['default-parameters', 'op-rest', 'function', 'destructuring-object', 'object-reference', 'msg-rest-last'],
+    see: ['default-parameters', 'op-rest', 'function', 'destructuring-object', 'object-reference', 'msg-rest-last', 'msg-duplicate-param'],
     kw: '파라미터 인자 argument parameter 넘기기 전달 arguments',
     mdn: 'Glossary/Parameter',
   },
@@ -738,7 +738,7 @@ class Rain extends Weather {
 
 console.log(new Weather('서울').report());
 console.log(new Rain().report());`,
-    see: ['extends', 'class', 'constructor', 'prototype', 'this'],
+    see: ['extends', 'class', 'constructor', 'prototype', 'this', 'msg-super-outside', 'msg-extends-value'],
     kw: '슈퍼 부모 호출 상위 클래스 부모 생성자 오버라이드 override',
     mdn: 'Web/JavaScript/Reference/Operators/super',
     tok: ['super'],
@@ -842,7 +842,7 @@ console.log(Object.getPrototypeOf(a) === Trip.prototype);
 console.log(a.start === b.start);
 console.log(Object.hasOwn(a, 'city'), Object.hasOwn(a, 'start'));
 console.log(Object.getPrototypeOf(Trip.prototype) === Object.prototype);`,
-    see: ['class', 'extends', 'new', 'object-has-own', 'op-in', 'op-instanceof', 'is-prototype-of'],
+    see: ['class', 'extends', 'new', 'object-has-own', 'op-in', 'op-instanceof', 'is-prototype-of', 'object-set-prototype-of'],
     kw: '프로토타입 체인 prototype chain 상속 원형 위임',
     mdn: 'Web/JavaScript/Guide/Inheritance_and_the_prototype_chain',
     tok: ['prototype'],

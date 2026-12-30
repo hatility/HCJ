@@ -30,14 +30,14 @@ export default [
     id: 'idea-nesting', name: '중첩', ko: '태그 겹치는 순서', cat: 'idea', lv: 1, kind: 'idea',
     easy: '태그 안에 다른 태그를 넣을 수 있어요. 이때 나중에 연 태그를 먼저 닫아요. 상자 안에 상자를 넣는 것과 같아요.',
     pro: '바깥 요소를 부모, 안쪽 요소를 자식이라고 불러요. 닫는 순서가 엇갈리면 브라우저가 오류를 고쳐 가며 읽는데, 그 결과가 쓴 뜻과 다를 수 있어요. <b>가<i>나</b>다</i> 는 <b>가<i>나</i></b><i>다</i> 로 읽혀요. 넣을 수 있는 것도 정해져 있어요. p 안에 div 를 넣으면 p 가 거기서 닫히고, a 안에는 a 나 button 을 넣을 수 없어요.',
-    tips: ['안쪽 태그는 들여 써요. 어디서 열고 닫는지 한눈에 보여요.', '나중에 연 것을 먼저 닫아요. <b><i>…</i></b> 처럼요.', '화면이 이상하면 개발자 도구의 요소 탭에서 실제로 만들어진 구조를 봐요.'],
+    tips: ['안쪽 태그는 들여써요. 어디서 열고 닫는지 한눈에 보여요.', '나중에 연 것을 먼저 닫아요. <b><i>…</i></b> 처럼요.', '화면이 이상하면 개발자 도구의 요소 탭에서 실제로 만들어진 구조를 봐요.'],
     code: `<!-- 맞아요: 나중에 연 em 을 먼저 닫아요 -->
 <p>내일은 <strong>비가 <em>많이</em> 와요</strong>.</p>
 
 <!-- 틀려요: 닫는 순서가 엇갈렸어요 -->
 <p>내일은 <strong>비가 <em>많이</strong> 와요</em>.</p>`,
     see: ['idea-tag', 'idea-block-inline', 'p', 'js:dom-tree', 'js:parent-element'],
-    kw: '네스팅 nesting 겹치기 포함 부모 자식 트리 들여쓰기 닫는 순서 태그 안에 태그',
+    kw: '네스팅 nesting 감싸기 포함 부모 자식 트리 들여쓰기 닫는 순서 태그 안에 태그',
   },
   {
     id: 'idea-block-inline', name: '블록과 인라인', ko: '요소가 놓이는 꼴', cat: 'idea', lv: 1, kind: 'idea',
@@ -50,13 +50,13 @@ export default [
 <a href="/weather">a 처럼</a> 나란히 놓여요.`,
     css: `div, p { background: #dbe1ff; }
 span, strong, a { background: #ffd65a; }`,
-    see: ['div', 'span', 'p', 'css:display', 'css:idea-block-inline', 'css:idea-flow'],
+    see: ['div', 'span', 'p', 'css:display', 'css:idea-block-inline', 'css:idea-flow', 'idea-content-categories'],
     kw: '블록 레벨 인라인 레벨 inline block 인라인 블록 inline-block 줄바꿈 한 줄 가로 배치 세로 배치',
     mdn: 'Glossary/Block-level_content',
   },
   {
     id: 'idea-void', name: '빈 요소', ko: '닫는 태그 없는 요소', cat: 'idea', lv: 2, kind: 'idea',
-    easy: '안에 내용을 넣지 않아서 닫는 태그가 없는 요소예요. 줄 바꿈 br, 그림 img, 입력 칸 input 이 대표적이에요.',
+    easy: '안에 내용을 넣지 않아서 닫는 태그가 없는 요소예요. 줄바꿈 br, 그림 img, 입력 칸 input 이 대표적이에요.',
     pro: 'area, base, br, col, embed, hr, img, input, link, meta, source, track, wbr 이 빈 요소예요. <br /> 처럼 끝에 빗금을 붙여도 되지만 HTML 에서는 아무 뜻이 없어서 <br> 과 같아요. 빗금이 꼭 필요한 곳은 XHTML 과 JSX 예요. 빈 요소가 아닌 것을 <div /> 처럼 적으면 닫히지 않고 여는 태그로만 읽혀서, 뒤의 내용이 모두 그 안으로 들어가요. SVG 와 MathML 안에서는 빗금이 진짜로 닫아요.',
     tips: ['<div /> 나 <span /> 은 닫히지 않아요. 꼭 </div> 를 적어요.', '<br> 과 <br /> 은 HTML 에서 똑같아요. 한 가지로 맞춰 쓰면 돼요.', '</br> 이나 </img> 같은 닫는 태그는 적지 않아요.'],
     code: `<p>제주 여행<br>사흘 내내 비가 왔어요.</p>

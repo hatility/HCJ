@@ -71,11 +71,11 @@ export default [
   {
     id: 'corner-shape', name: 'corner-shape', ko: '모서리 모양', cat: 'border', lv: 3, kind: 'prop',
     easy: '모서리를 어떤 모양으로 깎을지 정해요. 둥근 모서리뿐 아니라 표처럼 파낸 모서리, 비스듬히 깎은 모서리도 그림 없이 만들어요.',
-    pro: '크롬은 139(2025년 8월)부터 되고 사파리는 27.3 베타에 들었어요. 모르는 브라우저에서는 그냥 둥근 모서리가 보여요. 깎을 자리의 크기는 border-radius 가 정하고, corner-shape 은 그 안의 선 모양만 바꿔요. 그래서 border-radius 가 0 이면 아무 일도 없어요. 값은 왼쪽 위부터 시계 방향으로 넷까지 적어요. superellipse() 에 수를 넣으면 휘는 정도를 직접 정해요. bevel 은 0, round 는 1, squircle 은 2 와 같아요.',
+    pro: '크롬은 139(2025년 8월)부터, 사파리는 27.3(2026년 12월)부터 돼요. 모르는 브라우저에서는 그냥 둥근 모서리가 보여요. 깎을 자리의 크기는 border-radius 가 정하고, corner-shape 는 그 안의 선 모양만 바꿔요. 그래서 border-radius 가 0 이면 아무 일도 없어요. 값은 왼쪽 위부터 시계 방향으로 넷까지 적어요. superellipse() 에 수를 넣으면 휘는 정도를 직접 정해요. bevel 은 0, round 는 1, squircle 은 2 와 같아요.',
     tips: ['테두리와 그림자도 깎은 모양을 따라가요. clip-path 로 깎으면 둘 다 잘려 나가요.', '모르는 브라우저에서도 어색하지 않게, 둥근 모서리로 보아도 괜찮은 크기를 border-radius 에 적어요.'],
     demo: { html: TICKET, css: TICKET_CSS, base: 'border-radius: 28px', vals: [['scoop', '안쪽으로 둥글게 파내기'], ['squircle', '네모와 동그라미의 중간'], ['bevel', '비스듬히 깎기'], ['notch', '네모나게 따내기'], ['bevel round', '두 대각선을 다르게'], ['round', '둥글게 (초깃값)']] },
     syntax: "<'corner-top-left-shape'>{1,4}", init: 'round', inh: false, anim: true, applies: 'border-radius 를 줄 수 있는 모든 요소',
-    see: ['border-radius', 'border-radius-corners', 'clip-path', 'make-ticket', 'mask-border'], kw: '모서리 모양 스퀘어클 깎은 모서리 파낸 모서리 쿠폰 티켓 앱 아이콘 superellipse',
+    see: ['border-radius', 'border-radius-corners', 'clip-path', 'make-ticket', 'mask-border', 'fn-superellipse'], kw: '모서리 모양 스퀘어클 깎은 모서리 파낸 모서리 쿠폰 티켓 앱 아이콘 superellipse',
   },
   {
     id: 'box-decoration-break', name: 'box-decoration-break', ko: '줄마다 온전한 테두리', cat: 'border', lv: 3, kind: 'prop',
@@ -91,7 +91,7 @@ export default [
   {
     id: 'margin-trim', name: 'margin-trim', ko: '가장자리 여백 없애기', cat: 'box', lv: 3, kind: 'prop',
     easy: '상자 안 첫째 요소의 위 여백과 마지막 요소의 아래 여백을 없애요. 글 사이는 그대로 두고, 카드 위아래가 유난히 넓게 비는 것만 고쳐요.',
-    pro: '사파리 16.4(2023년 3월)와 크롬 155(2026년 10월)부터 되고, 파이어폭스는 아직 몰라요. 여백은 자식이 갖고 있지만 없애는 일은 부모에 적어요. block 은 위아래 모두, block-start 는 첫째의 위, block-end 는 마지막의 아래만 없애요. 사파리 27.2 까지는 inline 값과 플렉스 · 그리드에서도 통하지만, 표준에서 빠져 27.3 베타부터는 안 돼요.',
+    pro: '사파리 16.4(2023년 3월)와 크롬 155(2026년 10월)부터 되고, 파이어폭스는 아직 몰라요. 여백은 자식이 갖고 있지만 없애는 일은 부모에 적어요. block 은 위아래 모두, block-start 는 첫째의 위, block-end 는 마지막의 아래만 없애요. 사파리 27.2 까지는 inline 값과 플렉스 · 그리드에서도 통하지만, 표준에서 빠져 27.3 부터는 안 돼요.',
     tips: ['파이어폭스까지 챙기려면 :first-child 에 margin-top: 0, :last-child 에 margin-bottom: 0 을 적어요.', '플렉스나 그리드에서 gap 으로 사이를 띄우면 처음부터 가장자리 여백이 생기지 않아요.'],
     demo: { html: TRIM, css: TRIM_CSS, vals: [['block', '위와 아래 모두 없애기'], ['block-start', '첫째의 위만'], ['block-end', '마지막의 아래만'], ['none', '없애지 않기 (초깃값)']] },
     syntax: 'none | block | [ block-start || block-end ]', init: 'none', inh: false, anim: false, applies: '블록 컨테이너와 다단 컨테이너',
@@ -111,7 +111,7 @@ export default [
   {
     id: 'object-view-box', name: 'object-view-box', ko: '그림의 한 부분만', cat: 'effect', lv: 3, kind: 'prop',
     easy: '그림에서 고른 네모 부분만 그림 전체인 것처럼 보여 줘요. 사진 파일을 자르지 않고 해나 사람만 크게 보이고 싶을 때 써요.',
-    pro: '크롬은 104(2022년 8월)부터 되고 사파리는 27.3 베타에 들었어요. 파이어폭스는 아직 몰라요. inset() 은 네 변에서 잘라 낼 만큼을, xywh() 는 시작 자리와 너비, 높이를 적어요. 고른 부분이 그림의 원래 크기 노릇을 해서, width 만 정하면 높이는 그 부분의 비율을 따라가요. object-fit 과 object-position 은 그다음에 적용돼요. inset() 에 음수를 적으면 그림 둘레에 빈 자리가 생겨요.',
+    pro: '크롬은 104(2022년 8월)부터, 사파리는 27.3(2026년 12월)부터 돼요. 파이어폭스는 아직 몰라요. inset() 은 네 변에서 잘라 낼 만큼을, xywh() 는 시작 자리와 너비, 높이를 적어요. 고른 부분이 그림의 원래 크기 노릇을 해서, width 만 정하면 높이는 그 부분의 비율을 따라가요. object-fit 과 object-position 은 그다음에 적용돼요. inset() 에 음수를 적으면 그림 둘레에 빈 자리가 생겨요.',
     tips: ['transition 이 돼서 마우스를 올렸을 때 한 곳으로 천천히 다가가는 효과를 낼 수 있어요.', '안 보이는 부분까지 파일은 모두 내려받아요. 용량을 줄이려면 파일을 잘라야 해요.'],
     demo: { html: `<img class="box" src="${SIZED}" alt="산과 해">`, css: '.box { display: block; width: 216px; background: #eef0ff; }', vals: [['inset(4% 4% 46% 46%)', '해가 있는 쪽만'], ['xywh(4px 38px 96px 60px)', '왼쪽 산만'], ['inset(-20%)', '둘레에 빈 자리 두기'], ['none', '그림 전체 (초깃값)']] },
     syntax: 'none | <basic-shape-rect>', init: 'none', inh: false, anim: true, applies: '대체 요소',
@@ -138,9 +138,9 @@ export default [
 
   // ─── 글자 ───
   {
-    id: 'hyphenate-limit-chars', name: 'hyphenate-limit-chars', ko: '끊을 낱말 길이', cat: 'text', lv: 3, kind: 'prop',
+    id: 'hyphenate-limit-chars', name: 'hyphenate-limit-chars', ko: '끊을 낱말 길이', cat: 'text', lv: 3, since: 2026, kind: 'prop',
     easy: 'hyphens: auto 로 영어 낱말을 줄 끝에서 끊을 때, 몇 글자 이상인 낱말만 끊을지 정해요. 짧은 낱말까지 토막 나서 읽기 힘들 때 써요.',
-    pro: '크롬 109(2023년 1월)와 파이어폭스 137(2025년 4월)부터 되고 사파리는 27.3 베타에 들었어요. 수는 셋까지 적어요. 차례대로 낱말 전체, 하이픈 앞, 하이픈 뒤에 있어야 할 가장 적은 글자 수예요. 셋째를 빼면 둘째와 같아요. auto 는 브라우저가 정하는데, 표준은 낱말 전체 다섯 글자, 앞뒤 두 글자씩을 권해요.',
+    pro: '크롬 109(2023년 1월)와 파이어폭스 137(2025년 4월)부터, 사파리는 27.3(2026년 12월)부터 돼요. 수는 셋까지 적어요. 차례대로 낱말 전체, 하이픈 앞, 하이픈 뒤에 있어야 할 가장 적은 글자 수예요. 셋째를 빼면 둘째와 같아요. auto 는 브라우저가 정하는데, 표준은 낱말 전체 다섯 글자, 앞뒤 두 글자씩을 권해요.',
     tips: ['제목에서는 hyphens: manual 로 아예 끊지 않는 쪽이 읽기 좋아요.', '낱말을 끊으려면 문서에 lang="en" 처럼 언어가 적혀 있어야 해요.'],
     demo: { html: LIMIT, css: LIMIT_CSS, base: 'hyphens: auto', vals: [['10', '열 글자부터 끊기'], ['5 4 4', '앞뒤에 네 글자는 남기기'], ['auto', '브라우저에 맡기기 (초깃값)']] },
     syntax: '[ auto | <integer [0,∞]> ]{1,3}', init: 'auto', inh: true, anim: true,

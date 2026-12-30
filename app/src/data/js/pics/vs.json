@@ -13,7 +13,7 @@
 "vs-index-of-includes": {"rows":[["temps.indexOf(15)","2"],["temps.includes(15)","true"],["temps.indexOf(9)","-1"]]},
 "vs-array-set": {"rows":[["list.length","3"],["set.size","2"],["[...set]","['비', '맑음']"]]},
 "vs-for-foreach": {"rows":[["useFor()","18"],["useForEach()","undefined"]]},
-"vs-function-arrow": {"rows":[["trip.byFunction()","'제주'"],["trip.byArrow()","'서울'"]]},
+"vs-function-arrow": {"rows":[["trip.byFunction()","'제주'"],["trip.byArrow()","undefined"]]},
 "vs-call-apply-bind": {"rows":[["pay.call(me, 5, 2)","10"],["pay.apply(me, [6, 3])","12"],["pay.bind(me)(8, 4)","15"]]},
 "vs-return-log": {"rows":[["add(3, 5)","8"],["show(4, 6)","undefined"],["add(3, 5) * 2","16"]]},
 "vs-shallow-deep": {"rows":[["copy.bag === bag","true"],["deep.bag === bag","false"]]},

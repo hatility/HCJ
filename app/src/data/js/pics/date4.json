@@ -1,0 +1,15 @@
+{
+"": "464yir",
+"date-get-year": {"as":"trip","of":"2026-12-24","do":"trip.getYear()","to":"126"},
+"date-set-time": {"as":"start","of":"2026-12-24 09:00","do":"start.getTime()","to":"1798070400000"},
+"date-to-locale-time": {"as":"start","of":"2026-12-24 18:05","do":"start.toLocaleTimeString('ko-KR')","to":"'오후 6:05:00'"},
+"date-to-date-string": {"as":"start","of":"2026-12-24 18:05","do":"start.toDateString()","to":"'Thu Dec 24 2026'"},
+"date-to-utc-string": {"as":"start","of":"2026-12-24 09:00","do":"start.toUTCString()","to":"'Thu, 24 Dec 2026 00:00:00 GMT'"},
+"date-to-temporal": {"as":"start","of":"2026-12-24 08:00","do":"start.toTemporalInstant()","to":"2026-12-23T23:00:00Z"},
+"intl-date-style": {"as":"styles","of":["'full'","'long'","'medium'","'short'"],"do":"styles.map((s) => show({ dateStyle: s }))","to":["'2026년 12월 24일 목요일'","'2026년 12월 24일'","'2026. 12. 24.'","'26. 12. 24.'"]},
+"intl-date-parts": {"as":"trip","of":"2026-12-24 10:00","do":"partsOf(trip)","to":{"year":"'2026'","month":"'12'","day":"'24'","weekday":"'목'"}},
+"intl-date-range": {"do":"range('2026-12-24', '2026-12-26')","to":"'12월 24일~26일'"},
+"intl-date-calendar": {"as":"day","of":"2027-02-07","do":"day.toLocaleDateString('ko-KR', lunar)","to":"'1월 1일'"},
+"intl-date-zone-name": {"as":"cities","of":["'Asia/Seoul'","'Europe/Paris'","'America/New_York'"],"do":"cities.map((zone) => timeIn(zone))","to":["'오전 10시'","'오전 2시'","'오후 8시'"]},
+"intl-relative-auto": {"as":"days","of":["-2","-1","0","1","2","3"],"do":"days.map((n) => rtf.format(n, 'day'))","to":["'그저께'","'어제'","'오늘'","'내일'","'모레'","'3일 후'"]}
+}

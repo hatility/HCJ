@@ -1,5 +1,5 @@
 {
-"": "bgdevd",
+"": "1x0yho5",
 "window": {"do":"window.addEventListener('resize', show)"},
 "location": {"do":"location.href"},
 "history": {"do":"history.pushState({ day }, '', …)"},

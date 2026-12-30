@@ -16,7 +16,7 @@ setTimeout(() => {
 
 console.log('기다리는 동안 다른 일을 해요');`,
     see: ['clear-timeout', 'set-interval', 'event-loop', 'promise', 'request-animation-frame'],
-    kw: '타이머 지연 딜레이 나중에 기다리기 몇초뒤',
+    kw: '타이머 지연 딜레이 나중에 기다리기 몇초뒤 셋타임아웃 몇초뒤에실행',
     mdn: 'Web/API/Window/setTimeout',
   },
   {
@@ -40,7 +40,7 @@ const id = setInterval(() => {
 
 console.log('1초마다 기온을 재요');`,
     see: ['set-timeout', 'clear-timeout', 'request-animation-frame', 'event-loop', 'date-now'],
-    kw: '반복실행 반복 타이머 주기 간격 되풀이 인터벌 매초 시계 카운트다운 몇초마다',
+    kw: '반복실행 반복 타이머 주기 간격 되풀이 인터벌 매초 시계 카운트다운 몇초마다 셋인터벌',
     mdn: 'Web/API/Window/setInterval',
   },
   {
@@ -86,7 +86,7 @@ console.log('비 소식이 없어져서 알림을 취소했어요');`,
 checkWeather('제주').then((sky) => console.log('제주:', sky));
 checkWeather('강릉').catch((err) => console.log(err.message));
 console.log('결과를 기다려요');`,
-    see: ['promise-then', 'async-function', 'await', 'promise-all', 'microtask', 'callback', 'promise-states'],
+    see: ['promise-then', 'async-function', 'await', 'promise-all', 'microtask', 'callback', 'promise-states', 'msg-promise-resolver'],
     kw: '프로미스 약속 비동기 resolve reject pending fulfilled rejected 대기 이행 거부',
     mdn: 'Web/JavaScript/Reference/Global_Objects/Promise',
   },
@@ -353,7 +353,7 @@ console.log('출발해요');`,
   {
     id: 'fetch', name: 'fetch()', ko: '주소에서 받아 오기', cat: 'async', lv: 2, kind: 'func', async: true,
     easy: '주소에 요청을 보내 자료를 받아 와요. 시간이 걸리는 일이라 await 로 기다렸다가 결과를 써요.',
-    pro: '응답 머리글이 도착하면 Response 로 이행하는 프로미스를 돌려줘요. 404 나 500 이어도 거부되지 않으므로 response.ok 를 꼭 확인해요. 거부되는 것은 네트워크가 끊기거나 CORS 로 막혔을 때예요. 본문은 json() 이나 text() 로 한 번만 읽을 수 있어요.',
+    pro: '응답 헤더가 도착하면 Response 로 이행하는 프로미스를 돌려줘요. 404 나 500 이어도 거부되지 않으므로 response.ok 를 꼭 확인해요. 거부되는 것은 네트워크가 끊기거나 CORS 로 막혔을 때예요. 본문은 json() 이나 text() 로 한 번만 읽을 수 있어요.',
     tips: ['response.ok 를 확인하지 않으면 오류 페이지를 자료인 줄 알고 읽어요.', 'await response.json() 처럼 본문을 읽을 때도 기다려야 해요.', '다른 사이트의 주소는 그쪽에서 허락(CORS)해야 읽을 수 있어요.'],
     sig: 'fetch(url, options)', params: [['url', '요청할 주소'], ['options', '{ method, headers, body, signal } 같은 설정. 안 줘도 돼요']], ret: 'Response 를 주는 프로미스',
     code: `// 연습용으로, 주소 대신 자료를 바로 담은 data: 주소를 써요
@@ -473,7 +473,7 @@ async function show() {
 }
 
 show();`,
-    see: ['generator', 'iterator', 'await', 'for-of', 'promise-all', 'async-generator'],
+    see: ['generator', 'iterator', 'await', 'for-of', 'promise-all', 'async-generator', 'symbol-async-iterator'],
     kw: '비동기 반복 async iterator 비동기 이터레이터 async generator 비동기 제너레이터 스트림 차례대로',
     mdn: 'Web/JavaScript/Reference/Statements/for-await...of',
   },

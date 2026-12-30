@@ -8,6 +8,7 @@
 //  /play                 작업대                  /play/s/<코드>      나눔 링크로 열기 (주소에는 # 뒤에 적어요. route.ts 를 봐요)
 //  /mine                 내 기록                 /about              이 사이트에 대해
 //  /check                자가 점검 (모든 예시를 돌려 봐요)
+//  /503                  응답 번호만 적으면 그 번호의 항목으로 가요 (숨겨 둔 것)
 import type { Lang } from '../types'
 import { ALL, LESSONS, byId, entryHref } from '../data'
 import { FAMILIES, LANGS, LANG_NAME, LANG_ROLE, TOOLS } from '../data/plan'
@@ -30,6 +31,9 @@ const safe = (s: string) => { try { return decodeURIComponent(s) } catch { retur
 export const isLang = (p: string): p is Lang => p === 'html' || p === 'css' || p === 'js'
 
 export function parse(path: string): Route {
+  // 응답 번호만 적으면 그 번호의 항목이에요: /503 → /js/w/http-503. /404 와 /418 에는 숨겨 둔 화면이 따로 있어요 (App.tsx 의 Lost)
+  const n = /^\/(?!404|418)(\d{3})$/.exec(path)?.[1]
+  if (n && byId('js', `http-${n}`)) return parse(entryHref('js', `http-${n}`))
   const [at, query = ''] = path.split('?')
   const [, a = '', b = '', c = ''] = at.split('/')
   const page = (SCREENS.includes(a) ? a : 'home') as Page

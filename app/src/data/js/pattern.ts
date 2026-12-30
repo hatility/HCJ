@@ -530,7 +530,7 @@ function addTrip(city, cost) {
 }
 
 addTrip('강릉', 52000);`,
-    see: ['idea-observer', 'custom-event', 'dispatch-event', 'broadcast-channel', 'idea-memory-leak'],
+    see: ['idea-observer', 'custom-event', 'dispatch-event', 'broadcast-channel', 'idea-memory-leak', 'make-event-bus'],
     kw: 'pub sub publish subscribe 이벤트 버스 event bus 이벤트 에미터 게시판 메시지 컴포넌트끼리 통신',
     mdn: 'Web/API/EventTarget/EventTarget',
   },

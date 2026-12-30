@@ -98,7 +98,7 @@ pick(0);`,
     kw: '별점 평점 별 다섯 개 리뷰 후기 점수 매기기 rating star 별 누르기 취소 마우스 올리면 채우기',
   },
   {
-    id: 'make-image-preview', name: '고른 사진 미리 보기', ko: '올리기 전에 보고 빼기', cat: 'ui', lv: 3, kind: 'make',
+    id: 'make-image-preview', name: '고른 사진 미리보기', ko: '올리기 전에 보고 빼기', cat: 'ui', lv: 3, kind: 'make',
     easy: '사진을 고르면 올리기 전에 작은 그림으로 보여 줘요. 끌어다 놓아도 되고, 잘못 고른 것은 하나씩 뺄 수 있어요.',
     pro: 'URL.createObjectURL(file) 은 파일을 가리키는 blob: 주소를 바로 만들어요. 파일을 다 읽어 긴 글자로 바꾸는 FileReader 보다 가볍고, 다 쓴 주소는 revokeObjectURL() 로 놓아줘요. 파일 칸은 다시 고르면 앞에 고른 것을 버리고, 하나만 뺄 수도 없어요. 그래서 고른 것은 files 배열에 모으고, 바뀔 때마다 DataTransfer 에 담아 input.files 에 통째로 넣어요. 그러면 폼이 보이는 그대로 보내져요.',
     tips: ['accept 는 고르는 창을 거를 뿐 막지는 못해요. 사진이 아닌 파일도 올 수 있으니 file.type 을 다시 봐요.', '아이폰 사진(HEIC)은 그리지 못하는 브라우저가 있어요. alt 에 파일 이름을 적어 두면 그림 대신 이름이 보여요.', '휴대폰 사진은 한 장이 5MB 를 넘기도 해요. file.size 를 보고 너무 크면 올리기 전에 알려 줘요.'],
@@ -198,7 +198,7 @@ input.addEventListener('change', () => {
 });`,
     act: "const b = new DataTransfer(), n = ['mountain.svg', 'night.svg', 'weather.svg'], i = document.querySelector('#photos'); n.forEach((x) => b.items.add(new File([''], x, { type: 'image/svg+xml' }))); i.files = b.files; i.dispatchEvent(new Event('change')); document.querySelectorAll('#list img').forEach((x, k) => { x.src = n[k] })",
     see: ['blob-file', 'html:input-file', 'html:make-photo-upload', 'file-reader', 'html:attr-accept', 'event-drag', 'form-data'],
-    kw: '이미지 미리보기 사진 업로드 썸네일 파일 선택 preview createObjectURL 드래그 앤 드롭 올리기 전에 보기',
+    kw: '이미지미리보기 이미지 미리보기 사진 업로드 썸네일 파일 선택 preview createObjectURL 드래그 앤 드롭 올리기 전에 보기',
   },
   {
     id: 'make-drag-sort', name: '끌어서 차례 바꾸기', ko: '손잡이로 옮기는 줄', cat: 'ui', lv: 3, kind: 'make',
@@ -431,7 +431,7 @@ input.addEventListener('keydown', (event) => {
 input.addEventListener('blur', () => show([]));
 list.addEventListener('mousedown', (event) => event.preventDefault());`,
     act: "const i = document.querySelector('#city'); i.value = '서'; i.dispatchEvent(new InputEvent('input')); for (let k = 0; k < 2; k++) i.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' })); document.querySelector('#list').style.position = 'static'; document.querySelectorAll('.go :is(label, img, button)').forEach((x) => x.remove())",
-    see: ['html:aria-autocomplete', 'html:aria-activedescendant', 'html:role-combobox', 'html:datalist', 'event-composition', 'string-starts-with', 'make-live-search'],
+    see: ['html:aria-autocomplete', 'html:aria-activedescendant', 'html:role-combobox', 'html:datalist', 'event-composition', 'string-starts-with', 'make-live-search', 'make-trie'],
     kw: '자동 완성 자동완성 autocomplete 검색어 추천 제안 combobox 콤보박스 입력하면 목록 화살표 키 선택',
   },
   {
@@ -613,13 +613,13 @@ side.addEventListener('click', () => {
 });
 render();`,
     act: "let t = 1; performance.now = () => t; const go = document.querySelector('#main'), lap = document.querySelector('#side'); go.click(); t = 5211; lap.click(); t = 12481; lap.click()",
-    see: ['performance-now', 'request-animation-frame', 'string-pad-start', 'css:font-variant-numeric', 'html:role-timer', 'make-countdown', 'make-reaction'],
+    see: ['performance-now', 'request-animation-frame', 'string-pad-start', 'css:font-variant-numeric', 'html:role-timer', 'make-countdown', 'make-reaction', 'make-pomodoro'],
     kw: '스톱워치 stopwatch 타이머 시간 재기 기록 랩 타임 lap 달리기 시작 정지 리셋 초시계 만들기',
   },
   {
     id: 'make-clock', name: '바늘 시계', ko: '시각을 각도로 바꾸기', cat: 'ui', lv: 2, kind: 'make',
     easy: '지금 시각을 바늘 셋으로 보여 주는 시계예요. 한 바퀴 360도를 시침은 12로, 분침과 초침은 60으로 나눠서 얼마나 돌릴지 정해요.',
-    pro: '분침은 1분에 6도, 시침은 1시간에 30도 돌아요. 10시 30분이면 시침이 10 과 11 사이에 있어야 하니, 분을 60 으로 나눠 시에 더한 다음 각도로 바꿔요. 숫자 열둘은 sin 과 cos 로 자리를 구해요. 12시가 위쪽이라 x 는 sin, y 는 -cos 예요. viewBox 를 -50 부터 시작해서 한가운데가 (0, 0) 이에요. SVG 는 그 점을 중심으로 돌리니 바늘의 중심을 따로 적지 않아도 돼요.',
+    pro: '분침은 1분에 6도, 시침은 1시간에 30도 돌아요. 10시 30분이면 시침이 10 과 11 사이에 있어야 하니, 분을 60 으로 나눠 시에 더한 다음 각도로 바꿔요. 숫자 열둘은 sin 과 cos 로 자리를 구해요. 12시가 위쪽이라 x 는 sin, y 는 -cos 이에요. viewBox 를 -50 부터 시작해서 한가운데가 (0, 0) 이에요. SVG 는 그 점을 중심으로 돌리니 바늘의 중심을 따로 적지 않아도 돼요.',
     tips: ['초침에 transition 을 걸면 59초에서 0초로 갈 때 거꾸로 한 바퀴를 돌아요. 0 으로 돌리지 말고 각도를 계속 늘려 가요.', '바늘만 있으면 낭독기로는 몇 시인지 알 수 없어요. 그림은 aria-hidden 으로 감추고 시각을 글로도 적어요.', '다른 도시의 시각은 몇 시간을 더해서 구하지 않아요. 여름에 시계를 당기는 곳이 있으니 Intl.DateTimeFormat 의 timeZone 에 맡겨요.'],
     html: `<figure class="clock">
   <svg viewBox="-50 -50 100 100" aria-hidden="true">
