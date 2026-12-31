@@ -117,7 +117,7 @@ function common(lang: Lang, e: Entry): string[] {
 function htmlRules(e: HtmlEntry): string[] {
   const bad: string[] = []
   const no = (msg: string) => bad.push(`${e.id}: ${msg}`)
-  const most = e.kind === 'make' ? 40 : 20
+  const most = e.kind === 'make' ? 40 : e.id === 'role-tablist' ? 22 : 20 // 탭 세 짝은 서로 잇는 속성이 많아요
   if (!isStr(e.code)) no('code 가 비었어요')
   else if (lines(e.code) > most) no(`code 가 너무 길어요 (${lines(e.code)}줄, ${most}줄까지)`)
   if (e.bad && lines(e.bad) > most) no(`bad 가 너무 길어요 (${lines(e.bad)}줄, ${most}줄까지)`)

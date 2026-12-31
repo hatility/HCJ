@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { Src } from '../types'
-import { UNGUARD, guard, guardHtml, tagsOnly } from './guard'
+import { ATTRS, UNGUARD, guard, guardHtml, tagsOnly } from './guard'
 import { explain, readable } from './explain'
 
 export interface Line {
@@ -39,6 +39,8 @@ export const USER_JS = 'hcj-user-script.js'
 const WHOLE = /^\s*(?:<!doctype|<html[\s>])/i
 /** head 안이 시작되는 자리: 맨 앞의 doctype · html · head 태그 가운데 적혀 있는 마지막 것의 바로 뒤 */
 const TOP = /^\s*(?:<!doctype[^>]*>)?(?:\s*<html(?:\s[^>]*)?>)?(?:\s*<head(?:\s[^>]*)?>)?/i
+/** 맨 앞에 적은 head 용 태그들 (앞과 사이의 빈칸 · 주석까지). script 부터는 body 에 둬요: head 에서 돌면 document.body 가 아직 없어요 */
+const HEADS = new RegExp(`^(?:(?:\\s|<!(?=--)(?:(?!-->)[^])*-->)*<(?:(title|style)(?=[\\s/>])${ATTRS}>[^]*?</\\1\\s*>|(?:meta|base|link)(?=[\\s/>])${ATTRS}>))*`, 'i')
 /**
  * HTML · CSS · JS 세 칸을 문서 한 장으로 엮어요.
  * run 이 false 면 내려받기에 쓰는 깨끗한 문서, true 면 실행 창에서 돌릴 문서(끝나지 않는 코드 막기 포함)예요.
@@ -65,7 +67,19 @@ export function buildDoc(src: Src, run = false): string {
     const at = close < 0 ? TOP.exec(tags)![0].length : close, to = last < at ? html.length : last
     return base + html.slice(0, at) + style + html.slice(at, to) + script + tail + html.slice(to)
   }
-  return `<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>HCJ 로 만든 페이지</title>\n${base}${style}\n</head>\n<body>\n${html}\n${script}${tail}\n</body>\n</html>\n`
+  // head 용 태그부터 적은 글은 그 부분만 head 로 올려요. 모두 body 에 넣으면 body 안에 head 가 들어가고 제목이 둘이 돼요
+  const open = /^\s*<head(?=[\s>])[^>]*>/i.exec(tags)?.[0].length ?? 0, shut = open ? tags.search(/<\/head\s*>|<body[\s>]/i) : -1
+  const end = shut < 0 ? open + (HEADS.exec(html.slice(open))?.[0].length ?? 0) : shut, top = tags.slice(open, end)
+  const from = end + (/^<\/head\s*>/i.exec(tags.slice(end))?.[0].length ?? 0), rest = tags.slice(from)
+  const to = from + rest.search(/(?:<\/body\s*>\s*)?(?:<\/html\s*>\s*)?$/i)
+  const head = [
+    // 사용자가 적은 것은 다시 넣지 않아요
+    /<meta\s+charset\s*=|<meta\s[^>]*http-equiv\s*=\s*["']?content-type/i.test(top) ? '' : '<meta charset="utf-8">\n',
+    /<meta\s+name\s*=\s*["']?viewport/i.test(top) ? '' : '<meta name="viewport" content="width=device-width, initial-scale=1">\n',
+    /<\/title/i.test(top) ? '' : '<title>HCJ 로 만든 페이지</title>\n',
+    base, html.slice(open, end), style,
+  ].join('')
+  return `<!doctype html>\n<html lang="ko">\n${html.slice(0, open) || '<head>'}\n${head}\n</head>\n${/^\s*<body[\s>]/i.test(rest) ? '' : '<body>\n'}${html.slice(from, to)}\n${script}${tail}\n${html.slice(to) || '</body>\n</html>\n'}`
 }
 
 /** 연습 파일(public/ex)의 이름. 사전 밖에서는 이 이름만으로 찾을 수 없어요 */

@@ -145,7 +145,7 @@ document.querySelector('#try').addEventListener('click', () => add([
   <p>
     <span id="before"></span>
     <b id="after"></b>
-    <meter id="bar" aria-label="원본에 견준 크기"></meter>
+    <meter id="bar" value="0" aria-label="원본에 견준 크기"></meter>
   </p>
   <label class="wide">
     가로
@@ -945,6 +945,7 @@ function makeRow(comment) {
   face.textContent = [...comment.name][0];
   row.style.setProperty('--hue', comment.name.codePointAt(0) % 360);
   name.textContent = comment.name;
+  when.dateTime = new Date(comment.at).toISOString(); // 기계가 읽는 시각
   when.textContent = ago(comment.at);
   text.textContent = comment.text;
   remove.hidden = !comment.mine;
@@ -956,7 +957,6 @@ function makeRow(comment) {
   return row;
 }
 const render = () => list.replaceChildren(...comments.map(makeRow));
-
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const name = form.elements.who.value.trim();

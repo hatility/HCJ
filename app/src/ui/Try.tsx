@@ -1,6 +1,6 @@
 // 직접 고쳐 보기: 편집기 + 실행 화면 + 콘솔. 사전 · 배우기 · 작업대가 같이 써요.
 // 고치면 잠시 뒤 저절로 다시 돌아가요(auto). ⌘/Ctrl + Enter 로 바로 돌릴 수도 있어요.
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ExternalLink, Play as PlayIcon, RotateCcw, Square } from 'lucide-react'
 import type { Lang, Src } from '../types'
 import { LANG_NAME } from '../data/plan'
@@ -61,7 +61,7 @@ export function Try(p: TryProps) {
   const [src, setSrc] = useState<Src>(() => drafts.get(key) ?? p.start)
   const [tab, setTab] = useState<Lang>(p.edit[0])
   const [jump, setJump] = useState<{ line: number; n: number } | null>(null)
-  const r = useRunner()
+  const r = useRunner(), id = useId()
   const timer = useRef(0)
   const live = useRef(p)
   live.current = p
@@ -113,7 +113,7 @@ export function Try(p: TryProps) {
         <div className="try-bar">
           {langs.length > 1 ? (
             <div className="try-tabs" role="tablist" aria-label="코드 칸">
-              {langs.map((l) => <button key={l} type="button" role="tab" aria-selected={tab === l} data-of={l} onClick={() => setTab(l)}><i aria-hidden />{LANG_NAME[l]}{!p.edit.includes(l) && <small>보기만</small>}</button>)}
+              {langs.map((l) => <button key={l} type="button" role="tab" id={`${id}t-${l}`} aria-controls={`${id}${l}`} aria-selected={tab === l} data-of={l} onClick={() => setTab(l)}><i aria-hidden />{LANG_NAME[l]}{!p.edit.includes(l) && <small>보기만</small>}</button>)}
             </div>
           ) : <span className="cap" data-of={langs[0]}><i aria-hidden />{LANG_NAME[langs[0]]}{p.extra}</span>}
           <div className="try-acts">
@@ -125,7 +125,7 @@ export function Try(p: TryProps) {
           </div>
         </div>
         {langs.map((l) => (
-          <div key={l} hidden={tab !== l} className={cx('try-code', l === 'js' && 'term')} style={p.fill ? undefined : { minHeight: Math.min(440, Math.max(88, lines * 23 + 22)) }}>
+          <div key={l} hidden={tab !== l} {...(langs.length > 1 && { role: 'tabpanel', id: id + l, 'aria-labelledby': `${id}t-${l}` })} className={cx('try-code', l === 'js' && 'term')} style={p.fill ? undefined : { minHeight: Math.min(440, Math.max(88, lines * 23 + 22)) }}>
             <Code lang={l} value={pick(src, l)} onChange={(v) => change(l, v)} label={`${LANG_NAME[l]} 편집기`} readOnly={!p.edit.includes(l)} onRun={() => go(src)} onWord={p.onWord} jump={l === 'js' ? jump : null} />
           </div>
         ))}

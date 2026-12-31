@@ -2253,7 +2253,8 @@ drawSum();`,
   </table>
   <button id="save">CSV 로 받기</button>
   <p id="say" role="status"></p>
-  <pre id="view" tabindex="0" aria-label="CSV 내용" hidden></pre>
+  <pre id="view" role="region" tabindex="0" aria-label="CSV 내용"
+    hidden></pre>
 </section>`,
     css: `.bill { width: 280px; }
 .bill table {

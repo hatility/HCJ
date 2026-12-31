@@ -3,7 +3,7 @@ import type { CssEntry } from '../../types'
 import { PIC } from '../stage'
 
 // 무대 그림은 원래 크기가 없어요. 원래 크기를 기준으로 일하는 속성에는 크기를 적어 넣은 그림을 써요
-const SIZED = PIC.replace('viewBox=', "width='160' height='100' viewBox=")
+const SIZED = PIC.replace('viewBox=', "width='160'%20height='100'%20viewBox=")
 // 테두리와 그림자가 모서리 모양을 따라가는 것까지 보이는 표 한 장
 const TICKET = '<div class="box"><b>제주 가는 표</b><span>10월 12일 아침</span></div>'
 const TICKET_CSS = '.box { display: grid; place-content: center; width: 200px; height: 112px; border: 3px solid #3451c6; background: #dbe1ff; box-shadow: 0 8px 14px rgb(22 32 94 / 0.35); color: #16205e; }\n.box b { font-size: 18px; }'

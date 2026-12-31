@@ -1598,7 +1598,8 @@ up.addEventListener('click', () => {
     tips: ['열 때마다 밝은 화면이 잠깐 번쩍이면 data-theme 을 적는 때가 늦은 거예요. 그 일만 head 안의 script 로 옮겨요.', '기기 설정으로 되돌리는 길도 있으면 좋아요. removeItem() 으로 지우고 picked 를 null 로 두면 돼요.', '저장소를 막아 둔 브라우저는 localStorage 를 읽기만 해도 오류를 내요. try 로 감싸 두면 단추는 그대로 돼요.'],
     html: `<header class="bar">
   <h1>오늘의 날씨</h1>
-  <button id="dark" role="switch" aria-label="어두운 화면"></button>
+  <button type="button" id="dark" role="switch"
+    aria-checked="false" aria-label="어두운 화면"></button>
 </header>
 <p class="note">제주는 14도, 저녁부터 비가 와요.</p>`,
     css: `:root {

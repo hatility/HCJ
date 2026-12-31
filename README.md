@@ -9,7 +9,7 @@ HCJ 는 그 순서를 뒤집은 사전이에요. 먼저 보고, 눌러 보고, �
 
 가입이나 로그인 없이 바로 써요. 기록은 내 브라우저에만 남아요.
 
-> 지금은 **0.4.1 개발판**이에요. HTML 1,073개, CSS 1,575개, JS 1,768개, 모두 4,416개와 Sass 89가지를 담았어요.
+> 지금은 **0.4.2 개발판**이에요. HTML 1,073개, CSS 1,575개, JS 1,768개, 모두 4,416개와 Sass 89가지를 담았어요.
 
 ## 언어마다 보여 주는 방법이 달라요
 
@@ -73,6 +73,7 @@ npm test           # 사전 글 · 예시 · 핵심 로직 검사
 | `npm run check` | 모든 예시를 돌려 봐요 |
 | `npm run flows` | 사람처럼 눌러 봐요 (사파리 엔진은 `flows:safari`, 파이어폭스는 `flows:firefox`) |
 | `npm run probe` · `npm run scan` | 겹침과 넘침을 찾아요. `scan` 은 모든 항목을 얕게 훑어요 |
+| `npm run vnu` | W3C 의 Nu HTML 검사기([vnu-jar](https://www.npmjs.com/package/vnu-jar), MIT)로 화면과 예시가 웹 표준에 맞는지 봐요. `npm run build` 를 먼저 돌려요 |
 | `npm run light` | 첫 화면이 먼저 받는 가벼운 목록을 다시 만들어요 |
 | `npm run pics` | JS 항목의 그림을 예시를 돌려서 다시 만들어요 |
 | `npm run sass` | Sass 예시를 CSS 로 다시 바꿔요 |

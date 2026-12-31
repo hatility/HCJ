@@ -207,7 +207,7 @@ export default [
     pro: '너비를 정하는 것이 아니라 넘지 못할 선을 그어요. 그래서 width: 100% 와 달리 작은 그림을 억지로 늘려 흐리게 만들지 않아요. img 에 height 속성이나 높이를 적어 두었으면 너비만 줄어 찌그러지니 height: auto 를 함께 적어요. video, iframe, canvas, svg 에도 똑같이 들어요.',
     tips: ['거의 모든 사이트가 img 와 video 에 이 두 줄을 미리 깔아 둬요. display: block 도 함께 줘서 그림 밑의 틈까지 없애요.', '플렉스 상자에 그림을 바로 넣으면 옆의 글을 밀어내고 넘치기도 해요. 그림에 min-width: 0 을 함께 줘요.', '칸보다 작은 한도도 걸고 싶으면 max-width: min(100%, 320px) 처럼 적어요.'],
     demo: {
-      html: `<div class="post"><div>큰 사진과 작은 그림<img class="box" src="${PIC.replace('viewBox=', "width='228' height='142' viewBox=")}" alt=""><img class="box" src="${PIC2.replace('viewBox=', "width='30' height='42' viewBox=")}" alt=""></div></div>`,
+      html: `<div class="post"><div>큰 사진과 작은 그림<img class="box" src="${PIC.replace('viewBox=', "width='228'%20height='142'%20viewBox=")}" alt=""><img class="box" src="${PIC2.replace('viewBox=', "width='30'%20height='42'%20viewBox=")}" alt=""></div></div>`,
       css: `.post { width: 236px; text-align: left; }\n.post div { width: 126px; padding: 6px 8px 8px; outline: 2px dashed #b3400a; background: #f4f5ff; font-size: 13px; }\n.box { display: block; margin-top: 6px; }`,
       base: 'height: auto', prop: 'max-width', vals: [['100%', '큰 사진은 점선 칸에 맞게 줄고, 작은 그림은 그대로예요'], ['none', '큰 사진이 점선 칸 밖으로 나가요 (초깃값)'], ['50%', '칸의 절반을 넘는 것만 줄어요']],
     },

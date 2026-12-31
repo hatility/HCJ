@@ -72,6 +72,7 @@ function OutlineTool() {
         {o.issues.length ? (
           <ul className="issues">{o.issues.map((x, i) => <li key={i} data-tone={x.tone}>{icon[x.tone]}<span>{x.text}{x.where && <code className="where">{x.where}</code>}</span></li>)}</ul>
         ) : <p className="ok-line"><CheckCircle2 size={16} aria-hidden /> 찾은 문제가 없어요.</p>}
+        <p className="muted">자주 하는 실수만 봐요. 표준에 모두 맞는지는 <a className="link" href="https://validator.w3.org/nu/#textarea" target="_blank" rel="noopener noreferrer">W3C 검사기</a>에 붙여 넣어 확인해요.</p>
       </div>
     </div>
   )
@@ -145,9 +146,9 @@ function ColorTool() {
   const conv = (c: typeof f) => c ? [['HEX', toHex(c)], ['RGB', toRgb(c)], ['HSL', toHsl(c)], ['OKLCH', toOklch(c)]] : []
   const field = (label: string, v: string, set: (v: string) => void, c: typeof f) => (
     <div className="color-field">
-      <label><span>{label}</span>
-        <span className="color-in"><input type="color" value={c ? toHex({ ...c, a: 1 }) : '#000000'} onChange={(e) => set(e.target.value)} aria-label={`${label} 고르기`} /><input className="input mono" value={v} onChange={(e) => set(e.target.value)} aria-label={label} aria-invalid={!c} spellCheck={false} /></span>
-      </label>
+      <div><label htmlFor={`in-${label}`}>{label}</label>
+        <span className="color-in"><input type="color" value={c ? toHex({ ...c, a: 1 }) : '#000000'} onChange={(e) => set(e.target.value)} aria-label={`${label} 고르기`} /><input id={`in-${label}`} className="input mono" value={v} onChange={(e) => set(e.target.value)} aria-invalid={!c} spellCheck={false} /></span>
+      </div>
       {!c && <p className="field-err">읽을 수 없는 색이에요. tomato, #ff6347, rgb(255 99 71) 같은 꼴로 적어요.</p>}
       <dl className="conv">{conv(c).map(([k, x]) => <div key={k}><dt>{k}</dt><dd><code>{x}</code><CopyBtn text={x} label={`${k} 복사`} /></dd></div>)}</dl>
     </div>
@@ -260,9 +261,9 @@ function RegexTool() {
   return (
     <div className="tool-two">
       <div className="tool-stack">
-        <label className="tool-field"><span>정규식</span>
-          <span className="re-in"><span>/</span><input className="input mono" value={pat} onChange={onPat} aria-label="정규식" aria-invalid={res?.ok === false} spellCheck={false} /><span>/</span><input className="input mono flags" value={flags} onChange={(e) => setFlags(e.target.value.replace(/[^dgimsuyv]/g, ''))} aria-label="플래그" /></span>
-        </label>
+        <div className="tool-field"><span><label htmlFor="in-re">정규식</label></span>
+          <span className="re-in"><span>/</span><input id="in-re" className="input mono" value={pat} onChange={onPat} aria-invalid={res?.ok === false} spellCheck={false} /><span>/</span><input className="input mono flags" value={flags} onChange={(e) => setFlags(e.target.value.replace(/[^dgimsuyv]/g, ''))} aria-label="플래그" /></span>
+        </div>
         {res?.ok === false && <p className="field-err" role="alert">{/(.).*\1|u.*v|v.*u/.test(flags) ? '플래그는 하나씩만 적어요. u 와 v 는 함께 쓸 수 없어요.' : `정규식 문법이 맞지 않아요. ${res.msg}`}</p>}
         {res?.ok === 'slow' && <p className="field-err" role="alert">너무 오래 걸려서 멈췄어요. <code>(a+)+</code> 처럼 반복 안에 반복이 겹치면, 글이 조금만 길어도 끝없이 오래 걸릴 수 있어요.</p>}
         {res?.ok === 'gone' && <p className="field-err" role="alert">정규식을 돌릴 파일을 받지 못했어요. 인터넷이 되는지 보고, 그래도 안 되면 새로 고침해 주세요.</p>}

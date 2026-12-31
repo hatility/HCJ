@@ -4,7 +4,7 @@ import type { HtmlEntry } from '../../types'
 import { PIC } from '../stage'
 
 /** 너비와 높이를 적은 대로 늘어나는 산 그림. SVG 는 비율을 지켜서, 사진처럼 찌그러지게 바꿨어요 */
-const PHOTO = PIC.replace('viewBox=', "width='160' height='100' preserveAspectRatio='none' viewBox=")
+const PHOTO = PIC.replace('viewBox=', "width='160'%20height='100'%20preserveAspectRatio='none'%20viewBox=")
 /** 안 될 때와 고친 뒤를 같은 틀에 그려요 */
 const both = (draw: (ok: boolean) => string): [string, string] => [draw(false), draw(true)]
 /** 브라우저 창 하나: 위는 주소창, 아래는 페이지 */

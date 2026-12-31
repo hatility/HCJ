@@ -109,7 +109,7 @@ export default [
   <track default srclang="ko" label="한국어" src="jeju-ko.vtt">
   <track srclang="en" label="English" src="jeju-en.vtt">
 </video>`,
-    view: film('<rect x="42" y="84" width="140" height="26" rx="3" fill="#000000cc"/><text x="112" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">제주 바다예요.</text><rect x="152" y="8" width="64" height="22" rx="4" fill="#ffd65a"/><text x="184" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#1b1d22">자막 켜짐</text>', '<track src="jeju-ko.vtt"><track src="jeju-en.vtt">'),
+    view: film('<rect x="42" y="84" width="140" height="26" rx="3" fill="#000000cc"/><text x="112" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">제주 바다예요.</text><rect x="152" y="8" width="64" height="22" rx="4" fill="#ffd65a"/><text x="184" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#1b1d22">자막 켜짐</text>', '<track srclang="ko" src="jeju-ko.vtt"><track srclang="en" src="jeju-en.vtt">'),
     see: ['track', 'attr-kind', 'video', 'idea-captions', 'js:text-track', 'attr-srclang'],
     kw: '디폴트 자막 기본 자막 자동 켜기 처음부터 자막 자막 안나옴 캡션 기본값 cc',
     mdn: 'Web/HTML/Element/track#default',
@@ -800,7 +800,7 @@ label:has(:invalid)::after { content: ' 막혀요'; }`,
       '이 브라우저는 아직 interestfor 를 지원하지 않아요.';
   }
 </script>`,
-    view: `<svg width="240" height="134" ${FONT} font-size="16"><text x="4" y="24" fill="#1b1d22">내일은 <a href="#jeju"><tspan fill="#3451c6" font-weight="700" text-decoration="underline">제주</tspan></a> 로 가요.</text><path d="M74 24l0 18 5-4 4 9 4-2-4-8h7z" fill="#1b1d22" stroke="#fff"/><rect x="46" y="52" width="160" height="78" rx="8" fill="#fff" stroke="#8a90a0" stroke-width="2"/><path d="M70 90a13 13 0 0 1 25-5 11 11 0 0 1 2 21H72a9 9 0 0 1-2-16z" fill="#8fa9d8"/><path d="M74 112l-3 7M84 112l-3 7M94 112l-3 7" stroke="#3451c6" stroke-width="3"/><text x="116" y="84" font-weight="700" fill="#1b1d22">제주</text><text x="116" y="108" fill="#1b1d22">비, 15도</text></svg>`,
+    view: `<svg width="240" height="134" ${FONT} font-size="16"><text x="4" y="24" fill="#1b1d22">내일은 <a href="#jeju" fill="#3451c6" font-weight="700" text-decoration="underline">제주</a> 로 가요.</text><path d="M74 24l0 18 5-4 4 9 4-2-4-8h7z" fill="#1b1d22" stroke="#fff"/><rect x="46" y="52" width="160" height="78" rx="8" fill="#fff" stroke="#8a90a0" stroke-width="2"/><path d="M70 90a13 13 0 0 1 25-5 11 11 0 0 1 2 21H72a9 9 0 0 1-2-16z" fill="#8fa9d8"/><path d="M74 112l-3 7M84 112l-3 7M94 112l-3 7" stroke="#3451c6" stroke-width="3"/><text x="116" y="84" font-weight="700" fill="#1b1d22">제주</text><text x="116" y="108" fill="#1b1d22">비, 15도</text></svg>`,
     see: ['popover-hint', 'attr-popover', 'attr-title', 'css:interest-source', 'js:event-interest'],
     kw: '인터레스트포 호버 카드 마우스 올리면 미리보기 툴팁 JS 없이 hover card 링크 미리보기 interest invoker',
     mdn: '',

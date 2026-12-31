@@ -48,7 +48,7 @@ export function Why({ lang, e }: { lang: Lang; e: AnyEntry }) {
       <Pair lang={lang} e={e} />
       <section className="sec">
         <h3>고친 곳</h3>
-        <pre className="pre fix" tabIndex={0} aria-label="고친 곳">
+        <pre className="pre fix" role="group" tabIndex={0} aria-label="고친 곳">
           {lines.map(([mark, toks], i) => {
             const As = mark === '-' ? 'del' : mark === '+' ? 'ins' : 'span'
             return <As key={i}><i aria-hidden="true">{mark === '-' ? '−' : mark}</i><code>{paint(toks)}</code></As>

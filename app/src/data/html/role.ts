@@ -1514,18 +1514,20 @@ button {
     pro: 'Tab 은 고른 탭에 한 번만 멈추고, 한 번 더 누르면 열린 칸으로 가요. 탭끼리는 좌우 화살표로 옮기고, 끝에서 더 가면 처음으로 돌아와요. Home 과 End 로 양 끝 탭에 가게 해도 좋아요. 칸에는 aria-labelledby 로 그 탭을, 탭에는 aria-controls 로 그 칸을 이어요. 칸 안에 초점을 받을 것이 없으면 칸에 tabindex="0" 을 줘요.',
     tips: ['누르면 다른 페이지로 가는 줄은 탭처럼 생겼어도 nav 와 링크로 만들어요. 탭은 이 페이지 안에서 칸만 바꿔요.', '칸을 불러오는 데 오래 걸리면 화살표로는 초점만 옮기고 Enter 로 열게 해요. 지나가는 탭마다 불러오지 않아요.', '가로 탭에서는 위아래 화살표를 가로채지 않아요. 페이지를 굴리는 키예요.'],
     code: `<div role="tablist" aria-label="비행기 표">
-  <button role="tab" id="t1" aria-selected="true">갈 때</button>
-  <button role="tab" id="t2" aria-selected="false" tabindex="-1">올 때</button>
+  <button role="tab" id="t0" aria-controls="p0"
+    aria-selected="true">갈 때</button>
+  <button role="tab" id="t1" aria-controls="p1"
+    aria-selected="false" tabindex="-1">올 때</button>
 </div>
-<p role="tabpanel" aria-labelledby="t1" tabindex="0">08:10 서울 출발</p>
-<p role="tabpanel" aria-labelledby="t2" tabindex="0" hidden>19:30 제주 출발</p>
+<p role="tabpanel" id="p0" aria-labelledby="t0" tabindex="0">08:10 서울 출발</p>
+<p role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"
+  hidden>19:30 제주 출발</p>
 <script>
   const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const panels = document.querySelectorAll('[role="tabpanel"]');
   const open = (now) => tabs.forEach((tab, i) => {
     tab.ariaSelected = i === now;
     tab.tabIndex = i === now ? 0 : -1;
-    panels[i].hidden = i !== now;
+    document.querySelector('#p' + i).hidden = i !== now;
     if (i === now) tab.focus();
   });
   tabs.forEach((tab, i) => {

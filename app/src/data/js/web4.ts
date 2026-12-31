@@ -828,13 +828,13 @@ request.send();`,
   <input type="range" id="height" max="1" step="0.01" value="0.5">
 </label></p>
 
-<script id="corner" type="x-shader">#version 300 es
+<script id="corner" type="x-shader/x-vertex">#version 300 es
 void main() {
   vec2 p = vec2(gl_VertexID % 2, gl_VertexID / 2);
   gl_Position = vec4(p * 4.0 - 1.0, 0.0, 1.0);
 }
 </script>
-<script id="sky" type="x-shader">#version 300 es
+<script id="sky" type="x-shader/x-fragment">#version 300 es
 precision highp float;
 uniform float height;
 out vec4 color;
@@ -892,7 +892,7 @@ draw();`,
     html: `<canvas width="320" height="180"></canvas>
 <p id="out"></p>
 
-<script id="wgsl" type="x-shader">
+<script id="wgsl" type="text/wgsl">
 @vertex
 fn corner(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
   var points = array(vec2f(-0.8, -1), vec2f(0, 0.7), vec2f(0.8, -1));

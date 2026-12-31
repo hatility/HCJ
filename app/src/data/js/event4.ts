@@ -76,7 +76,7 @@ box.addEventListener('keydown', (event) => {
     ],
     ret: "'KeyR', 'Digit1', 'Space' 같은 문자열",
     html: `<p>지도를 누르고 W A S D 로 버스를 옮겨 보세요. 한글 상태여도 돼요.</p>
-<div id="board" tabindex="0" aria-label="지도">
+<div id="board" role="application" tabindex="0" aria-label="지도">
   <div id="bus">버스</div>
 </div>
 <p id="say">아직 누른 키가 없어요.</p>`,

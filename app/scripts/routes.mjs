@@ -1,0 +1,3 @@
+/** 두루 살펴볼 때 여는 화면들 (probe · vnu). play#… 는 세 칸을 모두 채운 작업대예요 (나눔 링크) */
+export const ROUTES = ['', 'html', 'html?f=frame', 'html/w/button', 'html/w/table', 'css', 'css?f=all', 'css/w/border-radius', 'css/w/nth-child', 'css/w/at-media', 'css/sass', 'css/sass/mixin', 'css/sass/err-scope', 'js', 'js?f=value', 'js/w/array-map', 'js/w/add-event-listener',
+  'html/learn', 'html/learn/5', 'css/learn/7', 'js/learn/10', 'js/level', 'html/tools/outline', 'css/tools/color', 'css/tools/spec', 'js/tools/regex', 'js/tools/json', 'play', 'play#/play/s/jeyJoIjoiPHAgaWQ9cD4xPC9wPiIsImMiOiJwIHsgY29sb3I6IHRlYWwgfSIsImoiOiJwLnRleHRDb250ZW50ID0gMiJ9', 'mine', 'about', 'check', 'nope']

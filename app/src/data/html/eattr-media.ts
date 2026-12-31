@@ -215,10 +215,12 @@ th { background: #eef1f6; }`,
 <meta name="theme-color" content="#3451c6">
 <meta name="robots" content="noindex">
 <p>meta 는 화면에 안 보여서, CSS 로 content 를 꺼내 보였어요.</p>`,
-    css: `meta {
-  display: block;
-  font-size: 13px;
+    css: `/* meta 가 든 head 는 원래 숨어 있어요. head 부터 보이게 해요 */
+head, meta[name] { display: block; }
+head { margin: 12px; }
+meta[name] {
   color: #4f7a5a;
+  font: 13px/1.6 system-ui, sans-serif;
 }
 meta::after { content: attr(name) " = " attr(content); }`,
     attrs: [['name="viewport" 의 값', '화면 너비 설정', 'width=device-width, initial-scale=1'], ['name="description" 의 값', '페이지 설명 한두 문장', '제주 날씨 안내'], ['name="theme-color" 의 값', '브라우저 테두리 색', '#3451c6'], ['name="robots" 의 값', '검색 엔진에 주는 말', 'noindex, nofollow'], ['http-equiv 의 값', '흉내 낼 HTTP 머리말의 값', 'img-src \'self\'']],

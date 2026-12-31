@@ -1180,6 +1180,7 @@ await flow('작업대: 내려받은 파일은 연습 그림을 사이트 주소�
   const chunks = []; for await (const c of await file.createReadStream()) chunks.push(c)
   const t = Buffer.concat(chunks).toString()
   for (const f of ['mountain.svg', 'weather.svg', 'cities.json']) expectTrue(t.includes(`${BASE}ex/${f}`), `${f} 주소가 그대로예요`)
+  expectTrue(t.startsWith('\uFEFF<!doctype html>'), '맨 앞에 UTF-8 표시(BOM)가 없어요: 옛 글자표를 적은 코드의 한글이 깨져요')
 })
 
 // ── 2026-12-11 첫 화면 · 목차 · 소개를 새로 짠 뒤의 흐름 ──

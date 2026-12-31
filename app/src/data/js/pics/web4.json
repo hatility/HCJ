@@ -1,5 +1,5 @@
 {
-"": "1dwczmu",
+"": "12y6ij9",
 "cookie-store": {"do":"cookieStore.get('city')"},
 "web-locks": {"do":"navigator.locks.request('trip', …)"},
 "credentials": {"do":"navigator.credentials.get({ publicKey })"},

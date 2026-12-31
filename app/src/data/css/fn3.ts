@@ -16,7 +16,7 @@ const DUO_CSS = '.wrap { display: flex; gap: 14px; justify-content: center; }\nf
 // 같은 무대를 바둑판 위에 올려서 투명해진 곳이 보여요
 const DUO_SEE = DUO_CSS + `\nfigure { padding: 6px; background: ${CHECKER}; }\nimg { width: 100px; height: 62.5px; }\nfigcaption { background: #fff; }`
 // 해와 구름 그림(바탕이 투명해요). 왼쪽 그림은 box-shadow 를 주고, 오른쪽 그림(.box)에 filter 값이 들어가요
-const SUN_CLOUD = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Ccircle cx='46' cy='36' r='22' fill='%23ffd65a'/%3E%3Cg fill='%237b88d9'%3E%3Ccircle cx='52' cy='62' r='16'/%3E%3Ccircle cx='74' cy='52' r='22'/%3E%3Ccircle cx='96' cy='64' r='14'/%3E%3Crect x='36' y='60' width='74' height='18' rx='9'/%3E%3C/g%3E%3C/svg%3E"
+const SUN_CLOUD = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2090'%3E%3Ccircle%20cx='46'%20cy='36'%20r='22'%20fill='%23ffd65a'/%3E%3Cg%20fill='%237b88d9'%3E%3Ccircle%20cx='52'%20cy='62'%20r='16'/%3E%3Ccircle%20cx='74'%20cy='52'%20r='22'/%3E%3Ccircle%20cx='96'%20cy='64'%20r='14'/%3E%3Crect%20x='36'%20y='60'%20width='74'%20height='18'%20rx='9'/%3E%3C/g%3E%3C/svg%3E"
 const SHADOW = `<div class="wrap"><figure><img class="plain" src="${SUN_CLOUD}" alt=""><figcaption>box-shadow</figcaption></figure><figure><img class="box" src="${SUN_CLOUD}" alt=""><figcaption>filter 에 넣은 값</figcaption></figure></div>`
 const SHADOW_CSS = '.wrap { display: flex; gap: 22px; justify-content: center; padding-top: 4px; }\nfigure { margin: 0; }\nimg { display: block; width: 104px; height: 78px; }\n.plain { box-shadow: 4px 6px 6px rgb(0 0 0 / 0.35); }\nfigcaption { margin-top: 10px; font-size: 12px; color: #5b6170; }'
 // 색 견본: 바둑판 위의 색 상자 (fn.ts 와 같은 꼴)

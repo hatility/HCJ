@@ -321,6 +321,8 @@ const snap = async (e) => {
     all('option').forEach((x) => x.toggleAttribute('selected', x.selected))
     all('canvas').forEach((x) => { const s = getComputedStyle(x), own = s.backgroundImage === 'none' ? '' : `${s.backgroundImage} ${s.backgroundPosition} / ${s.backgroundSize} ${s.backgroundRepeat}`; x.style.background = `url(${small(x).toDataURL('image/webp', 0.8)}) 0 0 / 100% 100%, ${own} ${s.backgroundColor}` })
     all('[popover]').forEach((x) => (x.matches(':popover-open') ? x.removeAttribute('popover') : x.remove()))
+    // act 가 그림에서 뺀 것을 가리키던 속성은 떼요
+    for (const k of ['aria-labelledby', 'aria-describedby', 'aria-controls', 'popovertarget', 'for']) all(`[${k}]`).forEach((x) => x.getAttribute(k).split(' ').every((id) => document.getElementById(id)) || x.removeAttribute(k))
     return document.body.innerHTML.trim().replace(/\n\s+/g, '\n')
   })
   await page.close()

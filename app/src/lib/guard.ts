@@ -48,11 +48,13 @@ export function guard(code: string): string {
   } catch { return code }
 }
 
+/** 태그 이름 뒤부터 > 앞까지. 브라우저처럼 = 바로 뒤의 따옴표만 값을 감싸요: lang=ko"> 처럼 하나를 빠뜨려도 태그의 끝을 맞게 찾아요 */
+export const ATTRS = /(?:=\s*(?:"[^"]*(?:"|$)|'[^']*(?:'|$))|=(?!\s*["'])|[^=>])*/.source
 /**
- * HTML 에서 한 덩어리로 볼 것: 주석, 글자만 담는 태그와 그 속, 여는 태그 하나. 주석 · textarea · 속성 값에 글로 적은 태그에 속지 않게 해요.
- * 태그 안에서는 따옴표 밖의 < 에서 멈춰요: 닫히지 않은 <a<a<a… 가 길게 이어져도 글 길이의 제곱만큼 헤매지 않아요
+ * HTML 에서 한 덩어리로 볼 것: 주석, 글자만 담는 태그와 그 속, 태그 하나. 주석 · textarea · 속성 값에 글로 적은 태그에 속지 않게 해요.
+ * 닫히지 않은 태그는 글 끝까지 한 덩어리예요: <a<a<a… 가 길게 이어져도 글 길이의 제곱만큼 헤매지 않아요
  */
-const CHUNK = /<!--(?:-?>|[^]*?(?:--!?>|$))|<(script|style|textarea|title|noscript|iframe|xmp)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^"'<>])*)>([^]*?)(?=<\/\1[\s/>]|$)|<[a-z](?:"[^"]*"|'[^']*'|[^"'<>])*>/gi
+const CHUNK = new RegExp(`<!--(?:-?>|[^]*?(?:--!?>|$))|<(script|style|textarea|title|noscript|iframe|xmp)(?=[\\s/>])(${ATTRS})>([^]*?)(?=</\\1[\\s/>]|$)|</?[a-z]${ATTRS}(?:>|$)`, 'gi')
 /** JS 가 아닌 script (application/json 같은 자료) */
 const DATA = /(?:^|\s)type\s*=\s*["']?(?!["'\s]|module\b|(?:text|application)\/(?:x-)?(?:java|ecma)script\b)/i
 
@@ -60,5 +62,5 @@ const DATA = /(?:^|\s)type\s*=\s*["']?(?!["'\s]|module\b|(?:text|application)\/(
 export const guardHtml = (html: string) => html.replace(CHUNK, (all: string, tag?: string, attrs?: string, body?: string) =>
   body && /^script$/i.test(tag!) && !DATA.test(attrs!) ? all.slice(0, -body.length) + guard(body) : all)
 
-/** 태그의 자리를 찾을 때 볼 글: 주석과 글자만 담는 태그의 속을 같은 길이의 빈칸으로 지운 것 */
-export const tagsOnly = (html: string) => html.replace(CHUNK, (all: string, tag?: string) => (tag || all[1] === '!' ? ' '.repeat(all.length) : all))
+/** 태그의 자리를 찾을 때 볼 글: 주석, 글자만 담는 태그의 속, 속성 값에 글로 적은 < 와 > 를 같은 길이의 빈칸으로 지운 것 */
+export const tagsOnly = (html: string) => html.replace(CHUNK, (all: string, tag?: string) => (tag || all[1] === '!' ? ' '.repeat(all.length) : `<${all.slice(1, -1).replace(/[<>]/g, ' ')}>`))

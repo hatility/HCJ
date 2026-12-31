@@ -1,7 +1,7 @@
 {
   "name": "hcj",
   "private": true,
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "HTML · CSS · JS 사전 — 찾아보고, 고쳐 보고, 직접 써 보는 곳",
   "author": "이명균 (https://github.com/aodrha03)",
   "license": "MIT",
@@ -24,7 +24,8 @@
     "flows:safari": "node scripts/flows.mjs --webkit",
     "flows:firefox": "node scripts/flows.mjs --firefox",
     "probe:safari": "node scripts/probe.mjs --webkit",
-    "sass": "node scripts/sass.mjs"
+    "sass": "node scripts/sass.mjs",
+    "vnu": "node scripts/vnu.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

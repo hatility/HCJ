@@ -12,7 +12,7 @@ export function Pre({ code, lang, className, copy, label }: { code: string; lang
   return (
     <div className={cx('pre-wrap', className)}>
       {/* 넘치면 옆으로 미는 칸이라 키보드로도 밀 수 있게 초점을 받아요 */}
-      <pre className="pre" tabIndex={0} aria-label={label ?? '코드'}><code>{paint(toks)}</code></pre>
+      <pre className="pre" role="group" tabIndex={0} aria-label={label ?? '코드'}><code>{paint(toks)}</code></pre>
       {copy && <CopyBtn text={code} label="코드 복사" />}
     </div>
   )

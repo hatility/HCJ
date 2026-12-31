@@ -12,7 +12,7 @@ const FRAME = 'outline: 1px dashed #9aa5e8; background: #f4f5ff;'
 // 남는 자리를 보여 주는 빗금
 const HATCH = 'repeating-linear-gradient(45deg, #dbe1ff 0 2px, #f4f5ff 2px 8px)'
 // 배경으로 깔 사진. 제 크기(160 × 100)가 있고, 비율을 무시하면 함께 늘어나요
-const PHOTO = PIC.replace('viewBox=', "width='160' height='100' preserveAspectRatio='none' viewBox=")
+const PHOTO = PIC.replace('viewBox=', "width='160'%20height='100'%20preserveAspectRatio='none'%20viewBox=")
 // 배경에 되풀이할 작은 그림 한 칸
 const tile = (size: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${body}</svg>`)
 const SUN = tile(42, '<rect width="42" height="42" fill="#3451c6"/><circle cx="21" cy="21" r="11" fill="#ffd65a"/>')

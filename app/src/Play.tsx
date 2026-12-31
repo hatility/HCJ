@@ -98,7 +98,8 @@ export function Play({ r }: { r: Route }) {
   }
   const download = () => {
     const doc = buildDoc(src), out = siteFiles(doc, new URL(import.meta.env.BASE_URL, location.origin).href)
-    const blob = new Blob([out], { type: 'text/html' })
+    // 파일은 늘 UTF-8 이에요. 맨 앞에 그 표시(BOM)를 하나 둬서, 옛 글자표(euc-kr)를 적은 코드도 한글이 깨지지 않아요
+    const blob = new Blob([out.replace(/^\uFEFF?/, '\uFEFF')], { type: 'text/html' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = 'hcj-작업대.html'
@@ -129,11 +130,11 @@ export function Play({ r }: { r: Route }) {
     <div className="play-ed">
       <div className="try-bar">
         <div className="try-tabs" role="tablist" aria-label="코드 칸">
-          {(['html', 'css', 'js'] as Lang[]).map((l) => <button key={l} type="button" role="tab" aria-selected={tab === l} data-of={l} onClick={() => setTab(l)}><i aria-hidden />{LANG_NAME[l]}{has(l) && <small className="filled" aria-label="코드 있음">●</small>}</button>)}
+          {(['html', 'css', 'js'] as Lang[]).map((l) => <button key={l} type="button" role="tab" id={`tab-${l}`} aria-controls={`code-${l}`} aria-selected={tab === l} data-of={l} onClick={() => setTab(l)}><i aria-hidden />{LANG_NAME[l]}{has(l) && <small className="filled" role="img" aria-label="코드 있음">●</small>}</button>)}
         </div>
       </div>
       {(['html', 'css', 'js'] as Lang[]).map((l) => (
-        <div key={l} hidden={tab !== l} className={cx('play-code', l === 'js' && 'term')}>
+        <div key={l} hidden={tab !== l} role="tabpanel" id={`code-${l}`} aria-labelledby={`tab-${l}`} className={cx('play-code', l === 'js' && 'term')}>
           <Code lang={l} value={src[l] ?? ''} onChange={(v) => change(l, v)} label={`${LANG_NAME[l]} 편집기`} onRun={() => go(src)} onWord={setWord} jump={l === 'js' ? jump : null} />
         </div>
       ))}

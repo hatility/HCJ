@@ -1193,7 +1193,7 @@ li {
   <p>그림은 화면이 아니라 탭과 홈 화면에 나와요.</p>
 </body>
 </html>`,
-    view: `<link href="/icon.svg"><link href="/icon-96.png"><link href="/apple-touch-icon.png"><link href="/site.webmanifest">${G}<style>
+    view: `<a href="/icon.svg" hidden></a><a href="/icon-96.png" hidden></a><a href="/apple-touch-icon.png" hidden></a><a href="/site.webmanifest" hidden></a>${G}<style>
 .g .ic { display: block; background: url("${PIC}") 60% center / auto 100%; }
 .g .tab { display: flex; align-items: center; gap: 8px; width: 128px; padding: 9px 10px; border-radius: 10px 10px 0 0; background: #fff; box-shadow: 0 0 0 2px #9aa5e8; font-size: 15px; white-space: nowrap; }
 </style>
@@ -1451,7 +1451,7 @@ p {
 
 00:02.000 --> 00:04.000
 제주 바다 위로 해가 떠요.</pre>`,
-    view: `<i hidden src="jeju.mp4"></i><i hidden src="jeju-ko.vtt"></i>${G}<div class="g" style="position: relative; overflow: hidden; height: 136px; border-radius: 10px; background: url(&quot;${PIC}&quot;) center / cover">
+    view: `<a href="jeju.mp4" hidden></a><a href="jeju-ko.vtt" hidden></a>${G}<div class="g" style="position: relative; overflow: hidden; height: 136px; border-radius: 10px; background: url(&quot;${PIC}&quot;) center / cover">
   <p style="position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); padding: 3px 12px; border-radius: 4px; background: rgb(0 0 0 / 0.8); color: #fff; font-size: 19px; white-space: nowrap">(파도 소리)</p>
   <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 10px; background: #1b1d22; color: #fff">
     <svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#fff"/></svg><i style="flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #ffd65a 35%, #6b7180 0)"></i><b style="padding: 0 5px; border: 2px solid #ffd65a; border-radius: 4px; font-size: 12px; line-height: 1.4; color: #ffd65a">자막</b>
@@ -1915,7 +1915,7 @@ input {
   버스 정류장에서 걸어서 3분
 </address>
 <p><a href="https://example.com/map?to=jeju">길 찾기</a></p>`,
-    view: `<i hidden src="mountain.svg"></i>${G}<div class="g">
+    view: `<a href="mountain.svg" hidden></a>${G}<div class="g">
   <svg viewBox="0 0 224 84" width="224" height="84" style="display: block; border-radius: 9px">
     <path d="M0 0h224v84H0z" fill="#dfeadf"/><path d="M0 60c60-14 120 18 224-8v32H0z" fill="#bcd4f7"/>
     <path d="M-4 30h232M70-4v92M158-4v92" stroke="#fff" stroke-width="9"/>
@@ -1947,7 +1947,7 @@ address { font-style: normal; }`,
 <!-- src 에는 퍼가기에서 받은 주소가 들어가요 -->
 <iframe src="mountain.svg" title="제주 바다 영상"
   width="320" height="200" loading="lazy" allowfullscreen></iframe>`,
-    view: `<i hidden src="jeju.mp4"></i><i hidden src="mountain.svg"></i>${G}<style>
+    view: `<a href="jeju.mp4" hidden></a><a href="mountain.svg" hidden></a>${G}<style>
 .g .v { position: relative; height: 66px; border-radius: 8px; background: url("${PIC}") center / cover; }
 .g .v svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 </style>

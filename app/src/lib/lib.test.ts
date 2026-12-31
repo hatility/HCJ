@@ -220,6 +220,30 @@ describe('문서 엮기', () => {
     expect(doc).toContain('<p>$1 $& 그대로</p>')
     expect(doc.match(/<html/g)?.length).toBe(1)
   })
+  it('head 용 태그나 body 부터 적은 HTML 은 그 부분만 head 로 올려요: body 안에 head 가 들어가거나 제목이 둘이 되지 않아요', () => {
+    const C = '<meta charset="utf-8">\n', V = '<meta name="viewport" content="width=device-width, initial-scale=1">\n', T = '<title>HCJ 로 만든 페이지</title>\n', J = '\n<script>\n1\n</script>\n', END = '</body>\n</html>\n'
+    const desc = '<meta name="description" content="meta charset 과 <body> 이야기">', own = '<meta charset="euc-kr"><meta name="viewport" content="width=600"><title>t</title>', svg = '<svg><title>해</title></svg>'
+    for (const [html, head, body] of [
+      ['<p>글</p>', C + V + T, `<body>\n<p>글</p>${J}${END}`],
+      ['<title>t</title>', `${C}${V}<title>t</title>`, `<body>\n${J}${END}`],
+      // script 부터는 body 에: head 에서 돌면 document.body 가 없어요
+      ['<title>t</title>\n<script>a()</script>', `${C}${V}<title>t</title>`, `<body>\n\n<script>a()</script>${J}${END}`],
+      // 사용자가 적은 것은 다시 넣지 않되, 속성 값 · 주석 · svg 에 적은 것에는 속지 않아요
+      [`${own}글`, own, `<body>\n글${J}${END}`],
+      [`${desc}<p title="</body>">글</p>`, C + V + T + desc, `<body>\n<p title="</body>">글</p>${J}${END}`],
+      [`<style>b{}</style>${svg}`, `${C}${V}${T}<style>b{}</style>`, `<body>\n${svg}${J}${END}`],
+      ['<!-- <title>t</title> --><body class="a">글</body>\n</html>', C + V + T, `<!-- <title>t</title> --><body class="a">글${J}</body>\n</html>`],
+      ['<!--><title>t</title><!-- --><p>글</p>', `${C}${V}<!--><title>t</title>`, `<body>\n<!-- --><p>글</p>${J}${END}`],
+    ]) expect(buildDoc({ html, js: '1' })).toBe(`<!doctype html>\n<html lang="ko">\n<head>\n${head}\n</head>\n${body}`)
+    expect(buildDoc({ html: '<!-- 머리 -->\n<head data-a="a > b"><title>t</title></head>\n<body>글</body>', css: 'p{}', js: '1' }))
+      .toBe(`<!doctype html>\n<html lang="ko">\n<!-- 머리 -->\n<head data-a="a > b">\n${C}${V}<title>t</title><style>\np{}\n</style>\n</head>\n\n<body>글${J}</body>`)
+    // > 나 따옴표를 빠뜨려도 CSS 칸과 JS 칸이 그 태그에 먹히지 않아요
+    expect(buildDoc({ html: '<body>\n<p>글</p\n</body>', js: '1' })).toContain(`</p\n</body>${J}`)
+    expect(buildDoc({ html: '<head>\n<title>t</title>\n<link rel="icon" href="a.png"\n</head>\n<body>글</body>', css: 'p{}' })).toContain('</head>\n<style>')
+    expect(buildDoc({ html: '<!doctype html><html lang=ko"><head></head><body><b title="a > b">글</b></body></html>', css: 'p{}', js: '1' })).toMatch(/<head><style>[^]*<\/style><\/head><body><b title="a > b">글<\/b><script>/)
+    // 끝나지 않는 주석이 많아도 헤매지 않아요
+    const t = performance.now(); buildDoc({ html: '<!---->'.repeat(20_000) }); expect(performance.now() - t).toBeLessThan(500)
+  })
   it('모듈로 돌릴 수 있어요', () => { expect(buildDoc({ js: 'await 1', module: true })).toContain('<script type="module">') })
 })
 

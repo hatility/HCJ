@@ -3,7 +3,7 @@ import type { CssEntry } from '../../types'
 import { PIC } from '../stage'
 
 // PIC 에는 원래 크기가 없어서 cover · contain · fill 의 차이가 잘 안 보여요. 원래 크기를 주고, 늘이면 늘어나게 해요
-const sized = (w: number, h: number) => PIC.replace('viewBox=', `width='${w}' height='${h}' preserveAspectRatio='none' viewBox=`)
+const sized = (w: number, h: number) => PIC.replace('viewBox=', `width='${w}'%20height='${h}'%20preserveAspectRatio='none'%20viewBox=`)
 // 배경 그림 무대: 점선 칸에 그림 한 장
 const AREA = '<div class="box"></div>'
 const AREA_CSS = `.box { width: 220px; height: 100px; background: #eef0ff url("${sized(160, 100)}") no-repeat; outline: 1px dashed #9aa5e8; }`

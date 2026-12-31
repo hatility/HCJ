@@ -1602,7 +1602,7 @@ function plus(event) {
       '그림 한 장의 크기만 필요하면 페이지의 load 말고 그 img 의 load 를 기다려요.',
     ],
     html: `<img src="mountain.svg" alt="산과 해" width="160" height="100">
-<p id="out"></p>`,
+<div id="out"></div>`,
     code: `document.addEventListener('DOMContentLoaded', show);
 window.addEventListener('load', show);
 

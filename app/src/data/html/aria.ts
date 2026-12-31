@@ -404,17 +404,16 @@ b { font-size: 20px; }
     pro: 'role 이 tab, option, row, gridcell, treeitem 인 것에 써요. 보통 단추나 링크에 적으면 뜻이 없어요. 안 적으면 고를 수 없는 것으로 치는 역할도 있어서, 고르지 않은 것에도 false 를 적어 둬요. select 안의 option 은 브라우저가 알아서 알려 줘요.',
     tips: ['고른 탭만 tabindex 가 0 이고 나머지는 -1 이에요. Tab 은 탭 줄에 한 번만 들르고, 그 안은 화살표로 옮겨요.', '값만 바꾸면 화면은 그대로예요. CSS 에서 [aria-selected="true"] 를 골라 꾸며요.'],
     code: `<div role="tablist" aria-label="제주 날씨">
-  <button role="tab" aria-selected="true">오늘</button>
-  <button role="tab" aria-selected="false" tabindex="-1">내일</button>
+  <button role="tab" aria-selected="true" aria-controls="sky">오늘</button>
+  <button role="tab" aria-selected="false" aria-controls="sky"
+    tabindex="-1">내일</button>
 </div>
-<p role="tabpanel" aria-label="고른 날의 날씨" tabindex="0">맑음, 18도</p>
+<p role="tabpanel" id="sky" aria-label="고른 날 날씨" tabindex="0">맑음, 18도</p>
 <script>
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const pick = (now) => {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', i === now);
-      tab.tabIndex = i === now ? 0 : -1;
-    });
+    tabs.forEach((tab, i) => tab.setAttribute('aria-selected', i === now));
+    tabs.forEach((tab, i) => { tab.tabIndex = i === now ? 0 : -1; });
     tabs[now].focus();
     document.querySelector('p').textContent = ['맑음, 18도', '비, 12도'][now];
   };

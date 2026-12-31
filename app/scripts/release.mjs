@@ -12,7 +12,7 @@ if (existsSync(out) && !process.argv.includes('--force')) {
 }
 const m = readFileSync('CHANGELOG.md', 'utf8').match(new RegExp(`^## \\[${version.replace(/\./g, '\\.')}\\][^\\n]*\\n([\\s\\S]*?)(?=^## \\[|$(?![\\s\\S]))`, 'm'))
 if (!m?.[1].trim()) { console.error(`CHANGELOG.md 에 [${version}] 이 없거나 비었어요. 바뀐 것을 적고 다시 돌려 주세요`); process.exit(1) }
-execSync('npm test && npm run build', { stdio: 'inherit' })
+execSync('npm test && npm run build && npm run vnu', { stdio: 'inherit' })
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 cpSync('dist', `${out}/web`, { recursive: true })

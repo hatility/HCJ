@@ -4,12 +4,11 @@
 import { chromium, firefox, webkit } from 'playwright-core'
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { ROUTES } from './routes.mjs'
 
 const BASE = process.argv.find((a) => /^https?:/.test(a)) || 'http://localhost:5185/'
 const OUT = fileURLToPath(new URL('../../사진/점검/', import.meta.url))
 mkdirSync(OUT, { recursive: true })
-const ROUTES = ['', 'html', 'html?f=frame', 'html/w/button', 'html/w/table', 'css', 'css?f=all', 'css/w/border-radius', 'css/w/nth-child', 'css/w/at-media', 'css/sass', 'css/sass/mixin', 'css/sass/err-scope', 'js', 'js?f=value', 'js/w/array-map', 'js/w/add-event-listener',
-  'html/learn', 'html/learn/5', 'css/learn/7', 'js/learn/10', 'js/level', 'html/tools/outline', 'css/tools/color', 'css/tools/spec', 'js/tools/regex', 'js/tools/json', 'play', 'mine', 'about', 'check', 'nope']
 const SIZES = [[1440, 900], [1024, 768], [768, 1024], [390, 844]]
 const problems = []
 // --webkit 이면 사파리 엔진(WebKit)으로, --firefox 면 파이어폭스로 돌려요. 아니면 컴퓨터에 깔린 크롬을 써요 (Playwright 판과 상관없이 늘 돌아요)

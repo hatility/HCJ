@@ -25,6 +25,9 @@ export function paint(line: string) {
   }
   return [...out, line.slice(at) || (at ? '' : ' ')]
 }
+/** 묶음 이름으로 만든 id. id 에는 빈칸을 쓸 수 없어요 */
+const idOf = (ko: string) => ko.replace(/ /g, '-')
+
 const lineOf = (x: SassItem, n: number) => x.scss.split('\n')[n - 1].trim()
 
 /** 결과 화면. 사이트의 CSS 와 섞이지 않게 그림자 DOM 안에 그려요. still: 카드 안이라 만질 수 없어요 */
@@ -152,7 +155,7 @@ export function Sass({ r }: { r: Route }) {
         <div className="band-in"><Letter l="css" /><p><b>Sass</b>CSS 를 대신 적어 줘요</p>{find()}</div>
       </div>
       <nav className="fams sass-fams" aria-label="묶음">
-        {SASS.map((g) => <a key={g.ko} className="tile" href={`#${g.ko}`} onClick={(e) => { e.preventDefault(); setQ(''); requestAnimationFrame(() => { const h = document.getElementById(g.ko); h?.scrollIntoView({ block: 'start' }); h?.focus({ preventScroll: true }) }) }}><code aria-hidden>{g.ch}</code><b>{g.ko}</b></a>)}
+        {SASS.map((g) => <a key={g.ko} className="tile" href={`#${idOf(g.ko)}`} onClick={(e) => { e.preventDefault(); setQ(''); requestAnimationFrame(() => { const h = document.getElementById(idOf(g.ko)); h?.scrollIntoView({ block: 'start' }); h?.focus({ preventScroll: true }) }) }}><code aria-hidden>{g.ch}</code><b>{g.ko}</b></a>)}
       </nav>
       <div className="shelf">
         <div className="shelf-h">
@@ -166,7 +169,7 @@ export function Sass({ r }: { r: Route }) {
         {!searching && <p className="shelf-hint">{tidy('브라우저는 Sass 를 몰라요. 도구가 CSS 로 바꿔 준 것을 읽어요. 그래서 무엇을 적으면 어떤 CSS 가 나오는지 같이 봐요.')}</p>}
         {groups.map((g) => (
           <section key={g.cat}>
-            {g.cat && <h3 id={g.cat} tabIndex={-1}>{g.cat}<small>{SASS.find((s) => s.ko === g.cat)!.hint}</small></h3>}
+            {g.cat && <h3 id={idOf(g.cat)} tabIndex={-1}>{g.cat}<small>{SASS.find((s) => s.ko === g.cat)!.hint}</small></h3>}
             {view === 'grid'
               ? <ul className="cards">{g.items.map((e) => <li key={e.id}><Card x={e} /></li>)}</ul>
               : <div className="tbl-wrap flat"><table className="tbl">
